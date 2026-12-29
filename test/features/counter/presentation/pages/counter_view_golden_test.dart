@@ -2,10 +2,10 @@ import 'package:alchemist/alchemist.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/features/counter/domain/failures/counter_failure.dart';
-import 'package:template/features/counter/presentation/bloc/counter_bloc.dart';
-import 'package:template/features/counter/presentation/pages/counter_view.dart';
-import 'package:template/theme/app_theme.dart';
+import 'package:wildlog/features/counter/domain/failures/counter_failure.dart';
+import 'package:wildlog/features/counter/presentation/bloc/counter_bloc.dart';
+import 'package:wildlog/features/counter/presentation/pages/counter_view.dart';
+import 'package:wildlog/theme/app_theme.dart';
 
 import '../../../../helpers/fixtures.dart';
 import '../../../../helpers/golden.dart';

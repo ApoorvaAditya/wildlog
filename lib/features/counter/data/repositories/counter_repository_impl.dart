@@ -1,12 +1,12 @@
 import 'package:app_core/app_core.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
-import 'package:template/features/counter/data/datasources/counter_local_data_source.dart';
-import 'package:template/features/counter/data/models/counter_model.dart';
-import 'package:template/features/counter/domain/entities/counter.dart';
-import 'package:template/features/counter/domain/failures/counter_failure.dart';
-import 'package:template/features/counter/domain/repositories/i_counter_repository.dart';
-import 'package:template/features/counter/domain/value_objects/counter_id.dart';
+import 'package:wildlog/features/counter/data/datasources/counter_local_data_source.dart';
+import 'package:wildlog/features/counter/data/models/counter_model.dart';
+import 'package:wildlog/features/counter/domain/entities/counter.dart';
+import 'package:wildlog/features/counter/domain/failures/counter_failure.dart';
+import 'package:wildlog/features/counter/domain/repositories/i_counter_repository.dart';
+import 'package:wildlog/features/counter/domain/value_objects/counter_id.dart';
 
 /// [ICounterRepository] backed by a [CounterLocalDataSource].
 ///

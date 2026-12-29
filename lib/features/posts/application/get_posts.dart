@@ -1,9 +1,9 @@
 import 'package:app_core/app_core.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
-import 'package:template/features/posts/domain/entities/post.dart';
-import 'package:template/features/posts/domain/failures/posts_failure.dart';
-import 'package:template/features/posts/domain/repositories/i_posts_repository.dart';
+import 'package:wildlog/features/posts/domain/entities/post.dart';
+import 'package:wildlog/features/posts/domain/failures/posts_failure.dart';
+import 'package:wildlog/features/posts/domain/repositories/i_posts_repository.dart';
 
 /// Loads the latest posts, falling back to the last saved copy offline.
 @injectable

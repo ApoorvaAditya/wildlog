@@ -1,6 +1,6 @@
 import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:template/infrastructure/storage/app_storage_namespace.dart';
+import 'package:wildlog/infrastructure/storage/app_storage_namespace.dart';
 
 void main() {
   test('store names are pinned: they name files on disk', () {

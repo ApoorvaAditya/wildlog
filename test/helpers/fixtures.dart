@@ -1,8 +1,8 @@
 import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:template/features/counter/domain/entities/counter.dart';
-import 'package:template/features/counter/domain/value_objects/counter_id.dart';
-import 'package:template/features/counter/domain/value_objects/counter_value.dart';
+import 'package:wildlog/features/counter/domain/entities/counter.dart';
+import 'package:wildlog/features/counter/domain/value_objects/counter_id.dart';
+import 'package:wildlog/features/counter/domain/value_objects/counter_value.dart';
 
 /// A valid [CounterValue]; fails the test if [value] is out of range.
 CounterValue counterValueOf(int value) =>

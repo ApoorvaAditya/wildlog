@@ -2,13 +2,13 @@ import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/features/settings/application/get_settings.dart';
-import 'package:template/features/settings/application/update_locale_preference.dart';
-import 'package:template/features/settings/application/update_theme_preference.dart';
-import 'package:template/features/settings/domain/entities/app_settings.dart';
-import 'package:template/features/settings/domain/failures/settings_failure.dart';
-import 'package:template/features/settings/domain/repositories/i_settings_repository.dart';
-import 'package:template/features/settings/domain/value_objects/theme_preference.dart';
+import 'package:wildlog/features/settings/application/get_settings.dart';
+import 'package:wildlog/features/settings/application/update_locale_preference.dart';
+import 'package:wildlog/features/settings/application/update_theme_preference.dart';
+import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
+import 'package:wildlog/features/settings/domain/failures/settings_failure.dart';
+import 'package:wildlog/features/settings/domain/repositories/i_settings_repository.dart';
+import 'package:wildlog/features/settings/domain/value_objects/theme_preference.dart';
 
 import '../helpers.dart';
 

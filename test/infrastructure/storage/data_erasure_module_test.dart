@@ -2,8 +2,8 @@ import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/infrastructure/storage/app_storage_namespace.dart';
-import 'package:template/infrastructure/storage/data_erasure_module.dart';
+import 'package:wildlog/infrastructure/storage/app_storage_namespace.dart';
+import 'package:wildlog/infrastructure/storage/data_erasure_module.dart';
 
 class _MockLogger extends Mock implements AppLogger;
 

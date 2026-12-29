@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:template/app/startup_error_app.dart';
+import 'package:wildlog/app/startup_error_app.dart';
 
 void main() {
   testWidgets('shows a localized, announced message', (tester) async {

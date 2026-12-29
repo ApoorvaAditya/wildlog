@@ -1,11 +1,11 @@
 import 'package:app_core/app_core.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
-import 'package:template/features/settings/data/datasources/settings_local_data_source.dart';
-import 'package:template/features/settings/data/models/settings_model.dart';
-import 'package:template/features/settings/domain/entities/app_settings.dart';
-import 'package:template/features/settings/domain/failures/settings_failure.dart';
-import 'package:template/features/settings/domain/repositories/i_settings_repository.dart';
+import 'package:wildlog/features/settings/data/datasources/settings_local_data_source.dart';
+import 'package:wildlog/features/settings/data/models/settings_model.dart';
+import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
+import 'package:wildlog/features/settings/domain/failures/settings_failure.dart';
+import 'package:wildlog/features/settings/domain/repositories/i_settings_repository.dart';
 
 /// [ISettingsRepository] backed by a [SettingsLocalDataSource]. The data
 /// source never throws; this maps its `StorageFailure`s (and stored data that

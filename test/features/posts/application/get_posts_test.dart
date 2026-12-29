@@ -2,10 +2,10 @@ import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/features/posts/application/get_posts.dart';
-import 'package:template/features/posts/domain/entities/post.dart';
-import 'package:template/features/posts/domain/failures/posts_failure.dart';
-import 'package:template/features/posts/domain/repositories/i_posts_repository.dart';
+import 'package:wildlog/features/posts/application/get_posts.dart';
+import 'package:wildlog/features/posts/domain/entities/post.dart';
+import 'package:wildlog/features/posts/domain/failures/posts_failure.dart';
+import 'package:wildlog/features/posts/domain/repositories/i_posts_repository.dart';
 
 import '../helpers.dart';
 

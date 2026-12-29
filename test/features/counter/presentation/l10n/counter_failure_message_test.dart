@@ -2,10 +2,10 @@ import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/features/counter/domain/failures/counter_failure.dart';
-import 'package:template/features/counter/presentation/l10n/counter_failure_message.dart';
-import 'package:template/infrastructure/reporting/no_op_crash_reporter.dart';
-import 'package:template/l10n/l10n.dart';
+import 'package:wildlog/features/counter/domain/failures/counter_failure.dart';
+import 'package:wildlog/features/counter/presentation/l10n/counter_failure_message.dart';
+import 'package:wildlog/infrastructure/reporting/no_op_crash_reporter.dart';
+import 'package:wildlog/l10n/l10n.dart';
 
 void main() {
   test('every counter failure has a distinct English message', () async {

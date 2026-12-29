@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:template/features/counter/domain/value_objects/counter_id.dart';
-import 'package:template/features/counter/domain/value_objects/counter_value.dart';
+import 'package:wildlog/features/counter/domain/value_objects/counter_id.dart';
+import 'package:wildlog/features/counter/domain/value_objects/counter_value.dart';
 
 part 'counter.freezed.dart';
 

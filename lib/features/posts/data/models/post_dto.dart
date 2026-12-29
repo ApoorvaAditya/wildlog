@@ -1,8 +1,8 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:template/features/posts/domain/entities/post.dart';
-import 'package:template/features/posts/domain/value_objects/post_id.dart';
-import 'package:template/features/posts/domain/value_objects/post_title.dart';
+import 'package:wildlog/features/posts/domain/entities/post.dart';
+import 'package:wildlog/features/posts/domain/value_objects/post_id.dart';
+import 'package:wildlog/features/posts/domain/value_objects/post_title.dart';
 
 part 'post_dto.freezed.dart';
 part 'post_dto.g.dart';

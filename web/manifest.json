@@ -1,6 +1,6 @@
 {
-    "name": "template",
-    "short_name": "template",
+    "name": "Wildlog",
+    "short_name": "Wildlog",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#3F51B5",

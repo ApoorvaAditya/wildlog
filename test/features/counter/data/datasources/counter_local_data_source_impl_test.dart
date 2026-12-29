@@ -2,8 +2,8 @@ import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/features/counter/data/datasources/counter_local_data_source_impl.dart';
-import 'package:template/features/counter/data/models/counter_model.dart';
+import 'package:wildlog/features/counter/data/datasources/counter_local_data_source_impl.dart';
+import 'package:wildlog/features/counter/data/models/counter_model.dart';
 
 class _MockStorage extends Mock implements KeyValueStorage;
 

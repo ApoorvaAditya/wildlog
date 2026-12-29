@@ -2,16 +2,16 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/design_system/adaptive_buttons.dart';
-import 'package:template/design_system/app_icon.dart';
-import 'package:template/features/counter/domain/entities/counter.dart';
-import 'package:template/features/counter/domain/failures/counter_failure.dart';
-import 'package:template/features/counter/presentation/bloc/counter_bloc.dart';
-import 'package:template/features/counter/presentation/l10n/counter_failure_message.dart';
-import 'package:template/features/posts/presentation/routes/posts_route.dart';
-import 'package:template/features/settings/presentation/routes/settings_route.dart';
-import 'package:template/l10n/l10n.dart';
-import 'package:template/theme/theme_context.dart';
+import 'package:wildlog/design_system/adaptive_buttons.dart';
+import 'package:wildlog/design_system/app_icon.dart';
+import 'package:wildlog/features/counter/domain/entities/counter.dart';
+import 'package:wildlog/features/counter/domain/failures/counter_failure.dart';
+import 'package:wildlog/features/counter/presentation/bloc/counter_bloc.dart';
+import 'package:wildlog/features/counter/presentation/l10n/counter_failure_message.dart';
+import 'package:wildlog/features/posts/presentation/routes/posts_route.dart';
+import 'package:wildlog/features/settings/presentation/routes/settings_route.dart';
+import 'package:wildlog/l10n/l10n.dart';
+import 'package:wildlog/theme/theme_context.dart';
 
 /// Counter screen UI. Expects a [CounterBloc] above it in the tree.
 class CounterView extends StatelessWidget {

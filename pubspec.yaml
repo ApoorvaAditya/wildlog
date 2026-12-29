@@ -1,4 +1,4 @@
-name: template
+name: wildlog
 description: A Flutter template following Clean Architecture/DDD principles.
 publish_to: 'none'
 version: 1.0.0+1

@@ -2,7 +2,7 @@ import 'package:cupertino_native_better/cupertino_native_better.dart'
     show CNSegmentedControl, PlatformVersion;
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/design_system/ui_style.dart';
+import 'package:wildlog/design_system/ui_style.dart';
 
 /// Single choice among the values of an enum: a native (Liquid Glass)
 /// segmented control on Apple platforms, a Material `SegmentedButton`

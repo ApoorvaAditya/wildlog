@@ -1,6 +1,6 @@
 import 'package:app_core/app_core.dart';
 import 'package:injectable/injectable.dart';
-import 'package:template/infrastructure/storage/app_storage_namespace.dart';
+import 'package:wildlog/infrastructure/storage/app_storage_namespace.dart';
 
 /// DI name of the settings feature's [KeyValueStorage] (the store itself is
 /// [AppStorageNamespace.settings]).

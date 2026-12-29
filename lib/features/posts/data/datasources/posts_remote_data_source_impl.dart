@@ -1,7 +1,7 @@
 import 'package:injectable/injectable.dart';
-import 'package:template/features/posts/data/datasources/posts_api.dart';
-import 'package:template/features/posts/data/datasources/posts_remote_data_source.dart';
-import 'package:template/features/posts/data/models/post_dto.dart';
+import 'package:wildlog/features/posts/data/datasources/posts_api.dart';
+import 'package:wildlog/features/posts/data/datasources/posts_remote_data_source.dart';
+import 'package:wildlog/features/posts/data/models/post_dto.dart';
 
 /// [PostsRemoteDataSource] backed by the Retrofit [PostsApi].
 @LazySingleton(as: PostsRemoteDataSource)

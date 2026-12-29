@@ -14,86 +14,86 @@ import 'package:app_core/app_core.dart' as _i130;
 import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
-import 'package:template/config/app_config.dart' as _i116;
-import 'package:template/features/counter/application/decrement_counter.dart'
+import 'package:wildlog/config/app_config.dart' as _i116;
+import 'package:wildlog/features/counter/application/decrement_counter.dart'
     as _i436;
-import 'package:template/features/counter/application/get_counter.dart'
+import 'package:wildlog/features/counter/application/get_counter.dart'
     as _i947;
-import 'package:template/features/counter/application/increment_counter.dart'
+import 'package:wildlog/features/counter/application/increment_counter.dart'
     as _i677;
-import 'package:template/features/counter/data/counter_data_module.dart'
+import 'package:wildlog/features/counter/data/counter_data_module.dart'
     as _i105;
-import 'package:template/features/counter/data/datasources/counter_local_data_source.dart'
+import 'package:wildlog/features/counter/data/datasources/counter_local_data_source.dart'
     as _i318;
-import 'package:template/features/counter/data/datasources/counter_local_data_source_impl.dart'
+import 'package:wildlog/features/counter/data/datasources/counter_local_data_source_impl.dart'
     as _i628;
-import 'package:template/features/counter/data/repositories/counter_repository_impl.dart'
+import 'package:wildlog/features/counter/data/repositories/counter_repository_impl.dart'
     as _i922;
-import 'package:template/features/counter/domain/repositories/i_counter_repository.dart'
+import 'package:wildlog/features/counter/domain/repositories/i_counter_repository.dart'
     as _i446;
-import 'package:template/features/counter/presentation/bloc/counter_bloc.dart'
+import 'package:wildlog/features/counter/presentation/bloc/counter_bloc.dart'
     as _i629;
-import 'package:template/features/offline_data/application/clear_offline_data.dart'
+import 'package:wildlog/features/offline_data/application/clear_offline_data.dart'
     as _i57;
-import 'package:template/features/offline_data/presentation/bloc/offline_data_bloc.dart'
+import 'package:wildlog/features/offline_data/presentation/bloc/offline_data_bloc.dart'
     as _i489;
-import 'package:template/features/posts/application/get_posts.dart' as _i856;
-import 'package:template/features/posts/data/datasources/posts_api.dart'
+import 'package:wildlog/features/posts/application/get_posts.dart' as _i856;
+import 'package:wildlog/features/posts/data/datasources/posts_api.dart'
     as _i298;
-import 'package:template/features/posts/data/datasources/posts_remote_data_source.dart'
+import 'package:wildlog/features/posts/data/datasources/posts_remote_data_source.dart'
     as _i196;
-import 'package:template/features/posts/data/datasources/posts_remote_data_source_impl.dart'
+import 'package:wildlog/features/posts/data/datasources/posts_remote_data_source_impl.dart'
     as _i874;
-import 'package:template/features/posts/data/posts_data_module.dart' as _i39;
-import 'package:template/features/posts/data/repositories/posts_repository_impl.dart'
+import 'package:wildlog/features/posts/data/posts_data_module.dart' as _i39;
+import 'package:wildlog/features/posts/data/repositories/posts_repository_impl.dart'
     as _i146;
-import 'package:template/features/posts/domain/repositories/i_posts_repository.dart'
+import 'package:wildlog/features/posts/domain/repositories/i_posts_repository.dart'
     as _i745;
-import 'package:template/features/posts/presentation/bloc/posts_bloc.dart'
+import 'package:wildlog/features/posts/presentation/bloc/posts_bloc.dart'
     as _i28;
-import 'package:template/features/settings/application/get_settings.dart'
+import 'package:wildlog/features/settings/application/get_settings.dart'
     as _i702;
-import 'package:template/features/settings/application/update_locale_preference.dart'
+import 'package:wildlog/features/settings/application/update_locale_preference.dart'
     as _i652;
-import 'package:template/features/settings/application/update_theme_preference.dart'
+import 'package:wildlog/features/settings/application/update_theme_preference.dart'
     as _i119;
-import 'package:template/features/settings/data/datasources/settings_local_data_source.dart'
+import 'package:wildlog/features/settings/data/datasources/settings_local_data_source.dart'
     as _i109;
-import 'package:template/features/settings/data/datasources/settings_local_data_source_impl.dart'
+import 'package:wildlog/features/settings/data/datasources/settings_local_data_source_impl.dart'
     as _i49;
-import 'package:template/features/settings/data/repositories/settings_repository_impl.dart'
+import 'package:wildlog/features/settings/data/repositories/settings_repository_impl.dart'
     as _i398;
-import 'package:template/features/settings/data/settings_data_module.dart'
+import 'package:wildlog/features/settings/data/settings_data_module.dart'
     as _i1040;
-import 'package:template/features/settings/domain/repositories/i_settings_repository.dart'
+import 'package:wildlog/features/settings/domain/repositories/i_settings_repository.dart'
     as _i611;
-import 'package:template/features/settings/presentation/bloc/settings_bloc.dart'
+import 'package:wildlog/features/settings/presentation/bloc/settings_bloc.dart'
     as _i1015;
-import 'package:template/infrastructure/app/app_info_module.dart' as _i642;
-import 'package:template/infrastructure/app/flutter_app_lifecycle.dart'
+import 'package:wildlog/infrastructure/app/app_info_module.dart' as _i642;
+import 'package:wildlog/infrastructure/app/flutter_app_lifecycle.dart'
     as _i115;
-import 'package:template/infrastructure/logging/logging_module.dart' as _i915;
-import 'package:template/infrastructure/network/connectivity_plus_service.dart'
+import 'package:wildlog/infrastructure/logging/logging_module.dart' as _i915;
+import 'package:wildlog/infrastructure/network/connectivity_plus_service.dart'
     as _i876;
-import 'package:template/infrastructure/network/network_module.dart' as _i521;
-import 'package:template/infrastructure/network/no_token_refresher.dart'
+import 'package:wildlog/infrastructure/network/network_module.dart' as _i521;
+import 'package:wildlog/infrastructure/network/no_token_refresher.dart'
     as _i242;
-import 'package:template/infrastructure/network/secure_storage_access_token_provider.dart'
+import 'package:wildlog/infrastructure/network/secure_storage_access_token_provider.dart'
     as _i349;
-import 'package:template/infrastructure/offline/offline_module.dart' as _i773;
-import 'package:template/infrastructure/reporting/reporting_module.dart'
+import 'package:wildlog/infrastructure/offline/offline_module.dart' as _i773;
+import 'package:wildlog/infrastructure/reporting/reporting_module.dart'
     as _i356;
-import 'package:template/infrastructure/session/no_session_status.dart' as _i69;
-import 'package:template/infrastructure/session/session_data_cleaner.dart'
+import 'package:wildlog/infrastructure/session/no_session_status.dart' as _i69;
+import 'package:wildlog/infrastructure/session/session_data_cleaner.dart'
     as _i798;
-import 'package:template/infrastructure/session/session_module.dart' as _i1027;
-import 'package:template/infrastructure/storage/data_erasure_module.dart'
+import 'package:wildlog/infrastructure/session/session_module.dart' as _i1027;
+import 'package:wildlog/infrastructure/storage/data_erasure_module.dart'
     as _i814;
-import 'package:template/infrastructure/storage/flutter_secure_storage_impl.dart'
+import 'package:wildlog/infrastructure/storage/flutter_secure_storage_impl.dart'
     as _i148;
-import 'package:template/infrastructure/storage/hive_key_value_storage_factory.dart'
+import 'package:wildlog/infrastructure/storage/hive_key_value_storage_factory.dart'
     as _i969;
-import 'package:template/infrastructure/time/time_module.dart' as _i451;
+import 'package:wildlog/infrastructure/time/time_module.dart' as _i451;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt

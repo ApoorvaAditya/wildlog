@@ -1,9 +1,9 @@
 import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:template/features/posts/data/models/post_dto.dart';
-import 'package:template/features/posts/domain/value_objects/post_id.dart';
-import 'package:template/features/posts/domain/value_objects/post_title.dart';
+import 'package:wildlog/features/posts/data/models/post_dto.dart';
+import 'package:wildlog/features/posts/domain/value_objects/post_id.dart';
+import 'package:wildlog/features/posts/domain/value_objects/post_title.dart';
 
 import '../helpers.dart';
 

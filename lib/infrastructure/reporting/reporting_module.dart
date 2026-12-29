@@ -1,8 +1,8 @@
 import 'package:app_core/app_core.dart';
 import 'package:injectable/injectable.dart';
-import 'package:template/config/app_config.dart';
-import 'package:template/infrastructure/reporting/no_op_crash_reporter.dart';
-import 'package:template/infrastructure/reporting/sentry_crash_reporter.dart';
+import 'package:wildlog/config/app_config.dart';
+import 'package:wildlog/infrastructure/reporting/no_op_crash_reporter.dart';
+import 'package:wildlog/infrastructure/reporting/sentry_crash_reporter.dart';
 
 /// Chooses the [CrashReporter] from config: Sentry when `SENTRY_DSN` is set,
 /// otherwise a no-op. Sentry starts before the app runs so startup crashes

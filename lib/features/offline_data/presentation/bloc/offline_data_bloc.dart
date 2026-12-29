@@ -3,7 +3,7 @@ import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
-import 'package:template/features/offline_data/application/clear_offline_data.dart';
+import 'package:wildlog/features/offline_data/application/clear_offline_data.dart';
 
 part 'offline_data_bloc.freezed.dart';
 part 'offline_data_event.dart';

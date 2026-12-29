@@ -8,12 +8,12 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:logger/logger.dart';
-import 'package:template/app/error_screen.dart';
-import 'package:template/app/startup_error_app.dart';
-import 'package:template/config/app_config.dart';
-import 'package:template/config/config_failure.dart';
-import 'package:template/di/injection.dart';
-import 'package:template/infrastructure/logging/console_app_logger.dart';
+import 'package:wildlog/app/error_screen.dart';
+import 'package:wildlog/app/startup_error_app.dart';
+import 'package:wildlog/config/app_config.dart';
+import 'package:wildlog/config/config_failure.dart';
+import 'package:wildlog/di/injection.dart';
+import 'package:wildlog/infrastructure/logging/console_app_logger.dart';
 
 /// Composition root. Everything that must happen before the first frame
 /// lives here, in order:

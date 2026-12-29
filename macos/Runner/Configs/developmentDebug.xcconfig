@@ -2,5 +2,5 @@
 #include "Warnings.xcconfig"
 
 ASSET_PREFIX=development
-BUNDLE_NAME=Template Dev
-BUNDLE_DISPLAY_NAME=Template Dev
+BUNDLE_NAME=Wildlog Dev
+BUNDLE_DISPLAY_NAME=Wildlog Dev

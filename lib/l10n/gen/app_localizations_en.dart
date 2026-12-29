@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'DDD Template';
+  String get appTitle => 'Wildlog';
 
   @override
   String get counterAppBarTitle => 'Counter';

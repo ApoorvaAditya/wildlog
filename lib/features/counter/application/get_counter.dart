@@ -1,9 +1,9 @@
 import 'package:app_core/app_core.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
-import 'package:template/features/counter/domain/entities/counter.dart';
-import 'package:template/features/counter/domain/failures/counter_failure.dart';
-import 'package:template/features/counter/domain/repositories/i_counter_repository.dart';
+import 'package:wildlog/features/counter/domain/entities/counter.dart';
+import 'package:wildlog/features/counter/domain/failures/counter_failure.dart';
+import 'package:wildlog/features/counter/domain/repositories/i_counter_repository.dart';
 
 /// Loads the saved counter.
 @injectable

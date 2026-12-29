@@ -5,13 +5,13 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/app/app.dart';
-import 'package:template/di/injection.dart';
-import 'package:template/features/counter/presentation/bloc/counter_bloc.dart';
-import 'package:template/features/settings/domain/entities/app_settings.dart';
-import 'package:template/features/settings/domain/value_objects/theme_preference.dart';
-import 'package:template/features/settings/presentation/bloc/settings_bloc.dart';
-import 'package:template/infrastructure/session/no_session_status.dart';
+import 'package:wildlog/app/app.dart';
+import 'package:wildlog/di/injection.dart';
+import 'package:wildlog/features/counter/presentation/bloc/counter_bloc.dart';
+import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
+import 'package:wildlog/features/settings/domain/value_objects/theme_preference.dart';
+import 'package:wildlog/features/settings/presentation/bloc/settings_bloc.dart';
+import 'package:wildlog/infrastructure/session/no_session_status.dart';
 
 import '../features/settings/helpers.dart';
 

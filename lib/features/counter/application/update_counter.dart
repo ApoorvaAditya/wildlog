@@ -1,9 +1,9 @@
 import 'package:app_core/app_core.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:template/features/counter/domain/entities/counter.dart';
-import 'package:template/features/counter/domain/failures/counter_failure.dart';
-import 'package:template/features/counter/domain/repositories/i_counter_repository.dart';
-import 'package:template/features/counter/domain/value_objects/counter_value.dart';
+import 'package:wildlog/features/counter/domain/entities/counter.dart';
+import 'package:wildlog/features/counter/domain/failures/counter_failure.dart';
+import 'package:wildlog/features/counter/domain/repositories/i_counter_repository.dart';
+import 'package:wildlog/features/counter/domain/value_objects/counter_value.dart';
 
 /// Loads the counter, applies [transform] to its value and saves the result.
 ///

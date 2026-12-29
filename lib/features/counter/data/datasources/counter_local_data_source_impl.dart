@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'package:app_core/app_core.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
-import 'package:template/features/counter/data/counter_data_module.dart';
-import 'package:template/features/counter/data/datasources/counter_local_data_source.dart';
-import 'package:template/features/counter/data/models/counter_model.dart';
+import 'package:wildlog/features/counter/data/counter_data_module.dart';
+import 'package:wildlog/features/counter/data/datasources/counter_local_data_source.dart';
+import 'package:wildlog/features/counter/data/models/counter_model.dart';
 
 /// [CounterLocalDataSource] that stores each counter as JSON in the counter
 /// feature's own [KeyValueStorage]. Knows nothing about the storage

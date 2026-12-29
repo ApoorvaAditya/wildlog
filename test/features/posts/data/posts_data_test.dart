@@ -7,14 +7,14 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/features/posts/data/datasources/posts_api.dart';
-import 'package:template/features/posts/data/datasources/posts_remote_data_source.dart';
-import 'package:template/features/posts/data/datasources/posts_remote_data_source_impl.dart';
-import 'package:template/features/posts/data/models/post_dto.dart';
-import 'package:template/features/posts/data/posts_data_module.dart';
-import 'package:template/features/posts/data/repositories/posts_repository_impl.dart';
-import 'package:template/features/posts/domain/entities/post.dart';
-import 'package:template/features/posts/domain/failures/posts_failure.dart';
+import 'package:wildlog/features/posts/data/datasources/posts_api.dart';
+import 'package:wildlog/features/posts/data/datasources/posts_remote_data_source.dart';
+import 'package:wildlog/features/posts/data/datasources/posts_remote_data_source_impl.dart';
+import 'package:wildlog/features/posts/data/models/post_dto.dart';
+import 'package:wildlog/features/posts/data/posts_data_module.dart';
+import 'package:wildlog/features/posts/data/repositories/posts_repository_impl.dart';
+import 'package:wildlog/features/posts/domain/entities/post.dart';
+import 'package:wildlog/features/posts/domain/failures/posts_failure.dart';
 
 import '../helpers.dart';
 

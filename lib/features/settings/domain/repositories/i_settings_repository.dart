@@ -1,7 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:meta/meta.dart';
-import 'package:template/features/settings/domain/entities/app_settings.dart';
-import 'package:template/features/settings/domain/failures/settings_failure.dart';
+import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
+import 'package:wildlog/features/settings/domain/failures/settings_failure.dart';
 
 /// Persistence contract for [AppSettings]. Never throws.
 abstract interface class ISettingsRepository {

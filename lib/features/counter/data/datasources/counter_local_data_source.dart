@@ -1,7 +1,7 @@
 import 'package:app_core/app_core.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:meta/meta.dart';
-import 'package:template/features/counter/data/models/counter_model.dart';
+import 'package:wildlog/features/counter/data/models/counter_model.dart';
 
 /// Local storage contract for counters. Never throws: every problem is a
 /// [StorageFailure].

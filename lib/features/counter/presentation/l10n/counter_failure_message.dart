@@ -1,6 +1,6 @@
 import 'package:app_core/app_core.dart';
-import 'package:template/features/counter/domain/failures/counter_failure.dart';
-import 'package:template/l10n/l10n.dart';
+import 'package:wildlog/features/counter/domain/failures/counter_failure.dart';
+import 'package:wildlog/l10n/l10n.dart';
 
 /// Maps domain failures to user-facing, localized text.
 ///

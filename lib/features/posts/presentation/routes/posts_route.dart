@@ -1,6 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/features/posts/presentation/pages/posts_page.dart';
+import 'package:wildlog/features/posts/presentation/pages/posts_page.dart';
 
 part 'posts_route.g.dart';
 

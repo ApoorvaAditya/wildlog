@@ -1,8 +1,8 @@
 import 'package:app_core/app_core.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:meta/meta.dart';
-import 'package:template/features/posts/domain/entities/post.dart';
-import 'package:template/features/posts/domain/failures/posts_failure.dart';
+import 'package:wildlog/features/posts/domain/entities/post.dart';
+import 'package:wildlog/features/posts/domain/failures/posts_failure.dart';
 
 /// Read access to posts. Never throws.
 abstract interface class IPostsRepository {

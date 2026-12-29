@@ -1,8 +1,8 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:template/features/counter/domain/entities/counter.dart';
-import 'package:template/features/counter/domain/value_objects/counter_id.dart';
-import 'package:template/features/counter/domain/value_objects/counter_value.dart';
+import 'package:wildlog/features/counter/domain/entities/counter.dart';
+import 'package:wildlog/features/counter/domain/value_objects/counter_id.dart';
+import 'package:wildlog/features/counter/domain/value_objects/counter_value.dart';
 
 part 'counter_model.freezed.dart';
 part 'counter_model.g.dart';

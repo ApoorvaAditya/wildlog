@@ -3,8 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:hive_ce/hive_ce.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/infrastructure/storage/app_storage_namespace.dart';
-import 'package:template/infrastructure/storage/hive_key_value_storage_factory.dart';
+import 'package:wildlog/infrastructure/storage/app_storage_namespace.dart';
+import 'package:wildlog/infrastructure/storage/hive_key_value_storage_factory.dart';
 
 class _MockHive extends Mock implements HiveInterface;
 

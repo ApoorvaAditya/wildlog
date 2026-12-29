@@ -3,12 +3,12 @@ import 'dart:convert';
 import 'package:app_core/app_core.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
-import 'package:template/features/posts/data/datasources/posts_remote_data_source.dart';
-import 'package:template/features/posts/data/models/post_dto.dart';
-import 'package:template/features/posts/domain/entities/post.dart';
-import 'package:template/features/posts/domain/failures/posts_failure.dart';
-import 'package:template/features/posts/domain/repositories/i_posts_repository.dart';
-import 'package:template/infrastructure/network/guard_network.dart';
+import 'package:wildlog/features/posts/data/datasources/posts_remote_data_source.dart';
+import 'package:wildlog/features/posts/data/models/post_dto.dart';
+import 'package:wildlog/features/posts/domain/entities/post.dart';
+import 'package:wildlog/features/posts/domain/failures/posts_failure.dart';
+import 'package:wildlog/features/posts/domain/repositories/i_posts_repository.dart';
+import 'package:wildlog/infrastructure/network/guard_network.dart';
 
 /// [IPostsRepository] backed by a [PostsRemoteDataSource], with the last
 /// good response saved for when the network is not available.
