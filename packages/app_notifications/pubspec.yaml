@@ -1,0 +1,30 @@
+name: app_notifications
+description: "Opt-in local notifications: validated content and ids, taps as a stream, over flutter_local_notifications."
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.50.0'
+
+dependencies:
+  app_core:
+    path: ../app_core
+  flutter:
+    sdk: flutter
+  flutter_local_notifications: ^23.2.0
+  fpdart: ^1.2.0
+  freezed_annotation: ^3.1.0
+  get_it: ^9.3.0
+  injectable: ^3.0.0
+  meta: ^1.19.0
+
+dev_dependencies:
+  build_runner: ^2.16.2+1
+  flutter_test:
+    sdk: flutter
+  freezed: ^4.0.3
+  injectable_generator: ^3.1.4
+  mocktail: ^1.0.5
+  very_good_analysis: ^11.1.0

@@ -1,0 +1,33 @@
+name: app_file_access
+description: "Opt-in file picking: validated size limits and extensions over file_picker, with cancel as a value."
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.50.0'
+
+dependencies:
+  app_core:
+    path: ../app_core
+  file_picker: ^13.6.3
+  flutter:
+    sdk: flutter
+  fpdart: ^1.2.0
+  freezed_annotation: ^3.1.0
+  get_it: ^9.3.0
+  injectable: ^3.0.0
+  meta: ^1.19.0
+
+dev_dependencies:
+  build_runner: ^2.16.2+1
+  cross_file: ^0.3.5+5
+  file_picker_platform_interface: ^4.5.0
+  flutter_test:
+    sdk: flutter
+  freezed: ^4.0.3
+  injectable_generator: ^3.1.4
+  mocktail: ^1.0.5
+  plugin_platform_interface: ^2.1.8
+  very_good_analysis: ^11.1.0

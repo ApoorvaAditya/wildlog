@@ -1,0 +1,80 @@
+# The analyzer configuration shared by the app and every package.
+#
+# Footguns the compiler cannot see are turned into build errors here, so a
+# change that reintroduces one fails `dart analyze` (and CI) instead of
+# relying on review. Each entry says what it prevents.
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    # A Future that nobody awaits loses its error and its ordering.
+    unawaited_futures: error
+    discarded_futures: error
+    # `context` used after an await may belong to a disposed widget.
+    use_build_context_synchronously: error
+    # Subscriptions and sinks that are never closed leak and keep firing.
+    cancel_subscriptions: error
+    close_sinks: error
+    # Dynamic calls skip type checking: a typo becomes a runtime crash.
+    avoid_dynamic_calls: error
+    # A new variant of a sealed type must break every `switch` over it.
+    no_default_cases: error
+    # Only Errors and Exceptions can be thrown, and a bare `catch` hides bugs.
+    only_throw_errors: error
+    avoid_catches_without_on_clauses: error
+    # A result (an `Either`) that is ignored is a failure that is ignored.
+    unused_result: error
+    # Test-only members must not be used by production code.
+    invalid_use_of_visible_for_testing_member: error
+    # Logging goes through `AppLogger`, never the console.
+    avoid_print: error
+    # One import style, so moving a file never breaks a relative path.
+    always_use_package_imports: error
+    # Every public member is documented.
+    public_member_api_docs: error
+
+# Every stable rule of Dart that `very_good_analysis` leaves out is here too,
+# except for:
+# - rules that contradict one we use: always_specify_types,
+#   omit_obvious_property_types, prefer_double_quotes, prefer_relative_imports,
+#   specify_nonobvious_local_variable_types, unnecessary_final;
+# - rules of taste that make code longer, not safer:
+#   always_put_control_body_on_new_line, diagnostic_describe_all_properties;
+# - avoid_classes_with_only_static_members and avoid_implementing_value_types:
+#   they forbid `abstract final class` for constants and sealed subgroups of a
+#   freezed union, which this project uses on purpose.
+linter:
+  rules:
+    - always_use_package_imports
+    - annotate_redeclares
+    - avoid_annotating_with_dynamic
+    - avoid_dynamic_calls
+    - avoid_futureor_void
+    - close_sinks
+    - do_not_use_environment
+    - future_sync_value
+    - implicit_reopen
+    - invalid_case_patterns
+    - library_names
+    - migrate_design_widgets
+    - no_default_cases
+    - no_dynamic_casts
+    - no_raw_types
+    - no_runtimetype_tostring
+    - omit_obvious_local_variable_types
+    - package_prefixed_library_names
+    - prefer_expression_function_bodies
+    - prefer_final_locals
+    - prefer_for_elements_to_map_fromiterable
+    - prefer_iterable_wheretype
+    - prefer_void_to_null
+    - public_member_api_docs
+    - unawaited_futures
+    - unintended_html_in_doc_comment
+    - unnecessary_async
+    - unreachable_from_main
+    - use_decorated_box

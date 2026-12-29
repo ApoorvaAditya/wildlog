@@ -1,0 +1,7 @@
+include: ../../analysis/strict.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "**/*.module.dart"

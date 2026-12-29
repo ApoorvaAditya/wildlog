@@ -1,0 +1,237 @@
+{
+  "@@locale": "en",
+  "appTitle": "DDD Template",
+  "@appTitle": {
+    "description": "Application name shown in the OS task switcher and browser tab."
+  },
+  "counterAppBarTitle": "Counter",
+  "@counterAppBarTitle": {
+    "description": "Title of the counter screen app bar."
+  },
+  "counterValueLabel": "Current value",
+  "@counterValueLabel": {
+    "description": "Caption shown above the counter number."
+  },
+  "counterValue": "{value}",
+  "@counterValue": {
+    "description": "The counter number, formatted for the current locale.",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "counterValueSemanticLabel": "Current value: {value}",
+  "@counterValueSemanticLabel": {
+    "description": "Screen reader text for the counter number.",
+    "placeholders": {
+      "value": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "counterIncrementTooltip": "Increase counter",
+  "@counterIncrementTooltip": {
+    "description": "Tooltip and screen reader label for the increase button."
+  },
+  "counterDecrementTooltip": "Decrease counter",
+  "@counterDecrementTooltip": {
+    "description": "Tooltip and screen reader label for the decrease button."
+  },
+  "counterKeyboardHint": "Use the arrow keys or + and − to change the value",
+  "@counterKeyboardHint": {
+    "description": "Screen reader hint describing keyboard shortcuts on the counter screen."
+  },
+  "counterErrorStorage": "Couldn't access saved data. Please try again.",
+  "@counterErrorStorage": {
+    "description": "Error shown when local storage fails."
+  },
+  "counterErrorCorruptedData": "Saved counter data couldn't be read.",
+  "@counterErrorCorruptedData": {
+    "description": "Error shown when stored counter data is invalid."
+  },
+  "counterErrorBelowMinimum": "The counter can't go below {min}.",
+  "@counterErrorBelowMinimum": {
+    "description": "Error shown when a change would go under the minimum.",
+    "placeholders": {
+      "min": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "counterErrorAboveMaximum": "The counter can't go above {max}.",
+  "@counterErrorAboveMaximum": {
+    "description": "Error shown when a change would go over the maximum.",
+    "placeholders": {
+      "max": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "loadingSemanticLabel": "Loading",
+  "@loadingSemanticLabel": {
+    "description": "Screen reader label for loading indicators."
+  },
+  "retryButtonLabel": "Try again",
+  "@retryButtonLabel": {
+    "description": "Button that retries a failed action."
+  },
+  "doneButtonLabel": "Done",
+  "@doneButtonLabel": {
+    "description": "Button that takes over what was picked and closes the sheet, e.g. of a date."
+  },
+  "notFoundTitle": "Page not found",
+  "@notFoundTitle": {
+    "description": "Title shown for an unknown route or deep link."
+  },
+  "notFoundMessage": "The page you're looking for doesn't exist.",
+  "@notFoundMessage": {
+    "description": "Body text shown for an unknown route or deep link."
+  },
+  "goHomeButtonLabel": "Go to home",
+  "@goHomeButtonLabel": {
+    "description": "Button that navigates back to the home screen."
+  },
+  "startupErrorMessage": "The app couldn't start. Please close it and try again.",
+  "@startupErrorMessage": {
+    "description": "Shown when app initialisation fails before the main UI can load."
+  },
+  "errorScreenMessage": "Something went wrong on this screen. Go back and try again.",
+  "@errorScreenMessage": {
+    "description": "Shown in place of a part of the UI that failed to build (release builds replace the red error screen with it)."
+  },
+  "networkErrorNoConnection": "You're offline. Check your connection and try again.",
+  "@networkErrorNoConnection": {
+    "description": "Shown when the device has no network connection."
+  },
+  "networkErrorTimeout": "The request took too long. Please try again.",
+  "@networkErrorTimeout": {
+    "description": "Shown when a network request times out."
+  },
+  "networkErrorUnauthorized": "Your session has expired. Please sign in again.",
+  "@networkErrorUnauthorized": {
+    "description": "Shown on HTTP 401."
+  },
+  "networkErrorForbidden": "You don't have permission to do that.",
+  "@networkErrorForbidden": {
+    "description": "Shown on HTTP 403."
+  },
+  "networkErrorNotFound": "We couldn't find what you were looking for.",
+  "@networkErrorNotFound": {
+    "description": "Shown on HTTP 404."
+  },
+  "networkErrorRequestRejected": "The request couldn't be completed.",
+  "@networkErrorRequestRejected": {
+    "description": "Shown on other HTTP 4xx responses."
+  },
+  "networkErrorServer": "Something went wrong on our side. Please try again later.",
+  "@networkErrorServer": {
+    "description": "Shown on HTTP 5xx responses."
+  },
+  "networkErrorBadResponse": "We received an unexpected response. Please try again.",
+  "@networkErrorBadResponse": {
+    "description": "Shown when a response cannot be parsed."
+  },
+  "networkErrorCancelled": "The request was cancelled.",
+  "@networkErrorCancelled": {
+    "description": "Shown when the app cancels a request."
+  },
+  "networkErrorBadCertificate": "A secure connection couldn't be established.",
+  "@networkErrorBadCertificate": {
+    "description": "Shown when TLS certificate validation fails."
+  },
+  "networkErrorUnexpected": "Something went wrong. Please try again.",
+  "@networkErrorUnexpected": {
+    "description": "Shown for any other network error."
+  },
+  "languageName": "English",
+  "@languageName": {
+    "description": "This language's name written in itself (shown in the language picker)."
+  },
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "Title of the settings screen."
+  },
+  "settingsOpenTooltip": "Open settings",
+  "@settingsOpenTooltip": {
+    "description": "Tooltip and screen reader label for the settings button."
+  },
+  "settingsThemeSection": "Theme",
+  "@settingsThemeSection": {
+    "description": "Heading of the theme options."
+  },
+  "settingsThemeSystem": "System default",
+  "@settingsThemeSystem": {
+    "description": "Theme option that follows the OS."
+  },
+  "settingsThemeLight": "Light",
+  "@settingsThemeLight": {
+    "description": "Light theme option."
+  },
+  "settingsThemeDark": "Dark",
+  "@settingsThemeDark": {
+    "description": "Dark theme option."
+  },
+  "settingsLanguageSection": "Language",
+  "@settingsLanguageSection": {
+    "description": "Heading of the language options."
+  },
+  "settingsLanguageSystem": "System default",
+  "@settingsLanguageSystem": {
+    "description": "Language option that follows the OS."
+  },
+  "settingsErrorStorage": "Couldn't save your settings. Please try again.",
+  "@settingsErrorStorage": {
+    "description": "Shown when settings cannot be read or written."
+  },
+  "settingsErrorCorruptedData": "Your saved settings couldn't be read, so defaults are in use.",
+  "@settingsErrorCorruptedData": {
+    "description": "Shown when stored settings are invalid."
+  },
+  "postsTitle": "Posts",
+  "@postsTitle": {
+    "description": "Title of the posts screen."
+  },
+  "postsEmpty": "There are no posts yet.",
+  "@postsEmpty": {
+    "description": "Shown when the posts list is empty."
+  },
+  "postsOpenTooltip": "Open posts",
+  "@postsOpenTooltip": {
+    "description": "Tooltip and screen reader label for the posts button."
+  },
+  "postsOfflineNotice": "You're offline. Showing posts saved on {date}.",
+  "@postsOfflineNotice": {
+    "description": "Banner above the posts list when it is a saved copy because the server could not be reached.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
+  "offlineDataSection": "Offline data",
+  "@offlineDataSection": {
+    "description": "Section title on the settings screen for saved copies of data."
+  },
+  "offlineDataDescription": "Saved copies let the app show your last data when you have no connection. Clearing them frees space; the next time you're offline, that data won't be available.",
+  "@offlineDataDescription": {
+    "description": "Explains what offline data is and what clearing it does."
+  },
+  "offlineDataClearButton": "Clear offline data",
+  "@offlineDataClearButton": {
+    "description": "Button that deletes every saved copy of fetched data."
+  },
+  "offlineDataCleared": "Offline data cleared.",
+  "@offlineDataCleared": {
+    "description": "Shown after the saved copies were deleted."
+  },
+  "offlineDataClearFailed": "Couldn't clear all offline data. Please try again.",
+  "@offlineDataClearFailed": {
+    "description": "Shown when some saved copies could not be deleted."
+  }
+}

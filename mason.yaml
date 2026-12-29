@@ -1,0 +1,4 @@
+# Local code generators. See bricks/feature/README.md.
+bricks:
+  feature:
+    path: bricks/feature

@@ -1,0 +1,36 @@
+# Weekly dependency update pull requests.
+#
+# - `pub`: the repository is a pub workspace with ONE lockfile at the root, so
+#   the root is listed and the workspace members are resolved through it. After
+#   the first run, check that the PRs also cover the `packages/*` pubspecs; if
+#   they do not, add each package directory under `directories:`.
+#   (`enable-beta-ecosystems` is needed while Dependabot's pub support is in
+#   beta, and is ignored once it is not.)
+# - It cannot update the Flutter version pinned in `.fvmrc`: bump that by hand
+#   (see docs/releasing.md) and run the whole check suite.
+# - Updates are grouped, so one PR bumps the minor/patch releases together and
+#   a major release gets its own PR for review.
+version: 2
+enable-beta-ecosystems: true
+updates:
+  - package-ecosystem: pub
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
+
+  - package-ecosystem: gradle
+    directory: /android
+    schedule:
+      interval: monthly

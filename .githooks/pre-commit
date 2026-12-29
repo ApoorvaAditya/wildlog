@@ -1,0 +1,46 @@
+#!/bin/sh
+# Runs before every commit: the staged Dart files must be formatted and the
+# whole project must pass the analyzer (infos are errors). Tests are not run
+# here (too slow); CI runs them.
+#
+# Enable once per clone:  fvm dart run tool/install_hooks.dart
+# Skip in an emergency:   git commit --no-verify   (CI still checks everything)
+set -e
+cd "$(git rev-parse --show-toplevel)"
+
+if command -v fvm >/dev/null 2>&1; then
+  DART="fvm dart"
+else
+  DART="dart"
+fi
+
+# Staged Dart files, without generated ones (they are checked by CI's
+# "generated code is up to date" step) or mason templates (not valid Dart
+# until the brick is filled in).
+FILES=$(git diff --cached --name-only --diff-filter=ACM \
+  | grep '\.dart$' \
+  | grep -vE '\.(g|freezed|config|module)\.dart$' \
+  | grep -v '^lib/l10n/gen/' \
+  | grep -v '^bricks/' || true)
+
+if [ -z "$FILES" ]; then
+  exit 0
+fi
+
+echo "pre-commit: checking format..."
+# shellcheck disable=SC2086
+$DART format --output=none --set-exit-if-changed $FILES || {
+  echo "pre-commit: not formatted. Run: $DART format lib test integration_test packages tool" >&2
+  exit 1
+}
+
+echo "pre-commit: analyzing..."
+$DART analyze --fatal-infos || {
+  echo "pre-commit: the analyzer found problems (see above)." >&2
+  exit 1
+}
+
+$DART run bloc_tools:bloc lint . || {
+  echo "pre-commit: the bloc linter found problems (see above)." >&2
+  exit 1
+}

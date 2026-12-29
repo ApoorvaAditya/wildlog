@@ -1,0 +1,17 @@
+name: feature
+description: A complete DDD feature (domain, application, data, presentation, tests) following AGENTS.md.
+version: 0.2.0+1
+
+environment:
+  mason: ^0.1.0
+
+vars:
+  name:
+    type: string
+    description: Feature name in plain words, singular (e.g. "note", "user profile")
+    prompt: Feature name?
+  package:
+    type: string
+    description: Dart package name of the app (pubspec.yaml `name:`)
+    default: template
+    prompt: App package name?

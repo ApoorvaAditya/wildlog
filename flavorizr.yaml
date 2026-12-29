@@ -1,0 +1,51 @@
+# Native flavors (Android, iOS, macOS). Run once; the result is committed:
+#   fvm dart run flutter_flavorizr
+# Flavor names equal AppEnvironment names (development, staging, production)
+# and config/<flavor>.json, so the build flavor and the Dart config agree.
+# Linux, Windows and web have no native flavors; they use config/<env>.json only.
+# Only native steps are listed: flavorizr's Dart/IDE/icon steps would
+# overwrite hand-written code (main.dart, launch configs, icons).
+flavors:
+  development:
+    app:
+      name: "Template Dev"
+    android:
+      applicationId: "com.template.template.development"
+    ios:
+      bundleId: "com.template.template.development"
+    macos:
+      bundleId: "com.template.template.development"
+  staging:
+    app:
+      name: "Template Staging"
+    android:
+      applicationId: "com.template.template.staging"
+    ios:
+      bundleId: "com.template.template.staging"
+    macos:
+      bundleId: "com.template.template.staging"
+  production:
+    app:
+      name: "Template"
+    android:
+      applicationId: "com.template.template"
+    ios:
+      bundleId: "com.template.template"
+    macos:
+      bundleId: "com.template.template"
+
+instructions:
+  - android:flavorizrGradle
+  - android:buildGradle
+  - android:androidManifest
+  - ios:podfile
+  - ios:xcconfig
+  - ios:buildTargets
+  - ios:schema
+  - ios:plist
+  - macos:podfile
+  - macos:xcconfig
+  - macos:configs
+  - macos:buildTargets
+  - macos:schema
+  - macos:plist

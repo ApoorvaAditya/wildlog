@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  App-level Apple privacy manifest. Copy to ios/Runner/PrivacyInfo.xcprivacy and
+  macos/Runner/PrivacyInfo.xcprivacy, then add it to the Runner target in Xcode
+  (File > Add Files, tick "Copy Bundle Resources"). Edit it to match what YOUR
+  app actually does; the defaults below declare no tracking and no collected data.
+
+  Flutter plugins ship their own manifests; this one covers the app's own code
+  and data collection. See https://developer.apple.com/documentation/bundleresources/privacy-manifest-files
+-->
+<plist version="1.0">
+<dict>
+  <!-- true only if the app tracks users across other companies' apps/sites. -->
+  <key>NSPrivacyTracking</key>
+  <false/>
+  <!-- Domains used for tracking (needed when NSPrivacyTracking is true). -->
+  <key>NSPrivacyTrackingDomains</key>
+  <array/>
+  <!-- Data the app collects: add one dict per type, with its purposes. Example:
+  <dict>
+    <key>NSPrivacyCollectedDataType</key>
+    <string>NSPrivacyCollectedDataTypeCrashData</string>
+    <key>NSPrivacyCollectedDataTypeLinked</key><false/>
+    <key>NSPrivacyCollectedDataTypeTracking</key><false/>
+    <key>NSPrivacyCollectedDataTypePurposes</key>
+    <array><string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string></array>
+  </dict>
+  Sentry crash reports, analytics events and push tokens count as collected data. -->
+  <key>NSPrivacyCollectedDataTypes</key>
+  <array/>
+  <!-- "Required reason" APIs the APP's OWN code uses (not plugins). Example:
+  <dict>
+    <key>NSPrivacyAccessedAPIType</key>
+    <string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+    <key>NSPrivacyAccessedAPITypeReasons</key>
+    <array><string>CA92.1</string></array>
+  </dict> -->
+  <key>NSPrivacyAccessedAPITypes</key>
+  <array/>
+</dict>
+</plist>

@@ -1,0 +1,28 @@
+name: app_skeleton
+description: "Opt-in skeleton (shimmer) loading placeholders: accessible, reduced-motion aware, themed."
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.50.0'
+
+dependencies:
+  app_core:
+    path: ../app_core
+  flutter:
+    sdk: flutter
+  flutter_hooks: ^0.21.4
+  fpdart: ^1.2.0
+  freezed_annotation: ^3.1.0
+  material_ui: ^1.14.0
+
+dev_dependencies:
+  build_runner: ^2.16.2+1
+  coverage: ^1.15.1
+  flutter_test:
+    sdk: flutter
+  freezed: ^4.0.3
+  leak_tracker_flutter_testing: ^3.0.10
+  very_good_analysis: ^11.1.0

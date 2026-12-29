@@ -1,0 +1,8 @@
+# What the secret scan of CI (.github/workflows/ci.yml) looks for: its default
+# rules, except for made-up keys in tests.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "A made-up Supabase key in the tests of app_supabase"
+regexes = ['''^sb_publishable_abc123$''']

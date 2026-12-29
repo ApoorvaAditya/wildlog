@@ -1,0 +1,32 @@
+name: app_shortcuts
+description: "Opt-in home-screen shortcuts (iOS Quick Actions, Android App Shortcuts): validated identifiers and a typed activation stream."
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.50.0'
+
+dependencies:
+  app_core:
+    path: ../app_core
+  flutter:
+    sdk: flutter
+  fpdart: ^1.2.0
+  freezed_annotation: ^3.1.0
+  get_it: ^9.3.0
+  injectable: ^3.0.0
+  meta: ^1.19.0
+  quick_actions: ^1.1.1
+
+dev_dependencies:
+  build_runner: ^2.16.2+1
+  flutter_test:
+    sdk: flutter
+  freezed: ^4.0.3
+  injectable_generator: ^3.1.4
+  mocktail: ^1.0.5
+  plugin_platform_interface: ^2.1.8
+  quick_actions_platform_interface: ^1.1.0
+  very_good_analysis: ^11.1.0

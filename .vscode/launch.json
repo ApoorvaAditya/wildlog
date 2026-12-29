@@ -1,0 +1,67 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "development (web/Linux/Windows)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "args": [
+        "--dart-define-from-file=config/development.json"
+      ]
+    },
+    {
+      "name": "development (native flavor: iOS/Android/macOS)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "args": [
+        "--flavor",
+        "development",
+        "--dart-define-from-file=config/development.json"
+      ]
+    },
+    {
+      "name": "staging (web/Linux/Windows)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "args": [
+        "--dart-define-from-file=config/staging.json"
+      ]
+    },
+    {
+      "name": "staging (native flavor: iOS/Android/macOS)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "args": [
+        "--flavor",
+        "staging",
+        "--dart-define-from-file=config/staging.json"
+      ]
+    },
+    {
+      "name": "production (web/Linux/Windows)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "args": [
+        "--dart-define-from-file=config/production.json"
+      ],
+      "flutterMode": "release"
+    },
+    {
+      "name": "production (native flavor: iOS/Android/macOS)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "args": [
+        "--flavor",
+        "production",
+        "--dart-define-from-file=config/production.json"
+      ],
+      "flutterMode": "release"
+    }
+  ]
+}

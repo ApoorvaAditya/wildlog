@@ -1,0 +1,31 @@
+# Analyzer configuration. The shared strict rules live in analysis/strict.yaml
+# (also used by every package); only what is specific to the app is here.
+include: analysis/strict.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "**/*.config.dart"
+    - lib/l10n/gen/**
+    - bricks/**
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+
+# Checked by `dart run bloc_tools:bloc lint .`, not by `dart analyze`, and by
+# the Bloc extension of VS Code and Cursor. All recommended rules, and Blocs
+# instead of Cubits (ADR 0008). The other rules contradict each other or
+# forbid `BlocBuilder`.
+bloc:
+  rules:
+    - avoid_flutter_imports
+    - avoid_public_bloc_methods
+    - avoid_public_fields
+    - prefer_bloc
+    - prefer_file_naming_conventions
+    - prefer_void_public_cubit_methods

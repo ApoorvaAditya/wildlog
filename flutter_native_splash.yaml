@@ -1,0 +1,14 @@
+# Native launch screen (Android, iOS, web), shown until the first frame.
+# Colours match the theme's `colorScheme.surface` for AppTheme.seedColor, so
+# the transition into the app is seamless. Update them when the seed changes
+# (see AGENTS.md), then regenerate:
+#   fvm dart run flutter_native_splash:create
+# To add a logo: `image:` / `image_dark:` and `android_12: image:` pointing at
+# a PNG in assets/.
+flutter_native_splash:
+  color: "#FBF8FF"
+  color_dark: "#121318"
+  android_12:
+    color: "#FBF8FF"
+    color_dark: "#121318"
+  web: true

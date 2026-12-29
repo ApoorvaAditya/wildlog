@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Copy to ios/ExportOptions.plist and fill in. Used by
+  `fvm dart run tool/build_release.dart --target ipa --env production`
+  (flutter build ipa --export-options-plist). Nothing here is secret: the
+  certificate and profile themselves come from your keychain / CI secrets.
+-->
+<plist version="1.0">
+<dict>
+  <key>method</key>
+  <string>app-store-connect</string>
+  <key>teamID</key>
+  <string>YOUR_TEAM_ID</string>
+  <key>signingStyle</key>
+  <string>manual</string>
+  <key>signingCertificate</key>
+  <string>Apple Distribution</string>
+  <key>provisioningProfiles</key>
+  <dict>
+    <!-- bundle id of the production flavor -> name of its App Store profile -->
+    <key>com.template.template</key>
+    <string>YOUR_APP_STORE_PROFILE_NAME</string>
+  </dict>
+  <key>uploadSymbols</key>
+  <true/>
+</dict>
+</plist>

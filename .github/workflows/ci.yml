@@ -1,0 +1,166 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Lets the release workflow run exactly these checks first.
+  workflow_call:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Minimum line coverage of hand-written app code (generated code and
+  # packages/ excluded; each package is gated by tool/check_packages.dart).
+  # Every ignore is justified in the source; see AGENTS.md.
+  MIN_COVERAGE: 100
+
+jobs:
+  # Fails the build if a secret (key, token, password) is committed. Scans the
+  # whole history with a pinned gitleaks image; findings are redacted in the log.
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan for committed secrets
+        run: |
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 \
+            detect --source /repo --redact --verbose --no-banner
+
+  # Formatting, analysis, codegen freshness, unit/widget/golden tests and the
+  # coverage gate. Runs on every push and pull request.
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read Flutter version from .fvmrc
+        id: fvm
+        run: echo "version=$(jq -r .flutter .fvmrc)" >> "$GITHUB_OUTPUT"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ steps.fvm.outputs.version }}
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Generated code is up to date
+        run: |
+          dart run build_runner build --workspace
+          flutter gen-l10n
+          # Some generators leave their output unformatted.
+          dart format lib packages
+          git diff --exit-code -- '*.g.dart' '*.freezed.dart' '*.config.dart' '*.module.dart' lib/l10n/gen
+
+      - name: Formatting
+        run: dart format --output=none --set-exit-if-changed lib test integration_test packages tool
+
+      - name: Analyze
+        run: |
+          dart analyze --fatal-infos
+          dart run bloc_tools:bloc lint .
+
+      - name: Package tests and coverage (app_core and every package, 100% each)
+        run: dart run tool/check_packages.dart
+
+      - name: App tests (unit, bloc, widget, golden, accessibility)
+        run: flutter test --coverage
+
+      - name: Coverage gate
+        run: dart run tool/check_coverage.dart coverage/lcov.info "$MIN_COVERAGE" packages/
+
+      - name: Upload golden failures
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-failures
+          path: test/**/failures/
+          if-no-files-found: ignore
+
+  # End-to-end test of the real app (real storage, real DI) on Linux desktop.
+  integration:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - id: fvm
+        run: echo "version=$(jq -r .flutter .fvmrc)" >> "$GITHUB_OUTPUT"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ steps.fvm.outputs.version }}
+          channel: stable
+          cache: true
+      - name: Linux desktop dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config \
+            libgtk-3-dev liblzma-dev libstdc++-12-dev libsecret-1-dev xvfb
+      - run: flutter pub get
+      - name: Integration tests
+        run: |
+          xvfb-run flutter test integration_test -d linux \
+            --dart-define-from-file=config/development.json
+
+  # Release builds for every platform, only on main to save CI minutes.
+  build:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: web
+            os: ubuntu-latest
+            command: flutter build web
+          # Debug: a release APK needs the signing key (android/key.properties).
+          - target: android
+            os: ubuntu-latest
+            command: flutter build apk --debug --flavor production
+          - target: linux
+            os: ubuntu-latest
+            command: flutter build linux
+          - target: windows
+            os: windows-latest
+            command: flutter build windows
+          - target: macos
+            os: macos-latest
+            command: flutter build macos --flavor production
+          - target: ios
+            os: macos-latest
+            command: flutter build ios --no-codesign --flavor production
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - id: fvm
+        shell: bash
+        run: echo "version=$(jq -r .flutter .fvmrc)" >> "$GITHUB_OUTPUT"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ steps.fvm.outputs.version }}
+          channel: stable
+          cache: true
+      - if: matrix.target == 'android'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - if: matrix.target == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config \
+            libgtk-3-dev liblzma-dev libstdc++-12-dev libsecret-1-dev
+      - run: flutter pub get
+      - name: Build ${{ matrix.target }}
+        shell: bash
+        run: ${{ matrix.command }} --dart-define-from-file=config/production.json

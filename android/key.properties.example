@@ -1,0 +1,9 @@
+# Copy to android/key.properties (gitignored) and fill in. Required for
+# release builds. Create a keystore once:
+#   keytool -genkey -v -keystore ~/upload-keystore.jks -keyalg RSA \
+#     -keysize 2048 -validity 10000 -alias upload
+# Keep the keystore and these passwords in a secret manager, never in git.
+storeFile=/absolute/path/to/upload-keystore.jks
+storePassword=
+keyAlias=upload
+keyPassword=

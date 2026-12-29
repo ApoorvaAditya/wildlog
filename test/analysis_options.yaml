@@ -1,0 +1,7 @@
+# Tests: the shared strict rules, except that the fake streams of a test live
+# (and die) with the test, so they need not be closed by hand.
+include: ../analysis/strict.yaml
+
+linter:
+  rules:
+    close_sinks: false

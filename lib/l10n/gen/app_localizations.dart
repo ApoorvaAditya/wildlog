@@ -1,0 +1,437 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'gen/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegates.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('es'),
+  ];
+
+  /// Application name shown in the OS task switcher and browser tab.
+  ///
+  /// In en, this message translates to:
+  /// **'DDD Template'**
+  String get appTitle;
+
+  /// Title of the counter screen app bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Counter'**
+  String get counterAppBarTitle;
+
+  /// Caption shown above the counter number.
+  ///
+  /// In en, this message translates to:
+  /// **'Current value'**
+  String get counterValueLabel;
+
+  /// The counter number, formatted for the current locale.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}'**
+  String counterValue(int value);
+
+  /// Screen reader text for the counter number.
+  ///
+  /// In en, this message translates to:
+  /// **'Current value: {value}'**
+  String counterValueSemanticLabel(int value);
+
+  /// Tooltip and screen reader label for the increase button.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase counter'**
+  String get counterIncrementTooltip;
+
+  /// Tooltip and screen reader label for the decrease button.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease counter'**
+  String get counterDecrementTooltip;
+
+  /// Screen reader hint describing keyboard shortcuts on the counter screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the arrow keys or + and − to change the value'**
+  String get counterKeyboardHint;
+
+  /// Error shown when local storage fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t access saved data. Please try again.'**
+  String get counterErrorStorage;
+
+  /// Error shown when stored counter data is invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved counter data couldn\'t be read.'**
+  String get counterErrorCorruptedData;
+
+  /// Error shown when a change would go under the minimum.
+  ///
+  /// In en, this message translates to:
+  /// **'The counter can\'t go below {min}.'**
+  String counterErrorBelowMinimum(int min);
+
+  /// Error shown when a change would go over the maximum.
+  ///
+  /// In en, this message translates to:
+  /// **'The counter can\'t go above {max}.'**
+  String counterErrorAboveMaximum(int max);
+
+  /// Screen reader label for loading indicators.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get loadingSemanticLabel;
+
+  /// Button that retries a failed action.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retryButtonLabel;
+
+  /// Button that takes over what was picked and closes the sheet, e.g. of a date.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get doneButtonLabel;
+
+  /// Title shown for an unknown route or deep link.
+  ///
+  /// In en, this message translates to:
+  /// **'Page not found'**
+  String get notFoundTitle;
+
+  /// Body text shown for an unknown route or deep link.
+  ///
+  /// In en, this message translates to:
+  /// **'The page you\'re looking for doesn\'t exist.'**
+  String get notFoundMessage;
+
+  /// Button that navigates back to the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to home'**
+  String get goHomeButtonLabel;
+
+  /// Shown when app initialisation fails before the main UI can load.
+  ///
+  /// In en, this message translates to:
+  /// **'The app couldn\'t start. Please close it and try again.'**
+  String get startupErrorMessage;
+
+  /// Shown in place of a part of the UI that failed to build (release builds replace the red error screen with it).
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong on this screen. Go back and try again.'**
+  String get errorScreenMessage;
+
+  /// Shown when the device has no network connection.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Check your connection and try again.'**
+  String get networkErrorNoConnection;
+
+  /// Shown when a network request times out.
+  ///
+  /// In en, this message translates to:
+  /// **'The request took too long. Please try again.'**
+  String get networkErrorTimeout;
+
+  /// Shown on HTTP 401.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please sign in again.'**
+  String get networkErrorUnauthorized;
+
+  /// Shown on HTTP 403.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have permission to do that.'**
+  String get networkErrorForbidden;
+
+  /// Shown on HTTP 404.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find what you were looking for.'**
+  String get networkErrorNotFound;
+
+  /// Shown on other HTTP 4xx responses.
+  ///
+  /// In en, this message translates to:
+  /// **'The request couldn\'t be completed.'**
+  String get networkErrorRequestRejected;
+
+  /// Shown on HTTP 5xx responses.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong on our side. Please try again later.'**
+  String get networkErrorServer;
+
+  /// Shown when a response cannot be parsed.
+  ///
+  /// In en, this message translates to:
+  /// **'We received an unexpected response. Please try again.'**
+  String get networkErrorBadResponse;
+
+  /// Shown when the app cancels a request.
+  ///
+  /// In en, this message translates to:
+  /// **'The request was cancelled.'**
+  String get networkErrorCancelled;
+
+  /// Shown when TLS certificate validation fails.
+  ///
+  /// In en, this message translates to:
+  /// **'A secure connection couldn\'t be established.'**
+  String get networkErrorBadCertificate;
+
+  /// Shown for any other network error.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get networkErrorUnexpected;
+
+  /// This language's name written in itself (shown in the language picker).
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageName;
+
+  /// Title of the settings screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// Tooltip and screen reader label for the settings button.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get settingsOpenTooltip;
+
+  /// Heading of the theme options.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsThemeSection;
+
+  /// Theme option that follows the OS.
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get settingsThemeSystem;
+
+  /// Light theme option.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsThemeLight;
+
+  /// Dark theme option.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsThemeDark;
+
+  /// Heading of the language options.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguageSection;
+
+  /// Language option that follows the OS.
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get settingsLanguageSystem;
+
+  /// Shown when settings cannot be read or written.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your settings. Please try again.'**
+  String get settingsErrorStorage;
+
+  /// Shown when stored settings are invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved settings couldn\'t be read, so defaults are in use.'**
+  String get settingsErrorCorruptedData;
+
+  /// Title of the posts screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts'**
+  String get postsTitle;
+
+  /// Shown when the posts list is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no posts yet.'**
+  String get postsEmpty;
+
+  /// Tooltip and screen reader label for the posts button.
+  ///
+  /// In en, this message translates to:
+  /// **'Open posts'**
+  String get postsOpenTooltip;
+
+  /// Banner above the posts list when it is a saved copy because the server could not be reached.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Showing posts saved on {date}.'**
+  String postsOfflineNotice(DateTime date);
+
+  /// Section title on the settings screen for saved copies of data.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline data'**
+  String get offlineDataSection;
+
+  /// Explains what offline data is and what clearing it does.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved copies let the app show your last data when you have no connection. Clearing them frees space; the next time you\'re offline, that data won\'t be available.'**
+  String get offlineDataDescription;
+
+  /// Button that deletes every saved copy of fetched data.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear offline data'**
+  String get offlineDataClearButton;
+
+  /// Shown after the saved copies were deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline data cleared.'**
+  String get offlineDataCleared;
+
+  /// Shown when some saved copies could not be deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t clear all offline data. Please try again.'**
+  String get offlineDataClearFailed;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'es'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

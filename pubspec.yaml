@@ -1,0 +1,109 @@
+name: template
+description: A Flutter template following Clean Architecture/DDD principles.
+publish_to: 'none'
+version: 1.0.0+1
+
+workspace:
+  - packages/app_ads
+  - packages/app_analytics
+  - packages/app_auth
+  - packages/app_biometrics
+  - packages/app_core
+  - packages/app_deep_links
+  - packages/app_desktop_shell
+  - packages/app_desktop_update
+  - packages/app_feature_flags
+  - packages/app_file_access
+  - packages/app_network_images
+  - packages/app_notifications
+  - packages/app_onboarding
+  - packages/app_permissions
+  - packages/app_privacy
+  - packages/app_purchases
+  - packages/app_push
+  - packages/app_push_fcm
+  - packages/app_responsive
+  - packages/app_share
+  - packages/app_sheets
+  - packages/app_shortcuts
+  - packages/app_skeleton
+  - packages/app_store_prompts
+  - packages/app_supabase
+  - packages/app_update
+  - packages/app_url
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.50.0'
+
+dependencies:
+  app_core:
+    path: packages/app_core
+  app_responsive:
+    path: packages/app_responsive
+  bloc_concurrency: ^0.3.2
+  connectivity_plus: ^7.3.2
+  cupertino_icons: ^2.0.0
+  cupertino_native_better: ^2.26.1
+  cupertino_ui: ^1.1.8
+  dio: ^5.12.0
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.4
+  flutter_hooks: ^0.21.4
+  flutter_localizations:
+    sdk: flutter
+  flutter_native_splash: ^2.4.8
+  flutter_secure_storage: ^11.2.0
+  flutter_web_plugins:
+    sdk: flutter
+  fpdart: ^1.2.0
+  freezed_annotation: ^3.1.0
+  get_it: ^9.3.0
+  go_router: ^18.2.1
+  hive_ce: ^2.27.0
+  hive_ce_flutter: ^2.7.0
+  injectable: ^3.0.0
+  intl: ^0.20.3
+  json_annotation: ^4.12.0
+  logger: ^2.8.0
+  material_ui: ^1.14.0
+  meta: ^1.19.0
+  package_info_plus: ^10.2.2
+  retrofit: ^4.10.0
+  sentry_flutter: ^10.10.0
+dev_dependencies:
+  alchemist: ^0.15.0
+  bloc_lint: ^0.4.5
+  bloc_test: ^10.0.2
+  bloc_tools: ^0.1.0-dev.28
+  build_runner: ^2.16.2+1
+  dartproptest: ^0.2.1
+  flutter_flavorizr: ^2.6.0
+  flutter_launcher_icons: ^0.14.4
+  flutter_test:
+    sdk: flutter
+  freezed: ^4.0.3
+  go_router_builder: ^4.5.5
+  injectable_generator: ^3.1.4
+  integration_test:
+    sdk: flutter
+  json_serializable: ^6.15.2
+  leak_tracker_flutter_testing: ^3.0.10
+  mocktail: ^1.0.5
+  retrofit_generator: ^10.3.4
+  sentry_dart_plugin: ^3.9.0
+  very_good_analysis: ^11.1.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+# Debug-symbol upload for obfuscated release builds (tool/build_release.dart).
+# Credentials come from the environment, never from this file:
+#   SENTRY_AUTH_TOKEN, SENTRY_ORG, SENTRY_PROJECT, SENTRY_URL (self-hosted).
+sentry:
+  upload_debug_symbols: true
+  upload_source_maps: false
+  upload_sources: false
+  commits: auto
