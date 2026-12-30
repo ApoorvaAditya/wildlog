@@ -1,6 +1,7 @@
 import 'package:integration_test/integration_test.dart';
 
 import '../test/e2e/app_flow.dart';
+import 'keystore_check.dart';
 
 /// End-to-end flow on a real device/desktop with real plugins.
 ///
@@ -10,4 +11,5 @@ import '../test/e2e/app_flow.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   defineAppFlowTest();
+  defineKeystoreTest();
 }
