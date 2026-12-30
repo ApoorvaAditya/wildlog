@@ -115,11 +115,12 @@ jobs:
             libcurl4-openssl-dev xvfb
       - run: flutter pub get
       - name: Integration tests
-        # One file at a time: with several, the desktop runner can exit with
-        # an error after every test passed.
+        # flutter drive, not flutter test: on Linux, flutter test sometimes
+        # loses the count of passed tests and fails a run that passed.
         run: |
           for test in integration_test/*_test.dart; do
-            xvfb-run flutter test "$test" -d linux \
+            xvfb-run flutter drive --driver=test_driver/integration_test.dart \
+              --target="$test" -d linux \
               --dart-define-from-file=config/development.json
           done
 
