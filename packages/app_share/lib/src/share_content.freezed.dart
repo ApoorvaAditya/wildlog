@@ -344,4 +344,73 @@ as HttpUrl,
 
 }
 
+/// @nodoc
+mixin _$ShareImage {
+
+ Uint8List get png; String get fileName; Option<ShareText> get text;
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as ShareImage;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShareImage&&const DeepCollectionEquality().equals(other.png, _this.png)&&(identical(other.fileName, _this.fileName) || other.fileName == _this.fileName)&&(identical(other.text, _this.text) || other.text == _this.text));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as ShareImage;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.png),_this.fileName,_this.text);
+}
+
+@override
+String toString() {
+  final _this = this as ShareImage;
+  return 'ShareImage(png: ${_this.png}, fileName: ${_this.fileName}, text: ${_this.text})';
+}
+
+
+}
+
+
+
+
+
+/// @nodoc
+
+
+class _ShareImage extends ShareImage {
+  const _ShareImage(this.png, this.fileName, this.text): super._();
+  
+
+@override final  Uint8List png;
+@override final  String fileName;
+@override final  Option<ShareText> text;
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShareImage&&const DeepCollectionEquality().equals(other.png, png)&&(identical(other.fileName, fileName) || other.fileName == fileName)&&(identical(other.text, text) || other.text == text));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(png),fileName,text);
+}
+
+@override
+String toString() {
+    return 'ShareImage._internal(png: $png, fileName: $fileName, text: $text)';
+}
+
+
+}
+
+
+
+
 // dart format on

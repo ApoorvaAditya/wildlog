@@ -1,5 +1,6 @@
 import 'package:app_core/app_core.dart';
 import 'package:app_core/testing.dart';
+import 'package:app_share/app_share.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,6 +26,7 @@ import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/app_theme.dart';
 
 import '../features/parks/presentation/pages/parks_test_app.dart';
+import '../helpers/fake_share.dart';
 
 class _MockParksBloc extends MockBloc<ParksEvent, ParksState>
     implements ParksBloc;
@@ -49,6 +51,7 @@ void main() {
       ..registerFactory<VisitsBloc>(
         () => visitsBlocWith(const VisitsState.loaded(visits: [])),
       )
+      ..registerSingleton<ShareService>(FakeShareService())
       ..registerFactory<OfflineDataBloc>(() {
         final offline = _MockOfflineBloc();
         when(() => offline.state).thenReturn(const OfflineDataState.idle());

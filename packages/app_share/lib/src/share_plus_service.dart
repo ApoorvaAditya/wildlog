@@ -36,6 +36,22 @@ final class SharePlusShareService implements ShareService {
     ShareAnchor anchor,
   ) => _run(ShareParams(uri: link.url.uri, sharePositionOrigin: anchor.rect));
 
+  @override
+  Future<Either<ShareFailure, ShareOutcome>> shareImage(
+    ShareImage image,
+    ShareAnchor anchor,
+  ) => _run(
+    ShareParams(
+      files: [
+        XFile.fromData(image.png, mimeType: 'image/png', name: image.fileName),
+      ],
+      fileNameOverrides: [image.fileName],
+      text: image.text.map((t) => t.text).toNullable(),
+      subject: image.text.flatMap((t) => t.subject).toNullable(),
+      sharePositionOrigin: anchor.rect,
+    ),
+  );
+
   Future<Either<ShareFailure, ShareOutcome>> _run(ShareParams params) async {
     try {
       final result = await _share.share(params);

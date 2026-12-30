@@ -466,4 +466,22 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
 
   @override
   String get statsNoVisits => pseudoLocalize(super.statsNoVisits);
+
+  @override
+  String get statsMapSection => pseudoLocalize(super.statsMapSection);
+
+  @override
+  String get statsShareMap => pseudoLocalize(super.statsShareMap);
+
+  @override
+  String statsShareText(int visited, int total) =>
+      pseudoLocalize(super.statsShareText(visited, total));
+
+  @override
+  String get statsShareUnavailable =>
+      pseudoLocalize(super.statsShareUnavailable);
+
+  @override
+  String statsPosterParksVisited(int visited, int total) =>
+      pseudoLocalize(super.statsPosterParksVisited(visited, total));
 }

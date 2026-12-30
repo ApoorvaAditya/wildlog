@@ -1,6 +1,6 @@
 # app_share
 
-Shares text and links through the system share sheet, over
+Shares text, links and PNG pictures through the system share sheet, over
 [`share_plus`](https://pub.dev/packages/share_plus).
 
 Optional: the app does not depend on this package until you opt in. 100% test
@@ -30,12 +30,14 @@ Builder(
 
 ## What it gives you
 
-- `ShareService.shareText(ShareText, ShareAnchor)` and `shareLink(ShareLink,
-  ShareAnchor)`, returning `Either<ShareFailure, ShareOutcome>`; never throws.
+- `ShareService.shareText(ShareText, ShareAnchor)`, `shareLink(ShareLink,
+  ShareAnchor)` and `shareImage(ShareImage, ShareAnchor)`, returning `Either<ShareFailure, ShareOutcome>`; never throws.
   `ShareOutcome` is `shared`, `dismissed` or `unknown` (the platform does not
   report what the user did).
 - **No blank shares:** `ShareText` is trimmed, 1 to 10000 characters, with an
   optional 200-character subject. `ShareLink` takes an `HttpUrl`.
+  `ShareImage` takes bytes that start with the PNG signature and a plain
+  `.png` file name, with optional `ShareText` beside it.
 - **The iPad anchor cannot be forgotten:** every call requires a
   `ShareAnchor`, always a finite, non-empty rectangle. `ShareAnchor.of(context)`
   uses the widget's own box (pass the share button's context), and falls back to

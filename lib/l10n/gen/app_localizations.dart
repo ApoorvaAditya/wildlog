@@ -898,6 +898,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log a visit and its year shows here.'**
   String get statsNoVisits;
+
+  /// Header of the map the user can share, on the stats screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your map'**
+  String get statsMapSection;
+
+  /// Button that shares the map as a picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Share map'**
+  String get statsShareMap;
+
+  /// Text shared beside the picture of the map.
+  ///
+  /// In en, this message translates to:
+  /// **'{visited} of {total} parks, logged with Wildlog'**
+  String statsShareText(int visited, int total);
+
+  /// Shown when the map could not be shared.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing isn\'t available here.'**
+  String get statsShareUnavailable;
+
+  /// Big line on the shared picture: parks visited of all parks.
+  ///
+  /// In en, this message translates to:
+  /// **'{visited} of {total} parks'**
+  String statsPosterParksVisited(int visited, int total);
 }
 
 class _AppLocalizationsDelegate
