@@ -8,8 +8,7 @@ import 'package:wildlog/infrastructure/storage/flutter_secure_storage_impl.dart'
 /// plugin, so this is what proves the platform setup (entitlements,
 /// permissions) is right.
 ///
-/// It runs inside `app_test.dart`, before the app's own test: on Linux the
-/// test tool drops the result of a last test that draws nothing.
+/// It runs inside `app_test.dart`, so one app launch covers both.
 void defineKeystoreTest() {
   testWidgets('secrets round-trip through the real keystore', (_) async {
     final SecureStorage storage = FlutterSecureStorageImpl.create();
