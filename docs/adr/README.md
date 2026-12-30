@@ -23,6 +23,7 @@ Short records of the decisions this template is built on: what the situation was
 | 17 | [Pages on sheets are an opt-in package](0017-pages-on-sheets-are-an-opt-in-package.md) |
 | 18 | [The park list is data, map outlines are code](0018-park-list-is-data-map-outlines-are-code.md) |
 | 19 | [Countries are data](0019-countries-are-data.md) |
+| 20 | [A globe from Visado](0020-a-globe-from-visado.md) |
 
 ## Adding one
 

@@ -1,7 +1,10 @@
 import 'dart:async';
 
 import 'package:alchemist/alchemist.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:leak_tracker_flutter_testing/leak_tracker_flutter_testing.dart';
+
+import 'helpers/fake_globe.dart';
 
 /// Runs before every test file.
 ///
@@ -25,6 +28,9 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) {
       'ValueNotifier<int>': null,
       'ValueNotifier<bool>': null,
       'ValueNotifier<Rect?>': null,
+      // Flutter's UiKitView and AppKitView make the recognizers they are
+      // given and never dispose them. Only the globe passes one.
+      'EagerGestureRecognizer': null,
     },
   );
   return AlchemistConfig.runWithConfig(
@@ -35,6 +41,8 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) {
       platformGoldensConfig: PlatformGoldensConfig(enabled: false),
     ),
     run: () async {
+      // The globe's web view cannot run in tests.
+      setUp(FakeGlobe.install);
       await testMain();
     },
   );

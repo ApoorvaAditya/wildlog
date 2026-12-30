@@ -98,5 +98,8 @@
   "visitErrorCorrupted": "No se pudieron leer tus visitas guardadas.",
   "visitOpenHint": "Abre la visita",
   "visitWithNames": "Con {names}",
-  "homeCountryLabel": "País"
+  "homeCountryLabel": "País",
+  "homeViewGlobe": "Globo",
+  "parkGlobeSemanticLabel": "Globo de parques. Usa la lista para abrir uno.",
+  "parkGlobeUnavailable": "El globo no se puede mostrar en este dispositivo. El mapa y la lista siguen funcionando."
 }
