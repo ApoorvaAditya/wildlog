@@ -706,6 +706,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The globe can\'t be shown on this device. The map and the list still work.'**
   String get parkGlobeUnavailable;
+
+  /// Button on the home screen that opens the stats.
+  ///
+  /// In en, this message translates to:
+  /// **'Stats'**
+  String get statsOpenTooltip;
+
+  /// Title of the stats screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Stats'**
+  String get statsTitle;
+
+  /// Headline of the stats screen.
+  ///
+  /// In en, this message translates to:
+  /// **'{visited} of {total} parks visited'**
+  String statsParksVisited(int visited, int total);
+
+  /// Under the stats headline: parks the user marked completed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 completed} other{{count} completed}}'**
+  String statsParksCompleted(int count);
+
+  /// Header of the totals on the stats screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Totals'**
+  String get statsTotalsSection;
+
+  /// A big number in the totals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}'**
+  String statsNumber(int count);
+
+  /// A distance in the totals, in miles or kilometers.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}'**
+  String statsDistanceNumber(double value);
+
+  /// Label under the number of visits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{visit} other{visits}}'**
+  String statsVisitsLabel(int count);
+
+  /// Label under the number of days spent on visits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{day in parks} other{days in parks}}'**
+  String statsDaysLabel(int count);
+
+  /// Label under the number of nights spent on visits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{night} other{nights}}'**
+  String statsNightsLabel(int count);
+
+  /// Label under the number of passport stamps.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{passport stamp} other{passport stamps}}'**
+  String statsStampsLabel(int count);
+
+  /// Label under the number of magnets.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{magnet} other{magnets}}'**
+  String statsMagnetsLabel(int count);
+
+  /// Label under the number of hikes with stats from a GPX file.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{hike recorded} other{hikes recorded}}'**
+  String statsHikesLabel(int count);
+
+  /// Label under the miles of the recorded hikes.
+  ///
+  /// In en, this message translates to:
+  /// **'miles hiked'**
+  String get statsMilesLabel;
+
+  /// Label under the kilometers of the recorded hikes.
+  ///
+  /// In en, this message translates to:
+  /// **'km hiked'**
+  String get statsKilometersLabel;
+
+  /// Label under the feet climbed on the recorded hikes.
+  ///
+  /// In en, this message translates to:
+  /// **'feet climbed'**
+  String get statsFeetLabel;
+
+  /// Label under the meters climbed on the recorded hikes.
+  ///
+  /// In en, this message translates to:
+  /// **'meters climbed'**
+  String get statsMetersLabel;
+
+  /// Header of the milestones on the stats screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get statsMilestonesSection;
+
+  /// A milestone: this many parks visited.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{First park} other{{count} parks}}'**
+  String statsMilestoneParks(int count);
+
+  /// A milestone: every park of the country visited.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count} parks'**
+  String statsMilestoneEveryPark(int count);
+
+  /// A milestone: every park of the country marked completed.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count} completed'**
+  String statsMilestoneEveryParkCompleted(int count);
+
+  /// A milestone: this many passport stamps.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} stamps'**
+  String statsMilestoneStamps(int count);
+
+  /// A milestone: this many magnets.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} magnets'**
+  String statsMilestoneMagnets(int count);
+
+  /// A milestone: this many nights on visits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} nights'**
+  String statsMilestoneNights(int count);
+
+  /// Under a milestone not reached yet: how many are left.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} to go'**
+  String statsMilestoneToGo(int count);
+
+  /// Under a milestone the user has reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get statsMilestoneEarned;
+
+  /// Header of the years on the stats screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Year by year'**
+  String get statsYearsSection;
+
+  /// A year on the stats screen.
+  ///
+  /// In en, this message translates to:
+  /// **'{year}'**
+  String statsYearHeading(int year);
+
+  /// How many parks the user visited for the first time in a year.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No new parks} =1{1 new park} other{{count} new parks}}'**
+  String statsYearNewParks(int count);
+
+  /// How many visits a year had.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 visit} other{{count} visits}}'**
+  String statsYearVisits(int count);
+
+  /// How many nights a year's visits had.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No nights} =1{1 night} other{{count} nights}}'**
+  String statsYearNights(int count);
+
+  /// Shown in place of the years when there are no visits.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a visit and its year shows here.'**
+  String get statsNoVisits;
 }
 
 class _AppLocalizationsDelegate

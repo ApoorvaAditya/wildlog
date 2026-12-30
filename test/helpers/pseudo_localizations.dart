@@ -349,4 +349,121 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
 
   @override
   String get parkGlobeUnavailable => pseudoLocalize(super.parkGlobeUnavailable);
+
+  @override
+  String get statsOpenTooltip => pseudoLocalize(super.statsOpenTooltip);
+
+  @override
+  String get statsTitle => pseudoLocalize(super.statsTitle);
+
+  @override
+  String statsParksVisited(int visited, int total) =>
+      pseudoLocalize(super.statsParksVisited(visited, total));
+
+  @override
+  String statsParksCompleted(int count) =>
+      pseudoLocalize(super.statsParksCompleted(count));
+
+  @override
+  String get statsTotalsSection => pseudoLocalize(super.statsTotalsSection);
+
+  @override
+  String statsNumber(int count) => pseudoLocalize(super.statsNumber(count));
+
+  @override
+  String statsDistanceNumber(double value) =>
+      pseudoLocalize(super.statsDistanceNumber(value));
+
+  @override
+  String statsVisitsLabel(int count) =>
+      pseudoLocalize(super.statsVisitsLabel(count));
+
+  @override
+  String statsDaysLabel(int count) =>
+      pseudoLocalize(super.statsDaysLabel(count));
+
+  @override
+  String statsNightsLabel(int count) =>
+      pseudoLocalize(super.statsNightsLabel(count));
+
+  @override
+  String statsStampsLabel(int count) =>
+      pseudoLocalize(super.statsStampsLabel(count));
+
+  @override
+  String statsMagnetsLabel(int count) =>
+      pseudoLocalize(super.statsMagnetsLabel(count));
+
+  @override
+  String statsHikesLabel(int count) =>
+      pseudoLocalize(super.statsHikesLabel(count));
+
+  @override
+  String get statsMilesLabel => pseudoLocalize(super.statsMilesLabel);
+
+  @override
+  String get statsKilometersLabel => pseudoLocalize(super.statsKilometersLabel);
+
+  @override
+  String get statsFeetLabel => pseudoLocalize(super.statsFeetLabel);
+
+  @override
+  String get statsMetersLabel => pseudoLocalize(super.statsMetersLabel);
+
+  @override
+  String get statsMilestonesSection =>
+      pseudoLocalize(super.statsMilestonesSection);
+
+  @override
+  String statsMilestoneParks(int count) =>
+      pseudoLocalize(super.statsMilestoneParks(count));
+
+  @override
+  String statsMilestoneEveryPark(int count) =>
+      pseudoLocalize(super.statsMilestoneEveryPark(count));
+
+  @override
+  String statsMilestoneEveryParkCompleted(int count) =>
+      pseudoLocalize(super.statsMilestoneEveryParkCompleted(count));
+
+  @override
+  String statsMilestoneStamps(int count) =>
+      pseudoLocalize(super.statsMilestoneStamps(count));
+
+  @override
+  String statsMilestoneMagnets(int count) =>
+      pseudoLocalize(super.statsMilestoneMagnets(count));
+
+  @override
+  String statsMilestoneNights(int count) =>
+      pseudoLocalize(super.statsMilestoneNights(count));
+
+  @override
+  String statsMilestoneToGo(int count) =>
+      pseudoLocalize(super.statsMilestoneToGo(count));
+
+  @override
+  String get statsMilestoneEarned => pseudoLocalize(super.statsMilestoneEarned);
+
+  @override
+  String get statsYearsSection => pseudoLocalize(super.statsYearsSection);
+
+  @override
+  String statsYearHeading(int year) =>
+      pseudoLocalize(super.statsYearHeading(year));
+
+  @override
+  String statsYearNewParks(int count) =>
+      pseudoLocalize(super.statsYearNewParks(count));
+
+  @override
+  String statsYearVisits(int count) =>
+      pseudoLocalize(super.statsYearVisits(count));
+
+  @override
+  String statsYearNights(int count) =>
+      pseudoLocalize(super.statsYearNights(count));
+
+  @override
+  String get statsNoVisits => pseudoLocalize(super.statsNoVisits);
 }

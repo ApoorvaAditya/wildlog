@@ -142,11 +142,29 @@ void main() {
       visited: visited,
     );
     tester
-        .widget<AdaptiveIconButton>(find.byType(AdaptiveIconButton))
+        .widgetList<AdaptiveIconButton>(find.byType(AdaptiveIconButton))
+        .singleWhere((button) => button.label == 'Open settings')
         .onPressed
         ?.call();
     await tester.pumpAndSettle();
     expect(visited, ['/settings']);
+  });
+
+  testWidgets('opens the stats', (tester) async {
+    final visited = <String>[];
+    await pumpParksPage(
+      tester,
+      const HomeView(),
+      bloc: parksBlocWith(loaded),
+      visited: visited,
+    );
+    tester
+        .widgetList<AdaptiveIconButton>(find.byType(AdaptiveIconButton))
+        .singleWhere((button) => button.label == 'Stats')
+        .onPressed
+        ?.call();
+    await tester.pumpAndSettle();
+    expect(visited, ['/stats']);
   });
 
   testWidgets('shows a spinner while loading', (tester) async {

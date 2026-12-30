@@ -395,4 +395,296 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get parkGlobeUnavailable =>
       'The globe can\'t be shown on this device. The map and the list still work.';
+
+  @override
+  String get statsOpenTooltip => 'Stats';
+
+  @override
+  String get statsTitle => 'Stats';
+
+  @override
+  String statsParksVisited(int visited, int total) {
+    final intl.NumberFormat visitedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String visitedString = visitedNumberFormat.format(visited);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$visitedString of $totalString parks visited';
+  }
+
+  @override
+  String statsParksCompleted(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString completed',
+      one: '1 completed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statsTotalsSection => 'Totals';
+
+  @override
+  String statsNumber(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString';
+  }
+
+  @override
+  String statsDistanceNumber(double value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString';
+  }
+
+  @override
+  String statsVisitsLabel(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'visits',
+      one: 'visit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsDaysLabel(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days in parks',
+      one: 'day in parks',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsNightsLabel(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'nights',
+      one: 'night',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsStampsLabel(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'passport stamps',
+      one: 'passport stamp',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsMagnetsLabel(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'magnets',
+      one: 'magnet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsHikesLabel(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'hikes recorded',
+      one: 'hike recorded',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statsMilesLabel => 'miles hiked';
+
+  @override
+  String get statsKilometersLabel => 'km hiked';
+
+  @override
+  String get statsFeetLabel => 'feet climbed';
+
+  @override
+  String get statsMetersLabel => 'meters climbed';
+
+  @override
+  String get statsMilestonesSection => 'Milestones';
+
+  @override
+  String statsMilestoneParks(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString parks',
+      one: 'First park',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsMilestoneEveryPark(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'All $countString parks';
+  }
+
+  @override
+  String statsMilestoneEveryParkCompleted(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'All $countString completed';
+  }
+
+  @override
+  String statsMilestoneStamps(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString stamps';
+  }
+
+  @override
+  String statsMilestoneMagnets(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString magnets';
+  }
+
+  @override
+  String statsMilestoneNights(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString nights';
+  }
+
+  @override
+  String statsMilestoneToGo(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString to go';
+  }
+
+  @override
+  String get statsMilestoneEarned => 'Earned';
+
+  @override
+  String get statsYearsSection => 'Year by year';
+
+  @override
+  String statsYearHeading(int year) {
+    return '$year';
+  }
+
+  @override
+  String statsYearNewParks(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString new parks',
+      one: '1 new park',
+      zero: 'No new parks',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsYearVisits(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString visits',
+      one: '1 visit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsYearNights(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString nights',
+      one: '1 night',
+      zero: 'No nights',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statsNoVisits => 'Log a visit and its year shows here.';
 }
