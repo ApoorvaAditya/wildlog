@@ -115,9 +115,13 @@ jobs:
             libcurl4-openssl-dev xvfb
       - run: flutter pub get
       - name: Integration tests
+        # One file at a time: with several, the desktop runner can exit with
+        # an error after every test passed.
         run: |
-          xvfb-run flutter test integration_test -d linux \
-            --dart-define-from-file=config/development.json
+          for test in integration_test/*_test.dart; do
+            xvfb-run flutter test "$test" -d linux \
+              --dart-define-from-file=config/development.json
+          done
 
   # Release builds for every platform, only on main to save CI minutes.
   build:
