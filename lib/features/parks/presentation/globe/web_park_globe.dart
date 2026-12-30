@@ -35,7 +35,10 @@ class WebParkGlobe extends HookWidget {
   Widget build(BuildContext context) {
     // ignore: close_sinks (the hook closes it)
     final messages = useStreamController<String>();
-    final page = useState(const GlobePage.loading());
+    final canShow = GlobeFrame.canShow;
+    final page = useState(
+      canShow ? const GlobePage.loading() : const GlobePage.failed(),
+    );
     final load = page.value.listening;
     final isShown = page.value.isInSight;
     final animate = !MediaQuery.disableAnimationsOf(context);
@@ -84,7 +87,8 @@ class WebParkGlobe extends HookWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        GlobeFrame(messages: messages.stream, onMessage: onMessage),
+        if (canShow)
+          GlobeFrame(messages: messages.stream, onMessage: onMessage),
         // The globe is bare until its parks are there.
         IgnorePointer(
           child: AnimatedOpacity(

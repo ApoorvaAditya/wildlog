@@ -22,6 +22,9 @@ class GlobeFrame extends HookWidget {
   /// Called with what the page says.
   final ValueChanged<String> onMessage;
 
+  /// Whether this platform can show the globe: every browser can.
+  static bool get canShow => true;
+
   @override
   Widget build(BuildContext context) {
     final listener = useRef(onMessage)..value = onMessage;

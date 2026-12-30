@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
@@ -91,6 +92,20 @@ void main() {
     await tester.pump();
     FakeGlobe.current.say({'type': 'failed'});
     await tester.pump();
+    expect(
+      find.text(
+        "The globe can't be shown on this device. The map and the list still "
+        'work.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('says so on a desktop with no web view', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    await pump(tester);
+    expect(FakeGlobe.current.told, isEmpty);
     expect(
       find.text(
         "The globe can't be shown on this device. The map and the list still "

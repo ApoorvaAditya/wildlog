@@ -23,6 +23,14 @@ class GlobeFrame extends HookWidget {
   /// Called with what the page says.
   final ValueChanged<String> onMessage;
 
+  /// Whether this platform has a web view to show the globe in: Linux and
+  /// Windows have none.
+  static bool get canShow => const {
+    TargetPlatform.android,
+    TargetPlatform.iOS,
+    TargetPlatform.macOS,
+  }.contains(defaultTargetPlatform);
+
   @override
   Widget build(BuildContext context) {
     final listener = useRef(onMessage)..value = onMessage;
