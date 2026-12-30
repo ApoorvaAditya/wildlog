@@ -4,7 +4,7 @@ import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/presentation/l10n/park_presentation.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_name_text.dart';
-import 'package:wildlog/features/parks/presentation/widgets/status_dot.dart';
+import 'package:wildlog/features/parks/presentation/widgets/status_mark.dart';
 import 'package:wildlog/l10n/l10n.dart';
 
 /// Every park in name order, with its regions and status. Tapping a row
@@ -28,7 +28,7 @@ class ParkList extends StatelessWidget {
           Semantics(
             hint: l10n.parkOpenHint,
             child: GroupedRow(
-              leading: StatusDot(status: overview.statusOf(park)),
+              leading: StatusMark(status: overview.statusOf(park), size: 18),
               title: ParkNameText(park),
               subtitle: Text(
                 l10n.parkListSubtitle(

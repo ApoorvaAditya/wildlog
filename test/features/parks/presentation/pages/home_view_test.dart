@@ -25,26 +25,17 @@ void main() {
   testWidgets('shows the counts and the map', (tester) async {
     await pumpParksPage(tester, const HomeView(), bloc: parksBlocWith(loaded));
 
+    final semantics = tester.ensureSemantics();
     expect(find.text('Wildlog'), findsOneWidget);
-    expect(
-      find.text('2 of 3 parks visited', findRichText: true),
-      findsOneWidget,
-    );
-    expect(
-      find.textContaining('Completed: 1', findRichText: true),
-      findsOneWidget,
-    );
-    expect(
-      find.textContaining('Need to go back: 1', findRichText: true),
-      findsOneWidget,
-    );
-    expect(
-      find.textContaining('Not visited: 1', findRichText: true),
-      findsOneWidget,
-    );
+    expect(find.text('1 / 3', findRichText: true), findsOneWidget);
+    expect(find.text('parks completed'), findsOneWidget);
+    expect(find.bySemanticsLabel('1 of 3 parks completed'), findsOneWidget);
+    expect(find.bySemanticsLabel('Mostly complete: 0'), findsOneWidget);
+    expect(find.bySemanticsLabel('Need to go back: 1'), findsOneWidget);
+    expect(find.bySemanticsLabel('Not visited: 1'), findsOneWidget);
     expect(find.byType(ParkMap), findsOneWidget);
     expect(find.text('Not on the map'), findsOneWidget);
-    expect(find.bySemanticsLabel('2 of 3 parks visited'), findsOneWidget);
+    semantics.dispose();
   });
 
   testWidgets('switches to the list and opens a park', (tester) async {

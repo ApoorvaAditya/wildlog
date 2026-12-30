@@ -39,9 +39,6 @@
   "homeViewSemanticLabel": "Mostrar parques como",
   "homeViewMap": "Mapa",
   "homeViewList": "Lista",
-  "parksVisitedNumber": "{visited}",
-  "parksVisitedOfTotal": "de {total} parques visitados",
-  "parksVisitedSemanticLabel": "{visited} de {total} parques visitados",
   "parkStatusCount": "{status}: {count}",
   "parkStatusCompleted": "Completado",
   "parkStatusMostlyComplete": "Casi completo",
@@ -58,5 +55,9 @@
   "parkMapSemanticLabel": "Mapa de parques. Usa la lista para abrir uno.",
   "parkMapOffMap": "Fuera del mapa",
   "parkOpenHint": "Abre el parque",
-  "parkListSubtitle": "{regions} · {status}"
+  "parkListSubtitle": "{regions} · {status}",
+  "parksCountNumber": "{count}",
+  "parksCompletedOfTotal": "/ {total}",
+  "parksCompletedCaption": "parques completados",
+  "parksCompletedSemanticLabel": "{completed} de {total} parques completados"
 }

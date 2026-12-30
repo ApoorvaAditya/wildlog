@@ -142,18 +142,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String get homeViewList => pseudoLocalize(super.homeViewList);
 
   @override
-  String parksVisitedNumber(int visited) =>
-      pseudoLocalize(super.parksVisitedNumber(visited));
-
-  @override
-  String parksVisitedOfTotal(int total) =>
-      pseudoLocalize(super.parksVisitedOfTotal(total));
-
-  @override
-  String parksVisitedSemanticLabel(int visited, int total) =>
-      pseudoLocalize(super.parksVisitedSemanticLabel(visited, total));
-
-  @override
   String parkStatusCount(String status, int count) =>
       pseudoLocalize(super.parkStatusCount(status, count));
 
@@ -212,4 +200,20 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   @override
   String parkListSubtitle(String regions, String status) =>
       pseudoLocalize(super.parkListSubtitle(regions, status));
+
+  @override
+  String parksCountNumber(int count) =>
+      pseudoLocalize(super.parksCountNumber(count));
+
+  @override
+  String parksCompletedOfTotal(int total) =>
+      pseudoLocalize(super.parksCompletedOfTotal(total));
+
+  @override
+  String get parksCompletedCaption =>
+      pseudoLocalize(super.parksCompletedCaption);
+
+  @override
+  String parksCompletedSemanticLabel(int completed, int total) =>
+      pseudoLocalize(super.parksCompletedSemanticLabel(completed, total));
 }

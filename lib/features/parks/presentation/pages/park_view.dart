@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wildlog/design_system/grouped_list.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_id.dart';
@@ -12,7 +11,7 @@ import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
 import 'package:wildlog/features/parks/presentation/l10n/park_presentation.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_name_text.dart';
 import 'package:wildlog/features/parks/presentation/widgets/parks_status_views.dart';
-import 'package:wildlog/features/parks/presentation/widgets/status_dot.dart';
+import 'package:wildlog/features/parks/presentation/widgets/status_mark.dart';
 import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/theme_context.dart';
 
@@ -37,7 +36,6 @@ class ParkView extends StatelessWidget {
           .toOption()
           .flatMap(overview.catalog.byId)) {
         Some(value: final park) => _Frame(
-          title: ParkNameText(park),
           child: _Park(park: park, overview: overview),
         ),
         None() => const _Frame(child: _NotFound()),
@@ -47,14 +45,13 @@ class ParkView extends StatelessWidget {
 }
 
 class _Frame extends StatelessWidget {
-  const new({required this.child, this.title});
+  const new({required this.child});
 
-  final Widget? title;
   final Widget child;
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: title),
+    appBar: AppBar(),
     body: ParksSaveFailureListener(child: SafeArea(child: child)),
   );
 }
@@ -94,47 +91,66 @@ class _Park extends StatelessWidget {
 
     return ConstrainedContent(
       child: ListView(
-        padding: EdgeInsets.symmetric(vertical: context.spacing.md),
+        padding: EdgeInsets.all(context.spacing.md),
         children: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: context.spacing.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // State codes are USPS abbreviations, read out in English.
-                Text(
-                  park.regions.items.map((r) => r.code).join(', '),
-                  locale: ParkNameText.dataLocale,
-                  style: context.textTheme.titleMedium,
-                ),
-                SizedBox(height: context.spacing.xs),
-                Text(
-                  l10n.parkEstablished(DateTime.utc(park.established.value)),
-                  style: context.textTheme.bodyMedium,
-                ),
-                if (monthNames.isNotEmpty)
-                  Text(
-                    l10n.parkBestMonths(monthNames),
-                    style: context.textTheme.bodyMedium,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: DefaultTextStyle.merge(
+                    style: context.textTheme.displaySmall,
+                    child: ParkNameText(park),
                   ),
-              ],
+                ),
+              ),
+              SizedBox(width: context.spacing.sm),
+              StatusMark(status: current, size: 30),
+            ],
+          ),
+          SizedBox(height: context.spacing.xs),
+          // State codes are USPS abbreviations, read out in English.
+          Text(
+            park.regions.items.map((r) => r.code).join(', '),
+            locale: ParkNameText.dataLocale,
+            style: context.textTheme.titleMedium?.copyWith(
+              color: context.colorScheme.onSurfaceVariant,
             ),
           ),
-          SizedBox(height: context.spacing.md),
-          GroupedSection(
-            header: l10n.parkStatusSection,
+          Text(
+            l10n.parkEstablished(DateTime.utc(park.established.value)),
+            style: context.textTheme.bodyMedium?.copyWith(
+              color: context.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          if (monthNames.isNotEmpty)
+            Text(
+              l10n.parkBestMonths(monthNames),
+              style: context.textTheme.bodyMedium?.copyWith(
+                color: context.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          SizedBox(height: context.spacing.lg),
+          Semantics(
+            header: true,
+            child: Text(
+              l10n.parkStatusSection,
+              style: context.textTheme.titleMedium,
+            ),
+          ),
+          SizedBox(height: context.spacing.sm),
+          Wrap(
+            spacing: context.spacing.sm,
+            runSpacing: context.spacing.sm,
             children: [
               for (final status in ParkStatus.values)
-                GroupedRow.choice(
-                  title: Row(
-                    children: [
-                      StatusDot(status: status),
-                      SizedBox(width: context.spacing.sm),
-                      Expanded(child: Text(status.label(l10n))),
-                    ],
-                  ),
-                  isChosen: status == current,
-                  onTap: () => bloc.add(
+                ChoiceChip(
+                  avatar: StatusMark(status: status),
+                  showCheckmark: false,
+                  label: Text(status.label(l10n)),
+                  selected: status == current,
+                  onSelected: (_) => bloc.add(
                     ParksEvent.statusChanged(parkId: park.id, status: status),
                   ),
                 ),

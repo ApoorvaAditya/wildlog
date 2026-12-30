@@ -13,12 +13,12 @@ extension ParkStatusPresentation on ParkStatus {
     ParkStatus.notVisited => l10n.parkStatusNotVisited,
   };
 
-  /// The colour that marks this status on the map and in lists.
+  /// The colour of this status's mark. Completed and mostly complete share
+  /// blaze and differ by shape (see `StatusMark`).
   Color color(ColorScheme scheme) => switch (this) {
-    ParkStatus.completed => scheme.primary,
-    ParkStatus.mostlyComplete => scheme.tertiary,
+    ParkStatus.completed || ParkStatus.mostlyComplete => scheme.primary,
     ParkStatus.needToGoBack => scheme.secondary,
-    ParkStatus.notVisited => scheme.outlineVariant,
+    ParkStatus.notVisited => scheme.onSurfaceVariant,
   };
 }
 

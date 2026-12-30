@@ -329,24 +329,6 @@ abstract class AppLocalizations {
   /// **'List'**
   String get homeViewList;
 
-  /// The big number of parks visited on the home screen.
-  ///
-  /// In en, this message translates to:
-  /// **'{visited}'**
-  String parksVisitedNumber(int visited);
-
-  /// Caption under the number of parks visited.
-  ///
-  /// In en, this message translates to:
-  /// **'of {total} parks visited'**
-  String parksVisitedOfTotal(int total);
-
-  /// Screen reader text for the number of parks visited.
-  ///
-  /// In en, this message translates to:
-  /// **'{visited} of {total} parks visited'**
-  String parksVisitedSemanticLabel(int visited, int total);
-
   /// How many parks have a status, e.g. "Completed: 12".
   ///
   /// In en, this message translates to:
@@ -448,6 +430,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{regions} · {status}'**
   String parkListSubtitle(String regions, String status);
+
+  /// A big count of parks on the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}'**
+  String parksCountNumber(int count);
+
+  /// After the big number of completed parks: out of how many.
+  ///
+  /// In en, this message translates to:
+  /// **'/ {total}'**
+  String parksCompletedOfTotal(int total);
+
+  /// Caption under the number of completed parks.
+  ///
+  /// In en, this message translates to:
+  /// **'parks completed'**
+  String get parksCompletedCaption;
+
+  /// Screen reader text for the number of completed parks.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} of {total} parks completed'**
+  String parksCompletedSemanticLabel(int completed, int total);
 }
 
 class _AppLocalizationsDelegate

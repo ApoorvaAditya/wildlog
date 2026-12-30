@@ -9,15 +9,19 @@ import 'package:wildlog/theme/app_theme.dart';
 void main() {
   final l10n = lookupAppLocalizations(const Locale('en'));
 
-  test('every status has a label and its own colour', () {
+  test('every status has a label; finished ones share blaze', () {
     expect(ParkStatus.values.map((s) => s.label(l10n)), [
       'Completed',
       'Mostly complete',
       'Need to go back',
       'Not visited',
     ]);
-    final scheme = AppTheme.light().colorScheme;
-    expect(ParkStatus.values.map((s) => s.color(scheme)).toSet(), hasLength(4));
+    final scheme = AppTheme.dark().colorScheme;
+    expect(
+      ParkStatus.completed.color(scheme),
+      ParkStatus.mostlyComplete.color(scheme),
+    );
+    expect(ParkStatus.values.map((s) => s.color(scheme)).toSet(), hasLength(3));
   });
 
   test('every failure has a message', () {

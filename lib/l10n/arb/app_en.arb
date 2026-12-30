@@ -156,40 +156,6 @@
   "@homeViewList": {
     "description": "Home screen option that shows parks as a list."
   },
-  "parksVisitedNumber": "{visited}",
-  "@parksVisitedNumber": {
-    "description": "The big number of parks visited on the home screen.",
-    "placeholders": {
-      "visited": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "parksVisitedOfTotal": "of {total} parks visited",
-  "@parksVisitedOfTotal": {
-    "description": "Caption under the number of parks visited.",
-    "placeholders": {
-      "total": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "parksVisitedSemanticLabel": "{visited} of {total} parks visited",
-  "@parksVisitedSemanticLabel": {
-    "description": "Screen reader text for the number of parks visited.",
-    "placeholders": {
-      "visited": {
-        "type": "int",
-        "format": "decimalPattern"
-      },
-      "total": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
   "parkStatusCount": "{status}: {count}",
   "@parkStatusCount": {
     "description": "How many parks have a status, e.g. \"Completed: 12\".",
@@ -283,6 +249,44 @@
       },
       "status": {
         "type": "String"
+      }
+    }
+  },
+  "parksCountNumber": "{count}",
+  "@parksCountNumber": {
+    "description": "A big count of parks on the home screen.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "parksCompletedOfTotal": "/ {total}",
+  "@parksCompletedOfTotal": {
+    "description": "After the big number of completed parks: out of how many.",
+    "placeholders": {
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "parksCompletedCaption": "parks completed",
+  "@parksCompletedCaption": {
+    "description": "Caption under the number of completed parks."
+  },
+  "parksCompletedSemanticLabel": "{completed} of {total} parks completed",
+  "@parksCompletedSemanticLabel": {
+    "description": "Screen reader text for the number of completed parks.",
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
       }
     }
   }

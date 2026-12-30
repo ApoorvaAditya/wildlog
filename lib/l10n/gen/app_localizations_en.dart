@@ -142,36 +142,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeViewList => 'List';
 
   @override
-  String parksVisitedNumber(int visited) {
-    final intl.NumberFormat visitedNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String visitedString = visitedNumberFormat.format(visited);
-
-    return '$visitedString';
-  }
-
-  @override
-  String parksVisitedOfTotal(int total) {
-    final intl.NumberFormat totalNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String totalString = totalNumberFormat.format(total);
-
-    return 'of $totalString parks visited';
-  }
-
-  @override
-  String parksVisitedSemanticLabel(int visited, int total) {
-    final intl.NumberFormat visitedNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String visitedString = visitedNumberFormat.format(visited);
-    final intl.NumberFormat totalNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String totalString = totalNumberFormat.format(total);
-
-    return '$visitedString of $totalString parks visited';
-  }
-
-  @override
   String parkStatusCount(String status, int count) {
     final intl.NumberFormat countNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
@@ -239,5 +209,38 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String parkListSubtitle(String regions, String status) {
     return '$regions · $status';
+  }
+
+  @override
+  String parksCountNumber(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString';
+  }
+
+  @override
+  String parksCompletedOfTotal(int total) {
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '/ $totalString';
+  }
+
+  @override
+  String get parksCompletedCaption => 'parks completed';
+
+  @override
+  String parksCompletedSemanticLabel(int completed, int total) {
+    final intl.NumberFormat completedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String completedString = completedNumberFormat.format(completed);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$completedString of $totalString parks completed';
   }
 }

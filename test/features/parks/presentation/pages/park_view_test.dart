@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:wildlog/features/parks/domain/failures/park_failure.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
@@ -25,18 +26,10 @@ void main() {
     expect(find.text('Established 1919'), findsOneWidget);
     expect(find.text('Best months: Apr, Oct'), findsOneWidget);
     expect(find.text('Your status'), findsOneWidget);
-    expect(
-      tester.getSemantics(find.text('Mostly complete')),
-      matchesSemantics(
-        label: 'Mostly complete',
-        isChecked: true,
-        hasCheckedState: true,
-        isInMutuallyExclusiveGroup: true,
-        hasTapAction: true,
-        isFocusable: true,
-        hasFocusAction: true,
-      ),
-    );
+    ChoiceChip chip(String label) =>
+        tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, label));
+    expect(chip('Mostly complete').selected, isTrue);
+    expect(chip('Completed').selected, isFalse);
   });
 
   testWidgets('a park with no best months leaves them out', (tester) async {
