@@ -489,5 +489,265 @@
   "parkGlobeUnavailable": "The globe can't be shown on this device. The map and the list still work.",
   "@parkGlobeUnavailable": {
     "description": "Shown in place of the globe when the device cannot draw it."
+  },
+  "statsOpenTooltip": "Stats",
+  "@statsOpenTooltip": {
+    "description": "Button on the home screen that opens the stats."
+  },
+  "statsTitle": "Stats",
+  "@statsTitle": {
+    "description": "Title of the stats screen."
+  },
+  "statsParksVisited": "{visited} of {total} parks visited",
+  "@statsParksVisited": {
+    "description": "Headline of the stats screen.",
+    "placeholders": {
+      "visited": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsParksCompleted": "{count, plural, =1{1 completed} other{{count} completed}}",
+  "@statsParksCompleted": {
+    "description": "Under the stats headline: parks the user marked completed.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsTotalsSection": "Totals",
+  "@statsTotalsSection": {
+    "description": "Header of the totals on the stats screen."
+  },
+  "statsNumber": "{count}",
+  "@statsNumber": {
+    "description": "A big number in the totals.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsDistanceNumber": "{value}",
+  "@statsDistanceNumber": {
+    "description": "A distance in the totals, in miles or kilometers.",
+    "placeholders": {
+      "value": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "statsVisitsLabel": "{count, plural, =1{visit} other{visits}}",
+  "@statsVisitsLabel": {
+    "description": "Label under the number of visits.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsDaysLabel": "{count, plural, =1{day in parks} other{days in parks}}",
+  "@statsDaysLabel": {
+    "description": "Label under the number of days spent on visits.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsNightsLabel": "{count, plural, =1{night} other{nights}}",
+  "@statsNightsLabel": {
+    "description": "Label under the number of nights spent on visits.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsStampsLabel": "{count, plural, =1{passport stamp} other{passport stamps}}",
+  "@statsStampsLabel": {
+    "description": "Label under the number of passport stamps.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsMagnetsLabel": "{count, plural, =1{magnet} other{magnets}}",
+  "@statsMagnetsLabel": {
+    "description": "Label under the number of magnets.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsHikesLabel": "{count, plural, =1{hike recorded} other{hikes recorded}}",
+  "@statsHikesLabel": {
+    "description": "Label under the number of hikes with stats from a GPX file.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsMilesLabel": "miles hiked",
+  "@statsMilesLabel": {
+    "description": "Label under the miles of the recorded hikes."
+  },
+  "statsKilometersLabel": "km hiked",
+  "@statsKilometersLabel": {
+    "description": "Label under the kilometers of the recorded hikes."
+  },
+  "statsFeetLabel": "feet climbed",
+  "@statsFeetLabel": {
+    "description": "Label under the feet climbed on the recorded hikes."
+  },
+  "statsMetersLabel": "meters climbed",
+  "@statsMetersLabel": {
+    "description": "Label under the meters climbed on the recorded hikes."
+  },
+  "statsMilestonesSection": "Milestones",
+  "@statsMilestonesSection": {
+    "description": "Header of the milestones on the stats screen."
+  },
+  "statsMilestoneParks": "{count, plural, =1{First park} other{{count} parks}}",
+  "@statsMilestoneParks": {
+    "description": "A milestone: this many parks visited.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsMilestoneEveryPark": "All {count} parks",
+  "@statsMilestoneEveryPark": {
+    "description": "A milestone: every park of the country visited.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsMilestoneEveryParkCompleted": "All {count} completed",
+  "@statsMilestoneEveryParkCompleted": {
+    "description": "A milestone: every park of the country marked completed.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsMilestoneStamps": "{count} stamps",
+  "@statsMilestoneStamps": {
+    "description": "A milestone: this many passport stamps.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsMilestoneMagnets": "{count} magnets",
+  "@statsMilestoneMagnets": {
+    "description": "A milestone: this many magnets.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsMilestoneNights": "{count} nights",
+  "@statsMilestoneNights": {
+    "description": "A milestone: this many nights on visits.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsMilestoneToGo": "{count} to go",
+  "@statsMilestoneToGo": {
+    "description": "Under a milestone not reached yet: how many are left.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsMilestoneEarned": "Earned",
+  "@statsMilestoneEarned": {
+    "description": "Under a milestone the user has reached."
+  },
+  "statsYearsSection": "Year by year",
+  "@statsYearsSection": {
+    "description": "Header of the years on the stats screen."
+  },
+  "statsYearHeading": "{year}",
+  "@statsYearHeading": {
+    "description": "A year on the stats screen.",
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "statsYearNewParks": "{count, plural, =0{No new parks} =1{1 new park} other{{count} new parks}}",
+  "@statsYearNewParks": {
+    "description": "How many parks the user visited for the first time in a year.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsYearVisits": "{count, plural, =1{1 visit} other{{count} visits}}",
+  "@statsYearVisits": {
+    "description": "How many visits a year had.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsYearNights": "{count, plural, =0{No nights} =1{1 night} other{{count} nights}}",
+  "@statsYearNights": {
+    "description": "How many nights a year's visits had.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsNoVisits": "Log a visit and its year shows here.",
+  "@statsNoVisits": {
+    "description": "Shown in place of the years when there are no visits."
   }
 }

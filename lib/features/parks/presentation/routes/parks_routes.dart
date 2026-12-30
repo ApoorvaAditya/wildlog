@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/features/parks/presentation/pages/home_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/parks_shell.dart';
+import 'package:wildlog/features/stats/presentation/pages/stats_view.dart';
 import 'package:wildlog/features/visits/presentation/pages/visit_form_page.dart';
 
 part 'parks_routes.g.dart';
@@ -15,6 +16,7 @@ part 'parks_routes.g.dart';
     TypedGoRoute<HomeRoute>(
       path: '/',
       routes: [
+        TypedGoRoute<StatsRoute>(path: 'stats'),
         TypedGoRoute<ParkRoute>(
           path: 'parks/:parkId',
           routes: [
@@ -84,4 +86,13 @@ class EditVisitRoute extends GoRouteData with $EditVisitRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       VisitFormPage(parkId: parkId, visitId: visitId);
+}
+
+/// The user's stats: totals, milestones and each year.
+class StatsRoute extends GoRouteData with $StatsRoute {
+  /// Creates the route.
+  const new();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) => const StatsView();
 }

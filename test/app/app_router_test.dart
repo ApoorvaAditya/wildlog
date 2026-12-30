@@ -17,6 +17,7 @@ import 'package:wildlog/features/parks/presentation/routes/parks_routes.dart';
 import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
 import 'package:wildlog/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:wildlog/features/settings/presentation/pages/settings_page.dart';
+import 'package:wildlog/features/stats/presentation/pages/stats_view.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/features/visits/presentation/pages/visit_form_page.dart';
 import 'package:wildlog/infrastructure/session/no_session_status.dart';
@@ -132,6 +133,14 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.byType(SettingsPage), findsOneWidget);
+  });
+
+  testWidgets('the stats button opens StatsView', (tester) async {
+    await pumpRouter(tester);
+    await tester.tap(find.byTooltip('Stats'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(StatsView), findsOneWidget);
   });
 
   group('auth gate', () {

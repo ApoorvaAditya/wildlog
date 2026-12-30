@@ -1,0 +1,198 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:wildlog/features/parks/domain/failures/park_failure.dart';
+import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
+import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
+import 'package:wildlog/features/stats/domain/entities/milestone.dart';
+import 'package:wildlog/features/stats/domain/entities/visit_totals.dart';
+import 'package:wildlog/features/stats/presentation/pages/stats_view.dart';
+import 'package:wildlog/features/stats/presentation/widgets/distance_units.dart';
+import 'package:wildlog/features/stats/presentation/widgets/milestone_badge.dart';
+import 'package:wildlog/features/visits/domain/failures/visit_failure.dart';
+import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
+import 'package:wildlog/l10n/l10n.dart';
+import 'package:wildlog/theme/app_theme.dart';
+
+import '../../parks/helpers.dart';
+import '../../parks/presentation/pages/parks_test_app.dart';
+import '../../visits/helpers.dart';
+
+void main() {
+  final loaded = loadedOf({
+    'zion': ParkStatus.completed,
+    'yosemite': ParkStatus.needToGoBack,
+  });
+
+  Future<void> pump(
+    WidgetTester tester, {
+    ParksState? parks,
+    VisitsState? visits,
+  }) => pumpParksPage(
+    tester,
+    const StatsView(),
+    bloc: parksBlocWith(parks ?? loaded),
+    visits: visitsBlocWith(
+      visits ??
+          VisitsState.loaded(
+            visits: [
+              fullVisit(),
+              visitOf(id: 2, park: 'yosemite', first: '2025-08-01'),
+            ],
+          ),
+    ),
+  );
+
+  testWidgets('shows the parks, totals, milestones and years', (tester) async {
+    await pump(tester);
+    expect(find.text('Stats'), findsOneWidget);
+    expect(find.text('2 of 3 parks visited'), findsOneWidget);
+    expect(find.text('1 completed'), findsOneWidget);
+    expect(find.text('2 visits'), findsNothing);
+    expect(find.bySemanticsLabel('2 visits'), findsOneWidget);
+    expect(find.bySemanticsLabel('4 days in parks'), findsOneWidget);
+    expect(find.bySemanticsLabel('2 nights'), findsOneWidget);
+    expect(find.bySemanticsLabel('1 hike recorded'), findsOneWidget);
+    expect(find.bySemanticsLabel('5.0 miles hiked'), findsOneWidget);
+    expect(find.bySemanticsLabel('1,476 feet climbed'), findsOneWidget);
+    expect(find.bySemanticsLabel('First park, Earned'), findsOneWidget);
+    expect(find.bySemanticsLabel('All 3 parks, 1 to go'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('2025'), 200);
+    expect(find.text('2026'), findsOneWidget);
+    expect(find.text('Zion'), findsOneWidget);
+    expect(find.text('Yosemite'), findsOneWidget);
+    expect(find.text('1 new park'), findsNWidgets(2));
+  });
+
+  testWidgets('says the years come with visits', (tester) async {
+    await pump(tester, visits: const VisitsState.loaded(visits: []));
+    await tester.scrollUntilVisible(
+      find.text('Log a visit and its year shows here.'),
+      200,
+    );
+    expect(find.bySemanticsLabel(RegExp('hike')), findsNothing);
+  });
+
+  testWidgets('waits for the parks and the visits', (tester) async {
+    await pump(tester, visits: const VisitsState.loading());
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+  });
+
+  testWidgets('says when the parks could not be loaded', (tester) async {
+    await pump(
+      tester,
+      parks: const ParksState.error(ParkFailure.catalogUnavailable()),
+    );
+    expect(find.text('Try again'), findsOneWidget);
+  });
+
+  testWidgets('says when the visits could not be loaded', (tester) async {
+    await pump(tester, visits: const VisitsState.error(VisitFailure.storage()));
+    expect(
+      find.text("Your visits couldn't be read or saved on this device."),
+      findsOneWidget,
+    );
+  });
+
+  for (final (name, theme) in [
+    ('light', AppTheme.light()),
+    ('dark', AppTheme.dark()),
+  ]) {
+    testWidgets('meets accessibility guidelines ($name)', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await pumpParksPage(
+        tester,
+        const StatsView(),
+        bloc: parksBlocWith(loaded),
+        visits: visitsBlocWith(VisitsState.loaded(visits: [fullVisit()])),
+        theme: theme,
+      );
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+      semantics.dispose();
+    });
+  }
+
+  group('MilestoneBadge', () {
+    testWidgets('names every kind', (tester) async {
+      await pumpParksPage(
+        tester,
+        Builder(
+          builder: (context) {
+            final l10n = context.l10n;
+            final names = [
+              for (final m in Milestone.all(
+                parksVisited: 0,
+                parksCompleted: 0,
+                parksTotal: 64,
+                totals: VisitTotals.of(const []),
+              ))
+                MilestoneBadge.nameOf(l10n, m),
+            ];
+            return Text(names.join('|'));
+          },
+        ),
+        bloc: parksBlocWith(loaded),
+      );
+      expect(
+        find.text(
+          [
+            'First park',
+            '10 parks',
+            '25 parks',
+            '50 parks',
+            'All 64 parks',
+            'All 64 completed',
+            '10 stamps',
+            '25 stamps',
+            '50 stamps',
+            '10 magnets',
+            '25 magnets',
+            '30 nights',
+            '100 nights',
+          ].join('|'),
+        ),
+        findsOneWidget,
+      );
+    });
+  });
+
+  group('DistanceUnits', () {
+    test('goes by the region, then by the parks country', () {
+      expect(
+        DistanceUnits.of(const Locale('en', 'US'), 'CA'),
+        DistanceUnits.imperial,
+      );
+      expect(
+        DistanceUnits.of(const Locale('en', 'CA'), 'US'),
+        DistanceUnits.metric,
+      );
+      expect(
+        DistanceUnits.of(const Locale('es'), 'US'),
+        DistanceUnits.imperial,
+      );
+      expect(DistanceUnits.of(const Locale('es'), 'MX'), DistanceUnits.metric);
+    });
+
+    test('converts meters', () {
+      expect(DistanceUnits.imperial.distance(1609.344), 1);
+      expect(DistanceUnits.metric.distance(2500), 2.5);
+      expect(DistanceUnits.imperial.climb(304.8), 1000);
+      expect(DistanceUnits.metric.climb(450.4), 450);
+    });
+
+    testWidgets('labels in metric', (tester) async {
+      await pumpParksPage(
+        tester,
+        Builder(
+          builder: (context) => Text(
+            '${DistanceUnits.metric.distanceLabel(context.l10n)}|'
+            '${DistanceUnits.metric.climbLabel(context.l10n)}',
+          ),
+        ),
+        bloc: parksBlocWith(loaded),
+      );
+      expect(find.text('km hiked|meters climbed'), findsOneWidget);
+    });
+  });
+}

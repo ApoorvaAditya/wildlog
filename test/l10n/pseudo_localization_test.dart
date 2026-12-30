@@ -15,6 +15,7 @@ import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
 import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
 import 'package:wildlog/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:wildlog/features/settings/presentation/pages/settings_page.dart';
+import 'package:wildlog/features/stats/presentation/pages/stats_view.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/features/visits/presentation/pages/visit_form_view.dart';
 import 'package:wildlog/l10n/l10n.dart';
@@ -129,6 +130,7 @@ void main() {
             const HomeView(),
           ),
           'park': (loaded, const ParkView(parkId: 'zion')),
+          'stats': (loaded, const StatsView()),
           'park not found': (loaded, const ParkView(parkId: 'acadia')),
           'new visit': (
             loaded,

@@ -51,6 +51,12 @@ class HomeView extends StatelessWidget {
       title: Text(context.l10n.appTitle),
       actions: [
         AdaptiveIconButton(
+          icon: AppIcons.stats,
+          label: context.l10n.statsOpenTooltip,
+          emphasis: ButtonEmphasis.subtle,
+          onPressed: () => const StatsRoute().push<void>(context),
+        ),
+        AdaptiveIconButton(
           icon: AppIcons.settings,
           label: context.l10n.settingsOpenTooltip,
           emphasis: ButtonEmphasis.subtle,

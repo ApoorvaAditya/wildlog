@@ -55,6 +55,13 @@ abstract final class AppIcons {
     sfSymbol: 'gearshape',
   );
 
+  /// Stats and totals.
+  static const AppIcon stats = AppIcon._(
+    material: Icons.insights_outlined,
+    cupertino: CupertinoIcons.chart_bar,
+    sfSymbol: 'chart.bar',
+  );
+
   /// The option that is on.
   static const AppIcon check = AppIcon._(
     material: Icons.check,
