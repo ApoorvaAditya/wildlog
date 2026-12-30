@@ -687,4 +687,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statsNoVisits => 'Log a visit and its year shows here.';
+
+  @override
+  String get statsMapSection => 'Your map';
+
+  @override
+  String get statsShareMap => 'Share map';
+
+  @override
+  String statsShareText(int visited, int total) {
+    final intl.NumberFormat visitedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String visitedString = visitedNumberFormat.format(visited);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$visitedString of $totalString parks, logged with Wildlog';
+  }
+
+  @override
+  String get statsShareUnavailable => 'Sharing isn\'t available here.';
+
+  @override
+  String statsPosterParksVisited(int visited, int total) {
+    final intl.NumberFormat visitedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String visitedString = visitedNumberFormat.format(visited);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$visitedString of $totalString parks';
+  }
 }

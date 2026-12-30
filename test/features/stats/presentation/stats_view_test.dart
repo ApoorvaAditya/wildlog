@@ -1,5 +1,10 @@
+import 'package:app_share/app_share.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:wildlog/design_system/adaptive_buttons.dart';
+import 'package:wildlog/features/parks/domain/entities/park_catalog.dart';
+import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/domain/failures/park_failure.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
@@ -7,17 +12,37 @@ import 'package:wildlog/features/stats/domain/entities/milestone.dart';
 import 'package:wildlog/features/stats/domain/entities/visit_totals.dart';
 import 'package:wildlog/features/stats/presentation/pages/stats_view.dart';
 import 'package:wildlog/features/stats/presentation/widgets/distance_units.dart';
+import 'package:wildlog/features/stats/presentation/widgets/map_poster.dart';
 import 'package:wildlog/features/stats/presentation/widgets/milestone_badge.dart';
 import 'package:wildlog/features/visits/domain/failures/visit_failure.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/app_theme.dart';
 
+import '../../../helpers/fake_share.dart';
 import '../../parks/helpers.dart';
 import '../../parks/presentation/pages/parks_test_app.dart';
 import '../../visits/helpers.dart';
 
+/// Taps Share map and waits, on the real clock, until the picture reaches
+/// [share], since drawing and encoding it is real work.
+Future<void> _share(WidgetTester tester, FakeShareService share) async {
+  await tester.ensureVisible(find.text('Share map'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Share map'));
+  for (var i = 0; i < 40 && share.images.isEmpty; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await tester.pump();
+  }
+  await tester.pump();
+}
+
 void main() {
+  late FakeShareService share;
+  setUp(() => share = FakeShareService());
+
   final loaded = loadedOf({
     'zion': ParkStatus.completed,
     'yosemite': ParkStatus.needToGoBack,
@@ -29,7 +54,7 @@ void main() {
     VisitsState? visits,
   }) => pumpParksPage(
     tester,
-    const StatsView(),
+    StatsView(share: share),
     bloc: parksBlocWith(parks ?? loaded),
     visits: visitsBlocWith(
       visits ??
@@ -54,6 +79,10 @@ void main() {
     expect(find.bySemanticsLabel('1 hike recorded'), findsOneWidget);
     expect(find.bySemanticsLabel('5.0 miles hiked'), findsOneWidget);
     expect(find.bySemanticsLabel('1,476 feet climbed'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.bySemanticsLabel('First park, Earned'),
+      200,
+    );
     expect(find.bySemanticsLabel('First park, Earned'), findsOneWidget);
     expect(find.bySemanticsLabel('All 3 parks, 1 to go'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('2025'), 200);
@@ -93,6 +122,69 @@ void main() {
     );
   });
 
+  testWidgets('shares the map as a picture with its text', (tester) async {
+    await pump(tester);
+    await tester.scrollUntilVisible(find.text('Share map'), 200);
+    await _share(tester, share);
+    final image = share.images.single;
+    expect(image.fileName, 'wildlog-map.png');
+    expect(image.png.take(8), ShareImage.pngSignature);
+    expect(
+      image.text.map((t) => t.text),
+      const Some('2 of 3 parks, logged with Wildlog'),
+    );
+    expect(find.text("Sharing isn't available here."), findsNothing);
+  });
+
+  testWidgets('says when the map could not be shared', (tester) async {
+    share.result = left(const ShareFailure.unavailable());
+    await pump(tester);
+    await tester.scrollUntilVisible(find.text('Share map'), 200);
+    await _share(tester, share);
+    expect(find.text("Sharing isn't available here."), findsOneWidget);
+  });
+
+  testWidgets('shares nothing once the screen is gone', (tester) async {
+    await pump(tester);
+    await tester.scrollUntilVisible(find.text('Share map'), 200);
+    final button = tester.widget<AdaptiveButton>(
+      find.widgetWithText(AdaptiveButton, 'Share map'),
+    );
+    await tester.pumpWidget(const SizedBox());
+    button.onPressed?.call();
+    await tester.pump();
+    expect(share.images, isEmpty);
+  });
+
+  testWidgets('a country without a flat map lists its parks on the poster', (
+    tester,
+  ) async {
+    final canada = countryOf('CA', 'Canada');
+    await pumpParksPage(
+      tester,
+      MapPoster(
+        overview: ParkOverview(
+          catalog: ParkCatalog(
+            country: canada,
+            parks: catalogOf([
+              parkOf(
+                id: 'banff',
+                name: 'Banff',
+                country: canada,
+                regions: const ['CA-AB'],
+              ),
+            ]).parks,
+          ),
+          progress: progressOf({'banff': ParkStatus.completed}),
+        ),
+      ),
+      bloc: parksBlocWith(loaded),
+    );
+    expect(find.text('1 of 1 parks'), findsOneWidget);
+    expect(find.text('Banff'), findsOneWidget);
+    expect(find.byType(CustomPaint), findsWidgets);
+  });
+
   for (final (name, theme) in [
     ('light', AppTheme.light()),
     ('dark', AppTheme.dark()),
@@ -101,7 +193,7 @@ void main() {
       final semantics = tester.ensureSemantics();
       await pumpParksPage(
         tester,
-        const StatsView(),
+        StatsView(share: share),
         bloc: parksBlocWith(loaded),
         visits: visitsBlocWith(VisitsState.loaded(visits: [fullVisit()])),
         theme: theme,

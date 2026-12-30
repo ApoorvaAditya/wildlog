@@ -1,7 +1,15 @@
+import 'dart:async';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
 import 'package:app_responsive/app_responsive.dart';
+import 'package:app_share/app_share.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:wildlog/design_system/adaptive_buttons.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_name_text.dart';
@@ -10,6 +18,7 @@ import 'package:wildlog/features/stats/domain/entities/park_stats.dart';
 import 'package:wildlog/features/stats/domain/entities/visit_totals.dart';
 import 'package:wildlog/features/stats/domain/entities/year_in_review.dart';
 import 'package:wildlog/features/stats/presentation/widgets/distance_units.dart';
+import 'package:wildlog/features/stats/presentation/widgets/map_poster.dart';
 import 'package:wildlog/features/stats/presentation/widgets/milestone_badge.dart';
 import 'package:wildlog/features/visits/domain/entities/visit.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
@@ -17,11 +26,15 @@ import 'package:wildlog/features/visits/presentation/l10n/visit_failure_message.
 import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/theme_context.dart';
 
-/// The user's stats for the country on the home screen: totals, milestones
-/// and each year. Expects a [ParksBloc] and a [VisitsBloc] above it.
+/// The user's stats for the country on the home screen: totals, milestones,
+/// each year and a picture of their map to share. Expects a [ParksBloc] and
+/// a [VisitsBloc] above it.
 class StatsView extends StatelessWidget {
-  /// Creates the screen.
-  const new({super.key});
+  /// Creates the screen, sharing the map through [share].
+  const new({required this.share, super.key});
+
+  /// Opens the share sheet.
+  final ShareService share;
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +50,7 @@ class StatsView extends StatelessWidget {
         (ParksLoaded(:final overview), VisitsLoaded(:final visits)) => _Stats(
           overview: overview,
           visits: visits,
+          share: share,
         ),
         _ => const ParksLoadingView(),
       },
@@ -66,10 +80,15 @@ class _VisitsError extends StatelessWidget {
 }
 
 class _Stats extends HookWidget {
-  const new({required this.overview, required this.visits});
+  const new({
+    required this.overview,
+    required this.visits,
+    required this.share,
+  });
 
   final ParkOverview overview;
   final List<Visit> visits;
+  final ShareService share;
 
   @override
   Widget build(BuildContext context) {
@@ -99,6 +118,8 @@ class _Stats extends HookWidget {
             ),
             _Heading(l10n.statsTotalsSection),
             _Totals(totals: stats.totals, units: units),
+            _Heading(l10n.statsMapSection),
+            _ShareMap(overview: overview, share: share),
             _Heading(l10n.statsMilestonesSection),
             Wrap(
               spacing: context.spacing.md,
@@ -261,5 +282,80 @@ class _Year extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+class _ShareMap extends HookWidget {
+  const new({required this.overview, required this.share});
+
+  final ParkOverview overview;
+  final ShareService share;
+
+  /// Pixels per logical pixel of the shared picture, so it stays sharp.
+  static const double pixelRatio = 3;
+
+  /// The name the picture is shared under.
+  static const String fileName = 'wildlog-map.png';
+
+  @override
+  Widget build(BuildContext context) {
+    final poster = useMemoized(GlobalKey.new);
+    final busy = useState(false);
+
+    Future<void> onShare(BuildContext button) async {
+      final boundary = poster.currentContext?.findRenderObject();
+      if (!context.mounted || boundary is! RenderRepaintBoundary) return;
+      busy.value = true;
+      final l10n = context.l10n;
+      final anchor = ShareAnchor.of(button);
+      final text = ShareText.create(
+        l10n.statsShareText(overview.visitedCount, overview.totalCount),
+      ).toOption();
+      final png = await _pngOf(boundary);
+      var shared = false;
+      if (ShareImage.create(png, fileName: fileName, text: text) case Right(
+        value: final image,
+      )) {
+        shared = (await share.shareImage(image, anchor)).isRight();
+      }
+      if (!context.mounted) return;
+      busy.value = false;
+      if (!shared) {
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(l10n.statsShareUnavailable)));
+      }
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: RepaintBoundary(
+            key: poster,
+            child: MapPoster(overview: overview),
+          ),
+        ),
+        SizedBox(height: context.spacing.sm),
+        Builder(
+          builder: (button) => AdaptiveButton(
+            label: context.l10n.statsShareMap,
+            onPressed: busy.value ? null : () => unawaited(onShare(button)),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// What [boundary] shows as PNG bytes; empty if it could not be encoded.
+  static Future<Uint8List> _pngOf(RenderRepaintBoundary boundary) async {
+    final image = await boundary.toImage(pixelRatio: pixelRatio);
+    try {
+      final data = await image.toByteData(format: ui.ImageByteFormat.png);
+      return data?.buffer.asUint8List() ?? Uint8List(0);
+    } finally {
+      image.dispose();
+    }
   }
 }

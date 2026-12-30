@@ -42,6 +42,8 @@ dependencies:
     path: packages/app_core
   app_responsive:
     path: packages/app_responsive
+  app_share:
+    path: packages/app_share
   bloc_concurrency: ^0.3.2
   connectivity_plus: ^7.3.2
   cupertino_icons: ^2.0.0

@@ -133,5 +133,10 @@
   "statsYearNewParks": "{count, plural, =0{Ningún parque nuevo} =1{1 parque nuevo} other{{count} parques nuevos}}",
   "statsYearVisits": "{count, plural, =1{1 visita} other{{count} visitas}}",
   "statsYearNights": "{count, plural, =0{Ninguna noche} =1{1 noche} other{{count} noches}}",
-  "statsNoVisits": "Registra una visita y su año aparecerá aquí."
+  "statsNoVisits": "Registra una visita y su año aparecerá aquí.",
+  "statsMapSection": "Tu mapa",
+  "statsShareMap": "Compartir mapa",
+  "statsShareText": "{visited} de {total} parques, registrados con Wildlog",
+  "statsShareUnavailable": "No se puede compartir aquí.",
+  "statsPosterParksVisited": "{visited} de {total} parques"
 }

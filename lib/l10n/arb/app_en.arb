@@ -749,5 +749,45 @@
   "statsNoVisits": "Log a visit and its year shows here.",
   "@statsNoVisits": {
     "description": "Shown in place of the years when there are no visits."
+  },
+  "statsMapSection": "Your map",
+  "@statsMapSection": {
+    "description": "Header of the map the user can share, on the stats screen."
+  },
+  "statsShareMap": "Share map",
+  "@statsShareMap": {
+    "description": "Button that shares the map as a picture."
+  },
+  "statsShareText": "{visited} of {total} parks, logged with Wildlog",
+  "@statsShareText": {
+    "description": "Text shared beside the picture of the map.",
+    "placeholders": {
+      "visited": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsShareUnavailable": "Sharing isn't available here.",
+  "@statsShareUnavailable": {
+    "description": "Shown when the map could not be shared."
+  },
+  "statsPosterParksVisited": "{visited} of {total} parks",
+  "@statsPosterParksVisited": {
+    "description": "Big line on the shared picture: parks visited of all parks.",
+    "placeholders": {
+      "visited": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
   }
 }

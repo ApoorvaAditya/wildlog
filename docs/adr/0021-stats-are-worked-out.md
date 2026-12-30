@@ -30,4 +30,7 @@ sync comes.
 - Nothing to migrate or sync for stats; a changed visit changes them at
   once.
 - Distance totals stay hidden until GPX import gives hikes their stats.
-- A shareable image of the stats or the map is still to come.
+- The stats screen shares a picture of the map (`MapPoster`, drawn with the
+  same painters as the home map, at 3x) through the opt-in `app_share`
+  package, which now takes PNG images. A country without a flat map shares
+  its list of parks with their marks instead.

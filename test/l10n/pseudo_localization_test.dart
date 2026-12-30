@@ -26,6 +26,7 @@ import '../../tool/pseudo_localizations.dart';
 import '../features/parks/helpers.dart';
 import '../features/parks/presentation/pages/parks_test_app.dart';
 import '../features/visits/helpers.dart';
+import '../helpers/fake_share.dart';
 import '../helpers/pseudo.dart';
 
 class _MockSettingsBloc extends MockBloc<SettingsEvent, SettingsState>
@@ -130,7 +131,7 @@ void main() {
             const HomeView(),
           ),
           'park': (loaded, const ParkView(parkId: 'zion')),
-          'stats': (loaded, const StatsView()),
+          'stats': (loaded, StatsView(share: FakeShareService())),
           'park not found': (loaded, const ParkView(parkId: 'acadia')),
           'new visit': (
             loaded,

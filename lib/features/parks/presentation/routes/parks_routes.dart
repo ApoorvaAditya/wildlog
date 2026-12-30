@@ -1,5 +1,7 @@
+import 'package:app_share/app_share.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:wildlog/di/injection.dart';
 import 'package:wildlog/features/parks/presentation/pages/home_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/parks_shell.dart';
@@ -94,5 +96,6 @@ class StatsRoute extends GoRouteData with $StatsRoute {
   const new();
 
   @override
-  Widget build(BuildContext context, GoRouterState state) => const StatsView();
+  Widget build(BuildContext context, GoRouterState state) =>
+      StatsView(share: getIt<ShareService>());
 }
