@@ -91,8 +91,12 @@ lib/
     └── presentation/{bloc,pages,widgets,routes,l10n}/
 ```
 
-Reference features: `counter` (local data, value-object rules) and `settings`
-(app-wide theme/language, consumed by the `App` root).
+Features: `parks` (the park list from `assets/parks/<country>.json`, the
+user's statuses, the map, list and park screens), `visits` (domain model
+only so far) and `settings` (app-wide theme/language, consumed by the `App`
+root). The template's `counter` and `posts` examples were removed; `posts`
+(remote data with an offline fallback) is still in `flutter_app_template`.
+See `docs/park-data.md` for the park data file and the map.
 
 ## Layers
 
@@ -662,7 +666,8 @@ fvm flutter test
 
 ## Remote data reference: `posts`
 
-`lib/features/posts` is the pattern for server data: a Retrofit client behind
+`flutter_app_template`'s `lib/features/posts` is the pattern for server data
+(removed here, copy it from the template when sync is built): a Retrofit client behind
 a data-source interface, `guardNetwork` mapping every error, DTOs that decode
 to `Option`/`Either` (`toDomain()`), a failure wrapping `NetworkFailure`, a
 bloc with explicit loading, empty, loaded and error states with retry, and

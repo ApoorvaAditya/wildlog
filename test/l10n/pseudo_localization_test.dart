@@ -5,10 +5,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/app/not_found_page.dart';
-import 'package:wildlog/features/counter/domain/failures/counter_failure.dart';
-import 'package:wildlog/features/counter/presentation/bloc/counter_bloc.dart';
-import 'package:wildlog/features/counter/presentation/pages/counter_view.dart';
 import 'package:wildlog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
+import 'package:wildlog/features/parks/domain/failures/park_failure.dart';
+import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
+import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
+import 'package:wildlog/features/parks/presentation/pages/home_view.dart';
+import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
 import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
 import 'package:wildlog/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:wildlog/features/settings/presentation/pages/settings_page.dart';
@@ -17,11 +19,9 @@ import 'package:wildlog/theme/app_theme.dart';
 
 // The generator lives in tool/, outside this package's lib.
 import '../../tool/pseudo_localizations.dart';
-import '../helpers/fixtures.dart';
+import '../features/parks/helpers.dart';
+import '../features/parks/presentation/pages/parks_test_app.dart';
 import '../helpers/pseudo.dart';
-
-class _MockCounterBloc extends MockBloc<CounterEvent, CounterState>
-    implements CounterBloc;
 
 class _MockSettingsBloc extends MockBloc<SettingsEvent, SettingsState>
     implements SettingsBloc;
@@ -113,22 +113,25 @@ void main() {
           expect(_unlocalized(tester), isEmpty);
         });
 
+        final loaded = ParksState.loaded(
+          overview: overviewOf({'zion': ParkStatus.needToGoBack}),
+        );
         for (final entry in {
-          'loaded': CounterState.loaded(counterOf(123456)),
-          'error': const CounterState.error(CounterFailure.storage()),
+          'home': (loaded, const HomeView()),
+          'home error': (
+            const ParksState.error(ParkFailure.catalogUnavailable()),
+            const HomeView(),
+          ),
+          'park': (loaded, const ParkView(parkId: 'zion')),
+          'park not found': (loaded, const ParkView(parkId: 'acadia')),
         }.entries) {
-          testWidgets('CounterView (${entry.key})', (tester) async {
-            final bloc = _MockCounterBloc();
-            whenListen(
-              bloc,
-              const Stream<CounterState>.empty(),
-              initialState: entry.value,
-            );
+          testWidgets(entry.key, (tester) async {
+            final (state, screen) = entry.value;
             await _pump(
               tester,
-              BlocProvider<CounterBloc>.value(
-                value: bloc,
-                child: const CounterView(),
+              BlocProvider<ParksBloc>.value(
+                value: parksBlocWith(state),
+                child: screen,
               ),
               scale: 2,
               direction: direction,

@@ -40,7 +40,7 @@ Future<void> bootstrap(
   // Keep the native launch screen up until the app's first meaningful frame
   // (the App root removes it once settings are loaded).
   FlutterNativeSplash.preserve(widgetsBinding: binding);
-  // Web: `/counter` instead of `/#/counter`. No-op on other platforms.
+  // Web: `/parks/zion` instead of `/#/parks/zion`. No-op on other platforms.
   // The web host must rewrite unknown paths to `index.html`.
   usePathUrlStrategy();
 
