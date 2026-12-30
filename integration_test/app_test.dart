@@ -10,6 +10,8 @@ import 'keystore_check.dart';
 /// `test/e2e/app_flow_headless_test.dart`.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  defineAppFlowTest();
+  // The keystore check goes first: on Linux the test tool drops the result
+  // of a last test that draws nothing, and then fails the run.
   defineKeystoreTest();
+  defineAppFlowTest();
 }
