@@ -121,7 +121,7 @@ class _Park extends StatelessWidget {
           SizedBox(height: context.spacing.xs),
           // State codes are USPS abbreviations, read out in English.
           Text(
-            park.regions.items.map((r) => r.code).join(', '),
+            park.regions.items.map((r) => r.local).join(', '),
             locale: ParkNameText.dataLocale,
             style: context.textTheme.titleMedium?.copyWith(
               color: context.colorScheme.onSurfaceVariant,

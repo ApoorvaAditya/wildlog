@@ -473,5 +473,9 @@
         "type": "String"
       }
     }
+  },
+  "homeCountryLabel": "Country",
+  "@homeCountryLabel": {
+    "description": "Screen reader label of the choice of country on the home screen."
   }
 }

@@ -4,46 +4,58 @@ import 'package:fpdart/fpdart.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
-import 'package:wildlog/features/parks/domain/value_objects/us_region.dart';
-import 'package:wildlog/features/parks/presentation/map/albers_usa_projection.dart';
+import 'package:wildlog/features/parks/presentation/map/country_map.dart';
 
-/// A park and where its pin goes in the 975 x 610 map.
+/// A park and where its pin goes in the map's viewport.
 typedef PlacedPark = ({Park park, ParkStatus status, Offset position});
 
 /// A park the map cannot show, and its status.
 typedef OffMapPark = ({Park park, ParkStatus status});
 
-/// What the map shows for an overview: each state's shade, the pins, and
-/// the parks the map cannot show (those in territories outside it).
+/// What a [CountryMap] shows for an overview: each region's shade, the
+/// pins, and the parks the map cannot show (such as territories outside it).
 final class ParkMapLayout {
-  /// Lays out [overview].
-  factory of(ParkOverview overview) {
+  /// Lays out [overview] on [map].
+  factory of(ParkOverview overview, CountryMap map) {
     final placed = <PlacedPark>[];
     final offMap = <OffMapPark>[];
-    final shades = <UsRegion, ParkStatus>{};
+    final shades = <String, ParkStatus>{};
     for (final park in overview.catalog.parks.items) {
       final status = overview.statusOf(park);
       for (final region in park.regions.items) {
-        final shade = shades[region];
+        final shade = shades[region.value];
         if (shade == null || _rank(status) < _rank(shade)) {
-          shades[region] = status;
+          shades[region.value] = status;
         }
       }
-      switch (AlbersUsaProjection.project(park.location)) {
+      switch (map.project(park.location)) {
         case Some(value: final position):
           placed.add((park: park, status: status, position: position));
         case None():
           offMap.add((park: park, status: status));
       }
     }
-    return ParkMapLayout._(shades: shades, placed: placed, offMap: offMap);
+    return ParkMapLayout._(
+      map: map,
+      shades: shades,
+      placed: placed,
+      offMap: offMap,
+    );
   }
 
-  new _({required this.shades, required this.placed, required this.offMap});
+  new _({
+    required this.map,
+    required this.shades,
+    required this.placed,
+    required this.offMap,
+  });
 
-  /// The furthest status reached in each region that has parks. A region
-  /// without parks has no shade.
-  final Map<UsRegion, ParkStatus> shades;
+  /// The map the parks are laid out on.
+  final CountryMap map;
+
+  /// The furthest status reached in each region that has parks, by ISO
+  /// 3166-2 code. A region without parks has no shade.
+  final Map<String, ParkStatus> shades;
 
   /// The parks with a pin, in catalog order.
   final List<PlacedPark> placed;

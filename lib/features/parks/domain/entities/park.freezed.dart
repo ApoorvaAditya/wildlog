@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Park {
 
- ParkId get id; ParkName get name; Country get country; NonEmptyList<UsRegion> get regions; GeoPoint get location; NpsCode get npsCode; EstablishedYear get established; Set<Month> get bestMonths;
+ ParkId get id; ParkName get name; Country get country; NonEmptyList<RegionCode> get regions; GeoPoint get location; List<SourceId> get sourceIds; EstablishedYear get established; Set<Month> get bestMonths;
 /// Create a copy of Park
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $ParkCopyWith<Park> get copyWith => _$ParkCopyWithImpl<Park>(this as Park, _$ide
 @override
 bool operator ==(Object other) {
   final _this = this as Park;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Park&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.country, _this.country) || other.country == _this.country)&&(identical(other.regions, _this.regions) || other.regions == _this.regions)&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.npsCode, _this.npsCode) || other.npsCode == _this.npsCode)&&(identical(other.established, _this.established) || other.established == _this.established)&&const DeepCollectionEquality().equals(other.bestMonths, _this.bestMonths));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Park&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.country, _this.country) || other.country == _this.country)&&(identical(other.regions, _this.regions) || other.regions == _this.regions)&&(identical(other.location, _this.location) || other.location == _this.location)&&const DeepCollectionEquality().equals(other.sourceIds, _this.sourceIds)&&(identical(other.established, _this.established) || other.established == _this.established)&&const DeepCollectionEquality().equals(other.bestMonths, _this.bestMonths));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Park;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.country,_this.regions,_this.location,_this.npsCode,_this.established,const DeepCollectionEquality().hash(_this.bestMonths));
+  return Object.hash(runtimeType,_this.id,_this.name,_this.country,_this.regions,_this.location,const DeepCollectionEquality().hash(_this.sourceIds),_this.established,const DeepCollectionEquality().hash(_this.bestMonths));
 }
 
 @override
 String toString() {
   final _this = this as Park;
-  return 'Park(id: ${_this.id}, name: ${_this.name}, country: ${_this.country}, regions: ${_this.regions}, location: ${_this.location}, npsCode: ${_this.npsCode}, established: ${_this.established}, bestMonths: ${_this.bestMonths})';
+  return 'Park(id: ${_this.id}, name: ${_this.name}, country: ${_this.country}, regions: ${_this.regions}, location: ${_this.location}, sourceIds: ${_this.sourceIds}, established: ${_this.established}, bestMonths: ${_this.bestMonths})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $ParkCopyWith<$Res>  {
   factory $ParkCopyWith(Park value, $Res Function(Park) _then) = _$ParkCopyWithImpl;
 @useResult
 $Res call({
- ParkId id, ParkName name, Country country, NonEmptyList<UsRegion> regions, GeoPoint location, NpsCode npsCode, EstablishedYear established, Set<Month> bestMonths
+ ParkId id, ParkName name, Country country, NonEmptyList<RegionCode> regions, GeoPoint location, List<SourceId> sourceIds, EstablishedYear established, Set<Month> bestMonths
 });
 
 
@@ -68,15 +68,15 @@ class _$ParkCopyWithImpl<$Res>
 
 /// Create a copy of Park
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? country = null,Object? regions = null,Object? location = null,Object? npsCode = null,Object? established = null,Object? bestMonths = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? country = null,Object? regions = null,Object? location = null,Object? sourceIds = null,Object? established = null,Object? bestMonths = null,}) {
   return _then(Park(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as ParkId,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as ParkName,country: null == country ? _self.country : country // ignore: cast_nullable_to_non_nullable
 as Country,regions: null == regions ? _self.regions : regions // ignore: cast_nullable_to_non_nullable
-as NonEmptyList<UsRegion>,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
-as GeoPoint,npsCode: null == npsCode ? _self.npsCode : npsCode // ignore: cast_nullable_to_non_nullable
-as NpsCode,established: null == established ? _self.established : established // ignore: cast_nullable_to_non_nullable
+as NonEmptyList<RegionCode>,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
+as GeoPoint,sourceIds: null == sourceIds ? _self.sourceIds : sourceIds // ignore: cast_nullable_to_non_nullable
+as List<SourceId>,established: null == established ? _self.established : established // ignore: cast_nullable_to_non_nullable
 as EstablishedYear,bestMonths: null == bestMonths ? _self.bestMonths : bestMonths // ignore: cast_nullable_to_non_nullable
 as Set<Month>,
   ));
@@ -163,10 +163,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ParkId id,  ParkName name,  Country country,  NonEmptyList<UsRegion> regions,  GeoPoint location,  NpsCode npsCode,  EstablishedYear established,  Set<Month> bestMonths)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ParkId id,  ParkName name,  Country country,  NonEmptyList<RegionCode> regions,  GeoPoint location,  List<SourceId> sourceIds,  EstablishedYear established,  Set<Month> bestMonths)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Park() when $default != null:
-return $default(_that.id,_that.name,_that.country,_that.regions,_that.location,_that.npsCode,_that.established,_that.bestMonths);case _:
+return $default(_that.id,_that.name,_that.country,_that.regions,_that.location,_that.sourceIds,_that.established,_that.bestMonths);case _:
   return orElse();
 
 }
@@ -184,10 +184,10 @@ return $default(_that.id,_that.name,_that.country,_that.regions,_that.location,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ParkId id,  ParkName name,  Country country,  NonEmptyList<UsRegion> regions,  GeoPoint location,  NpsCode npsCode,  EstablishedYear established,  Set<Month> bestMonths)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ParkId id,  ParkName name,  Country country,  NonEmptyList<RegionCode> regions,  GeoPoint location,  List<SourceId> sourceIds,  EstablishedYear established,  Set<Month> bestMonths)  $default,) {final _that = this;
 switch (_that) {
 case _Park():
-return $default(_that.id,_that.name,_that.country,_that.regions,_that.location,_that.npsCode,_that.established,_that.bestMonths);case _:
+return $default(_that.id,_that.name,_that.country,_that.regions,_that.location,_that.sourceIds,_that.established,_that.bestMonths);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -204,10 +204,10 @@ return $default(_that.id,_that.name,_that.country,_that.regions,_that.location,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ParkId id,  ParkName name,  Country country,  NonEmptyList<UsRegion> regions,  GeoPoint location,  NpsCode npsCode,  EstablishedYear established,  Set<Month> bestMonths)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ParkId id,  ParkName name,  Country country,  NonEmptyList<RegionCode> regions,  GeoPoint location,  List<SourceId> sourceIds,  EstablishedYear established,  Set<Month> bestMonths)?  $default,) {final _that = this;
 switch (_that) {
 case _Park() when $default != null:
-return $default(_that.id,_that.name,_that.country,_that.regions,_that.location,_that.npsCode,_that.established,_that.bestMonths);case _:
+return $default(_that.id,_that.name,_that.country,_that.regions,_that.location,_that.sourceIds,_that.established,_that.bestMonths);case _:
   return null;
 
 }
@@ -218,16 +218,22 @@ return $default(_that.id,_that.name,_that.country,_that.regions,_that.location,_
 /// @nodoc
 
 
-class _Park implements Park {
-  const _Park({required this.id, required this.name, required this.country, required this.regions, required this.location, required this.npsCode, required this.established, required  Set<Month> bestMonths}): _bestMonths = bestMonths;
+class _Park extends Park {
+  const _Park({required this.id, required this.name, required this.country, required this.regions, required this.location, required  List<SourceId> sourceIds, required this.established, required  Set<Month> bestMonths}): _sourceIds = sourceIds,_bestMonths = bestMonths,super._();
   
 
 @override final  ParkId id;
 @override final  ParkName name;
 @override final  Country country;
-@override final  NonEmptyList<UsRegion> regions;
+@override final  NonEmptyList<RegionCode> regions;
 @override final  GeoPoint location;
-@override final  NpsCode npsCode;
+ final  List<SourceId> _sourceIds;
+@override List<SourceId> get sourceIds {
+  if (_sourceIds is EqualUnmodifiableListView) return _sourceIds;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_sourceIds);
+}
+
 @override final  EstablishedYear established;
  final  Set<Month> _bestMonths;
 @override Set<Month> get bestMonths {
@@ -247,18 +253,18 @@ _$ParkCopyWith<_Park> get copyWith => __$ParkCopyWithImpl<_Park>(this, _$identit
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Park&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.country, country) || other.country == country)&&(identical(other.regions, regions) || other.regions == regions)&&(identical(other.location, location) || other.location == location)&&(identical(other.npsCode, npsCode) || other.npsCode == npsCode)&&(identical(other.established, established) || other.established == established)&&const DeepCollectionEquality().equals(other.bestMonths, _bestMonths));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Park&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.country, country) || other.country == country)&&(identical(other.regions, regions) || other.regions == regions)&&(identical(other.location, location) || other.location == location)&&const DeepCollectionEquality().equals(other.sourceIds, _sourceIds)&&(identical(other.established, established) || other.established == established)&&const DeepCollectionEquality().equals(other.bestMonths, _bestMonths));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,country,regions,location,npsCode,established,const DeepCollectionEquality().hash(_bestMonths));
+    return Object.hash(runtimeType,id,name,country,regions,location,const DeepCollectionEquality().hash(_sourceIds),established,const DeepCollectionEquality().hash(_bestMonths));
 }
 
 @override
 String toString() {
-    return 'Park(id: $id, name: $name, country: $country, regions: $regions, location: $location, npsCode: $npsCode, established: $established, bestMonths: $bestMonths)';
+    return 'Park(id: $id, name: $name, country: $country, regions: $regions, location: $location, sourceIds: $sourceIds, established: $established, bestMonths: $bestMonths)';
 }
 
 
@@ -269,7 +275,7 @@ abstract mixin class _$ParkCopyWith<$Res> implements $ParkCopyWith<$Res> {
   factory _$ParkCopyWith(_Park value, $Res Function(_Park) _then) = __$ParkCopyWithImpl;
 @override @useResult
 $Res call({
- ParkId id, ParkName name, Country country, NonEmptyList<UsRegion> regions, GeoPoint location, NpsCode npsCode, EstablishedYear established, Set<Month> bestMonths
+ ParkId id, ParkName name, Country country, NonEmptyList<RegionCode> regions, GeoPoint location, List<SourceId> sourceIds, EstablishedYear established, Set<Month> bestMonths
 });
 
 
@@ -286,15 +292,15 @@ class __$ParkCopyWithImpl<$Res>
 
 /// Create a copy of Park
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? country = null,Object? regions = null,Object? location = null,Object? npsCode = null,Object? established = null,Object? bestMonths = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? country = null,Object? regions = null,Object? location = null,Object? sourceIds = null,Object? established = null,Object? bestMonths = null,}) {
   return _then(_Park(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as ParkId,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as ParkName,country: null == country ? _self.country : country // ignore: cast_nullable_to_non_nullable
 as Country,regions: null == regions ? _self.regions : regions // ignore: cast_nullable_to_non_nullable
-as NonEmptyList<UsRegion>,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
-as GeoPoint,npsCode: null == npsCode ? _self.npsCode : npsCode // ignore: cast_nullable_to_non_nullable
-as NpsCode,established: null == established ? _self.established : established // ignore: cast_nullable_to_non_nullable
+as NonEmptyList<RegionCode>,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
+as GeoPoint,sourceIds: null == sourceIds ? _self._sourceIds : sourceIds // ignore: cast_nullable_to_non_nullable
+as List<SourceId>,established: null == established ? _self.established : established // ignore: cast_nullable_to_non_nullable
 as EstablishedYear,bestMonths: null == bestMonths ? _self._bestMonths : bestMonths // ignore: cast_nullable_to_non_nullable
 as Set<Month>,
   ));

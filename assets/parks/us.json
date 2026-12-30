@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "country": "US",
   "kind": "nationalPark",
   "updated": "2026-12-29",
@@ -7,9 +7,11 @@
     {
       "id": "acadia",
       "name": "Acadia",
-      "npsCode": "acad",
-      "states": [
-        "ME"
+      "sources": {
+        "nps": "acad"
+      },
+      "regions": [
+        "US-ME"
       ],
       "location": {
         "lat": 44.35,
@@ -27,9 +29,11 @@
     {
       "id": "american-samoa",
       "name": "American Samoa",
-      "npsCode": "npsa",
-      "states": [
-        "AS"
+      "sources": {
+        "nps": "npsa"
+      },
+      "regions": [
+        "US-AS"
       ],
       "location": {
         "lat": -14.25,
@@ -46,9 +50,11 @@
     {
       "id": "arches",
       "name": "Arches",
-      "npsCode": "arch",
-      "states": [
-        "UT"
+      "sources": {
+        "nps": "arch"
+      },
+      "regions": [
+        "US-UT"
       ],
       "location": {
         "lat": 38.68,
@@ -65,9 +71,11 @@
     {
       "id": "badlands",
       "name": "Badlands",
-      "npsCode": "badl",
-      "states": [
-        "SD"
+      "sources": {
+        "nps": "badl"
+      },
+      "regions": [
+        "US-SD"
       ],
       "location": {
         "lat": 43.75,
@@ -84,9 +92,11 @@
     {
       "id": "big-bend",
       "name": "Big Bend",
-      "npsCode": "bibe",
-      "states": [
-        "TX"
+      "sources": {
+        "nps": "bibe"
+      },
+      "regions": [
+        "US-TX"
       ],
       "location": {
         "lat": 29.25,
@@ -105,9 +115,11 @@
     {
       "id": "biscayne",
       "name": "Biscayne",
-      "npsCode": "bisc",
-      "states": [
-        "FL"
+      "sources": {
+        "nps": "bisc"
+      },
+      "regions": [
+        "US-FL"
       ],
       "location": {
         "lat": 25.46,
@@ -125,9 +137,11 @@
     {
       "id": "black-canyon-of-the-gunnison",
       "name": "Black Canyon of the Gunnison",
-      "npsCode": "blca",
-      "states": [
-        "CO"
+      "sources": {
+        "nps": "blca"
+      },
+      "regions": [
+        "US-CO"
       ],
       "location": {
         "lat": 38.57,
@@ -144,9 +158,11 @@
     {
       "id": "bryce-canyon",
       "name": "Bryce Canyon",
-      "npsCode": "brca",
-      "states": [
-        "UT"
+      "sources": {
+        "nps": "brca"
+      },
+      "regions": [
+        "US-UT"
       ],
       "location": {
         "lat": 37.57,
@@ -163,9 +179,11 @@
     {
       "id": "canyonlands",
       "name": "Canyonlands",
-      "npsCode": "cany",
-      "states": [
-        "UT"
+      "sources": {
+        "nps": "cany"
+      },
+      "regions": [
+        "US-UT"
       ],
       "location": {
         "lat": 38.2,
@@ -182,9 +200,11 @@
     {
       "id": "capitol-reef",
       "name": "Capitol Reef",
-      "npsCode": "care",
-      "states": [
-        "UT"
+      "sources": {
+        "nps": "care"
+      },
+      "regions": [
+        "US-UT"
       ],
       "location": {
         "lat": 38.2,
@@ -201,9 +221,11 @@
     {
       "id": "carlsbad-caverns",
       "name": "Carlsbad Caverns",
-      "npsCode": "cave",
-      "states": [
-        "NM"
+      "sources": {
+        "nps": "cave"
+      },
+      "regions": [
+        "US-NM"
       ],
       "location": {
         "lat": 32.17,
@@ -222,9 +244,11 @@
     {
       "id": "channel-islands",
       "name": "Channel Islands",
-      "npsCode": "chis",
-      "states": [
-        "CA"
+      "sources": {
+        "nps": "chis"
+      },
+      "regions": [
+        "US-CA"
       ],
       "location": {
         "lat": 34.01,
@@ -242,9 +266,11 @@
     {
       "id": "chiricahua",
       "name": "Chiricahua",
-      "npsCode": "chir",
-      "states": [
-        "AZ"
+      "sources": {
+        "nps": "chir"
+      },
+      "regions": [
+        "US-AZ"
       ],
       "location": {
         "lat": 32.01,
@@ -262,9 +288,11 @@
     {
       "id": "congaree",
       "name": "Congaree",
-      "npsCode": "cong",
-      "states": [
-        "SC"
+      "sources": {
+        "nps": "cong"
+      },
+      "regions": [
+        "US-SC"
       ],
       "location": {
         "lat": 33.78,
@@ -281,9 +309,11 @@
     {
       "id": "crater-lake",
       "name": "Crater Lake",
-      "npsCode": "crla",
-      "states": [
-        "OR"
+      "sources": {
+        "nps": "crla"
+      },
+      "regions": [
+        "US-OR"
       ],
       "location": {
         "lat": 42.94,
@@ -299,9 +329,11 @@
     {
       "id": "cuyahoga-valley",
       "name": "Cuyahoga Valley",
-      "npsCode": "cuva",
-      "states": [
-        "OH"
+      "sources": {
+        "nps": "cuva"
+      },
+      "regions": [
+        "US-OH"
       ],
       "location": {
         "lat": 41.24,
@@ -318,10 +350,12 @@
     {
       "id": "death-valley",
       "name": "Death Valley",
-      "npsCode": "deva",
-      "states": [
-        "CA",
-        "NV"
+      "sources": {
+        "nps": "deva"
+      },
+      "regions": [
+        "US-CA",
+        "US-NV"
       ],
       "location": {
         "lat": 36.24,
@@ -339,9 +373,11 @@
     {
       "id": "denali",
       "name": "Denali",
-      "npsCode": "dena",
-      "states": [
-        "AK"
+      "sources": {
+        "nps": "dena"
+      },
+      "regions": [
+        "US-AK"
       ],
       "location": {
         "lat": 63.33,
@@ -357,9 +393,11 @@
     {
       "id": "dry-tortugas",
       "name": "Dry Tortugas",
-      "npsCode": "drto",
-      "states": [
-        "FL"
+      "sources": {
+        "nps": "drto"
+      },
+      "regions": [
+        "US-FL"
       ],
       "location": {
         "lat": 24.63,
@@ -378,9 +416,11 @@
     {
       "id": "everglades",
       "name": "Everglades",
-      "npsCode": "ever",
-      "states": [
-        "FL"
+      "sources": {
+        "nps": "ever"
+      },
+      "regions": [
+        "US-FL"
       ],
       "location": {
         "lat": 25.32,
@@ -398,9 +438,11 @@
     {
       "id": "gates-of-the-arctic",
       "name": "Gates of the Arctic",
-      "npsCode": "gaar",
-      "states": [
-        "AK"
+      "sources": {
+        "nps": "gaar"
+      },
+      "regions": [
+        "US-AK"
       ],
       "location": {
         "lat": 67.78,
@@ -416,9 +458,11 @@
     {
       "id": "gateway-arch",
       "name": "Gateway Arch",
-      "npsCode": "jeff",
-      "states": [
-        "MO"
+      "sources": {
+        "nps": "jeff"
+      },
+      "regions": [
+        "US-MO"
       ],
       "location": {
         "lat": 38.63,
@@ -435,9 +479,11 @@
     {
       "id": "glacier",
       "name": "Glacier",
-      "npsCode": "glac",
-      "states": [
-        "MT"
+      "sources": {
+        "nps": "glac"
+      },
+      "regions": [
+        "US-MT"
       ],
       "location": {
         "lat": 48.8,
@@ -453,9 +499,11 @@
     {
       "id": "glacier-bay",
       "name": "Glacier Bay",
-      "npsCode": "glba",
-      "states": [
-        "AK"
+      "sources": {
+        "nps": "glba"
+      },
+      "regions": [
+        "US-AK"
       ],
       "location": {
         "lat": 58.5,
@@ -472,9 +520,11 @@
     {
       "id": "grand-canyon",
       "name": "Grand Canyon",
-      "npsCode": "grca",
-      "states": [
-        "AZ"
+      "sources": {
+        "nps": "grca"
+      },
+      "regions": [
+        "US-AZ"
       ],
       "location": {
         "lat": 36.06,
@@ -491,9 +541,11 @@
     {
       "id": "grand-teton",
       "name": "Grand Teton",
-      "npsCode": "grte",
-      "states": [
-        "WY"
+      "sources": {
+        "nps": "grte"
+      },
+      "regions": [
+        "US-WY"
       ],
       "location": {
         "lat": 43.73,
@@ -510,9 +562,11 @@
     {
       "id": "great-basin",
       "name": "Great Basin",
-      "npsCode": "grba",
-      "states": [
-        "NV"
+      "sources": {
+        "nps": "grba"
+      },
+      "regions": [
+        "US-NV"
       ],
       "location": {
         "lat": 38.98,
@@ -529,9 +583,11 @@
     {
       "id": "great-sand-dunes",
       "name": "Great Sand Dunes",
-      "npsCode": "grsa",
-      "states": [
-        "CO"
+      "sources": {
+        "nps": "grsa"
+      },
+      "regions": [
+        "US-CO"
       ],
       "location": {
         "lat": 37.73,
@@ -548,10 +604,12 @@
     {
       "id": "great-smoky-mountains",
       "name": "Great Smoky Mountains",
-      "npsCode": "grsm",
-      "states": [
-        "TN",
-        "NC"
+      "sources": {
+        "nps": "grsm"
+      },
+      "regions": [
+        "US-TN",
+        "US-NC"
       ],
       "location": {
         "lat": 35.68,
@@ -568,9 +626,11 @@
     {
       "id": "guadalupe-mountains",
       "name": "Guadalupe Mountains",
-      "npsCode": "gumo",
-      "states": [
-        "TX"
+      "sources": {
+        "nps": "gumo"
+      },
+      "regions": [
+        "US-TX"
       ],
       "location": {
         "lat": 31.92,
@@ -587,9 +647,11 @@
     {
       "id": "haleakala",
       "name": "Haleakalā",
-      "npsCode": "hale",
-      "states": [
-        "HI"
+      "sources": {
+        "nps": "hale"
+      },
+      "regions": [
+        "US-HI"
       ],
       "location": {
         "lat": 20.72,
@@ -607,9 +669,11 @@
     {
       "id": "hawaii-volcanoes",
       "name": "Hawaiʻi Volcanoes",
-      "npsCode": "havo",
-      "states": [
-        "HI"
+      "sources": {
+        "nps": "havo"
+      },
+      "regions": [
+        "US-HI"
       ],
       "location": {
         "lat": 19.38,
@@ -626,9 +690,11 @@
     {
       "id": "hot-springs",
       "name": "Hot Springs",
-      "npsCode": "hosp",
-      "states": [
-        "AR"
+      "sources": {
+        "nps": "hosp"
+      },
+      "regions": [
+        "US-AR"
       ],
       "location": {
         "lat": 34.52,
@@ -646,9 +712,11 @@
     {
       "id": "indiana-dunes",
       "name": "Indiana Dunes",
-      "npsCode": "indu",
-      "states": [
-        "IN"
+      "sources": {
+        "nps": "indu"
+      },
+      "regions": [
+        "US-IN"
       ],
       "location": {
         "lat": 41.65,
@@ -665,9 +733,11 @@
     {
       "id": "isle-royale",
       "name": "Isle Royale",
-      "npsCode": "isro",
-      "states": [
-        "MI"
+      "sources": {
+        "nps": "isro"
+      },
+      "regions": [
+        "US-MI"
       ],
       "location": {
         "lat": 48.1,
@@ -683,9 +753,11 @@
     {
       "id": "joshua-tree",
       "name": "Joshua Tree",
-      "npsCode": "jotr",
-      "states": [
-        "CA"
+      "sources": {
+        "nps": "jotr"
+      },
+      "regions": [
+        "US-CA"
       ],
       "location": {
         "lat": 33.79,
@@ -703,9 +775,11 @@
     {
       "id": "katmai",
       "name": "Katmai",
-      "npsCode": "katm",
-      "states": [
-        "AK"
+      "sources": {
+        "nps": "katm"
+      },
+      "regions": [
+        "US-AK"
       ],
       "location": {
         "lat": 58.5,
@@ -720,9 +794,11 @@
     {
       "id": "kenai-fjords",
       "name": "Kenai Fjords",
-      "npsCode": "kefj",
-      "states": [
-        "AK"
+      "sources": {
+        "nps": "kefj"
+      },
+      "regions": [
+        "US-AK"
       ],
       "location": {
         "lat": 60.19,
@@ -738,9 +814,11 @@
     {
       "id": "kings-canyon",
       "name": "Kings Canyon",
-      "npsCode": "seki",
-      "states": [
-        "CA"
+      "sources": {
+        "nps": "seki"
+      },
+      "regions": [
+        "US-CA"
       ],
       "location": {
         "lat": 36.8,
@@ -757,9 +835,11 @@
     {
       "id": "kobuk-valley",
       "name": "Kobuk Valley",
-      "npsCode": "kova",
-      "states": [
-        "AK"
+      "sources": {
+        "nps": "kova"
+      },
+      "regions": [
+        "US-AK"
       ],
       "location": {
         "lat": 67.55,
@@ -775,9 +855,11 @@
     {
       "id": "lake-clark",
       "name": "Lake Clark",
-      "npsCode": "lacl",
-      "states": [
-        "AK"
+      "sources": {
+        "nps": "lacl"
+      },
+      "regions": [
+        "US-AK"
       ],
       "location": {
         "lat": 60.97,
@@ -794,9 +876,11 @@
     {
       "id": "lassen-volcanic",
       "name": "Lassen Volcanic",
-      "npsCode": "lavo",
-      "states": [
-        "CA"
+      "sources": {
+        "nps": "lavo"
+      },
+      "regions": [
+        "US-CA"
       ],
       "location": {
         "lat": 40.49,
@@ -812,9 +896,11 @@
     {
       "id": "mammoth-cave",
       "name": "Mammoth Cave",
-      "npsCode": "maca",
-      "states": [
-        "KY"
+      "sources": {
+        "nps": "maca"
+      },
+      "regions": [
+        "US-KY"
       ],
       "location": {
         "lat": 37.18,
@@ -831,9 +917,11 @@
     {
       "id": "mesa-verde",
       "name": "Mesa Verde",
-      "npsCode": "meve",
-      "states": [
-        "CO"
+      "sources": {
+        "nps": "meve"
+      },
+      "regions": [
+        "US-CO"
       ],
       "location": {
         "lat": 37.18,
@@ -850,9 +938,11 @@
     {
       "id": "mount-rainier",
       "name": "Mount Rainier",
-      "npsCode": "mora",
-      "states": [
-        "WA"
+      "sources": {
+        "nps": "mora"
+      },
+      "regions": [
+        "US-WA"
       ],
       "location": {
         "lat": 46.85,
@@ -868,9 +958,11 @@
     {
       "id": "new-river-gorge",
       "name": "New River Gorge",
-      "npsCode": "neri",
-      "states": [
-        "WV"
+      "sources": {
+        "nps": "neri"
+      },
+      "regions": [
+        "US-WV"
       ],
       "location": {
         "lat": 38.07,
@@ -887,9 +979,11 @@
     {
       "id": "north-cascades",
       "name": "North Cascades",
-      "npsCode": "noca",
-      "states": [
-        "WA"
+      "sources": {
+        "nps": "noca"
+      },
+      "regions": [
+        "US-WA"
       ],
       "location": {
         "lat": 48.7,
@@ -905,9 +999,11 @@
     {
       "id": "olympic",
       "name": "Olympic",
-      "npsCode": "olym",
-      "states": [
-        "WA"
+      "sources": {
+        "nps": "olym"
+      },
+      "regions": [
+        "US-WA"
       ],
       "location": {
         "lat": 47.97,
@@ -924,9 +1020,11 @@
     {
       "id": "petrified-forest",
       "name": "Petrified Forest",
-      "npsCode": "pefo",
-      "states": [
-        "AZ"
+      "sources": {
+        "nps": "pefo"
+      },
+      "regions": [
+        "US-AZ"
       ],
       "location": {
         "lat": 35.07,
@@ -943,9 +1041,11 @@
     {
       "id": "pinnacles",
       "name": "Pinnacles",
-      "npsCode": "pinn",
-      "states": [
-        "CA"
+      "sources": {
+        "nps": "pinn"
+      },
+      "regions": [
+        "US-CA"
       ],
       "location": {
         "lat": 36.48,
@@ -962,9 +1062,11 @@
     {
       "id": "redwood",
       "name": "Redwood",
-      "npsCode": "redw",
-      "states": [
-        "CA"
+      "sources": {
+        "nps": "redw"
+      },
+      "regions": [
+        "US-CA"
       ],
       "location": {
         "lat": 41.3,
@@ -982,9 +1084,11 @@
     {
       "id": "rocky-mountain",
       "name": "Rocky Mountain",
-      "npsCode": "romo",
-      "states": [
-        "CO"
+      "sources": {
+        "nps": "romo"
+      },
+      "regions": [
+        "US-CO"
       ],
       "location": {
         "lat": 40.4,
@@ -1001,9 +1105,11 @@
     {
       "id": "saguaro",
       "name": "Saguaro",
-      "npsCode": "sagu",
-      "states": [
-        "AZ"
+      "sources": {
+        "nps": "sagu"
+      },
+      "regions": [
+        "US-AZ"
       ],
       "location": {
         "lat": 32.25,
@@ -1022,9 +1128,11 @@
     {
       "id": "sequoia",
       "name": "Sequoia",
-      "npsCode": "seki",
-      "states": [
-        "CA"
+      "sources": {
+        "nps": "seki"
+      },
+      "regions": [
+        "US-CA"
       ],
       "location": {
         "lat": 36.43,
@@ -1041,9 +1149,11 @@
     {
       "id": "shenandoah",
       "name": "Shenandoah",
-      "npsCode": "shen",
-      "states": [
-        "VA"
+      "sources": {
+        "nps": "shen"
+      },
+      "regions": [
+        "US-VA"
       ],
       "location": {
         "lat": 38.53,
@@ -1060,9 +1170,11 @@
     {
       "id": "theodore-roosevelt",
       "name": "Theodore Roosevelt",
-      "npsCode": "thro",
-      "states": [
-        "ND"
+      "sources": {
+        "nps": "thro"
+      },
+      "regions": [
+        "US-ND"
       ],
       "location": {
         "lat": 46.97,
@@ -1078,9 +1190,11 @@
     {
       "id": "virgin-islands",
       "name": "Virgin Islands",
-      "npsCode": "viis",
-      "states": [
-        "VI"
+      "sources": {
+        "nps": "viis"
+      },
+      "regions": [
+        "US-VI"
       ],
       "location": {
         "lat": 18.33,
@@ -1098,9 +1212,11 @@
     {
       "id": "voyageurs",
       "name": "Voyageurs",
-      "npsCode": "voya",
-      "states": [
-        "MN"
+      "sources": {
+        "nps": "voya"
+      },
+      "regions": [
+        "US-MN"
       ],
       "location": {
         "lat": 48.5,
@@ -1117,9 +1233,11 @@
     {
       "id": "white-sands",
       "name": "White Sands",
-      "npsCode": "whsa",
-      "states": [
-        "NM"
+      "sources": {
+        "nps": "whsa"
+      },
+      "regions": [
+        "US-NM"
       ],
       "location": {
         "lat": 32.78,
@@ -1136,9 +1254,11 @@
     {
       "id": "wind-cave",
       "name": "Wind Cave",
-      "npsCode": "wica",
-      "states": [
-        "SD"
+      "sources": {
+        "nps": "wica"
+      },
+      "regions": [
+        "US-SD"
       ],
       "location": {
         "lat": 43.57,
@@ -1154,9 +1274,11 @@
     {
       "id": "wrangell-st-elias",
       "name": "Wrangell–St. Elias",
-      "npsCode": "wrst",
-      "states": [
-        "AK"
+      "sources": {
+        "nps": "wrst"
+      },
+      "regions": [
+        "US-AK"
       ],
       "location": {
         "lat": 61.0,
@@ -1172,11 +1294,13 @@
     {
       "id": "yellowstone",
       "name": "Yellowstone",
-      "npsCode": "yell",
-      "states": [
-        "WY",
-        "MT",
-        "ID"
+      "sources": {
+        "nps": "yell"
+      },
+      "regions": [
+        "US-WY",
+        "US-MT",
+        "US-ID"
       ],
       "location": {
         "lat": 44.6,
@@ -1192,9 +1316,11 @@
     {
       "id": "yosemite",
       "name": "Yosemite",
-      "npsCode": "yose",
-      "states": [
-        "CA"
+      "sources": {
+        "nps": "yose"
+      },
+      "regions": [
+        "US-CA"
       ],
       "location": {
         "lat": 37.83,
@@ -1211,9 +1337,11 @@
     {
       "id": "zion",
       "name": "Zion",
-      "npsCode": "zion",
-      "states": [
-        "UT"
+      "sources": {
+        "nps": "zion"
+      },
+      "regions": [
+        "US-UT"
       ],
       "location": {
         "lat": 37.3,

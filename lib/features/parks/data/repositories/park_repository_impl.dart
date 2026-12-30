@@ -27,11 +27,28 @@ final class ParkRepositoryImpl implements IParkRepository {
   final Clock _clock;
   final AppLogger _logger;
 
-  /// The only country so far.
-  static const Country country = Country.unitedStates;
+  @override
+  Future<Either<ParkFailure, NonEmptyList<Country>>> getCountries() async {
+    switch (await _catalogSource.getIndex()) {
+      case None():
+        _logger.error('Parks index unreadable');
+        return left(const ParkFailure.catalogUnavailable());
+      case Some(value: final model):
+        if (model.invalidCodes case final codes when codes.isNotEmpty) {
+          _logger.warning(
+            'Invalid countries left out',
+            fields: {'codes': codes},
+          );
+        }
+        return model.toDomain().toEither(() {
+          _logger.error('Parks index lists no valid country');
+          return const ParkFailure.catalogCorrupted();
+        });
+    }
+  }
 
   @override
-  Future<Either<ParkFailure, ParkCatalog>> getCatalog() async {
+  Future<Either<ParkFailure, ParkCatalog>> getCatalog(Country country) async {
     switch (await _catalogSource.getCatalog(country)) {
       case None():
         _logger.error(
@@ -40,10 +57,10 @@ final class ParkRepositoryImpl implements IParkRepository {
         );
         return left(const ParkFailure.catalogUnavailable());
       case Some(value: final model):
-        if (model.invalidParkIds case final ids when ids.isNotEmpty) {
+        if (model.invalidParkIds(country) case final ids when ids.isNotEmpty) {
           _logger.warning('Invalid parks left out', fields: {'ids': ids});
         }
-        return model.toDomain().toEither(() {
+        return model.toDomain(country).toEither(() {
           _logger.error(
             'Park data file holds no valid park',
             fields: {'country': country.code},

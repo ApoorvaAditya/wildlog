@@ -8,7 +8,6 @@ import 'package:mocktail/mocktail.dart';
 import 'package:wildlog/features/parks/data/datasources/asset_park_catalog_data_source.dart';
 import 'package:wildlog/features/parks/data/datasources/park_progress_local_data_source_impl.dart';
 import 'package:wildlog/features/parks/data/models/park_progress_model.dart';
-import 'package:wildlog/features/parks/domain/value_objects/country.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
 
 import '../helpers.dart';
@@ -25,25 +24,42 @@ void main() {
       when(() => assets.readText('assets/parks/us.json')).thenAnswer(
         (_) async => Some(
           jsonEncode({
-            'schemaVersion': 1,
+            'schemaVersion': 2,
             'country': 'US',
             'parks': <Object>[],
           }),
         ),
       );
       final model = await AssetParkCatalogDataSource(assets)
-          .getCatalog(Country.unitedStates);
+          .getCatalog(unitedStates);
       expect(model.map((m) => m.country), const Some('US'));
+    });
+
+    test('reads assets/parks/index.json', () async {
+      when(() => assets.readText('assets/parks/index.json')).thenAnswer(
+        (_) async => Some(
+          jsonEncode({
+            'schemaVersion': 1,
+            'countries': [
+              {'code': 'US', 'name': 'United States'},
+            ],
+          }),
+        ),
+      );
+      final model = await AssetParkCatalogDataSource(assets).getIndex();
+      expect(model.map((m) => m.countries.single.code), const Some('US'));
+      when(() => assets.readText(any())).thenAnswer((_) async => const None());
+      expect(await AssetParkCatalogDataSource(assets).getIndex(), const None());
     });
 
     test('is None when the asset is missing or not a catalog', () async {
       when(() => assets.readText(any())).thenAnswer((_) async => const None());
       final source = AssetParkCatalogDataSource(assets);
-      expect(await source.getCatalog(Country.unitedStates), const None());
+      expect(await source.getCatalog(unitedStates), const None());
 
       when(() => assets.readText(any()))
           .thenAnswer((_) async => const Some('{"parks": 3}'));
-      expect(await source.getCatalog(Country.unitedStates), const None());
+      expect(await source.getCatalog(unitedStates), const None());
     });
   });
 

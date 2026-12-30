@@ -121,9 +121,7 @@ void main() {
           expect(_unlocalized(tester), isEmpty);
         });
 
-        final loaded = ParksState.loaded(
-          overview: overviewOf({'zion': ParkStatus.needToGoBack}),
-        );
+        final loaded = loadedOf({'zion': ParkStatus.needToGoBack});
         for (final entry in {
           'home': (loaded, const HomeView()),
           'home error': (

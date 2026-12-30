@@ -1,11 +1,15 @@
+import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:wildlog/design_system/adaptive_buttons.dart';
+import 'package:wildlog/features/parks/domain/entities/park_catalog.dart';
+import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/domain/failures/park_failure.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
+import 'package:wildlog/features/parks/presentation/map/country_map.dart';
 import 'package:wildlog/features/parks/presentation/map/park_map_layout.dart';
 import 'package:wildlog/features/parks/presentation/pages/home_view.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_map.dart';
@@ -15,12 +19,10 @@ import '../../helpers.dart';
 import 'parks_test_app.dart';
 
 void main() {
-  final loaded = ParksState.loaded(
-    overview: overviewOf({
-      'zion': ParkStatus.completed,
-      'yosemite': ParkStatus.needToGoBack,
-    }),
-  );
+  final loaded = loadedOf({
+    'zion': ParkStatus.completed,
+    'yosemite': ParkStatus.needToGoBack,
+  });
 
   testWidgets('shows the counts and the map', (tester) async {
     await pumpParksPage(tester, const HomeView(), bloc: parksBlocWith(loaded));
@@ -72,9 +74,10 @@ void main() {
         )
         .first;
     final box = tester.renderObject<RenderBox>(map);
-    final zion = ParkMapLayout.of(overviewOf()).placed
-        .firstWhere((p) => p.park.id.value == 'zion')
-        .position;
+    final zion = ParkMapLayout.of(
+      overviewOf(),
+      const UsMap(),
+    ).placed.firstWhere((p) => p.park.id.value == 'zion').position;
     final scale = box.size.width / 975;
 
     // Off every pin: nothing opens.
@@ -151,10 +154,7 @@ void main() {
       bloc: parksBlocWith(
         loaded,
         stream: Stream.value(
-          ParksState.loaded(
-            overview: overviewOf(),
-            saveFailure: const Some(ParkFailure.storage()),
-          ),
+          loadedOf(const {}, const Some(ParkFailure.storage())),
         ),
       ),
     );
@@ -188,4 +188,50 @@ void main() {
       semantics.dispose();
     });
   }
+
+  group('with more than one country', () {
+    final canada = countryOf('CA', 'Canada');
+    final countries = NonEmptyList.fromList([unitedStates, canada])
+        .getOrElse(() => fail('no country'));
+
+    testWidgets('offers the countries and chooses one', (tester) async {
+      final bloc = parksBlocWith(
+        ParksState.loaded(countries: countries, overview: overviewOf()),
+      );
+      await pumpParksPage(tester, const HomeView(), bloc: bloc);
+      await tester.tap(find.text('United States'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Canada').last);
+      await tester.pumpAndSettle();
+      verify(() => bloc.add(ParksEvent.countryChosen(canada))).called(1);
+    });
+
+    testWidgets('a country without a flat map is a list', (tester) async {
+      final overview = ParkOverview(
+        catalog: ParkCatalog(
+          country: canada,
+          parks: NonEmptyList.fromList([
+            parkOf(
+              id: 'ca-banff',
+              name: 'Banff',
+              regions: const ['CA-AB'],
+              country: canada,
+            ),
+          ]).getOrElse(() => fail('no park')),
+        ),
+        progress: progressOf({}),
+      );
+      await pumpParksPage(
+        tester,
+        const HomeView(),
+        bloc: parksBlocWith(
+          ParksState.loaded(countries: countries, overview: overview),
+        ),
+      );
+      expect(find.byType(ParkMap), findsNothing);
+      expect(find.text('Map'), findsNothing);
+      expect(find.text('Banff'), findsOneWidget);
+      expect(find.text('AB'), findsNothing);
+    });
+  });
 }

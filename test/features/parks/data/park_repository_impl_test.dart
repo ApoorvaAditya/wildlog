@@ -5,6 +5,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:wildlog/features/parks/data/datasources/park_catalog_data_source.dart';
 import 'package:wildlog/features/parks/data/datasources/park_progress_local_data_source_impl.dart';
+import 'package:wildlog/features/parks/data/models/country_index_model.dart';
 import 'package:wildlog/features/parks/data/models/park_catalog_model.dart';
 import 'package:wildlog/features/parks/data/models/park_model.dart';
 import 'package:wildlog/features/parks/data/repositories/park_repository_impl.dart';
@@ -23,8 +24,8 @@ class _MockLogger extends Mock implements AppLogger;
 ParkModel _modelOf({String id = 'zion', String name = 'Zion'}) => ParkModel(
   id: id,
   name: name,
-  npsCode: 'zion',
-  states: const ['UT'],
+  sources: const {'nps': 'zion'},
+  regions: const ['US-UT'],
   location: const GeoPointModel(lat: 37.3, lng: -113.05),
   established: 1919,
   bestMonths: const [4, 10],
@@ -36,7 +37,7 @@ void main() {
   late _MockLogger logger;
   late ParkRepositoryImpl repository;
 
-  setUpAll(() => registerFallbackValue(Country.unitedStates));
+  setUpAll(() => registerFallbackValue(unitedStates));
 
   setUp(() {
     catalogSource = _MockCatalogSource();
@@ -50,23 +51,73 @@ void main() {
     );
   });
 
+  group('getCountries', () {
+    void indexIs(Option<CountryIndexModel> model) =>
+        when(() => catalogSource.getIndex()).thenAnswer((_) async => model);
+
+    test('returns the valid countries and reports the rest', () async {
+      indexIs(
+        const Some(
+          CountryIndexModel(
+            schemaVersion: 1,
+            countries: [
+              CountryEntryModel(code: 'US', name: 'United States'),
+              CountryEntryModel(code: 'x', name: 'Bad'),
+            ],
+          ),
+        ),
+      );
+      final countries = await repository.getCountries();
+      expect(
+        countries.map((c) => c.items.single),
+        Right<ParkFailure, Country>(unitedStates),
+      );
+      verify(
+        () => logger.warning(
+          'Invalid countries left out',
+          fields: {
+            'codes': ['x'],
+          },
+        ),
+      ).called(1);
+    });
+
+    test('fails when the index is missing or lists no valid country', () async {
+      indexIs(const None());
+      expect(
+        await repository.getCountries(),
+        const Left<ParkFailure, NonEmptyList<Country>>(
+          ParkFailure.catalogUnavailable(),
+        ),
+      );
+      indexIs(const Some(CountryIndexModel(schemaVersion: 1, countries: [])));
+      expect(
+        await repository.getCountries(),
+        const Left<ParkFailure, NonEmptyList<Country>>(
+          ParkFailure.catalogCorrupted(),
+        ),
+      );
+      verifyNever(() => logger.warning(any(), fields: any(named: 'fields')));
+    });
+  });
+
   group('getCatalog', () {
     void catalogIs(Option<ParkCatalogModel> model) =>
-        when(() => catalogSource.getCatalog(Country.unitedStates))
+        when(() => catalogSource.getCatalog(unitedStates))
             .thenAnswer((_) async => model);
 
     test('returns the valid parks', () async {
       catalogIs(
         Some(
           ParkCatalogModel(
-            schemaVersion: 1,
+            schemaVersion: 2,
             country: 'US',
             parks: [_modelOf()],
           ),
         ),
       );
       expect(
-        await repository.getCatalog(),
+        await repository.getCatalog(unitedStates),
         Right<ParkFailure, ParkCatalog>(catalogOf([parkOf()])),
       );
       verifyNever(() => logger.warning(any(), fields: any(named: 'fields')));
@@ -76,7 +127,7 @@ void main() {
       catalogIs(
         Some(
           ParkCatalogModel(
-            schemaVersion: 1,
+            schemaVersion: 2,
             country: 'US',
             parks: [
               _modelOf(),
@@ -85,7 +136,7 @@ void main() {
           ),
         ),
       );
-      expect((await repository.getCatalog()).isRight(), isTrue);
+      expect((await repository.getCatalog(unitedStates)).isRight(), isTrue);
       verify(
         () => logger.warning(
           'Invalid parks left out',
@@ -99,7 +150,7 @@ void main() {
     test('fails when the file is missing', () async {
       catalogIs(const None());
       expect(
-        await repository.getCatalog(),
+        await repository.getCatalog(unitedStates),
         const Left<ParkFailure, ParkCatalog>(ParkFailure.catalogUnavailable()),
       );
       verify(() => logger.error(any(), fields: any(named: 'fields'))).called(1);
@@ -109,14 +160,14 @@ void main() {
       catalogIs(
         Some(
           ParkCatalogModel(
-            schemaVersion: 1,
+            schemaVersion: 2,
             country: 'US',
             parks: [_modelOf(id: 'bad', name: '')],
           ),
         ),
       );
       expect(
-        await repository.getCatalog(),
+        await repository.getCatalog(unitedStates),
         const Left<ParkFailure, ParkCatalog>(ParkFailure.catalogCorrupted()),
       );
     });

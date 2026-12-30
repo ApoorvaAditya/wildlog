@@ -97,5 +97,6 @@
   "visitErrorStorage": "No se pudieron leer ni guardar tus visitas en este dispositivo.",
   "visitErrorCorrupted": "No se pudieron leer tus visitas guardadas.",
   "visitOpenHint": "Abre la visita",
-  "visitWithNames": "Con {names}"
+  "visitWithNames": "Con {names}",
+  "homeCountryLabel": "País"
 }

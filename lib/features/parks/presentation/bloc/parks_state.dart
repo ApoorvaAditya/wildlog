@@ -9,10 +9,11 @@ sealed class ParksState with _$ParksState {
   /// The parks are being loaded.
   const factory loading() = ParksLoading;
 
-  /// The parks and statuses are shown. [saveFailure] is set when the last
-  /// status change could not be saved; the shown statuses are the last saved
-  /// ones.
+  /// The parks and statuses of one of [countries] are shown. [saveFailure]
+  /// is set when the last status change could not be saved; the shown
+  /// statuses are the last saved ones.
   const factory loaded({
+    required NonEmptyList<Country> countries,
     required ParkOverview overview,
     @Default(None()) Option<ParkFailure> saveFailure,
   }) = ParksLoaded;

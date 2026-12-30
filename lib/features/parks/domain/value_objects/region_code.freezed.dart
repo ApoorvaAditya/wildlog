@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'nps_code.dart';
+part of 'region_code.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -13,7 +13,7 @@ part of 'nps_code.dart';
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
-mixin _$NpsCode {
+mixin _$RegionCode {
 
  String get value;
 
@@ -21,21 +21,21 @@ mixin _$NpsCode {
 
 @override
 bool operator ==(Object other) {
-  final _this = this as NpsCode;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NpsCode&&(identical(other.value, _this.value) || other.value == _this.value));
+  final _this = this as RegionCode;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RegionCode&&(identical(other.value, _this.value) || other.value == _this.value));
 }
 
 
 @override
 int get hashCode {
-  final _this = this as NpsCode;
+  final _this = this as RegionCode;
   return Object.hash(runtimeType,_this.value);
 }
 
 @override
 String toString() {
-  final _this = this as NpsCode;
-  return 'NpsCode(value: ${_this.value})';
+  final _this = this as RegionCode;
+  return 'RegionCode(value: ${_this.value})';
 }
 
 
@@ -48,8 +48,8 @@ String toString() {
 /// @nodoc
 
 
-class _NpsCode extends NpsCode {
-  const _NpsCode(this.value): super._();
+class _RegionCode extends RegionCode {
+  const _RegionCode(this.value): super._();
   
 
 @override final  String value;
@@ -59,7 +59,7 @@ class _NpsCode extends NpsCode {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NpsCode&&(identical(other.value, value) || other.value == value));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RegionCode&&(identical(other.value, value) || other.value == value));
 }
 
 
@@ -70,7 +70,7 @@ int get hashCode {
 
 @override
 String toString() {
-    return 'NpsCode._internal(value: $value)';
+    return 'RegionCode._internal(value: $value)';
 }
 
 

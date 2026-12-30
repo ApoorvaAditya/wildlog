@@ -336,4 +336,7 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   @override
   String visitWithNames(String names) =>
       pseudoLocalize(super.visitWithNames(names));
+
+  @override
+  String get homeCountryLabel => pseudoLocalize(super.homeCountryLabel);
 }

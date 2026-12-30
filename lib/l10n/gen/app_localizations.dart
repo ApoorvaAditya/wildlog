@@ -682,6 +682,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'With {names}'**
   String visitWithNames(String names);
+
+  /// Screen reader label of the choice of country on the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get homeCountryLabel;
 }
 
 class _AppLocalizationsDelegate

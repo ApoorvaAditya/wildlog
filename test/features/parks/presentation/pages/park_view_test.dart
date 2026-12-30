@@ -15,9 +15,7 @@ import '../../helpers.dart';
 import 'parks_test_app.dart';
 
 void main() {
-  final loaded = ParksState.loaded(
-    overview: overviewOf({'zion': ParkStatus.mostlyComplete}),
-  );
+  final loaded = loadedOf({'zion': ParkStatus.mostlyComplete});
 
   testWidgets('shows the park and its status', (tester) async {
     await pumpParksPage(

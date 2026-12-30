@@ -4,8 +4,6 @@
 // coverage:ignore-file
 // ignore_for_file: type=lint
 
-import 'package:wildlog/features/parks/domain/value_objects/us_region.dart';
-
 /// Width of the viewport the outlines are projected into.
 const double usMapWidth = 975;
 
@@ -14,8 +12,9 @@ const double usMapHeight = 610;
 
 /// Each state's rings as flat `x0, y0, x1, y1, ...` lists, in the
 /// 975 x 610 Albers USA viewport.
-const Map<UsRegion, List<List<double>>> usStateOutlines = {
-  UsRegion.alabama: [
+/// Keyed by ISO 3166-2 code.
+const Map<String, List<List<double>>> usStateOutlines = {
+  'US-AL': [
     [
       648,
       492.4,
@@ -219,7 +218,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       384,
     ],
   ],
-  UsRegion.alaska: [
+  'US-AK': [
     [104.2, 551.6, 104.6, 550.3, 105.1, 550.5, 104.2, 551.6],
     [
       99.1,
@@ -2249,7 +2248,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       551.4,
     ],
   ],
-  UsRegion.arizona: [
+  'US-AZ': [
     [
       145.1,
       407,
@@ -2447,7 +2446,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       407,
     ],
   ],
-  UsRegion.arkansas: [
+  'US-AR': [
     [
       523,
       355.3,
@@ -2783,7 +2782,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       355.3,
     ],
   ],
-  UsRegion.california: [
+  'US-CA': [
     [
       77.2,
       374.3,
@@ -3409,7 +3408,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       160,
     ],
   ],
-  UsRegion.colorado: [
+  'US-CO': [
     [
       277.1,
       237.2,
@@ -3487,7 +3486,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       237.2,
     ],
   ],
-  UsRegion.connecticut: [
+  'US-CT': [
     [
       871.2,
       184,
@@ -3583,7 +3582,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       184,
     ],
   ],
-  UsRegion.delaware: [
+  'US-DE': [
     [849.2, 245.8, 849.4, 246.3, 849.2, 245.8],
     [
       844.9,
@@ -3644,7 +3643,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       244.6,
     ],
   ],
-  UsRegion.districtOfColumbia: [
+  'US-DC': [
     [
       825.9,
       267,
@@ -3662,7 +3661,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       267,
     ],
   ],
-  UsRegion.florida: [
+  'US-FL': [
     [814.6, 594.5, 815.5, 593.1, 815.9, 593.7, 815.1, 594.7, 814.6, 594.5],
     [812.7, 596, 813.3, 595.1, 813.8, 595.6, 812.7, 596],
     [807.4, 599, 811, 596.7, 811.5, 597.2, 808.5, 599.2, 807.4, 599],
@@ -4289,7 +4288,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       468.8,
     ],
   ],
-  UsRegion.georgia: [
+  'US-GA': [
     [
       689.2,
       379.7,
@@ -4621,7 +4620,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       379.7,
     ],
   ],
-  UsRegion.hawaii: [
+  'US-HI': [
     [
       305.4,
       584.5,
@@ -4963,7 +4962,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       536.6,
     ],
   ],
-  UsRegion.idaho: [
+  'US-ID': [
     [
       170.5,
       102.4,
@@ -5367,7 +5366,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       102.4,
     ],
   ],
-  UsRegion.illinois: [
+  'US-IL': [
     [
       576.5,
       264.7,
@@ -5767,7 +5766,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       264.7,
     ],
   ],
-  UsRegion.indiana: [
+  'US-IN': [
     [
       640.3,
       229.8,
@@ -6021,7 +6020,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       229.8,
     ],
   ],
-  UsRegion.iowa: [
+  'US-IA': [
     [
       490.6,
       195.2,
@@ -6319,7 +6318,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       195.2,
     ],
   ],
-  UsRegion.kansas: [
+  'US-KS': [
     [
       393.9,
       271.9,
@@ -6445,7 +6444,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       271.9,
     ],
   ],
-  UsRegion.kentucky: [
+  'US-KY': [
     [
       621.2,
       339.9,
@@ -6883,7 +6882,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       351.5,
     ],
   ],
-  UsRegion.louisiana: [
+  'US-LA': [
     [
       637.5,
       497.4,
@@ -7581,7 +7580,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       434.7,
     ],
   ],
-  UsRegion.maine: [
+  'US-ME': [
     [939.8, 114.8, 940.6, 114.4, 940.3, 115.2, 939.8, 114.8],
     [938, 116.1, 937.9, 114.5, 939.8, 115.7, 939.2, 116.8, 938, 116.1],
     [936.3, 112.2, 936.5, 111.3, 937.3, 112.6, 936.3, 112.2],
@@ -8044,7 +8043,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       150.1,
     ],
   ],
-  UsRegion.maryland: [
+  'US-MD': [
     [849.9, 285, 848.9, 285.2, 848.6, 283.4, 849.7, 283.4, 849.9, 285],
     [847.3, 281.5, 847.1, 280, 847.7, 279.6, 849, 282.2, 847.3, 281.5],
     [
@@ -8468,7 +8467,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       256.9,
     ],
   ],
-  UsRegion.massachusetts: [
+  'US-MA': [
     [
       927.7,
       186.8,
@@ -8734,7 +8733,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       167.6,
     ],
   ],
-  UsRegion.michigan: [
+  'US-MI': [
     [
       677.1,
       130.8,
@@ -9673,7 +9672,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       123.1,
     ],
   ],
-  UsRegion.minnesota: [
+  'US-MN': [
     [
       479.5,
       70.7,
@@ -10091,7 +10090,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       70.7,
     ],
   ],
-  UsRegion.mississippi: [
+  'US-MS': [
     [644.5, 493.1, 646.5, 492.9, 645.6, 493.7, 644.5, 493.1],
     [639.3, 492.9, 640.4, 492.5, 643, 493.2, 641.3, 493.2, 639.3, 492.9],
     [635.2, 493.9, 637, 493.5, 635.5, 494.2, 635.2, 493.9],
@@ -10525,7 +10524,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       433.1,
     ],
   ],
-  UsRegion.missouri: [
+  'US-MO': [
     [
       502,
       261.9,
@@ -10917,7 +10916,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       261.9,
     ],
   ],
-  UsRegion.montana: [
+  'US-MT': [
     [
       198.1,
       39,
@@ -11269,7 +11268,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       39,
     ],
   ],
-  UsRegion.nebraska: [
+  'US-NE': [
     [
       365.3,
       201,
@@ -11501,7 +11500,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       201,
     ],
   ],
-  UsRegion.nevada: [
+  'US-NV': [
     [
       100.5,
       179.2,
@@ -11631,7 +11630,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       179.2,
     ],
   ],
-  UsRegion.newHampshire: [
+  'US-NH': [
     [
       886.1,
       110.5,
@@ -11783,7 +11782,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       110.5,
     ],
   ],
-  UsRegion.newJersey: [
+  'US-NJ': [
     [
       849.2,
       245.8,
@@ -11953,7 +11952,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       245.8,
     ],
   ],
-  UsRegion.newMexico: [
+  'US-NM': [
     [
       264.6,
       328,
@@ -12025,7 +12024,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       328,
     ],
   ],
-  UsRegion.newYork: [
+  'US-NY': [
     [899.3, 195.7, 899.4, 195.2, 900.8, 194.4, 899.8, 195.6, 899.3, 195.7],
     [896.7, 198, 897.6, 197.5, 897.1, 198.5, 896.7, 198],
     [
@@ -12423,7 +12422,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       200.3,
     ],
   ],
-  UsRegion.northCarolina: [
+  'US-NC': [
     [
       864.3,
       329.1,
@@ -12969,7 +12968,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       334,
     ],
   ],
-  UsRegion.northDakota: [
+  'US-ND': [
     [
       376.9,
       65.7,
@@ -13085,7 +13084,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       65.7,
     ],
   ],
-  UsRegion.ohio: [
+  'US-OH': [
     [720.6, 223, 721.6, 222.5, 721.3, 223.3, 720.6, 223],
     [718.7, 222.3, 718.6, 220.8, 719.6, 221.1, 718.7, 222.3],
     [
@@ -13353,7 +13352,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       225.4,
     ],
   ],
-  UsRegion.oklahoma: [
+  'US-OK': [
     [
       372.5,
       339.4,
@@ -13615,7 +13614,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       339.4,
     ],
   ],
-  UsRegion.oregon: [
+  'US-OR': [
     [
       71,
       70.2,
@@ -13951,7 +13950,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       70.2,
     ],
   ],
-  UsRegion.pennsylvania: [
+  'US-PA': [
     [
       756.1,
       209,
@@ -14113,7 +14112,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       209,
     ],
   ],
-  UsRegion.rhodeIsland: [
+  'US-RI': [
     [
       910.5,
       182.8,
@@ -14205,7 +14204,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       193.5,
     ],
   ],
-  UsRegion.southCarolina: [
+  'US-SC': [
     [
       734.9,
       373.7,
@@ -14477,7 +14476,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       373.7,
     ],
   ],
-  UsRegion.southDakota: [
+  'US-SD': [
     [
       369.1,
       155.7,
@@ -14653,7 +14652,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       155.7,
     ],
   ],
-  UsRegion.tennessee: [
+  'US-TN': [
     [
       611.9,
       363.1,
@@ -14963,7 +14962,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       363.1,
     ],
   ],
-  UsRegion.texas: [
+  'US-TX': [
     [
       371.6,
       350.8,
@@ -16035,7 +16034,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       350.8,
     ],
   ],
-  UsRegion.utah: [
+  'US-UT': [
     [
       197.7,
       201.1,
@@ -16105,7 +16104,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       201.1,
     ],
   ],
-  UsRegion.vermont: [
+  'US-VT': [
     [
       857.6,
       117.8,
@@ -16257,7 +16256,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       117.8,
     ],
   ],
-  UsRegion.virginia: [
+  'US-VA': [
     [
       855.5,
       283.8,
@@ -16786,7 +16785,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       313.2,
     ],
   ],
-  UsRegion.washington: [
+  'US-WA': [
     [
       93.2,
       50.9,
@@ -17477,7 +17476,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       35.9,
     ],
   ],
-  UsRegion.westVirginia: [
+  'US-WV': [
     [
       733.2,
       294.8,
@@ -17859,7 +17858,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       294.8,
     ],
   ],
-  UsRegion.wisconsin: [
+  'US-WI': [
     [641.9, 146.3, 642.2, 144.7, 643.9, 144.9, 642.9, 146.9, 641.9, 146.3],
     [635.6, 150.4, 636.2, 150, 636.5, 151.2, 635.6, 150.4],
     [584, 113.3, 584.4, 111.6, 585, 111.5, 584.8, 113, 584, 113.3],
@@ -18311,7 +18310,7 @@ const Map<UsRegion, List<List<double>>> usStateOutlines = {
       121.1,
     ],
   ],
-  UsRegion.wyoming: [
+  'US-WY': [
     [
       369.1,
       155.7,

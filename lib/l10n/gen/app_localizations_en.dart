@@ -381,4 +381,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String visitWithNames(String names) {
     return 'With $names';
   }
+
+  @override
+  String get homeCountryLabel => 'Country';
 }

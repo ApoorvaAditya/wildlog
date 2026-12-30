@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ParkModel {
 
- String get id; String get name; String get npsCode; List<String> get states; GeoPointModel get location; int get established; List<int> get bestMonths;
+ String get id; String get name; List<String> get regions; Map<String, String> get sources; GeoPointModel get location; int get established; List<int> get bestMonths;
 /// Create a copy of ParkModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $ParkModelCopyWith<ParkModel> get copyWith => _$ParkModelCopyWithImpl<ParkModel>
 @override
 bool operator ==(Object other) {
   final _this = this as ParkModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ParkModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.npsCode, _this.npsCode) || other.npsCode == _this.npsCode)&&const DeepCollectionEquality().equals(other.states, _this.states)&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.established, _this.established) || other.established == _this.established)&&const DeepCollectionEquality().equals(other.bestMonths, _this.bestMonths));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ParkModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&const DeepCollectionEquality().equals(other.regions, _this.regions)&&const DeepCollectionEquality().equals(other.sources, _this.sources)&&(identical(other.location, _this.location) || other.location == _this.location)&&(identical(other.established, _this.established) || other.established == _this.established)&&const DeepCollectionEquality().equals(other.bestMonths, _this.bestMonths));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ParkModel;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.npsCode,const DeepCollectionEquality().hash(_this.states),_this.location,_this.established,const DeepCollectionEquality().hash(_this.bestMonths));
+  return Object.hash(runtimeType,_this.id,_this.name,const DeepCollectionEquality().hash(_this.regions),const DeepCollectionEquality().hash(_this.sources),_this.location,_this.established,const DeepCollectionEquality().hash(_this.bestMonths));
 }
 
 @override
 String toString() {
   final _this = this as ParkModel;
-  return 'ParkModel(id: ${_this.id}, name: ${_this.name}, npsCode: ${_this.npsCode}, states: ${_this.states}, location: ${_this.location}, established: ${_this.established}, bestMonths: ${_this.bestMonths})';
+  return 'ParkModel(id: ${_this.id}, name: ${_this.name}, regions: ${_this.regions}, sources: ${_this.sources}, location: ${_this.location}, established: ${_this.established}, bestMonths: ${_this.bestMonths})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $ParkModelCopyWith<$Res>  {
   factory $ParkModelCopyWith(ParkModel value, $Res Function(ParkModel) _then) = _$ParkModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, String npsCode, List<String> states, GeoPointModel location, int established, List<int> bestMonths
+ String id, String name, List<String> regions, Map<String, String> sources, GeoPointModel location, int established, List<int> bestMonths
 });
 
 
@@ -71,13 +71,13 @@ class _$ParkModelCopyWithImpl<$Res>
 
 /// Create a copy of ParkModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? npsCode = null,Object? states = null,Object? location = null,Object? established = null,Object? bestMonths = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? regions = null,Object? sources = null,Object? location = null,Object? established = null,Object? bestMonths = null,}) {
   return _then(ParkModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,npsCode: null == npsCode ? _self.npsCode : npsCode // ignore: cast_nullable_to_non_nullable
-as String,states: null == states ? _self.states : states // ignore: cast_nullable_to_non_nullable
-as List<String>,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
+as String,regions: null == regions ? _self.regions : regions // ignore: cast_nullable_to_non_nullable
+as List<String>,sources: null == sources ? _self.sources : sources // ignore: cast_nullable_to_non_nullable
+as Map<String, String>,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
 as GeoPointModel,established: null == established ? _self.established : established // ignore: cast_nullable_to_non_nullable
 as int,bestMonths: null == bestMonths ? _self.bestMonths : bestMonths // ignore: cast_nullable_to_non_nullable
 as List<int>,
@@ -174,10 +174,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String npsCode,  List<String> states,  GeoPointModel location,  int established,  List<int> bestMonths)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  List<String> regions,  Map<String, String> sources,  GeoPointModel location,  int established,  List<int> bestMonths)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ParkModel() when $default != null:
-return $default(_that.id,_that.name,_that.npsCode,_that.states,_that.location,_that.established,_that.bestMonths);case _:
+return $default(_that.id,_that.name,_that.regions,_that.sources,_that.location,_that.established,_that.bestMonths);case _:
   return orElse();
 
 }
@@ -195,10 +195,10 @@ return $default(_that.id,_that.name,_that.npsCode,_that.states,_that.location,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String npsCode,  List<String> states,  GeoPointModel location,  int established,  List<int> bestMonths)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  List<String> regions,  Map<String, String> sources,  GeoPointModel location,  int established,  List<int> bestMonths)  $default,) {final _that = this;
 switch (_that) {
 case _ParkModel():
-return $default(_that.id,_that.name,_that.npsCode,_that.states,_that.location,_that.established,_that.bestMonths);case _:
+return $default(_that.id,_that.name,_that.regions,_that.sources,_that.location,_that.established,_that.bestMonths);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -215,10 +215,10 @@ return $default(_that.id,_that.name,_that.npsCode,_that.states,_that.location,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String npsCode,  List<String> states,  GeoPointModel location,  int established,  List<int> bestMonths)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  List<String> regions,  Map<String, String> sources,  GeoPointModel location,  int established,  List<int> bestMonths)?  $default,) {final _that = this;
 switch (_that) {
 case _ParkModel() when $default != null:
-return $default(_that.id,_that.name,_that.npsCode,_that.states,_that.location,_that.established,_that.bestMonths);case _:
+return $default(_that.id,_that.name,_that.regions,_that.sources,_that.location,_that.established,_that.bestMonths);case _:
   return null;
 
 }
@@ -230,17 +230,23 @@ return $default(_that.id,_that.name,_that.npsCode,_that.states,_that.location,_t
 @JsonSerializable()
 
 class _ParkModel extends ParkModel {
-  const _ParkModel({required this.id, required this.name, required this.npsCode, required  List<String> states, required this.location, required this.established, required  List<int> bestMonths}): _states = states,_bestMonths = bestMonths,super._();
+  const _ParkModel({required this.id, required this.name, required  List<String> regions, required  Map<String, String> sources, required this.location, required this.established, required  List<int> bestMonths}): _regions = regions,_sources = sources,_bestMonths = bestMonths,super._();
   factory _ParkModel.fromJson(Map<String, dynamic> json) => _$ParkModelFromJson(json);
 
 @override final  String id;
 @override final  String name;
-@override final  String npsCode;
- final  List<String> _states;
-@override List<String> get states {
-  if (_states is EqualUnmodifiableListView) return _states;
+ final  List<String> _regions;
+@override List<String> get regions {
+  if (_regions is EqualUnmodifiableListView) return _regions;
   // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_states);
+  return EqualUnmodifiableListView(_regions);
+}
+
+ final  Map<String, String> _sources;
+@override Map<String, String> get sources {
+  if (_sources is EqualUnmodifiableMapView) return _sources;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_sources);
 }
 
 @override final  GeoPointModel location;
@@ -266,18 +272,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ParkModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.npsCode, npsCode) || other.npsCode == npsCode)&&const DeepCollectionEquality().equals(other.states, _states)&&(identical(other.location, location) || other.location == location)&&(identical(other.established, established) || other.established == established)&&const DeepCollectionEquality().equals(other.bestMonths, _bestMonths));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ParkModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.regions, _regions)&&const DeepCollectionEquality().equals(other.sources, _sources)&&(identical(other.location, location) || other.location == location)&&(identical(other.established, established) || other.established == established)&&const DeepCollectionEquality().equals(other.bestMonths, _bestMonths));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,npsCode,const DeepCollectionEquality().hash(_states),location,established,const DeepCollectionEquality().hash(_bestMonths));
+    return Object.hash(runtimeType,id,name,const DeepCollectionEquality().hash(_regions),const DeepCollectionEquality().hash(_sources),location,established,const DeepCollectionEquality().hash(_bestMonths));
 }
 
 @override
 String toString() {
-    return 'ParkModel(id: $id, name: $name, npsCode: $npsCode, states: $states, location: $location, established: $established, bestMonths: $bestMonths)';
+    return 'ParkModel(id: $id, name: $name, regions: $regions, sources: $sources, location: $location, established: $established, bestMonths: $bestMonths)';
 }
 
 
@@ -288,7 +294,7 @@ abstract mixin class _$ParkModelCopyWith<$Res> implements $ParkModelCopyWith<$Re
   factory _$ParkModelCopyWith(_ParkModel value, $Res Function(_ParkModel) _then) = __$ParkModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, String npsCode, List<String> states, GeoPointModel location, int established, List<int> bestMonths
+ String id, String name, List<String> regions, Map<String, String> sources, GeoPointModel location, int established, List<int> bestMonths
 });
 
 
@@ -305,13 +311,13 @@ class __$ParkModelCopyWithImpl<$Res>
 
 /// Create a copy of ParkModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? npsCode = null,Object? states = null,Object? location = null,Object? established = null,Object? bestMonths = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? regions = null,Object? sources = null,Object? location = null,Object? established = null,Object? bestMonths = null,}) {
   return _then(_ParkModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,npsCode: null == npsCode ? _self.npsCode : npsCode // ignore: cast_nullable_to_non_nullable
-as String,states: null == states ? _self._states : states // ignore: cast_nullable_to_non_nullable
-as List<String>,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
+as String,regions: null == regions ? _self._regions : regions // ignore: cast_nullable_to_non_nullable
+as List<String>,sources: null == sources ? _self._sources : sources // ignore: cast_nullable_to_non_nullable
+as Map<String, String>,location: null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
 as GeoPointModel,established: null == established ? _self.established : established // ignore: cast_nullable_to_non_nullable
 as int,bestMonths: null == bestMonths ? _self._bestMonths : bestMonths // ignore: cast_nullable_to_non_nullable
 as List<int>,

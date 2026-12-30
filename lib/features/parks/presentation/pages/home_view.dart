@@ -1,18 +1,24 @@
+import 'package:app_core/app_core.dart';
 import 'package:app_responsive/app_responsive.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/design_system/adaptive_buttons.dart';
+import 'package:wildlog/design_system/adaptive_pop_up_button.dart';
 import 'package:wildlog/design_system/adaptive_segmented_control.dart';
 import 'package:wildlog/design_system/app_icon.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
+import 'package:wildlog/features/parks/domain/value_objects/country.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
+import 'package:wildlog/features/parks/presentation/map/country_map.dart';
 import 'package:wildlog/features/parks/presentation/map/park_map_layout.dart';
 import 'package:wildlog/features/parks/presentation/routes/parks_routes.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_counts.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_list.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_map.dart';
+import 'package:wildlog/features/parks/presentation/widgets/park_name_text.dart';
 import 'package:wildlog/features/parks/presentation/widgets/parks_status_views.dart';
 import 'package:wildlog/features/settings/presentation/routes/settings_route.dart';
 import 'package:wildlog/l10n/l10n.dart';
@@ -20,7 +26,7 @@ import 'package:wildlog/theme/theme_context.dart';
 
 /// The two ways the home screen shows parks.
 enum HomeLayout {
-  /// On the US map.
+  /// On the country's flat map.
   map,
 
   /// As a list.
@@ -50,7 +56,10 @@ class HomeView extends StatelessWidget {
       child: BlocBuilder<ParksBloc, ParksState>(
         builder: (context, state) => switch (state) {
           ParksInitial() || ParksLoading() => const ParksLoadingView(),
-          ParksLoaded(:final overview) => _Home(overview: overview),
+          ParksLoaded(:final countries, :final overview) => _Home(
+            countries: countries,
+            overview: overview,
+          ),
           ParksError(:final failure) => ParksErrorView(failure: failure),
         },
       ),
@@ -59,15 +68,21 @@ class HomeView extends StatelessWidget {
 }
 
 class _Home extends HookWidget {
-  const new({required this.overview});
+  const new({required this.countries, required this.overview});
 
+  final NonEmptyList<Country> countries;
   final ParkOverview overview;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final layout = useState(HomeLayout.map);
-    final mapLayout = useMemoized(() => ParkMapLayout.of(overview), [overview]);
+    final country = overview.catalog.country;
+    final mapLayout = useMemoized(
+      () =>
+          CountryMap.of(country).map((map) => ParkMapLayout.of(overview, map)),
+      [overview],
+    );
     void open(Park park) =>
         ParkRoute(parkId: park.id.value).push<void>(context);
 
@@ -76,32 +91,54 @@ class _Home extends HookWidget {
         child: ListView(
           padding: EdgeInsets.only(bottom: context.spacing.lg),
           children: [
+            if (countries.length > 1)
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: context.spacing.md),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: AdaptivePopUpButton<Country>(
+                    options: [
+                      for (final option in countries.items)
+                        (
+                          value: option,
+                          label: option.name,
+                          locale: ParkNameText.dataLocale,
+                        ),
+                    ],
+                    selected: country,
+                    semanticLabel: l10n.homeCountryLabel,
+                    onChanged: (chosen) => context.read<ParksBloc>().add(
+                      ParksEvent.countryChosen(chosen),
+                    ),
+                  ),
+                ),
+              ),
             ParkCounts(overview: overview),
-            Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: context.spacing.md,
-                vertical: context.spacing.sm,
+            if (mapLayout.isSome())
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: context.spacing.md,
+                  vertical: context.spacing.sm,
+                ),
+                child: AdaptiveSegmentedControl<HomeLayout>(
+                  values: HomeLayout.values,
+                  selected: layout.value,
+                  labelOf: (value) => switch (value) {
+                    HomeLayout.map => l10n.homeViewMap,
+                    HomeLayout.list => l10n.homeViewList,
+                  },
+                  semanticLabel: l10n.homeViewSemanticLabel,
+                  onChanged: (value) => layout.value = value,
+                ),
               ),
-              child: AdaptiveSegmentedControl<HomeLayout>(
-                values: HomeLayout.values,
-                selected: layout.value,
-                labelOf: (value) => switch (value) {
-                  HomeLayout.map => l10n.homeViewMap,
-                  HomeLayout.list => l10n.homeViewList,
-                },
-                semanticLabel: l10n.homeViewSemanticLabel,
-                onChanged: (value) => layout.value = value,
-              ),
-            ),
-            switch (layout.value) {
-              HomeLayout.map => Padding(
+            // A country without a flat map is shown as a list.
+            switch ((layout.value, mapLayout)) {
+              (HomeLayout.map, Some(value: final mapLayout)) => Padding(
                 padding: EdgeInsets.symmetric(vertical: context.spacing.sm),
                 child: ParkMap(layout: mapLayout, onParkSelected: open),
               ),
-              HomeLayout.list => ParkList(
-                overview: overview,
-                onParkSelected: open,
-              ),
+              (HomeLayout.list, _) ||
+              (_, None()) => ParkList(overview: overview, onParkSelected: open),
             },
           ],
         ),

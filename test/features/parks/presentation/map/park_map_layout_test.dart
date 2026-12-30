@@ -1,14 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
+import 'package:material_ui/material_ui.dart' show Size;
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
-import 'package:wildlog/features/parks/domain/value_objects/us_region.dart';
+import 'package:wildlog/features/parks/presentation/map/country_map.dart';
 import 'package:wildlog/features/parks/presentation/map/park_map_layout.dart';
 
 import '../../helpers.dart';
 
 void main() {
   test('places parks on the map and lists the others', () {
-    final layout = ParkMapLayout.of(overviewOf());
+    final layout = ParkMapLayout.of(overviewOf(), const UsMap());
     expect(layout.placed.map((p) => p.park.id.value), ['yosemite', 'zion']);
     expect(layout.offMap.map((p) => p.park.id.value), ['american-samoa']);
     expect(layout.offMap.single.status, ParkStatus.notVisited);
@@ -17,11 +18,12 @@ void main() {
   test('shades a region by the furthest status of its parks', () {
     final layout = ParkMapLayout.of(
       overviewOf({'zion': ParkStatus.needToGoBack}),
+      const UsMap(),
     );
     expect(layout.shades, {
-      UsRegion.utah: ParkStatus.needToGoBack,
-      UsRegion.california: ParkStatus.notVisited,
-      UsRegion.americanSamoa: ParkStatus.notVisited,
+      'US-UT': ParkStatus.needToGoBack,
+      'US-CA': ParkStatus.notVisited,
+      'US-AS': ParkStatus.notVisited,
     });
 
     final twoParks = ParkMapLayout.of(
@@ -37,12 +39,13 @@ void main() {
           'bryce': ParkStatus.notVisited,
         }),
       ),
+      const UsMap(),
     );
-    expect(twoParks.shades[UsRegion.utah], ParkStatus.completed);
+    expect(twoParks.shades['US-UT'], ParkStatus.completed);
   });
 
   test('parkAt finds the nearest pin within the radius', () {
-    final layout = ParkMapLayout.of(overviewOf());
+    final layout = ParkMapLayout.of(overviewOf(), const UsMap());
     final zion = layout.placed.firstWhere((p) => p.park.id.value == 'zion');
     expect(
       layout.parkAt(zion.position + const Offset(3, 0), radius: 10),
@@ -52,5 +55,12 @@ void main() {
       layout.parkAt(zion.position + const Offset(30, 0), radius: 10),
       const None(),
     );
+  });
+
+  test('only the US has a flat map so far', () {
+    expect(CountryMap.of(unitedStates), isA<Some<CountryMap>>());
+    expect(CountryMap.of(countryOf('CA', 'Canada')), const None());
+    expect(const UsMap().size, const Size(975, 610));
+    expect(const UsMap().outlines, hasLength(51));
   });
 }

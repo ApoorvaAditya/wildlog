@@ -21,6 +21,8 @@ Short records of the decisions this template is built on: what the situation was
 | 15 | [Desktop updates from a static HTTPS feed](0015-desktop-updates-from-a-static-https-feed.md) |
 | 16 | [Menus, alerts and wheels are Flutter's own](0016-menus-alerts-and-wheels-are-flutters-own.md) |
 | 17 | [Pages on sheets are an opt-in package](0017-pages-on-sheets-are-an-opt-in-package.md) |
+| 18 | [The park list is data, map outlines are code](0018-park-list-is-data-map-outlines-are-code.md) |
+| 19 | [Countries are data](0019-countries-are-data.md) |
 
 ## Adding one
 

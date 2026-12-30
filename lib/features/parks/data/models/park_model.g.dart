@@ -9,8 +9,8 @@ part of 'park_model.dart';
 _ParkModel _$ParkModelFromJson(Map<String, dynamic> json) => _ParkModel(
   id: json['id'] as String,
   name: json['name'] as String,
-  npsCode: json['npsCode'] as String,
-  states: (json['states'] as List<dynamic>).map((e) => e as String).toList(),
+  regions: (json['regions'] as List<dynamic>).map((e) => e as String).toList(),
+  sources: Map<String, String>.from(json['sources'] as Map),
   location: GeoPointModel.fromJson(json['location'] as Map<String, dynamic>),
   established: (json['established'] as num).toInt(),
   bestMonths: (json['bestMonths'] as List<dynamic>)
@@ -22,8 +22,8 @@ Map<String, dynamic> _$ParkModelToJson(_ParkModel instance) =>
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
-      'npsCode': instance.npsCode,
-      'states': instance.states,
+      'regions': instance.regions,
+      'sources': instance.sources,
       'location': instance.location,
       'established': instance.established,
       'bestMonths': instance.bestMonths,
