@@ -10,6 +10,7 @@ void main() {
       {for (final n in AppStorageNamespace.values) n: n.storageName},
       {
         AppStorageNamespace.parkStatuses: 'park_statuses',
+        AppStorageNamespace.visits: 'visits',
         AppStorageNamespace.settings: 'settings',
         AppStorageNamespace.offlineCache: 'offline_cache',
       },
@@ -33,6 +34,7 @@ void main() {
       {for (final n in AppStorageNamespace.values) n: n.scope},
       {
         AppStorageNamespace.parkStatuses: StorageScope.user,
+        AppStorageNamespace.visits: StorageScope.user,
         AppStorageNamespace.settings: StorageScope.device,
         AppStorageNamespace.offlineCache: StorageScope.user,
       },

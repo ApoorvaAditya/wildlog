@@ -20,6 +20,18 @@ RouteBase get $parksShellRoute => ShellRouteData.$route(
           path: 'parks/:parkId',
           hasOverriddenOnExit: false,
           factory: $ParkRoute._fromState,
+          routes: [
+            GoRouteData.$route(
+              path: 'visits/new',
+              hasOverriddenOnExit: false,
+              factory: $NewVisitRoute._fromState,
+            ),
+            GoRouteData.$route(
+              path: 'visits/:visitId',
+              hasOverriddenOnExit: false,
+              factory: $EditVisitRoute._fromState,
+            ),
+          ],
         ),
       ],
     ),
@@ -60,6 +72,58 @@ mixin $ParkRoute on GoRouteData {
   @override
   String get location =>
       GoRouteData.$location('/parks/${Uri.encodeComponent(_self.parkId)}');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $NewVisitRoute on GoRouteData {
+  static NewVisitRoute _fromState(GoRouterState state) =>
+      NewVisitRoute(parkId: state.pathParameters['parkId']!);
+
+  NewVisitRoute get _self => this as NewVisitRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/parks/${Uri.encodeComponent(_self.parkId)}/visits/new',
+  );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $EditVisitRoute on GoRouteData {
+  static EditVisitRoute _fromState(GoRouterState state) => EditVisitRoute(
+    parkId: state.pathParameters['parkId']!,
+    visitId: state.pathParameters['visitId']!,
+  );
+
+  EditVisitRoute get _self => this as EditVisitRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/parks/${Uri.encodeComponent(_self.parkId)}/visits/${Uri.encodeComponent(_self.visitId)}',
+  );
 
   @override
   void go(BuildContext context) => context.go(location);

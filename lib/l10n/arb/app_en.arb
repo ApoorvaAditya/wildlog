@@ -289,5 +289,189 @@
         "format": "decimalPattern"
       }
     }
+  },
+  "visitsSection": "Your visits",
+  "@visitsSection": {
+    "description": "Header of the visits on a park page."
+  },
+  "visitsEmpty": "No visits logged yet.",
+  "@visitsEmpty": {
+    "description": "Shown on a park page with no visits."
+  },
+  "visitAddButton": "Log a visit",
+  "@visitAddButton": {
+    "description": "Button that opens the form for a new visit."
+  },
+  "visitNewTitle": "New visit",
+  "@visitNewTitle": {
+    "description": "Title of the form for a new visit."
+  },
+  "visitEditTitle": "Edit visit",
+  "@visitEditTitle": {
+    "description": "Title of the form that changes a visit."
+  },
+  "visitArriveLabel": "Arrive",
+  "@visitArriveLabel": {
+    "description": "Label of the first day of a visit."
+  },
+  "visitLeaveLabel": "Leave",
+  "@visitLeaveLabel": {
+    "description": "Label of the last day of a visit."
+  },
+  "visitDate": "{date}",
+  "@visitDate": {
+    "description": "A day of a visit.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
+  "visitDates": "{first} to {last}",
+  "@visitDates": {
+    "description": "The days of a visit that spans more than one day.",
+    "placeholders": {
+      "first": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      },
+      "last": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
+  "visitDatesInvalid": "The last day can't be before the first.",
+  "@visitDatesInvalid": {
+    "description": "Error: leave is before arrive."
+  },
+  "visitWithLabel": "With",
+  "@visitWithLabel": {
+    "description": "Label of the people the user went with."
+  },
+  "visitCompanionHint": "Add a name",
+  "@visitCompanionHint": {
+    "description": "Hint of the field to add a person."
+  },
+  "visitAddCompanion": "Add person",
+  "@visitAddCompanion": {
+    "description": "Button that adds the typed person."
+  },
+  "visitRemoveTooltip": "Remove {name}",
+  "@visitRemoveTooltip": {
+    "description": "Screen reader label to remove a person or activity.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "visitStayedAtLabel": "Stayed at",
+  "@visitStayedAtLabel": {
+    "description": "Label of where the user stayed."
+  },
+  "visitActivitiesLabel": "Did",
+  "@visitActivitiesLabel": {
+    "description": "Label of the activities of a visit."
+  },
+  "visitActivityHint": "Add an activity",
+  "@visitActivityHint": {
+    "description": "Hint of the field to add an activity."
+  },
+  "visitActivityLinkHint": "AllTrails link (optional)",
+  "@visitActivityLinkHint": {
+    "description": "Hint of the optional AllTrails link of a new activity."
+  },
+  "visitActivityLinkInvalid": "That isn't an AllTrails link.",
+  "@visitActivityLinkInvalid": {
+    "description": "Error: the AllTrails link is not valid."
+  },
+  "visitAddActivity": "Add activity",
+  "@visitAddActivity": {
+    "description": "Button that adds the typed activity."
+  },
+  "visitRatingLabel": "Rating",
+  "@visitRatingLabel": {
+    "description": "Label of the rating of a visit."
+  },
+  "visitRatingOption": "{rating} of 5",
+  "@visitRatingOption": {
+    "description": "Screen reader label of a rating choice.",
+    "placeholders": {
+      "rating": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "visitNotesLabel": "Notes",
+  "@visitNotesLabel": {
+    "description": "Label of the notes of a visit."
+  },
+  "visitAlbumLabel": "Google Photos album link",
+  "@visitAlbumLabel": {
+    "description": "Label of the shared album link of a visit."
+  },
+  "visitAlbumInvalid": "That isn't a Google Photos album link.",
+  "@visitAlbumInvalid": {
+    "description": "Error: the album link is not valid."
+  },
+  "visitTextInvalid": "This is too long.",
+  "@visitTextInvalid": {
+    "description": "Error: a text field is longer than allowed."
+  },
+  "visitStampLabel": "Passport stamp",
+  "@visitStampLabel": {
+    "description": "Switch: the user got the passport stamp."
+  },
+  "visitMagnetLabel": "Magnet",
+  "@visitMagnetLabel": {
+    "description": "Switch: the user got a magnet."
+  },
+  "visitSaveButton": "Save",
+  "@visitSaveButton": {
+    "description": "Button that saves the visit."
+  },
+  "visitDeleteButton": "Delete visit",
+  "@visitDeleteButton": {
+    "description": "Button that deletes the visit."
+  },
+  "visitDeleteTitle": "Delete this visit?",
+  "@visitDeleteTitle": {
+    "description": "Title of the confirmation before deleting a visit."
+  },
+  "visitDeleteMessage": "Its notes, people and activities are deleted too.",
+  "@visitDeleteMessage": {
+    "description": "Message of the confirmation before deleting a visit."
+  },
+  "visitCancelButton": "Cancel",
+  "@visitCancelButton": {
+    "description": "Button that closes the confirmation without deleting."
+  },
+  "visitNotFound": "This visit isn't in Wildlog.",
+  "@visitNotFound": {
+    "description": "Shown when a link opens a visit that does not exist."
+  },
+  "visitErrorStorage": "Your visits couldn't be read or saved on this device.",
+  "@visitErrorStorage": {
+    "description": "Error: local storage failed."
+  },
+  "visitErrorCorrupted": "Your saved visits couldn't be read.",
+  "@visitErrorCorrupted": {
+    "description": "Error: stored visits are unreadable."
+  },
+  "visitOpenHint": "Opens the visit",
+  "@visitOpenHint": {
+    "description": "Screen reader hint on a visit row."
+  },
+  "visitWithNames": "With {names}",
+  "@visitWithNames": {
+    "description": "Who the user went with, on a visit row.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
   }
 }

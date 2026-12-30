@@ -454,6 +454,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{completed} of {total} parks completed'**
   String parksCompletedSemanticLabel(int completed, int total);
+
+  /// Header of the visits on a park page.
+  ///
+  /// In en, this message translates to:
+  /// **'Your visits'**
+  String get visitsSection;
+
+  /// Shown on a park page with no visits.
+  ///
+  /// In en, this message translates to:
+  /// **'No visits logged yet.'**
+  String get visitsEmpty;
+
+  /// Button that opens the form for a new visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a visit'**
+  String get visitAddButton;
+
+  /// Title of the form for a new visit.
+  ///
+  /// In en, this message translates to:
+  /// **'New visit'**
+  String get visitNewTitle;
+
+  /// Title of the form that changes a visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit visit'**
+  String get visitEditTitle;
+
+  /// Label of the first day of a visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrive'**
+  String get visitArriveLabel;
+
+  /// Label of the last day of a visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get visitLeaveLabel;
+
+  /// A day of a visit.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String visitDate(DateTime date);
+
+  /// The days of a visit that spans more than one day.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} to {last}'**
+  String visitDates(DateTime first, DateTime last);
+
+  /// Error: leave is before arrive.
+  ///
+  /// In en, this message translates to:
+  /// **'The last day can\'t be before the first.'**
+  String get visitDatesInvalid;
+
+  /// Label of the people the user went with.
+  ///
+  /// In en, this message translates to:
+  /// **'With'**
+  String get visitWithLabel;
+
+  /// Hint of the field to add a person.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a name'**
+  String get visitCompanionHint;
+
+  /// Button that adds the typed person.
+  ///
+  /// In en, this message translates to:
+  /// **'Add person'**
+  String get visitAddCompanion;
+
+  /// Screen reader label to remove a person or activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String visitRemoveTooltip(String name);
+
+  /// Label of where the user stayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Stayed at'**
+  String get visitStayedAtLabel;
+
+  /// Label of the activities of a visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Did'**
+  String get visitActivitiesLabel;
+
+  /// Hint of the field to add an activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an activity'**
+  String get visitActivityHint;
+
+  /// Hint of the optional AllTrails link of a new activity.
+  ///
+  /// In en, this message translates to:
+  /// **'AllTrails link (optional)'**
+  String get visitActivityLinkHint;
+
+  /// Error: the AllTrails link is not valid.
+  ///
+  /// In en, this message translates to:
+  /// **'That isn\'t an AllTrails link.'**
+  String get visitActivityLinkInvalid;
+
+  /// Button that adds the typed activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Add activity'**
+  String get visitAddActivity;
+
+  /// Label of the rating of a visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get visitRatingLabel;
+
+  /// Screen reader label of a rating choice.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating} of 5'**
+  String visitRatingOption(int rating);
+
+  /// Label of the notes of a visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get visitNotesLabel;
+
+  /// Label of the shared album link of a visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Photos album link'**
+  String get visitAlbumLabel;
+
+  /// Error: the album link is not valid.
+  ///
+  /// In en, this message translates to:
+  /// **'That isn\'t a Google Photos album link.'**
+  String get visitAlbumInvalid;
+
+  /// Error: a text field is longer than allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'This is too long.'**
+  String get visitTextInvalid;
+
+  /// Switch: the user got the passport stamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Passport stamp'**
+  String get visitStampLabel;
+
+  /// Switch: the user got a magnet.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnet'**
+  String get visitMagnetLabel;
+
+  /// Button that saves the visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get visitSaveButton;
+
+  /// Button that deletes the visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete visit'**
+  String get visitDeleteButton;
+
+  /// Title of the confirmation before deleting a visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this visit?'**
+  String get visitDeleteTitle;
+
+  /// Message of the confirmation before deleting a visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Its notes, people and activities are deleted too.'**
+  String get visitDeleteMessage;
+
+  /// Button that closes the confirmation without deleting.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get visitCancelButton;
+
+  /// Shown when a link opens a visit that does not exist.
+  ///
+  /// In en, this message translates to:
+  /// **'This visit isn\'t in Wildlog.'**
+  String get visitNotFound;
+
+  /// Error: local storage failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your visits couldn\'t be read or saved on this device.'**
+  String get visitErrorStorage;
+
+  /// Error: stored visits are unreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved visits couldn\'t be read.'**
+  String get visitErrorCorrupted;
+
+  /// Screen reader hint on a visit row.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the visit'**
+  String get visitOpenHint;
+
+  /// Who the user went with, on a visit row.
+  ///
+  /// In en, this message translates to:
+  /// **'With {names}'**
+  String visitWithNames(String names);
 }
 
 class _AppLocalizationsDelegate

@@ -56,6 +56,19 @@ import 'package:wildlog/features/settings/domain/repositories/i_settings_reposit
     as _i180;
 import 'package:wildlog/features/settings/presentation/bloc/settings_bloc.dart'
     as _i779;
+import 'package:wildlog/features/visits/application/visit_use_cases.dart'
+    as _i1032;
+import 'package:wildlog/features/visits/data/datasources/visit_local_data_source.dart'
+    as _i901;
+import 'package:wildlog/features/visits/data/datasources/visit_local_data_source_impl.dart'
+    as _i106;
+import 'package:wildlog/features/visits/data/repositories/visit_repository_impl.dart'
+    as _i23;
+import 'package:wildlog/features/visits/data/visits_data_module.dart' as _i967;
+import 'package:wildlog/features/visits/domain/repositories/i_visit_repository.dart'
+    as _i559;
+import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart'
+    as _i336;
 import 'package:wildlog/infrastructure/app/app_info_module.dart' as _i527;
 import 'package:wildlog/infrastructure/app/flutter_app_lifecycle.dart' as _i811;
 import 'package:wildlog/infrastructure/assets/bundle_asset_reader.dart'
@@ -97,6 +110,7 @@ extension GetItInjectableX on _i174.GetIt {
     final timeModule = _$TimeModule();
     final loggingModule = _$LoggingModule();
     final settingsDataModule = _$SettingsDataModule();
+    final visitsDataModule = _$VisitsDataModule();
     final parksDataModule = _$ParksDataModule();
     final reportingModule = _$ReportingModule();
     final networkModule = _$NetworkModule();
@@ -143,6 +157,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i130.KeyValueStorageFactory>(),
       ),
       instanceName: 'settings',
+      preResolve: true,
+    );
+    await gh.singletonAsync<_i130.KeyValueStorage>(
+      () => visitsDataModule.visitKeyValueStorage(
+        gh<_i130.KeyValueStorageFactory>(),
+      ),
+      instanceName: 'visits',
       preResolve: true,
     );
     gh.lazySingleton<_i130.AccessTokenProvider>(
@@ -193,6 +214,17 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i130.IdGenerator>(),
       ),
     );
+    gh.lazySingleton<_i901.VisitLocalDataSource>(
+      () => _i106.VisitLocalDataSourceImpl(
+        gh<_i130.KeyValueStorage>(instanceName: 'visits'),
+      ),
+    );
+    gh.lazySingleton<_i559.IVisitRepository>(
+      () => _i23.VisitRepositoryImpl(
+        gh<_i901.VisitLocalDataSource>(),
+        gh<_i130.AppLogger>(),
+      ),
+    );
     gh.lazySingleton<_i361.Dio>(
       () => networkModule.dio(
         gh<_i247.AppConfig>(),
@@ -214,6 +246,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i910.OfflineDataBloc>(
       () => _i910.OfflineDataBloc(gh<_i193.ClearOfflineData>()),
+    );
+    gh.factory<_i1032.GetVisits>(
+      () => _i1032.GetVisits(gh<_i559.IVisitRepository>()),
+    );
+    gh.factory<_i1032.DeleteVisit>(
+      () => _i1032.DeleteVisit(gh<_i559.IVisitRepository>()),
     );
     gh.lazySingleton<_i629.IParkRepository>(
       () => _i14.ParkRepositoryImpl(
@@ -250,6 +288,13 @@ extension GetItInjectableX on _i174.GetIt {
       ),
       dispose: (i) => i.dispose(),
     );
+    gh.factory<_i1032.SaveVisit>(
+      () => _i1032.SaveVisit(
+        gh<_i559.IVisitRepository>(),
+        gh<_i130.IdGenerator>(),
+        gh<_i130.Clock>(),
+      ),
+    );
     gh.factory<_i1062.ParksBloc>(
       () => _i1062.ParksBloc(
         gh<_i840.GetParkOverview>(),
@@ -264,6 +309,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i395.UpdateThemePreference>(
       () => _i395.UpdateThemePreference(gh<_i180.ISettingsRepository>()),
+    );
+    gh.factory<_i336.VisitsBloc>(
+      () => _i336.VisitsBloc(
+        gh<_i1032.GetVisits>(),
+        gh<_i1032.SaveVisit>(),
+        gh<_i1032.DeleteVisit>(),
+      ),
     );
     gh.factory<_i779.SettingsBloc>(
       () => _i779.SettingsBloc(
@@ -287,6 +339,8 @@ class _$TimeModule extends _i879.TimeModule {}
 class _$LoggingModule extends _i650.LoggingModule {}
 
 class _$SettingsDataModule extends _i900.SettingsDataModule {}
+
+class _$VisitsDataModule extends _i967.VisitsDataModule {}
 
 class _$ParksDataModule extends _i700.ParksDataModule {}
 
