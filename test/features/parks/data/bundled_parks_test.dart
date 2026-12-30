@@ -4,30 +4,75 @@ import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:wildlog/features/parks/data/datasources/asset_park_catalog_data_source.dart';
+import 'package:wildlog/features/parks/data/models/country_index_model.dart';
 import 'package:wildlog/features/parks/data/models/park_catalog_model.dart';
-import 'package:wildlog/features/parks/domain/value_objects/country.dart';
+import 'package:wildlog/features/parks/domain/entities/park_catalog.dart';
+import 'package:wildlog/features/parks/presentation/map/country_map.dart';
 
-/// Checks the park data file that ships with the app.
+/// Checks the park data that ships with the app: the index and every
+/// country's file.
 void main() {
-  final file = File(
-    AssetParkCatalogDataSource.assetKeyOf(Country.unitedStates),
-  );
-  final model = decodeJsonModel(
-    file.readAsStringSync(),
-    ParkCatalogModel.fromJson,
-  ).getOrElse(() => fail('us.json does not decode'));
+  final index = decodeJsonModel(
+    File(AssetParkCatalogDataSource.indexKey).readAsStringSync(),
+    CountryIndexModel.fromJson,
+  ).getOrElse(() => fail('index.json does not decode'));
+  final countries = index.toDomain().getOrElse(() => fail('no country'));
 
-  test('every US park is valid', () {
-    expect(model.invalidParkIds, isEmpty);
+  test('the index is valid and lists the US first', () {
+    expect(index.invalidCodes, isEmpty);
+    expect(countries.items.map((c) => c.code), ['US']);
   });
 
-  test('lists the 64 national parks, each once', () {
-    final catalog = model.toDomain().getOrElse(() => fail('invalid'));
-    expect(catalog.parks.length, 64);
-    expect(catalog.parks.items.map((p) => p.id).toSet(), hasLength(64));
+  final models = {
+    for (final country in countries.items)
+      country: decodeJsonModel(
+        File(AssetParkCatalogDataSource.assetKeyOf(country)).readAsStringSync(),
+        ParkCatalogModel.fromJson,
+      ).getOrElse(() => fail('${country.code} does not decode')),
+  };
+  final catalogs = <ParkCatalog>[
+    for (final MapEntry(key: country, value: model) in models.entries)
+      model.toDomain(country).getOrElse(() => fail('${country.code} invalid')),
+  ];
+
+  test("every park of every country's file is valid", () {
+    for (final MapEntry(key: country, value: model) in models.entries) {
+      expect(model.invalidParkIds(country), isEmpty, reason: country.code);
+    }
+  });
+
+  test('park ids are unique across countries: progress is keyed by them', () {
+    final ids = [
+      for (final catalog in catalogs)
+        for (final park in catalog.parks.items) park.id,
+    ];
+    expect(ids.toSet(), hasLength(ids.length));
+  });
+
+  test('a country with a flat map has an outline for every park region', () {
+    for (final catalog in catalogs) {
+      if (CountryMap.of(catalog.country) case Some(value: final map)) {
+        for (final park in catalog.parks.items) {
+          for (final region in park.regions.items) {
+            expect(
+              map.outlines.containsKey(region.value) ||
+                  map.project(park.location).isNone(),
+              isTrue,
+              reason: '${park.id} ${region.value}',
+            );
+          }
+        }
+      }
+    }
+  });
+
+  test('the US lists the 64 national parks, each with its Park Service id', () {
+    final us = catalogs.first;
+    expect(us.parks.length, 64);
     expect(
-      catalog.parks.items.map((p) => p.name.value),
+      us.parks.items.map((p) => p.name.value),
       containsAll(['Chiricahua', 'Yellowstone', 'American Samoa']),
     );
+    expect(us.parks.items.where((p) => p.sourceId('nps').isNone()), isEmpty);
   });
 }

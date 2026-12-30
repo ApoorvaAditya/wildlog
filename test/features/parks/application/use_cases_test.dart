@@ -9,6 +9,7 @@ import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/domain/entities/park_progress.dart';
 import 'package:wildlog/features/parks/domain/failures/park_failure.dart';
 import 'package:wildlog/features/parks/domain/repositories/i_park_repository.dart';
+import 'package:wildlog/features/parks/domain/value_objects/country.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
 
 import '../helpers.dart';
@@ -24,16 +25,29 @@ void main() {
     registerFallbackValue(ParkStatus.completed);
   });
 
+  group('GetCountries', () {
+    test('reads the repository', () async {
+      final countries = NonEmptyList.fromList([unitedStates])
+          .getOrElse(() => fail('no country'));
+      when(() => repository.getCountries())
+          .thenAnswer((_) async => right(countries));
+      expect(
+        await GetCountries(repository)(const NoParams()),
+        Right<ParkFailure, NonEmptyList<Country>>(countries),
+      );
+    });
+  });
+
   group('GetParkOverview', () {
     test('combines the catalog and the progress', () async {
       final progress = progressOf({'zion': ParkStatus.completed});
-      when(() => repository.getCatalog())
+      when(() => repository.getCatalog(unitedStates))
           .thenAnswer((_) async => right(catalogOf()));
       when(() => repository.getProgress())
           .thenAnswer((_) async => right(progress));
 
       expect(
-        await GetParkOverview(repository)(const NoParams()),
+        await GetParkOverview(repository)(unitedStates),
         Right<ParkFailure, ParkOverview>(
           ParkOverview(catalog: catalogOf(), progress: progress),
         ),
@@ -42,11 +56,11 @@ void main() {
 
     test('stops at the first failure', () async {
       when(
-        () => repository.getCatalog(),
+        () => repository.getCatalog(unitedStates),
       ).thenAnswer((_) async => left(const ParkFailure.catalogUnavailable()));
 
       expect(
-        await GetParkOverview(repository)(const NoParams()),
+        await GetParkOverview(repository)(unitedStates),
         const Left<ParkFailure, ParkOverview>(ParkFailure.catalogUnavailable()),
       );
       verifyNever(() => repository.getProgress());
@@ -54,13 +68,13 @@ void main() {
 
     test('reports a progress failure', () async {
       when(
-        () => repository.getCatalog(),
+        () => repository.getCatalog(unitedStates),
       ).thenAnswer((_) async => right<ParkFailure, ParkCatalog>(catalogOf()));
       when(() => repository.getProgress())
           .thenAnswer((_) async => left(const ParkFailure.storage()));
 
       expect(
-        await GetParkOverview(repository)(const NoParams()),
+        await GetParkOverview(repository)(unitedStates),
         const Left<ParkFailure, ParkOverview>(ParkFailure.storage()),
       );
     });

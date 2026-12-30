@@ -32,7 +32,7 @@ class ParkList extends StatelessWidget {
               title: ParkNameText(park),
               subtitle: Text(
                 l10n.parkListSubtitle(
-                  park.regions.items.map((r) => r.code).join(', '),
+                  park.regions.items.map((r) => r.local).join(', '),
                   overview.statusOf(park).label(l10n),
                 ),
               ),

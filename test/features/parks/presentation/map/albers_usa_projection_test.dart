@@ -5,14 +5,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:wildlog/features/parks/data/models/park_catalog_model.dart';
 import 'package:wildlog/features/parks/domain/value_objects/geo_point.dart';
-import 'package:wildlog/features/parks/domain/value_objects/us_region.dart';
+import 'package:wildlog/features/parks/domain/value_objects/region_code.dart';
 import 'package:wildlog/features/parks/presentation/map/albers_usa_projection.dart';
 import 'package:wildlog/features/parks/presentation/map/us_state_outlines.g.dart';
 
+import '../../helpers.dart';
+
 /// How far [point] is from the nearest edge of [region]'s outline.
-double _distanceToEdge(UsRegion region, Offset point) {
+double _distanceToEdge(RegionCode region, Offset point) {
   var best = double.infinity;
-  for (final ring in usStateOutlines[region] ?? const <List<double>>[]) {
+  for (final ring in usStateOutlines[region.value] ?? const <List<double>>[]) {
     for (var i = 0; i + 3 < ring.length; i += 2) {
       final a = Offset(ring[i], ring[i + 1]);
       final b = Offset(ring[i + 2], ring[i + 3]);
@@ -32,9 +34,9 @@ double _distanceToEdge(UsRegion region, Offset point) {
 }
 
 /// Even-odd point in polygon over every ring of [region]'s outline.
-bool _inside(UsRegion region, Offset point) {
+bool _inside(RegionCode region, Offset point) {
   var inside = false;
-  for (final ring in usStateOutlines[region] ?? const <List<double>>[]) {
+  for (final ring in usStateOutlines[region.value] ?? const <List<double>>[]) {
     for (var i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) {
       final (xi, yi, xj, yj) = (ring[i], ring[i + 1], ring[j], ring[j + 1]);
       if ((yi > point.dy) != (yj > point.dy) &&
@@ -52,14 +54,18 @@ GeoPoint _point(double latitude, double longitude) => GeoPoint.create(
 ).getOrElse((f) => fail('$f'));
 
 void main() {
-  final parks = decodeJsonModel(
-    File('assets/parks/us.json').readAsStringSync(),
-    ParkCatalogModel.fromJson,
-  ).flatMap((m) => m.toDomain()).getOrElse(() => fail('invalid us.json'));
+  final parks =
+      decodeJsonModel(
+            File('assets/parks/us.json').readAsStringSync(),
+            ParkCatalogModel.fromJson,
+          )
+          .flatMap((m) => m.toDomain(unitedStates))
+          .getOrElse(() => fail('invalid us.json'));
 
   test('the outlines cover the 50 states and DC', () {
     expect(usStateOutlines, hasLength(51));
-    expect(usStateOutlines.keys, isNot(contains(UsRegion.puertoRico)));
+    expect(usStateOutlines.keys, isNot(contains('US-PR')));
+    expect(usStateOutlines.keys, everyElement(startsWith('US-')));
   });
 
   // Parks that are mostly water (Isle Royale, Biscayne) may sit just off the
@@ -76,7 +82,9 @@ void main() {
           }
         case None():
           expect(
-            park.regions.items.every((r) => !usStateOutlines.containsKey(r)),
+            park.regions.items.every(
+              (r) => !usStateOutlines.containsKey(r.value),
+            ),
             isTrue,
             reason: '${park.id.value} is in a state but has no position',
           );

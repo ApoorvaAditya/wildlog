@@ -22,12 +22,10 @@ Widget _screen(
     providers: [
       BlocProvider<ParksBloc>.value(
         value: parksBlocWith(
-          ParksState.loaded(
-            overview: overviewOf({
-              'zion': ParkStatus.completed,
-              'yosemite': ParkStatus.needToGoBack,
-            }),
-          ),
+          loadedOf({
+            'zion': ParkStatus.completed,
+            'yosemite': ParkStatus.needToGoBack,
+          }),
         ),
       ),
       BlocProvider<VisitsBloc>.value(

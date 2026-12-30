@@ -9,7 +9,8 @@ import 'package:wildlog/features/parks/domain/value_objects/country.dart';
 part 'park_catalog_model.freezed.dart';
 part 'park_catalog_model.g.dart';
 
-/// A park data file (`assets/parks/<country>.json`), raw and unvalidated.
+/// A country's park data file (`assets/parks/<code>.json`), raw and
+/// unvalidated.
 @freezed
 abstract class ParkCatalogModel with _$ParkCatalogModel {
   /// Creates a model from raw fields.
@@ -25,31 +26,29 @@ abstract class ParkCatalogModel with _$ParkCatalogModel {
   factory fromJson(Map<String, dynamic> json) =>
       _$ParkCatalogModelFromJson(json);
 
-  /// The newest file format this app understands.
-  static const int supportedSchemaVersion = 1;
+  /// The newest file format this app understands. Version 2 made regions
+  /// ISO 3166-2 codes and park ids in other data a map of sources.
+  static const int supportedSchemaVersion = 2;
 
-  /// The valid parks, sorted by name. A park with an invalid field is left
-  /// out rather than hiding all the others; [invalidParkIds] names them.
+  /// The valid parks of [expected], sorted by name. A park with an invalid
+  /// field is left out rather than hiding all the others; [invalidParkIds]
+  /// names them.
   ///
-  /// `None` when the file is of a newer format, names an unknown country or
-  /// holds no valid park.
-  Option<ParkCatalog> toDomain() {
-    if (schemaVersion > supportedSchemaVersion) return const None();
-    return Country.fromCode(country).flatMap(
-      (country) =>
-          NonEmptyList.fromList(_validParks(country))
-              .map((parks) => ParkCatalog(country: country, parks: parks)),
-    );
+  /// `None` when the file is of an older or newer format, is for another
+  /// country or holds no valid park.
+  Option<ParkCatalog> toDomain(Country expected) {
+    if (schemaVersion != supportedSchemaVersion || country != expected.code) {
+      return const None();
+    }
+    return NonEmptyList.fromList(_validParks(expected))
+        .map((parks) => ParkCatalog(country: expected, parks: parks));
   }
 
-  /// The ids, as written, of parks that [toDomain] leaves out.
-  List<String> get invalidParkIds => switch (Country.fromCode(country)) {
-    Some(value: final country) => [
-      for (final park in parks)
-        if (park.toDomain(country).isNone()) park.id,
-    ],
-    None() => [for (final park in parks) park.id],
-  };
+  /// The ids, as written, of parks of [expected] that [toDomain] leaves out.
+  List<String> invalidParkIds(Country expected) => [
+    for (final park in parks)
+      if (park.toDomain(expected).isNone()) park.id,
+  ];
 
   List<Park> _validParks(Country country) =>
       [for (final model in parks) ?model.toDomain(country).toNullable()]

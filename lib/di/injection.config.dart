@@ -264,6 +264,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i840.GetParkOverview>(
       () => _i840.GetParkOverview(gh<_i629.IParkRepository>()),
     );
+    gh.factory<_i840.GetCountries>(
+      () => _i840.GetCountries(gh<_i629.IParkRepository>()),
+    );
     gh.factory<_i406.SetParkStatus>(
       () => _i406.SetParkStatus(gh<_i629.IParkRepository>()),
     );
@@ -295,12 +298,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i130.Clock>(),
       ),
     );
-    gh.factory<_i1062.ParksBloc>(
-      () => _i1062.ParksBloc(
-        gh<_i840.GetParkOverview>(),
-        gh<_i406.SetParkStatus>(),
-      ),
-    );
     gh.factory<_i470.GetSettings>(
       () => _i470.GetSettings(gh<_i180.ISettingsRepository>()),
     );
@@ -309,6 +306,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i395.UpdateThemePreference>(
       () => _i395.UpdateThemePreference(gh<_i180.ISettingsRepository>()),
+    );
+    gh.factory<_i1062.ParksBloc>(
+      () => _i1062.ParksBloc(
+        gh<_i840.GetCountries>(),
+        gh<_i840.GetParkOverview>(),
+        gh<_i406.SetParkStatus>(),
+      ),
     );
     gh.factory<_i336.VisitsBloc>(
       () => _i336.VisitsBloc(

@@ -20,7 +20,7 @@ import '../../../parks/helpers.dart';
 import '../../../parks/presentation/pages/parks_test_app.dart';
 import '../../helpers.dart';
 
-final _parksLoaded = ParksState.loaded(overview: overviewOf({}));
+final ParksState _parksLoaded = loadedOf({});
 
 /// Pumps the form at `/form` above a page at `/`, so saving can go back.
 Future<void> _pumpForm(

@@ -5,39 +5,79 @@ import 'package:wildlog/features/parks/domain/value_objects/country.dart';
 import 'package:wildlog/features/parks/domain/value_objects/established_year.dart';
 import 'package:wildlog/features/parks/domain/value_objects/geo_point.dart';
 import 'package:wildlog/features/parks/domain/value_objects/month.dart';
-import 'package:wildlog/features/parks/domain/value_objects/nps_code.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_id.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_name.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
-import 'package:wildlog/features/parks/domain/value_objects/us_region.dart';
+import 'package:wildlog/features/parks/domain/value_objects/region_code.dart';
+import 'package:wildlog/features/parks/domain/value_objects/source_id.dart';
 
 void main() {
-  group('UsRegion', () {
-    test('has the 50 states, DC and five territories, with unique codes', () {
-      expect(UsRegion.values, hasLength(56));
-      expect(UsRegion.values.map((r) => r.code).toSet(), hasLength(56));
+  group('Country', () {
+    test('is an ISO alpha-2 code and a trimmed name', () {
+      final country = Country.create(
+        code: 'US',
+        name: ' United States ',
+      ).getOrElse((f) => fail('$f'));
+      expect((country.code, country.name), ('US', 'United States'));
     });
 
-    test('codes are pinned: they are written in data files', () {
-      expect(UsRegion.california.code, 'CA');
-      expect(UsRegion.districtOfColumbia.code, 'DC');
-      expect(UsRegion.virginIslands.code, 'VI');
-      expect(UsRegion.americanSamoa.code, 'AS');
-    });
-
-    test('fromCode finds every region and nothing else', () {
-      for (final region in UsRegion.values) {
-        expect(UsRegion.fromCode(region.code), Some(region));
+    test('rejects a bad code or name', () {
+      for (final (code, name) in [
+        ('us', 'United States'),
+        ('USA', 'United States'),
+        ('US', ' '),
+        ('US', 'a' * (Country.maxNameLength + 1)),
+      ]) {
+        expect(
+          Country.create(code: code, name: name).isLeft(),
+          isTrue,
+          reason: '$code $name',
+        );
       }
-      expect(UsRegion.fromCode('ca'), const None());
-      expect(UsRegion.fromCode('XX'), const None());
     });
   });
 
-  group('Country', () {
-    test('fromCode reads the ISO code', () {
-      expect(Country.fromCode('US'), const Some(Country.unitedStates));
-      expect(Country.fromCode('CA'), const None());
+  group('RegionCode', () {
+    final us = Country.create(
+      code: 'US',
+      name: 'United States',
+    ).getOrElse((f) => fail('$f'));
+
+    test("is an ISO 3166-2 code of the park's country", () {
+      final utah = RegionCode.create('US-UT', us).getOrElse((f) => fail('$f'));
+      expect((utah.value, utah.local), ('US-UT', 'UT'));
+      expect(RegionCode.create('US-01', us).isRight(), isTrue);
+    });
+
+    test('rejects other countries and bad codes', () {
+      for (final code in ['CA-AB', 'UT', 'us-ut', 'US-', 'US-UTAH']) {
+        expect(RegionCode.create(code, us).isLeft(), isTrue, reason: code);
+      }
+    });
+  });
+
+  group('SourceId', () {
+    test('names a source and an id there', () {
+      final id = SourceId.create(
+        source: SourceId.nps,
+        id: 'yose',
+      ).getOrElse((f) => fail('$f'));
+      expect((id.source, id.id), ('nps', 'yose'));
+    });
+
+    test('rejects bad sources and ids', () {
+      for (final (source, id) in [
+        ('NPS', 'yose'),
+        ('n', 'yose'),
+        ('nps', ''),
+        ('nps', 'yo se'),
+      ]) {
+        expect(
+          SourceId.create(source: source, id: id).isLeft(),
+          isTrue,
+          reason: '$source $id',
+        );
+      }
     });
   });
 
@@ -132,15 +172,6 @@ void main() {
           ValueFailure.aboveMaximum(failedValue: 81, max: 80),
         ),
       );
-    });
-  });
-
-  group('NpsCode', () {
-    test('is four lowercase letters', () {
-      expect(NpsCode.create('yose').isRight(), isTrue);
-      for (final code in ['YOSE', 'yos', 'yosem', 'yo5e']) {
-        expect(NpsCode.create(code).isLeft(), isTrue, reason: code);
-      }
     });
   });
 

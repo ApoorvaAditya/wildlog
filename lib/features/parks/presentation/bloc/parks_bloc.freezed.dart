@@ -56,11 +56,12 @@ extension ParksEventPatterns on ParksEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( ParksStarted value)?  started,TResult Function( ParksStatusChanged value)?  statusChanged,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( ParksStarted value)?  started,TResult Function( ParksCountryChosen value)?  countryChosen,TResult Function( ParksStatusChanged value)?  statusChanged,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case ParksStarted() when started != null:
-return started(_that);case ParksStatusChanged() when statusChanged != null:
+return started(_that);case ParksCountryChosen() when countryChosen != null:
+return countryChosen(_that);case ParksStatusChanged() when statusChanged != null:
 return statusChanged(_that);case _:
   return orElse();
 
@@ -79,11 +80,12 @@ return statusChanged(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( ParksStarted value)  started,required TResult Function( ParksStatusChanged value)  statusChanged,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( ParksStarted value)  started,required TResult Function( ParksCountryChosen value)  countryChosen,required TResult Function( ParksStatusChanged value)  statusChanged,}){
 final _that = this;
 switch (_that) {
 case ParksStarted():
-return started(_that);case ParksStatusChanged():
+return started(_that);case ParksCountryChosen():
+return countryChosen(_that);case ParksStatusChanged():
 return statusChanged(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
@@ -98,11 +100,12 @@ return statusChanged(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( ParksStarted value)?  started,TResult? Function( ParksStatusChanged value)?  statusChanged,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( ParksStarted value)?  started,TResult? Function( ParksCountryChosen value)?  countryChosen,TResult? Function( ParksStatusChanged value)?  statusChanged,}){
 final _that = this;
 switch (_that) {
 case ParksStarted() when started != null:
-return started(_that);case ParksStatusChanged() when statusChanged != null:
+return started(_that);case ParksCountryChosen() when countryChosen != null:
+return countryChosen(_that);case ParksStatusChanged() when statusChanged != null:
 return statusChanged(_that);case _:
   return null;
 
@@ -120,10 +123,11 @@ return statusChanged(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( ParkId parkId,  ParkStatus status)?  statusChanged,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  started,TResult Function( Country country)?  countryChosen,TResult Function( ParkId parkId,  ParkStatus status)?  statusChanged,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case ParksStarted() when started != null:
-return started();case ParksStatusChanged() when statusChanged != null:
+return started();case ParksCountryChosen() when countryChosen != null:
+return countryChosen(_that.country);case ParksStatusChanged() when statusChanged != null:
 return statusChanged(_that.parkId,_that.status);case _:
   return orElse();
 
@@ -142,10 +146,11 @@ return statusChanged(_that.parkId,_that.status);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( ParkId parkId,  ParkStatus status)  statusChanged,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  started,required TResult Function( Country country)  countryChosen,required TResult Function( ParkId parkId,  ParkStatus status)  statusChanged,}) {final _that = this;
 switch (_that) {
 case ParksStarted():
-return started();case ParksStatusChanged():
+return started();case ParksCountryChosen():
+return countryChosen(_that.country);case ParksStatusChanged():
 return statusChanged(_that.parkId,_that.status);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -160,10 +165,11 @@ return statusChanged(_that.parkId,_that.status);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( ParkId parkId,  ParkStatus status)?  statusChanged,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  started,TResult? Function( Country country)?  countryChosen,TResult? Function( ParkId parkId,  ParkStatus status)?  statusChanged,}) {final _that = this;
 switch (_that) {
 case ParksStarted() when started != null:
-return started();case ParksStatusChanged() when statusChanged != null:
+return started();case ParksCountryChosen() when countryChosen != null:
+return countryChosen(_that.country);case ParksStatusChanged() when statusChanged != null:
 return statusChanged(_that.parkId,_that.status);case _:
   return null;
 
@@ -203,6 +209,74 @@ String toString() {
 
 
 
+
+/// @nodoc
+
+
+class ParksCountryChosen implements ParksEvent {
+  const ParksCountryChosen(this.country);
+  
+
+ final  Country country;
+
+/// Create a copy of ParksEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ParksCountryChosenCopyWith<ParksCountryChosen> get copyWith => _$ParksCountryChosenCopyWithImpl<ParksCountryChosen>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ParksCountryChosen&&(identical(other.country, country) || other.country == country));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,country);
+}
+
+@override
+String toString() {
+    return 'ParksEvent.countryChosen(country: $country)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ParksCountryChosenCopyWith<$Res> implements $ParksEventCopyWith<$Res> {
+  factory $ParksCountryChosenCopyWith(ParksCountryChosen value, $Res Function(ParksCountryChosen) _then) = _$ParksCountryChosenCopyWithImpl;
+@useResult
+$Res call({
+ Country country
+});
+
+
+
+
+}
+/// @nodoc
+class _$ParksCountryChosenCopyWithImpl<$Res>
+    implements $ParksCountryChosenCopyWith<$Res> {
+  _$ParksCountryChosenCopyWithImpl(this._self, this._then);
+
+  final ParksCountryChosen _self;
+  final $Res Function(ParksCountryChosen) _then;
+
+/// Create a copy of ParksEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? country = null,}) {
+  return _then(ParksCountryChosen(
+null == country ? _self.country : country // ignore: cast_nullable_to_non_nullable
+as Country,
+  ));
+}
+
+
+}
 
 /// @nodoc
 
@@ -388,12 +462,12 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( ParkOverview overview,  Option<ParkFailure> saveFailure)?  loaded,TResult Function( ParkFailure failure)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( NonEmptyList<Country> countries,  ParkOverview overview,  Option<ParkFailure> saveFailure)?  loaded,TResult Function( ParkFailure failure)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case ParksInitial() when initial != null:
 return initial();case ParksLoading() when loading != null:
 return loading();case ParksLoaded() when loaded != null:
-return loaded(_that.overview,_that.saveFailure);case ParksError() when error != null:
+return loaded(_that.countries,_that.overview,_that.saveFailure);case ParksError() when error != null:
 return error(_that.failure);case _:
   return orElse();
 
@@ -412,12 +486,12 @@ return error(_that.failure);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( ParkOverview overview,  Option<ParkFailure> saveFailure)  loaded,required TResult Function( ParkFailure failure)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( NonEmptyList<Country> countries,  ParkOverview overview,  Option<ParkFailure> saveFailure)  loaded,required TResult Function( ParkFailure failure)  error,}) {final _that = this;
 switch (_that) {
 case ParksInitial():
 return initial();case ParksLoading():
 return loading();case ParksLoaded():
-return loaded(_that.overview,_that.saveFailure);case ParksError():
+return loaded(_that.countries,_that.overview,_that.saveFailure);case ParksError():
 return error(_that.failure);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -432,12 +506,12 @@ return error(_that.failure);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( ParkOverview overview,  Option<ParkFailure> saveFailure)?  loaded,TResult? Function( ParkFailure failure)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( NonEmptyList<Country> countries,  ParkOverview overview,  Option<ParkFailure> saveFailure)?  loaded,TResult? Function( ParkFailure failure)?  error,}) {final _that = this;
 switch (_that) {
 case ParksInitial() when initial != null:
 return initial();case ParksLoading() when loading != null:
 return loading();case ParksLoaded() when loaded != null:
-return loaded(_that.overview,_that.saveFailure);case ParksError() when error != null:
+return loaded(_that.countries,_that.overview,_that.saveFailure);case ParksError() when error != null:
 return error(_that.failure);case _:
   return null;
 
@@ -514,9 +588,10 @@ String toString() {
 
 
 class ParksLoaded implements ParksState {
-  const ParksLoaded({required this.overview, this.saveFailure = const None()});
+  const ParksLoaded({required this.countries, required this.overview, this.saveFailure = const None()});
   
 
+ final  NonEmptyList<Country> countries;
  final  ParkOverview overview;
 @JsonKey() final  Option<ParkFailure> saveFailure;
 
@@ -530,18 +605,18 @@ $ParksLoadedCopyWith<ParksLoaded> get copyWith => _$ParksLoadedCopyWithImpl<Park
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is ParksLoaded&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.saveFailure, saveFailure) || other.saveFailure == saveFailure));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ParksLoaded&&(identical(other.countries, countries) || other.countries == countries)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.saveFailure, saveFailure) || other.saveFailure == saveFailure));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,overview,saveFailure);
+    return Object.hash(runtimeType,countries,overview,saveFailure);
 }
 
 @override
 String toString() {
-    return 'ParksState.loaded(overview: $overview, saveFailure: $saveFailure)';
+    return 'ParksState.loaded(countries: $countries, overview: $overview, saveFailure: $saveFailure)';
 }
 
 
@@ -552,7 +627,7 @@ abstract mixin class $ParksLoadedCopyWith<$Res> implements $ParksStateCopyWith<$
   factory $ParksLoadedCopyWith(ParksLoaded value, $Res Function(ParksLoaded) _then) = _$ParksLoadedCopyWithImpl;
 @useResult
 $Res call({
- ParkOverview overview, Option<ParkFailure> saveFailure
+ NonEmptyList<Country> countries, ParkOverview overview, Option<ParkFailure> saveFailure
 });
 
 
@@ -569,9 +644,10 @@ class _$ParksLoadedCopyWithImpl<$Res>
 
 /// Create a copy of ParksState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? overview = null,Object? saveFailure = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? countries = null,Object? overview = null,Object? saveFailure = null,}) {
   return _then(ParksLoaded(
-overview: null == overview ? _self.overview : overview // ignore: cast_nullable_to_non_nullable
+countries: null == countries ? _self.countries : countries // ignore: cast_nullable_to_non_nullable
+as NonEmptyList<Country>,overview: null == overview ? _self.overview : overview // ignore: cast_nullable_to_non_nullable
 as ParkOverview,saveFailure: null == saveFailure ? _self.saveFailure : saveFailure // ignore: cast_nullable_to_non_nullable
 as Option<ParkFailure>,
   ));

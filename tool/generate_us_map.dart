@@ -17,59 +17,59 @@ import 'dart:io';
 const String _output =
     'lib/features/parks/presentation/map/us_state_outlines.g.dart';
 
-/// Census FIPS code to the `UsRegion` value of that state.
+/// Census FIPS code to the ISO 3166-2 code of that state.
 const Map<String, String> _regionOfFips = {
-  '01': 'alabama',
-  '02': 'alaska',
-  '04': 'arizona',
-  '05': 'arkansas',
-  '06': 'california',
-  '08': 'colorado',
-  '09': 'connecticut',
-  '10': 'delaware',
-  '11': 'districtOfColumbia',
-  '12': 'florida',
-  '13': 'georgia',
-  '15': 'hawaii',
-  '16': 'idaho',
-  '17': 'illinois',
-  '18': 'indiana',
-  '19': 'iowa',
-  '20': 'kansas',
-  '21': 'kentucky',
-  '22': 'louisiana',
-  '23': 'maine',
-  '24': 'maryland',
-  '25': 'massachusetts',
-  '26': 'michigan',
-  '27': 'minnesota',
-  '28': 'mississippi',
-  '29': 'missouri',
-  '30': 'montana',
-  '31': 'nebraska',
-  '32': 'nevada',
-  '33': 'newHampshire',
-  '34': 'newJersey',
-  '35': 'newMexico',
-  '36': 'newYork',
-  '37': 'northCarolina',
-  '38': 'northDakota',
-  '39': 'ohio',
-  '40': 'oklahoma',
-  '41': 'oregon',
-  '42': 'pennsylvania',
-  '44': 'rhodeIsland',
-  '45': 'southCarolina',
-  '46': 'southDakota',
-  '47': 'tennessee',
-  '48': 'texas',
-  '49': 'utah',
-  '50': 'vermont',
-  '51': 'virginia',
-  '53': 'washington',
-  '54': 'westVirginia',
-  '55': 'wisconsin',
-  '56': 'wyoming',
+  '01': 'US-AL',
+  '02': 'US-AK',
+  '04': 'US-AZ',
+  '05': 'US-AR',
+  '06': 'US-CA',
+  '08': 'US-CO',
+  '09': 'US-CT',
+  '10': 'US-DE',
+  '11': 'US-DC',
+  '12': 'US-FL',
+  '13': 'US-GA',
+  '15': 'US-HI',
+  '16': 'US-ID',
+  '17': 'US-IL',
+  '18': 'US-IN',
+  '19': 'US-IA',
+  '20': 'US-KS',
+  '21': 'US-KY',
+  '22': 'US-LA',
+  '23': 'US-ME',
+  '24': 'US-MD',
+  '25': 'US-MA',
+  '26': 'US-MI',
+  '27': 'US-MN',
+  '28': 'US-MS',
+  '29': 'US-MO',
+  '30': 'US-MT',
+  '31': 'US-NE',
+  '32': 'US-NV',
+  '33': 'US-NH',
+  '34': 'US-NJ',
+  '35': 'US-NM',
+  '36': 'US-NY',
+  '37': 'US-NC',
+  '38': 'US-ND',
+  '39': 'US-OH',
+  '40': 'US-OK',
+  '41': 'US-OR',
+  '42': 'US-PA',
+  '44': 'US-RI',
+  '45': 'US-SC',
+  '46': 'US-SD',
+  '47': 'US-TN',
+  '48': 'US-TX',
+  '49': 'US-UT',
+  '50': 'US-VT',
+  '51': 'US-VA',
+  '53': 'US-WA',
+  '54': 'US-WV',
+  '55': 'US-WI',
+  '56': 'US-WY',
 };
 
 void main(List<String> args) {
@@ -92,7 +92,7 @@ void main(List<String> args) {
 }
 
 /// Decodes the `states` object of a quantized [topology] into rings of
-/// `x, y` pairs, keyed by `UsRegion` value name.
+/// `x, y` pairs, keyed by ISO 3166-2 code.
 Map<String, List<List<double>>> decodeStates(Map<String, Object?> topology) {
   final transform = topology['transform'];
   final arcsJson = topology['arcs'];
@@ -168,10 +168,6 @@ String render(Map<String, List<List<double>>> outlines) {
     ..writeln('// coverage:ignore-file')
     ..writeln('// ignore_for_file: type=lint')
     ..writeln()
-    ..writeln(
-      "import 'package:wildlog/features/parks/domain/value_objects/us_region.dart';",
-    )
-    ..writeln()
     ..writeln('/// Width of the viewport the outlines are projected into.')
     ..writeln('const double usMapWidth = 975;')
     ..writeln()
@@ -181,11 +177,11 @@ String render(Map<String, List<List<double>>> outlines) {
     ..writeln(
       "/// Each state's rings as flat `x0, y0, x1, y1, ...` lists, in the",
     )
-    ..writeln('/// 975 x 610 Albers USA viewport.')
-    ..writeln('const Map<UsRegion, List<List<double>>> usStateOutlines = {');
+    ..writeln('/// 975 x 610 Albers USA viewport. Keyed by ISO 3166-2 code.')
+    ..writeln('const Map<String, List<List<double>>> usStateOutlines = {');
   final regions = outlines.keys.toList()..sort();
   for (final region in regions) {
-    out.writeln('  UsRegion.$region: [');
+    out.writeln("  '$region': [");
     for (final ring in outlines[region] ?? const <List<double>>[]) {
       out.writeln('    [${ring.map(_format).join(',')}],');
     }

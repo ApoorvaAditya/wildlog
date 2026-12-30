@@ -6,24 +6,25 @@ import 'package:wildlog/features/parks/domain/value_objects/country.dart';
 import 'package:wildlog/features/parks/domain/value_objects/established_year.dart';
 import 'package:wildlog/features/parks/domain/value_objects/geo_point.dart';
 import 'package:wildlog/features/parks/domain/value_objects/month.dart';
-import 'package:wildlog/features/parks/domain/value_objects/nps_code.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_id.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_name.dart';
-import 'package:wildlog/features/parks/domain/value_objects/us_region.dart';
+import 'package:wildlog/features/parks/domain/value_objects/region_code.dart';
+import 'package:wildlog/features/parks/domain/value_objects/source_id.dart';
 
 part 'park_model.freezed.dart';
 part 'park_model.g.dart';
 
-/// A park as written in the park data file. Raw and unvalidated; [toDomain]
-/// validates.
+/// A park as written in a park data file. [regions] are ISO 3166-2 codes;
+/// [sources] maps whose data (such as `nps`) to the park's id there. Raw and
+/// unvalidated; [toDomain] validates.
 @freezed
 abstract class ParkModel with _$ParkModel {
   /// Creates a model from raw fields.
   const factory({
     required String id,
     required String name,
-    required String npsCode,
-    required List<String> states,
+    required List<String> regions,
+    required Map<String, String> sources,
     required GeoPointModel location,
     required int established,
     required List<int> bestMonths,
@@ -37,14 +38,21 @@ abstract class ParkModel with _$ParkModel {
   /// The park in [country], or `None` when any field is invalid (an unknown
   /// region or month included).
   Option<Park> toDomain(Country country) {
-    final regions = _all(states.map(UsRegion.fromCode));
+    final regionCodes = _all(
+      regions.map((r) => RegionCode.create(r, country).toOption()),
+    );
+    final sourceIds = _all(
+      sources.entries.map(
+        (e) => SourceId.create(source: e.key, id: e.value).toOption(),
+      ),
+    );
     final months = _all(bestMonths.map(Month.fromNumber));
     return ParkId.create(id).toOption().flatMap(
       (id) => ParkName.create(name).toOption().flatMap(
-        (name) => NpsCode.create(npsCode).toOption().flatMap(
-          (npsCode) => EstablishedYear.create(established).toOption().flatMap(
+        (name) => sourceIds.flatMap(
+          (sourceIds) => EstablishedYear.create(established).toOption().flatMap(
             (established) => location.toDomain().flatMap(
-              (location) => regions
+              (location) => regionCodes
                   .flatMap(NonEmptyList.fromList)
                   .flatMap(
                     (regions) => months.map(
@@ -54,7 +62,7 @@ abstract class ParkModel with _$ParkModel {
                         country: country,
                         regions: regions,
                         location: location,
-                        npsCode: npsCode,
+                        sourceIds: sourceIds,
                         established: established,
                         bestMonths: months.toSet(),
                       ),

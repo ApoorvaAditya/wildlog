@@ -4,18 +4,17 @@ import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
-import 'package:wildlog/features/parks/domain/value_objects/us_region.dart';
 import 'package:wildlog/features/parks/presentation/l10n/park_presentation.dart';
+import 'package:wildlog/features/parks/presentation/map/country_map.dart';
 import 'package:wildlog/features/parks/presentation/map/park_map_layout.dart';
-import 'package:wildlog/features/parks/presentation/map/us_state_outlines.g.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_name_text.dart';
 import 'package:wildlog/features/parks/presentation/widgets/status_mark.dart';
 import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/theme_context.dart';
 
-/// The US map: states shaded by the furthest status of their parks, a pin
-/// per park, and the parks outside the map as chips below it. Tapping a pin
-/// or a chip calls [onParkSelected].
+/// A country's flat map: regions shaded by the furthest status of their
+/// parks, a pin per park, and the parks outside the map as chips below it.
+/// Tapping a pin or a chip calls [onParkSelected].
 ///
 /// Screen readers get one summary label: the list view is the accessible way
 /// to open a park.
@@ -43,10 +42,10 @@ class ParkMap extends StatelessWidget {
           label: l10n.parkMapSemanticLabel,
           excludeSemantics: true,
           child: AspectRatio(
-            aspectRatio: usMapWidth / usMapHeight,
+            aspectRatio: layout.map.size.aspectRatio,
             child: LayoutBuilder(
               builder: (context, constraints) {
-                final scale = constraints.maxWidth / usMapWidth;
+                final scale = constraints.maxWidth / layout.map.size.width;
                 return GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTapUp: (details) {
@@ -121,8 +120,11 @@ class ParkMapPainter extends CustomPainter {
   /// The theme's colours.
   final ColorScheme colors;
 
-  static final Map<UsRegion, Path> _statePaths = {
-    for (final MapEntry(:key, :value) in usStateOutlines.entries)
+  /// Outlines turned into paths once per map.
+  static final Expando<Map<String, Path>> _paths = Expando();
+
+  static Map<String, Path> _pathsOf(CountryMap map) => _paths[map] ??= {
+    for (final MapEntry(:key, :value) in map.outlines.entries)
       key: _pathOf(value),
   };
 
@@ -151,7 +153,7 @@ class ParkMapPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final scale = size.width / usMapWidth;
+    final scale = size.width / layout.map.size.width;
     canvas
       ..save()
       ..scale(scale);
@@ -160,7 +162,7 @@ class ParkMapPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.8 / scale.clamp(0.5, 2)
       ..color = colors.outlineVariant;
-    for (final MapEntry(:key, :value) in _statePaths.entries) {
+    for (final MapEntry(:key, :value) in _pathsOf(layout.map).entries) {
       // A faint tint of the furthest status; the marks carry the detail.
       final fill = Paint()
         ..color = switch (layout.shades[key]) {

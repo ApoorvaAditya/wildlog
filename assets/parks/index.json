@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "countries": [
+    {
+      "code": "US",
+      "name": "United States"
+    }
+  ]
+}
