@@ -1,0 +1,38 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:wildlog/di/injection.dart';
+import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
+import 'package:wildlog/features/parks/presentation/pages/parks_shell.dart';
+import 'package:wildlog/features/parks/presentation/routes/parks_routes.dart';
+
+import '../../../../helpers/pump_app.dart';
+import 'parks_test_app.dart';
+
+void main() {
+  tearDown(getIt.reset);
+
+  testWidgets('creates the shared bloc and loads the parks', (tester) async {
+    final bloc = parksBlocWith(const ParksState.loading());
+    getIt.registerFactory<ParksBloc>(() => bloc);
+    late ParksBloc provided;
+    await tester.pumpApp(
+      ParksShell(
+        child: Builder(
+          builder: (context) {
+            provided = context.read<ParksBloc>();
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    expect(provided, same(bloc));
+    verify(() => bloc.add(const ParksEvent.started())).called(1);
+  });
+
+  test('routes have their locations', () {
+    expect(const HomeRoute().location, '/');
+    expect(const ParkRoute(parkId: 'zion').location, '/parks/zion');
+  });
+}

@@ -101,72 +101,6 @@ abstract class AppLocalizations {
   /// **'Wildlog'**
   String get appTitle;
 
-  /// Title of the counter screen app bar.
-  ///
-  /// In en, this message translates to:
-  /// **'Counter'**
-  String get counterAppBarTitle;
-
-  /// Caption shown above the counter number.
-  ///
-  /// In en, this message translates to:
-  /// **'Current value'**
-  String get counterValueLabel;
-
-  /// The counter number, formatted for the current locale.
-  ///
-  /// In en, this message translates to:
-  /// **'{value}'**
-  String counterValue(int value);
-
-  /// Screen reader text for the counter number.
-  ///
-  /// In en, this message translates to:
-  /// **'Current value: {value}'**
-  String counterValueSemanticLabel(int value);
-
-  /// Tooltip and screen reader label for the increase button.
-  ///
-  /// In en, this message translates to:
-  /// **'Increase counter'**
-  String get counterIncrementTooltip;
-
-  /// Tooltip and screen reader label for the decrease button.
-  ///
-  /// In en, this message translates to:
-  /// **'Decrease counter'**
-  String get counterDecrementTooltip;
-
-  /// Screen reader hint describing keyboard shortcuts on the counter screen.
-  ///
-  /// In en, this message translates to:
-  /// **'Use the arrow keys or + and − to change the value'**
-  String get counterKeyboardHint;
-
-  /// Error shown when local storage fails.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t access saved data. Please try again.'**
-  String get counterErrorStorage;
-
-  /// Error shown when stored counter data is invalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved counter data couldn\'t be read.'**
-  String get counterErrorCorruptedData;
-
-  /// Error shown when a change would go under the minimum.
-  ///
-  /// In en, this message translates to:
-  /// **'The counter can\'t go below {min}.'**
-  String counterErrorBelowMinimum(int min);
-
-  /// Error shown when a change would go over the maximum.
-  ///
-  /// In en, this message translates to:
-  /// **'The counter can\'t go above {max}.'**
-  String counterErrorAboveMaximum(int max);
-
   /// Screen reader label for loading indicators.
   ///
   /// In en, this message translates to:
@@ -347,30 +281,6 @@ abstract class AppLocalizations {
   /// **'Your saved settings couldn\'t be read, so defaults are in use.'**
   String get settingsErrorCorruptedData;
 
-  /// Title of the posts screen.
-  ///
-  /// In en, this message translates to:
-  /// **'Posts'**
-  String get postsTitle;
-
-  /// Shown when the posts list is empty.
-  ///
-  /// In en, this message translates to:
-  /// **'There are no posts yet.'**
-  String get postsEmpty;
-
-  /// Tooltip and screen reader label for the posts button.
-  ///
-  /// In en, this message translates to:
-  /// **'Open posts'**
-  String get postsOpenTooltip;
-
-  /// Banner above the posts list when it is a saved copy because the server could not be reached.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'re offline. Showing posts saved on {date}.'**
-  String postsOfflineNotice(DateTime date);
-
   /// Section title on the settings screen for saved copies of data.
   ///
   /// In en, this message translates to:
@@ -400,6 +310,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t clear all offline data. Please try again.'**
   String get offlineDataClearFailed;
+
+  /// Label of the control that switches the home screen between the map and the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Show parks as'**
+  String get homeViewSemanticLabel;
+
+  /// Home screen option that shows parks on a map.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get homeViewMap;
+
+  /// Home screen option that shows parks as a list.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get homeViewList;
+
+  /// The big number of parks visited on the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'{visited}'**
+  String parksVisitedNumber(int visited);
+
+  /// Caption under the number of parks visited.
+  ///
+  /// In en, this message translates to:
+  /// **'of {total} parks visited'**
+  String parksVisitedOfTotal(int total);
+
+  /// Screen reader text for the number of parks visited.
+  ///
+  /// In en, this message translates to:
+  /// **'{visited} of {total} parks visited'**
+  String parksVisitedSemanticLabel(int visited, int total);
+
+  /// How many parks have a status, e.g. "Completed: 12".
+  ///
+  /// In en, this message translates to:
+  /// **'{status}: {count}'**
+  String parkStatusCount(String status, int count);
+
+  /// Park status: the user has seen what they wanted to see.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get parkStatusCompleted;
+
+  /// Park status: visited and saw most of it.
+  ///
+  /// In en, this message translates to:
+  /// **'Mostly complete'**
+  String get parkStatusMostlyComplete;
+
+  /// Park status: visited but wants to go back.
+  ///
+  /// In en, this message translates to:
+  /// **'Need to go back'**
+  String get parkStatusNeedToGoBack;
+
+  /// Park status: not been there yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not visited'**
+  String get parkStatusNotVisited;
+
+  /// Header of the status choices on a park page.
+  ///
+  /// In en, this message translates to:
+  /// **'Your status'**
+  String get parkStatusSection;
+
+  /// When a park was established.
+  ///
+  /// In en, this message translates to:
+  /// **'Established {year}'**
+  String parkEstablished(DateTime year);
+
+  /// The best months to visit a park, as a list of month names.
+  ///
+  /// In en, this message translates to:
+  /// **'Best months: {months}'**
+  String parkBestMonths(String months);
+
+  /// Shown when a link opens a park that is not in the park list.
+  ///
+  /// In en, this message translates to:
+  /// **'This park isn\'t in Wildlog.'**
+  String get parkNotFound;
+
+  /// Error: the park data file could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Wildlog couldn\'t read its list of parks.'**
+  String get parkErrorCatalogUnavailable;
+
+  /// Error: the park data file holds no valid park.
+  ///
+  /// In en, this message translates to:
+  /// **'Wildlog\'s list of parks is damaged.'**
+  String get parkErrorCatalogCorrupted;
+
+  /// Error: local storage failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your park statuses couldn\'t be read or saved on this device.'**
+  String get parkErrorStorage;
+
+  /// Error: stored statuses are unreadable; the next save replaces them.
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved statuses couldn\'t be read. Setting a status saves them again.'**
+  String get parkErrorCorruptedProgress;
+
+  /// Screen reader text for the map, which is not navigable by screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Map of parks. Use the list to open one.'**
+  String get parkMapSemanticLabel;
+
+  /// Header of the parks in territories the map does not show.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on the map'**
+  String get parkMapOffMap;
+
+  /// Screen reader hint on a park row.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the park'**
+  String get parkOpenHint;
+
+  /// Second line of a park in the list: its state codes and the user's status.
+  ///
+  /// In en, this message translates to:
+  /// **'{regions} · {status}'**
+  String parkListSubtitle(String regions, String status);
 }
 
 class _AppLocalizationsDelegate

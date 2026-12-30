@@ -4,74 +4,6 @@
   "@appTitle": {
     "description": "Application name shown in the OS task switcher and browser tab."
   },
-  "counterAppBarTitle": "Counter",
-  "@counterAppBarTitle": {
-    "description": "Title of the counter screen app bar."
-  },
-  "counterValueLabel": "Current value",
-  "@counterValueLabel": {
-    "description": "Caption shown above the counter number."
-  },
-  "counterValue": "{value}",
-  "@counterValue": {
-    "description": "The counter number, formatted for the current locale.",
-    "placeholders": {
-      "value": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "counterValueSemanticLabel": "Current value: {value}",
-  "@counterValueSemanticLabel": {
-    "description": "Screen reader text for the counter number.",
-    "placeholders": {
-      "value": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "counterIncrementTooltip": "Increase counter",
-  "@counterIncrementTooltip": {
-    "description": "Tooltip and screen reader label for the increase button."
-  },
-  "counterDecrementTooltip": "Decrease counter",
-  "@counterDecrementTooltip": {
-    "description": "Tooltip and screen reader label for the decrease button."
-  },
-  "counterKeyboardHint": "Use the arrow keys or + and − to change the value",
-  "@counterKeyboardHint": {
-    "description": "Screen reader hint describing keyboard shortcuts on the counter screen."
-  },
-  "counterErrorStorage": "Couldn't access saved data. Please try again.",
-  "@counterErrorStorage": {
-    "description": "Error shown when local storage fails."
-  },
-  "counterErrorCorruptedData": "Saved counter data couldn't be read.",
-  "@counterErrorCorruptedData": {
-    "description": "Error shown when stored counter data is invalid."
-  },
-  "counterErrorBelowMinimum": "The counter can't go below {min}.",
-  "@counterErrorBelowMinimum": {
-    "description": "Error shown when a change would go under the minimum.",
-    "placeholders": {
-      "min": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "counterErrorAboveMaximum": "The counter can't go above {max}.",
-  "@counterErrorAboveMaximum": {
-    "description": "Error shown when a change would go over the maximum.",
-    "placeholders": {
-      "max": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
   "loadingSemanticLabel": "Loading",
   "@loadingSemanticLabel": {
     "description": "Screen reader label for loading indicators."
@@ -192,28 +124,6 @@
   "@settingsErrorCorruptedData": {
     "description": "Shown when stored settings are invalid."
   },
-  "postsTitle": "Posts",
-  "@postsTitle": {
-    "description": "Title of the posts screen."
-  },
-  "postsEmpty": "There are no posts yet.",
-  "@postsEmpty": {
-    "description": "Shown when the posts list is empty."
-  },
-  "postsOpenTooltip": "Open posts",
-  "@postsOpenTooltip": {
-    "description": "Tooltip and screen reader label for the posts button."
-  },
-  "postsOfflineNotice": "You're offline. Showing posts saved on {date}.",
-  "@postsOfflineNotice": {
-    "description": "Banner above the posts list when it is a saved copy because the server could not be reached.",
-    "placeholders": {
-      "date": {
-        "type": "DateTime",
-        "format": "yMMMd"
-      }
-    }
-  },
   "offlineDataSection": "Offline data",
   "@offlineDataSection": {
     "description": "Section title on the settings screen for saved copies of data."
@@ -233,5 +143,147 @@
   "offlineDataClearFailed": "Couldn't clear all offline data. Please try again.",
   "@offlineDataClearFailed": {
     "description": "Shown when some saved copies could not be deleted."
+  },
+  "homeViewSemanticLabel": "Show parks as",
+  "@homeViewSemanticLabel": {
+    "description": "Label of the control that switches the home screen between the map and the list."
+  },
+  "homeViewMap": "Map",
+  "@homeViewMap": {
+    "description": "Home screen option that shows parks on a map."
+  },
+  "homeViewList": "List",
+  "@homeViewList": {
+    "description": "Home screen option that shows parks as a list."
+  },
+  "parksVisitedNumber": "{visited}",
+  "@parksVisitedNumber": {
+    "description": "The big number of parks visited on the home screen.",
+    "placeholders": {
+      "visited": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "parksVisitedOfTotal": "of {total} parks visited",
+  "@parksVisitedOfTotal": {
+    "description": "Caption under the number of parks visited.",
+    "placeholders": {
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "parksVisitedSemanticLabel": "{visited} of {total} parks visited",
+  "@parksVisitedSemanticLabel": {
+    "description": "Screen reader text for the number of parks visited.",
+    "placeholders": {
+      "visited": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "parkStatusCount": "{status}: {count}",
+  "@parkStatusCount": {
+    "description": "How many parks have a status, e.g. \"Completed: 12\".",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "parkStatusCompleted": "Completed",
+  "@parkStatusCompleted": {
+    "description": "Park status: the user has seen what they wanted to see."
+  },
+  "parkStatusMostlyComplete": "Mostly complete",
+  "@parkStatusMostlyComplete": {
+    "description": "Park status: visited and saw most of it."
+  },
+  "parkStatusNeedToGoBack": "Need to go back",
+  "@parkStatusNeedToGoBack": {
+    "description": "Park status: visited but wants to go back."
+  },
+  "parkStatusNotVisited": "Not visited",
+  "@parkStatusNotVisited": {
+    "description": "Park status: not been there yet."
+  },
+  "parkStatusSection": "Your status",
+  "@parkStatusSection": {
+    "description": "Header of the status choices on a park page."
+  },
+  "parkEstablished": "Established {year}",
+  "@parkEstablished": {
+    "description": "When a park was established.",
+    "placeholders": {
+      "year": {
+        "type": "DateTime",
+        "format": "y"
+      }
+    }
+  },
+  "parkBestMonths": "Best months: {months}",
+  "@parkBestMonths": {
+    "description": "The best months to visit a park, as a list of month names.",
+    "placeholders": {
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "parkNotFound": "This park isn't in Wildlog.",
+  "@parkNotFound": {
+    "description": "Shown when a link opens a park that is not in the park list."
+  },
+  "parkErrorCatalogUnavailable": "Wildlog couldn't read its list of parks.",
+  "@parkErrorCatalogUnavailable": {
+    "description": "Error: the park data file could not be read."
+  },
+  "parkErrorCatalogCorrupted": "Wildlog's list of parks is damaged.",
+  "@parkErrorCatalogCorrupted": {
+    "description": "Error: the park data file holds no valid park."
+  },
+  "parkErrorStorage": "Your park statuses couldn't be read or saved on this device.",
+  "@parkErrorStorage": {
+    "description": "Error: local storage failed."
+  },
+  "parkErrorCorruptedProgress": "Your saved statuses couldn't be read. Setting a status saves them again.",
+  "@parkErrorCorruptedProgress": {
+    "description": "Error: stored statuses are unreadable; the next save replaces them."
+  },
+  "parkMapSemanticLabel": "Map of parks. Use the list to open one.",
+  "@parkMapSemanticLabel": {
+    "description": "Screen reader text for the map, which is not navigable by screen readers."
+  },
+  "parkMapOffMap": "Not on the map",
+  "@parkMapOffMap": {
+    "description": "Header of the parks in territories the map does not show."
+  },
+  "parkOpenHint": "Opens the park",
+  "@parkOpenHint": {
+    "description": "Screen reader hint on a park row."
+  },
+  "parkListSubtitle": "{regions} · {status}",
+  "@parkListSubtitle": {
+    "description": "Second line of a park in the list: its state codes and the user's status.",
+    "placeholders": {
+      "regions": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
   }
 }

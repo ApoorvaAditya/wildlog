@@ -13,45 +13,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String get appTitle => pseudoLocalize(super.appTitle);
 
   @override
-  String get counterAppBarTitle => pseudoLocalize(super.counterAppBarTitle);
-
-  @override
-  String get counterValueLabel => pseudoLocalize(super.counterValueLabel);
-
-  @override
-  String counterValue(int value) => pseudoLocalize(super.counterValue(value));
-
-  @override
-  String counterValueSemanticLabel(int value) =>
-      pseudoLocalize(super.counterValueSemanticLabel(value));
-
-  @override
-  String get counterIncrementTooltip =>
-      pseudoLocalize(super.counterIncrementTooltip);
-
-  @override
-  String get counterDecrementTooltip =>
-      pseudoLocalize(super.counterDecrementTooltip);
-
-  @override
-  String get counterKeyboardHint => pseudoLocalize(super.counterKeyboardHint);
-
-  @override
-  String get counterErrorStorage => pseudoLocalize(super.counterErrorStorage);
-
-  @override
-  String get counterErrorCorruptedData =>
-      pseudoLocalize(super.counterErrorCorruptedData);
-
-  @override
-  String counterErrorBelowMinimum(int min) =>
-      pseudoLocalize(super.counterErrorBelowMinimum(min));
-
-  @override
-  String counterErrorAboveMaximum(int max) =>
-      pseudoLocalize(super.counterErrorAboveMaximum(max));
-
-  @override
   String get loadingSemanticLabel => pseudoLocalize(super.loadingSemanticLabel);
 
   @override
@@ -153,19 +114,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
       pseudoLocalize(super.settingsErrorCorruptedData);
 
   @override
-  String get postsTitle => pseudoLocalize(super.postsTitle);
-
-  @override
-  String get postsEmpty => pseudoLocalize(super.postsEmpty);
-
-  @override
-  String get postsOpenTooltip => pseudoLocalize(super.postsOpenTooltip);
-
-  @override
-  String postsOfflineNotice(DateTime date) =>
-      pseudoLocalize(super.postsOfflineNotice(date));
-
-  @override
   String get offlineDataSection => pseudoLocalize(super.offlineDataSection);
 
   @override
@@ -182,4 +130,86 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   @override
   String get offlineDataClearFailed =>
       pseudoLocalize(super.offlineDataClearFailed);
+
+  @override
+  String get homeViewSemanticLabel =>
+      pseudoLocalize(super.homeViewSemanticLabel);
+
+  @override
+  String get homeViewMap => pseudoLocalize(super.homeViewMap);
+
+  @override
+  String get homeViewList => pseudoLocalize(super.homeViewList);
+
+  @override
+  String parksVisitedNumber(int visited) =>
+      pseudoLocalize(super.parksVisitedNumber(visited));
+
+  @override
+  String parksVisitedOfTotal(int total) =>
+      pseudoLocalize(super.parksVisitedOfTotal(total));
+
+  @override
+  String parksVisitedSemanticLabel(int visited, int total) =>
+      pseudoLocalize(super.parksVisitedSemanticLabel(visited, total));
+
+  @override
+  String parkStatusCount(String status, int count) =>
+      pseudoLocalize(super.parkStatusCount(status, count));
+
+  @override
+  String get parkStatusCompleted => pseudoLocalize(super.parkStatusCompleted);
+
+  @override
+  String get parkStatusMostlyComplete =>
+      pseudoLocalize(super.parkStatusMostlyComplete);
+
+  @override
+  String get parkStatusNeedToGoBack =>
+      pseudoLocalize(super.parkStatusNeedToGoBack);
+
+  @override
+  String get parkStatusNotVisited => pseudoLocalize(super.parkStatusNotVisited);
+
+  @override
+  String get parkStatusSection => pseudoLocalize(super.parkStatusSection);
+
+  @override
+  String parkEstablished(DateTime year) =>
+      pseudoLocalize(super.parkEstablished(year));
+
+  @override
+  String parkBestMonths(String months) =>
+      pseudoLocalize(super.parkBestMonths(months));
+
+  @override
+  String get parkNotFound => pseudoLocalize(super.parkNotFound);
+
+  @override
+  String get parkErrorCatalogUnavailable =>
+      pseudoLocalize(super.parkErrorCatalogUnavailable);
+
+  @override
+  String get parkErrorCatalogCorrupted =>
+      pseudoLocalize(super.parkErrorCatalogCorrupted);
+
+  @override
+  String get parkErrorStorage => pseudoLocalize(super.parkErrorStorage);
+
+  @override
+  String get parkErrorCorruptedProgress =>
+      pseudoLocalize(super.parkErrorCorruptedProgress);
+
+  @override
+  String get parkMapSemanticLabel => pseudoLocalize(super.parkMapSemanticLabel);
+
+  @override
+  String get parkMapOffMap => pseudoLocalize(super.parkMapOffMap);
+
+  @override
+  String get parkOpenHint => pseudoLocalize(super.parkOpenHint);
+
+  @override
+  String parkListSubtitle(String regions, String status) =>
+      pseudoLocalize(super.parkListSubtitle(regions, status));
 }
