@@ -56,7 +56,7 @@ void main() {
           if (n.scope == StorageScope.user) n.storageName,
       ]);
       expect(factory.opened, isNot(contains('settings')));
-      expect(factory.opened, containsAll(['counter', 'offline_cache']));
+      expect(factory.opened, containsAll(['park_statuses', 'offline_cache']));
     },
   );
 }

@@ -98,6 +98,9 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   generate: true
+  assets:
+    # The park data file of each country (see docs/park-data.md).
+    - assets/parks/
 
 # Debug-symbol upload for obfuscated release builds (tool/build_release.dart).
 # Credentials come from the environment, never from this file:

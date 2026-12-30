@@ -9,6 +9,7 @@ library;
 export 'src/app/app_info.dart';
 export 'src/app/app_lifecycle.dart';
 export 'src/app/app_version.dart';
+export 'src/assets/asset_reader.dart';
 export 'src/config/app_environment.dart';
 export 'src/errors/value_failure.dart';
 export 'src/id/unique_id.dart';
