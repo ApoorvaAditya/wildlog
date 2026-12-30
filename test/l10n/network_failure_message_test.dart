@@ -2,8 +2,8 @@ import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/l10n/l10n.dart';
-import 'package:template/l10n/network_failure_message.dart';
+import 'package:wildlog/l10n/l10n.dart';
+import 'package:wildlog/l10n/network_failure_message.dart';
 
 ClientErrorStatus _client(int code) =>
     ClientErrorStatus.fromCode(code).getOrElse(() => fail('not 4xx: $code'));

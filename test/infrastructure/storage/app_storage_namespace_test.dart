@@ -1,6 +1,6 @@
 import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:template/infrastructure/storage/app_storage_namespace.dart';
+import 'package:wildlog/infrastructure/storage/app_storage_namespace.dart';
 
 void main() {
   test('store names are pinned: they name files on disk', () {
@@ -9,7 +9,7 @@ void main() {
     expect(
       {for (final n in AppStorageNamespace.values) n: n.storageName},
       {
-        AppStorageNamespace.counter: 'counter',
+        AppStorageNamespace.parkStatuses: 'park_statuses',
         AppStorageNamespace.settings: 'settings',
         AppStorageNamespace.offlineCache: 'offline_cache',
       },
@@ -32,7 +32,7 @@ void main() {
     expect(
       {for (final n in AppStorageNamespace.values) n: n.scope},
       {
-        AppStorageNamespace.counter: StorageScope.user,
+        AppStorageNamespace.parkStatuses: StorageScope.user,
         AppStorageNamespace.settings: StorageScope.device,
         AppStorageNamespace.offlineCache: StorageScope.user,
       },

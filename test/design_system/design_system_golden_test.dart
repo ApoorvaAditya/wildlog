@@ -1,9 +1,9 @@
 import 'package:alchemist/alchemist.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/design_system/adaptive_buttons.dart';
-import 'package:template/design_system/adaptive_pop_up_button.dart';
-import 'package:template/design_system/grouped_list.dart';
-import 'package:template/theme/app_theme.dart';
+import 'package:wildlog/design_system/adaptive_buttons.dart';
+import 'package:wildlog/design_system/adaptive_pop_up_button.dart';
+import 'package:wildlog/design_system/grouped_list.dart';
+import 'package:wildlog/theme/app_theme.dart';
 
 import '../helpers/golden.dart';
 

@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:template/theme/app_spacing.dart';
+import 'package:wildlog/theme/app_spacing.dart';
 
 /// Short-hands for reading the theme from a [BuildContext].
 extension ThemeContext on BuildContext {

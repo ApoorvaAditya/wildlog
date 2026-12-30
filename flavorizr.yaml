@@ -8,31 +8,31 @@
 flavors:
   development:
     app:
-      name: "Template Dev"
+      name: "Wildlog Dev"
     android:
-      applicationId: "com.template.template.development"
+      applicationId: "com.apoorvaaditya.wildlog.development"
     ios:
-      bundleId: "com.template.template.development"
+      bundleId: "com.apoorvaaditya.wildlog.development"
     macos:
-      bundleId: "com.template.template.development"
+      bundleId: "com.apoorvaaditya.wildlog.development"
   staging:
     app:
-      name: "Template Staging"
+      name: "Wildlog Staging"
     android:
-      applicationId: "com.template.template.staging"
+      applicationId: "com.apoorvaaditya.wildlog.staging"
     ios:
-      bundleId: "com.template.template.staging"
+      bundleId: "com.apoorvaaditya.wildlog.staging"
     macos:
-      bundleId: "com.template.template.staging"
+      bundleId: "com.apoorvaaditya.wildlog.staging"
   production:
     app:
-      name: "Template"
+      name: "Wildlog"
     android:
-      applicationId: "com.template.template"
+      applicationId: "com.apoorvaaditya.wildlog"
     ios:
-      bundleId: "com.template.template"
+      bundleId: "com.apoorvaaditya.wildlog"
     macos:
-      bundleId: "com.template.template"
+      bundleId: "com.apoorvaaditya.wildlog"
 
 instructions:
   - android:flavorizrGradle

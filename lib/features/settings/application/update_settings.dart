@@ -1,7 +1,7 @@
 import 'package:fpdart/fpdart.dart';
-import 'package:template/features/settings/domain/entities/app_settings.dart';
-import 'package:template/features/settings/domain/failures/settings_failure.dart';
-import 'package:template/features/settings/domain/repositories/i_settings_repository.dart';
+import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
+import 'package:wildlog/features/settings/domain/failures/settings_failure.dart';
+import 'package:wildlog/features/settings/domain/repositories/i_settings_repository.dart';
 
 /// Loads the settings, applies [change] and saves the result.
 ///

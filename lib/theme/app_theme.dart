@@ -1,42 +1,150 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:template/theme/app_spacing.dart';
+import 'package:wildlog/theme/app_spacing.dart';
+import 'package:wildlog/theme/field_colors.dart';
 
 /// Single source of truth for the app's look on every platform.
 ///
-/// - Colours come from one seed via `ColorScheme.fromSeed` (Material 3).
-/// - Typography, page transitions, app bar title alignment, scrollbars and
-///   tap-target sizes are left to Flutter's platform-aware defaults, so iOS,
-///   Android, desktop and web each get native-feeling behaviour.
-/// - `VisualDensity.adaptivePlatformDensity` makes desktop and web denser.
+/// - Colours are Wildlog's field palette ([FieldColors]): spruce ground and
+///   blaze orange in the dark theme, which is the app's own look, and a
+///   daylight version on bone paper. Roles the palette does not name come
+///   from `ColorScheme.fromSeed` with blaze as the seed.
+/// - Type: Zilla Slab (sign lettering) for display and headline styles,
+///   Overpass for everything read, Overpass Mono for `labelMedium` (dates,
+///   miles, coordinates). The fonts are bundled, so they work offline.
+/// - Page transitions, scrollbars and tap-target sizes stay Flutter's
+///   platform-aware defaults; `VisualDensity.adaptivePlatformDensity` makes
+///   desktop and web denser.
 /// - High-contrast variants are provided for the OS accessibility setting.
 abstract final class AppTheme {
-  /// Brand seed colour. Change this to re-skin the whole app.
-  static const Color seedColor = Color(0xFF3F51B5);
+  /// Seed for the colour roles the palette does not set.
+  static const Color seedColor = FieldColors.blaze;
 
-  /// Light theme.
+  /// Display and headline font.
+  static const String slabFont = 'ZillaSlab';
+
+  /// Body and label font.
+  static const String bodyFont = 'Overpass';
+
+  /// Font for numbers that line up: dates, miles, coordinates.
+  static const String monoFont = 'OverpassMono';
+
+  /// Daylight theme.
   static ThemeData light() => _build(Brightness.light);
 
-  /// Dark theme.
+  /// The field theme: spruce and blaze.
   static ThemeData dark() => _build(Brightness.dark);
 
-  /// Light theme used when the OS requests high contrast.
+  /// Daylight theme used when the OS requests high contrast.
   static ThemeData highContrastLight() =>
       _build(Brightness.light, highContrast: true);
 
-  /// Dark theme used when the OS requests high contrast.
+  /// Field theme used when the OS requests high contrast.
   static ThemeData highContrastDark() =>
       _build(Brightness.dark, highContrast: true);
 
   static ThemeData _build(Brightness brightness, {bool highContrast = false}) {
-    final colorScheme = ColorScheme.fromSeed(
+    final colorScheme = _colors(brightness, highContrast: highContrast);
+    final base = ThemeData(
+      colorScheme: colorScheme,
+      visualDensity: VisualDensity.adaptivePlatformDensity,
+      fontFamily: bodyFont,
+      extensions: const [AppSpacing.regular],
+    );
+    return base.copyWith(
+      scaffoldBackgroundColor: colorScheme.surface,
+      textTheme: _text(base.textTheme),
+      appBarTheme: AppBarTheme(
+        backgroundColor: colorScheme.surface,
+        foregroundColor: colorScheme.onSurface,
+        surfaceTintColor: Colors.transparent,
+        titleTextStyle: base.textTheme.titleLarge?.copyWith(
+          fontFamily: slabFont,
+          fontWeight: FontWeight.w700,
+          color: colorScheme.onSurface,
+        ),
+      ),
+    );
+  }
+
+  static ColorScheme _colors(
+    Brightness brightness, {
+    required bool highContrast,
+  }) {
+    final seeded = ColorScheme.fromSeed(
       seedColor: seedColor,
       brightness: brightness,
       contrastLevel: highContrast ? 1 : 0,
     );
-    return ThemeData(
-      colorScheme: colorScheme,
-      visualDensity: VisualDensity.adaptivePlatformDensity,
-      extensions: const [AppSpacing.regular],
-    );
+    return switch (brightness) {
+      Brightness.dark => seeded.copyWith(
+        primary: FieldColors.blaze,
+        onPrimary: FieldColors.ember,
+        secondary: FieldColors.glacier,
+        onSecondary: FieldColors.spruce,
+        tertiary: FieldColors.sun,
+        onTertiary: FieldColors.spruce,
+        surface: FieldColors.spruce,
+        onSurface: FieldColors.bone,
+        onSurfaceVariant: highContrast ? FieldColors.bone : FieldColors.lichen,
+        surfaceContainerLowest: const Color(0xFF0A1F17),
+        surfaceContainerLow: FieldColors.fir,
+        surfaceContainer: FieldColors.fir,
+        surfaceContainerHigh: FieldColors.moss,
+        surfaceContainerHighest: FieldColors.moss,
+        outline: highContrast ? FieldColors.lichen : FieldColors.ridge,
+        outlineVariant: FieldColors.ridge,
+      ),
+      // Blaze and glacier are too light to read on bone, so daylight uses
+      // deeper shades of the same hues.
+      Brightness.light => seeded.copyWith(
+        primary: highContrast
+            ? const Color(0xFF7A2700)
+            : const Color(0xFFA83A06),
+        onPrimary: Colors.white,
+        secondary: highContrast
+            ? const Color(0xFF0B4440)
+            : const Color(0xFF17625B),
+        onSecondary: Colors.white,
+        tertiary: const Color(0xFF7A5900),
+        onTertiary: Colors.white,
+        surface: FieldColors.bone,
+        onSurface: FieldColors.spruce,
+        onSurfaceVariant: highContrast
+            ? FieldColors.spruce
+            : const Color(0xFF3F5A4A),
+        surfaceContainerLowest: const Color(0xFFFBF8F0),
+        surfaceContainerLow: const Color(0xFFECE6D5),
+        surfaceContainer: const Color(0xFFE6DFCC),
+        surfaceContainerHigh: const Color(0xFFDFD8C3),
+        surfaceContainerHighest: const Color(0xFFD8D0B9),
+        outline: highContrast ? FieldColors.spruce : const Color(0xFF6E8577),
+        outlineVariant: const Color(0xFFB9C2B0),
+      ),
+    };
   }
+
+  static TextStyle? _slab(TextStyle? style, {double? height}) =>
+      style?.copyWith(
+        fontFamily: slabFont,
+        fontWeight: FontWeight.w700,
+        height: height,
+      );
+
+  static TextTheme _text(TextTheme base) => base.copyWith(
+    displayLarge: _slab(base.displayLarge, height: 0.95),
+    displayMedium: _slab(base.displayMedium, height: 0.95),
+    displaySmall: _slab(base.displaySmall, height: 1),
+    headlineLarge: _slab(base.headlineLarge, height: 1.05),
+    headlineMedium: _slab(base.headlineMedium, height: 1.05),
+    headlineSmall: _slab(base.headlineSmall, height: 1.05),
+    titleMedium: base.titleMedium?.copyWith(
+      fontWeight: FontWeight.w800,
+      fontVariations: const [FontVariation('wght', 800)],
+    ),
+    labelMedium: base.labelMedium?.copyWith(
+      fontFamily: monoFont,
+      fontWeight: FontWeight.w500,
+      fontVariations: const [FontVariation('wght', 500)],
+    ),
+  );
 }

@@ -2,11 +2,11 @@ import 'package:cupertino_native_better/cupertino_native_better.dart'
     show CNButton, CNButtonStyle, CNSegmentedControl;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/design_system/adaptive_buttons.dart';
-import 'package:template/design_system/adaptive_pop_up_button.dart';
-import 'package:template/design_system/adaptive_segmented_control.dart';
-import 'package:template/design_system/app_icon.dart';
-import 'package:template/design_system/ui_style.dart';
+import 'package:wildlog/design_system/adaptive_buttons.dart';
+import 'package:wildlog/design_system/adaptive_pop_up_button.dart';
+import 'package:wildlog/design_system/adaptive_segmented_control.dart';
+import 'package:wildlog/design_system/app_icon.dart';
+import 'package:wildlog/design_system/ui_style.dart';
 
 import '../helpers/pump_app.dart';
 

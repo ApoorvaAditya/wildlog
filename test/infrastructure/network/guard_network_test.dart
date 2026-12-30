@@ -2,7 +2,7 @@ import 'package:app_core/app_core.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:template/infrastructure/network/guard_network.dart';
+import 'package:wildlog/infrastructure/network/guard_network.dart';
 
 ClientErrorStatus _client(int code) =>
     ClientErrorStatus.fromCode(code).getOrElse(() => fail('not 4xx: $code'));

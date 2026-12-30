@@ -1,3 +1,16 @@
+# Wildlog
+
+A personal log of national park visits: a map of the parks with your counts,
+a status for each park (completed, mostly complete, need to go back, not
+visited) and, next, a log of visits. US national parks for now (all 64,
+Chiricahua included); the park list is a data file, so the app can grow to
+other countries. iPhone, Android and web.
+
+Built on the Flutter template below. Park data and map notes are in
+[`docs/park-data.md`](docs/park-data.md).
+
+---
+
 # Flutter template
 
 A Flutter app template built on Domain-Driven Design and Clean Architecture,
@@ -20,7 +33,7 @@ coding agents). This page is the quick start.
 | Config | `config/<env>.json` validated at startup, native flavors (Android, iOS, macOS) |
 | Observability | Logger, Sentry (off unless a DSN is set), obfuscated release builds with symbol upload |
 | UI | Material 3 theming (light, dark, high contrast), **Liquid Glass** controls on iOS/macOS 26+, accessibility and i18n (en, es) as first-class rules |
-| Reference features | `counter` (local data), `settings` (theme, language, clear offline data), `posts` (remote data with an offline fallback to the last saved copy) |
+| Features | `parks` (map, list, park pages, statuses), `visits` (domain model), `settings` (theme, language, clear offline data) |
 | Tests | Unit, bloc, widget, accessibility, goldens, headless end-to-end; **100% line coverage enforced** |
 | Tooling | Mason brick for new features, app rename script, release build script, flavor and icon generators |
 | Optional packages | Twenty-six opt-in packages in `packages/` (below) |

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:app_core/app_core.dart';
 import 'package:injectable/injectable.dart';
-import 'package:template/infrastructure/storage/data_erasure_module.dart';
+import 'package:wildlog/infrastructure/storage/data_erasure_module.dart';
 
 /// Erases the data of the user who signed out (or was replaced by another
 /// user), so the next person on this device never sees it.

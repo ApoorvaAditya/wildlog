@@ -1,7 +1,7 @@
 import 'package:app_core/app_core.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:template/infrastructure/app/flutter_app_lifecycle.dart';
+import 'package:wildlog/infrastructure/app/flutter_app_lifecycle.dart';
 
 void main() {
   testWidgets('maps and emits lifecycle transitions', (tester) async {

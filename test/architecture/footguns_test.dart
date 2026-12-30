@@ -132,9 +132,6 @@ void main() {
                 'typestate: a store that cannot be brought to its schema is '
                 'never handed out; thrown before runApp and shown by '
                 'StartupErrorApp',
-            'posts_repository_impl.dart':
-                'a literal cache key that is invalid is a programmer error '
-                'found by the first test run, never by a user',
           },
         ),
         'Return an Either/Option instead of throwing. Only code that runs '

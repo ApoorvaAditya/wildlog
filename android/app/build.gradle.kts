@@ -15,7 +15,7 @@ val keystoreProperties = Properties().apply {
 }
 
 android {
-    namespace = "com.template.template"
+    namespace = "com.apoorvaaditya.wildlog"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -26,7 +26,7 @@ android {
 
     defaultConfig {
         // The per-flavor applicationId is defined in flavorizr.gradle.kts.
-        applicationId = "com.template.template"
+        applicationId = "com.apoorvaaditya.wildlog"
         // sentry_flutter needs Android 8.0; Flutter's own minimum is lower.
         minSdk = maxOf(26, flutter.minSdkVersion)
         targetSdk = flutter.targetSdkVersion

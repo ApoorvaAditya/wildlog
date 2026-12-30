@@ -1,9 +1,9 @@
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoButton, CupertinoMenuAnchor, CupertinoMenuItem;
 import 'package:material_ui/material_ui.dart';
-import 'package:template/design_system/app_icon.dart';
-import 'package:template/design_system/ui_style.dart';
-import 'package:template/theme/theme_context.dart';
+import 'package:wildlog/design_system/app_icon.dart';
+import 'package:wildlog/design_system/ui_style.dart';
+import 'package:wildlog/theme/theme_context.dart';
 
 /// Something to choose: its name, and the language of the name when that is
 /// not the one of the app, so that screen readers pronounce it correctly.

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:template/infrastructure/reporting/no_op_crash_reporter.dart';
+import 'package:wildlog/infrastructure/reporting/no_op_crash_reporter.dart';
 
 void main() {
   test('accepts every call and does nothing', () async {

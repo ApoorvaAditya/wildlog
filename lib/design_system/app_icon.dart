@@ -1,6 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
-import 'package:template/design_system/ui_style.dart';
+import 'package:wildlog/design_system/ui_style.dart';
 
 /// An icon in every vocabulary: a Material glyph, a Cupertino glyph for what
 /// Flutter draws on Apple platforms, and an SF Symbol for native controls.
@@ -46,13 +46,6 @@ abstract final class AppIcons {
     material: Icons.remove,
     cupertino: CupertinoIcons.minus,
     sfSymbol: 'minus',
-  );
-
-  /// A list of posts.
-  static const AppIcon posts = AppIcon._(
-    material: Icons.article_outlined,
-    cupertino: CupertinoIcons.list_bullet,
-    sfSymbol: 'list.bullet',
   );
 
   /// Settings.

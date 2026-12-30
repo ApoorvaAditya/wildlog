@@ -3,8 +3,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/infrastructure/network/secure_storage_access_token_provider.dart';
-import 'package:template/infrastructure/storage/flutter_secure_storage_impl.dart';
+import 'package:wildlog/infrastructure/network/secure_storage_access_token_provider.dart';
+import 'package:wildlog/infrastructure/storage/flutter_secure_storage_impl.dart';
 
 class _MockFlutterSecureStorage extends Mock implements FlutterSecureStorage;
 

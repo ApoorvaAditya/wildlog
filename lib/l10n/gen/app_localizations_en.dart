@@ -10,69 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'DDD Template';
-
-  @override
-  String get counterAppBarTitle => 'Counter';
-
-  @override
-  String get counterValueLabel => 'Current value';
-
-  @override
-  String counterValue(int value) {
-    final intl.NumberFormat valueNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String valueString = valueNumberFormat.format(value);
-
-    return '$valueString';
-  }
-
-  @override
-  String counterValueSemanticLabel(int value) {
-    final intl.NumberFormat valueNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String valueString = valueNumberFormat.format(value);
-
-    return 'Current value: $valueString';
-  }
-
-  @override
-  String get counterIncrementTooltip => 'Increase counter';
-
-  @override
-  String get counterDecrementTooltip => 'Decrease counter';
-
-  @override
-  String get counterKeyboardHint =>
-      'Use the arrow keys or + and − to change the value';
-
-  @override
-  String get counterErrorStorage =>
-      'Couldn\'t access saved data. Please try again.';
-
-  @override
-  String get counterErrorCorruptedData =>
-      'Saved counter data couldn\'t be read.';
-
-  @override
-  String counterErrorBelowMinimum(int min) {
-    final intl.NumberFormat minNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String minString = minNumberFormat.format(min);
-
-    return 'The counter can\'t go below $minString.';
-  }
-
-  @override
-  String counterErrorAboveMaximum(int max) {
-    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String maxString = maxNumberFormat.format(max);
-
-    return 'The counter can\'t go above $maxString.';
-  }
+  String get appTitle => 'Wildlog';
 
   @override
   String get loadingSemanticLabel => 'Loading';
@@ -178,23 +116,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your saved settings couldn\'t be read, so defaults are in use.';
 
   @override
-  String get postsTitle => 'Posts';
-
-  @override
-  String get postsEmpty => 'There are no posts yet.';
-
-  @override
-  String get postsOpenTooltip => 'Open posts';
-
-  @override
-  String postsOfflineNotice(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return 'You\'re offline. Showing posts saved on $dateString.';
-  }
-
-  @override
   String get offlineDataSection => 'Offline data';
 
   @override
@@ -210,4 +131,116 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get offlineDataClearFailed =>
       'Couldn\'t clear all offline data. Please try again.';
+
+  @override
+  String get homeViewSemanticLabel => 'Show parks as';
+
+  @override
+  String get homeViewMap => 'Map';
+
+  @override
+  String get homeViewList => 'List';
+
+  @override
+  String parkStatusCount(String status, int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$status: $countString';
+  }
+
+  @override
+  String get parkStatusCompleted => 'Completed';
+
+  @override
+  String get parkStatusMostlyComplete => 'Mostly complete';
+
+  @override
+  String get parkStatusNeedToGoBack => 'Need to go back';
+
+  @override
+  String get parkStatusNotVisited => 'Not visited';
+
+  @override
+  String get parkStatusSection => 'Your status';
+
+  @override
+  String parkEstablished(DateTime year) {
+    final intl.DateFormat yearDateFormat = intl.DateFormat.y(localeName);
+    final String yearString = yearDateFormat.format(year);
+
+    return 'Established $yearString';
+  }
+
+  @override
+  String parkBestMonths(String months) {
+    return 'Best months: $months';
+  }
+
+  @override
+  String get parkNotFound => 'This park isn\'t in Wildlog.';
+
+  @override
+  String get parkErrorCatalogUnavailable =>
+      'Wildlog couldn\'t read its list of parks.';
+
+  @override
+  String get parkErrorCatalogCorrupted =>
+      'Wildlog\'s list of parks is damaged.';
+
+  @override
+  String get parkErrorStorage =>
+      'Your park statuses couldn\'t be read or saved on this device.';
+
+  @override
+  String get parkErrorCorruptedProgress =>
+      'Your saved statuses couldn\'t be read. Setting a status saves them again.';
+
+  @override
+  String get parkMapSemanticLabel => 'Map of parks. Use the list to open one.';
+
+  @override
+  String get parkMapOffMap => 'Not on the map';
+
+  @override
+  String get parkOpenHint => 'Opens the park';
+
+  @override
+  String parkListSubtitle(String regions, String status) {
+    return '$regions · $status';
+  }
+
+  @override
+  String parksCountNumber(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString';
+  }
+
+  @override
+  String parksCompletedOfTotal(int total) {
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '/ $totalString';
+  }
+
+  @override
+  String get parksCompletedCaption => 'parks completed';
+
+  @override
+  String parksCompletedSemanticLabel(int completed, int total) {
+    final intl.NumberFormat completedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String completedString = completedNumberFormat.format(completed);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$completedString of $totalString parks completed';
+  }
 }

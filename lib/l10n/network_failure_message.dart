@@ -1,5 +1,5 @@
 import 'package:app_core/app_core.dart';
-import 'package:template/l10n/l10n.dart';
+import 'package:wildlog/l10n/l10n.dart';
 
 /// Localized, user-facing text for every [NetworkFailure].
 ///

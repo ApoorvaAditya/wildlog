@@ -1,7 +1,7 @@
 import 'package:app_core/app_core.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
-import 'package:template/infrastructure/storage/app_storage_namespace.dart';
+import 'package:wildlog/infrastructure/storage/app_storage_namespace.dart';
 
 /// DI name of the eraser that runs on sign-out.
 const String userDataEraser = 'user_data_eraser';

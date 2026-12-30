@@ -5,18 +5,18 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/app/app.dart';
-import 'package:template/di/injection.dart';
-import 'package:template/features/counter/presentation/bloc/counter_bloc.dart';
-import 'package:template/features/settings/domain/entities/app_settings.dart';
-import 'package:template/features/settings/domain/value_objects/theme_preference.dart';
-import 'package:template/features/settings/presentation/bloc/settings_bloc.dart';
-import 'package:template/infrastructure/session/no_session_status.dart';
+import 'package:wildlog/app/app.dart';
+import 'package:wildlog/di/injection.dart';
+import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
+import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
+import 'package:wildlog/features/settings/domain/value_objects/theme_preference.dart';
+import 'package:wildlog/features/settings/presentation/bloc/settings_bloc.dart';
+import 'package:wildlog/infrastructure/session/no_session_status.dart';
 
 import '../features/settings/helpers.dart';
 
-class _MockCounterBloc extends MockBloc<CounterEvent, CounterState>
-    implements CounterBloc;
+class _MockParksBloc extends MockBloc<ParksEvent, ParksState>
+    implements ParksBloc;
 
 class _MockSettingsBloc extends MockBloc<SettingsEvent, SettingsState>
     implements SettingsBloc;
@@ -45,11 +45,11 @@ void main() {
   setUp(() {
     session = _Session();
     addTearDown(session.controller.close);
-    final counterBloc = _MockCounterBloc();
-    when(() => counterBloc.state).thenReturn(const CounterState.loading());
+    final parksBloc = _MockParksBloc();
+    when(() => parksBloc.state).thenReturn(const ParksState.loading());
     settingsBloc = _MockSettingsBloc();
     getIt
-      ..registerFactory<CounterBloc>(() => counterBloc)
+      ..registerFactory<ParksBloc>(() => parksBloc)
       ..registerFactory<SettingsBloc>(() => settingsBloc)
       ..registerSingleton<SessionStatus>(const NoSessionStatus())
       ..registerSingleton<AuthRoutePolicy>(AuthRoutePolicy.open);
@@ -68,13 +68,13 @@ void main() {
     tester,
   ) async {
     var created = 0;
-    await getIt.unregister<CounterBloc>();
+    await getIt.unregister<ParksBloc>();
     await getIt.unregister<SessionStatus>();
     getIt
-      ..registerFactory<CounterBloc>(() {
+      ..registerFactory<ParksBloc>(() {
         created++;
-        final bloc = _MockCounterBloc();
-        when(() => bloc.state).thenReturn(const CounterState.loading());
+        final bloc = _MockParksBloc();
+        when(() => bloc.state).thenReturn(const ParksState.loading());
         return bloc;
       })
       ..registerSingleton<SessionStatus>(session);
@@ -106,6 +106,6 @@ void main() {
     final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(app.themeMode, ThemeMode.dark);
     expect(app.locale, const Locale('es'));
-    expect(find.text('Contador'), findsOneWidget);
+    expect(find.byTooltip('Abrir ajustes'), findsOneWidget);
   });
 }
