@@ -117,7 +117,14 @@ jobs:
       - name: Integration tests
         # The keystore test needs an unlocked keyring: without one, libsecret
         # aborts the app. flutter drive reads the results from the app.
+        # The login keyring is a plain-text one, so the daemon never asks
+        # for a password.
         run: |
+          keyrings="$HOME/.local/share/keyrings"
+          mkdir -p "$keyrings"
+          printf '[keyring]\ndisplay-name=login\nctime=0\nmtime=0\nlock-on-idle=false\nlock-after=false\n' \
+            > "$keyrings/login.keyring"
+          echo -n login > "$keyrings/default"
           for test in integration_test/*_test.dart; do
             TARGET="$test" dbus-run-session -- bash -ec '
               echo -n "" | gnome-keyring-daemon --unlock --components=secrets \
