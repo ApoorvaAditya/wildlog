@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
+import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/app_theme.dart';
 
@@ -22,19 +23,42 @@ MockParksBloc parksBlocWith(ParksState state, {Stream<ParksState>? stream}) {
   return bloc;
 }
 
-/// Pumps [page] at `/` under [bloc], in a router that records where the
-/// page navigates to in [visited].
+/// A [VisitsBloc] whose state the test sets.
+class MockVisitsBloc extends MockBloc<VisitsEvent, VisitsState>
+    implements VisitsBloc;
+
+/// A visits bloc that starts in [state] and then emits [stream].
+MockVisitsBloc visitsBlocWith(
+  VisitsState state, {
+  Stream<VisitsState>? stream,
+}) {
+  final bloc = MockVisitsBloc();
+  whenListen(
+    bloc,
+    stream ?? const Stream<VisitsState>.empty(),
+    initialState: state,
+  );
+  return bloc;
+}
+
+/// Pumps [page] at `/` under [bloc] and [visits] (no visits by default), in
+/// a router that records where the page navigates to in [visited].
 Future<void> pumpParksPage(
   WidgetTester tester,
   Widget page, {
   required ParksBloc bloc,
+  VisitsBloc? visits,
   List<String>? visited,
   ThemeData? theme,
 }) {
   final router = GoRouter(
     routes: [
       GoRoute(path: '/', builder: (_, _) => page),
-      for (final path in ['/parks/:parkId', '/settings'])
+      for (final path in [
+        '/parks/:parkId',
+        '/parks/:parkId/visits/:visitId',
+        '/settings',
+      ])
         GoRoute(
           path: path,
           builder: (_, state) {
@@ -46,8 +70,13 @@ Future<void> pumpParksPage(
   );
   addTearDown(router.dispose);
   return tester.pumpWidget(
-    BlocProvider<ParksBloc>.value(
-      value: bloc,
+    MultiBlocProvider(
+      providers: [
+        BlocProvider<ParksBloc>.value(value: bloc),
+        BlocProvider<VisitsBloc>.value(
+          value: visits ?? visitsBlocWith(const VisitsState.loaded(visits: [])),
+        ),
+      ],
       child: MaterialApp.router(
         routerConfig: router,
         theme: theme ?? AppTheme.light(),

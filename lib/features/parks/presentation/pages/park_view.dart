@@ -3,15 +3,22 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:wildlog/design_system/adaptive_buttons.dart';
+import 'package:wildlog/design_system/grouped_list.dart';
+import 'package:wildlog/design_system/user_text.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_id.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
 import 'package:wildlog/features/parks/presentation/l10n/park_presentation.dart';
+import 'package:wildlog/features/parks/presentation/routes/parks_routes.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_name_text.dart';
 import 'package:wildlog/features/parks/presentation/widgets/parks_status_views.dart';
 import 'package:wildlog/features/parks/presentation/widgets/status_mark.dart';
+import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
+import 'package:wildlog/features/visits/presentation/l10n/visit_presentation.dart';
+import 'package:wildlog/features/visits/presentation/widgets/visits_failure_listener.dart';
 import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/theme_context.dart';
 
@@ -52,7 +59,9 @@ class _Frame extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(),
-    body: ParksSaveFailureListener(child: SafeArea(child: child)),
+    body: ParksSaveFailureListener(
+      child: VisitsFailureListener(child: SafeArea(child: child)),
+    ),
   );
 }
 
@@ -156,8 +165,54 @@ class _Park extends StatelessWidget {
                 ),
             ],
           ),
+          SizedBox(height: context.spacing.lg),
+          _ParkVisits(park: park),
         ],
       ),
+    );
+  }
+}
+
+/// The visits to [park], newest first, and the button for a new one.
+class _ParkVisits extends StatelessWidget {
+  const new({required this.park});
+
+  final Park park;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final visits = context.watch<VisitsBloc>().state.visitsTo(park.id);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        GroupedSection(
+          header: l10n.visitsSection,
+          footer: visits.isEmpty ? l10n.visitsEmpty : null,
+          children: [
+            for (final visit in visits)
+              Semantics(
+                hint: l10n.visitOpenHint,
+                child: GroupedRow(
+                  title: Text(visitDatesText(l10n, visit.dates)),
+                  subtitle: visitCompanionsText(
+                    l10n,
+                    visit,
+                  ).map<Widget>(UserText.new).toNullable(),
+                  onTap: () => EditVisitRoute(
+                    parkId: park.id.value,
+                    visitId: visit.id.value,
+                  ).go(context),
+                ),
+              ),
+          ],
+        ),
+        SizedBox(height: context.spacing.sm),
+        AdaptiveButton(
+          label: l10n.visitAddButton,
+          onPressed: () => NewVisitRoute(parkId: park.id.value).go(context),
+        ),
+      ],
     );
   }
 }

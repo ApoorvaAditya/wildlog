@@ -243,4 +243,142 @@ class AppLocalizationsEn extends AppLocalizations {
 
     return '$completedString of $totalString parks completed';
   }
+
+  @override
+  String get visitsSection => 'Your visits';
+
+  @override
+  String get visitsEmpty => 'No visits logged yet.';
+
+  @override
+  String get visitAddButton => 'Log a visit';
+
+  @override
+  String get visitNewTitle => 'New visit';
+
+  @override
+  String get visitEditTitle => 'Edit visit';
+
+  @override
+  String get visitArriveLabel => 'Arrive';
+
+  @override
+  String get visitLeaveLabel => 'Leave';
+
+  @override
+  String visitDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String visitDates(DateTime first, DateTime last) {
+    final intl.DateFormat firstDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String firstString = firstDateFormat.format(first);
+    final intl.DateFormat lastDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String lastString = lastDateFormat.format(last);
+
+    return '$firstString to $lastString';
+  }
+
+  @override
+  String get visitDatesInvalid => 'The last day can\'t be before the first.';
+
+  @override
+  String get visitWithLabel => 'With';
+
+  @override
+  String get visitCompanionHint => 'Add a name';
+
+  @override
+  String get visitAddCompanion => 'Add person';
+
+  @override
+  String visitRemoveTooltip(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get visitStayedAtLabel => 'Stayed at';
+
+  @override
+  String get visitActivitiesLabel => 'Did';
+
+  @override
+  String get visitActivityHint => 'Add an activity';
+
+  @override
+  String get visitActivityLinkHint => 'AllTrails link (optional)';
+
+  @override
+  String get visitActivityLinkInvalid => 'That isn\'t an AllTrails link.';
+
+  @override
+  String get visitAddActivity => 'Add activity';
+
+  @override
+  String get visitRatingLabel => 'Rating';
+
+  @override
+  String visitRatingOption(int rating) {
+    final intl.NumberFormat ratingNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String ratingString = ratingNumberFormat.format(rating);
+
+    return '$ratingString of 5';
+  }
+
+  @override
+  String get visitNotesLabel => 'Notes';
+
+  @override
+  String get visitAlbumLabel => 'Google Photos album link';
+
+  @override
+  String get visitAlbumInvalid => 'That isn\'t a Google Photos album link.';
+
+  @override
+  String get visitTextInvalid => 'This is too long.';
+
+  @override
+  String get visitStampLabel => 'Passport stamp';
+
+  @override
+  String get visitMagnetLabel => 'Magnet';
+
+  @override
+  String get visitSaveButton => 'Save';
+
+  @override
+  String get visitDeleteButton => 'Delete visit';
+
+  @override
+  String get visitDeleteTitle => 'Delete this visit?';
+
+  @override
+  String get visitDeleteMessage =>
+      'Its notes, people and activities are deleted too.';
+
+  @override
+  String get visitCancelButton => 'Cancel';
+
+  @override
+  String get visitNotFound => 'This visit isn\'t in Wildlog.';
+
+  @override
+  String get visitErrorStorage =>
+      'Your visits couldn\'t be read or saved on this device.';
+
+  @override
+  String get visitErrorCorrupted => 'Your saved visits couldn\'t be read.';
+
+  @override
+  String get visitOpenHint => 'Opens the visit';
+
+  @override
+  String visitWithNames(String names) {
+    return 'With $names';
+  }
 }

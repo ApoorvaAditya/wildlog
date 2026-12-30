@@ -216,4 +216,124 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   @override
   String parksCompletedSemanticLabel(int completed, int total) =>
       pseudoLocalize(super.parksCompletedSemanticLabel(completed, total));
+
+  @override
+  String get visitsSection => pseudoLocalize(super.visitsSection);
+
+  @override
+  String get visitsEmpty => pseudoLocalize(super.visitsEmpty);
+
+  @override
+  String get visitAddButton => pseudoLocalize(super.visitAddButton);
+
+  @override
+  String get visitNewTitle => pseudoLocalize(super.visitNewTitle);
+
+  @override
+  String get visitEditTitle => pseudoLocalize(super.visitEditTitle);
+
+  @override
+  String get visitArriveLabel => pseudoLocalize(super.visitArriveLabel);
+
+  @override
+  String get visitLeaveLabel => pseudoLocalize(super.visitLeaveLabel);
+
+  @override
+  String visitDate(DateTime date) => pseudoLocalize(super.visitDate(date));
+
+  @override
+  String visitDates(DateTime first, DateTime last) =>
+      pseudoLocalize(super.visitDates(first, last));
+
+  @override
+  String get visitDatesInvalid => pseudoLocalize(super.visitDatesInvalid);
+
+  @override
+  String get visitWithLabel => pseudoLocalize(super.visitWithLabel);
+
+  @override
+  String get visitCompanionHint => pseudoLocalize(super.visitCompanionHint);
+
+  @override
+  String get visitAddCompanion => pseudoLocalize(super.visitAddCompanion);
+
+  @override
+  String visitRemoveTooltip(String name) =>
+      pseudoLocalize(super.visitRemoveTooltip(name));
+
+  @override
+  String get visitStayedAtLabel => pseudoLocalize(super.visitStayedAtLabel);
+
+  @override
+  String get visitActivitiesLabel => pseudoLocalize(super.visitActivitiesLabel);
+
+  @override
+  String get visitActivityHint => pseudoLocalize(super.visitActivityHint);
+
+  @override
+  String get visitActivityLinkHint =>
+      pseudoLocalize(super.visitActivityLinkHint);
+
+  @override
+  String get visitActivityLinkInvalid =>
+      pseudoLocalize(super.visitActivityLinkInvalid);
+
+  @override
+  String get visitAddActivity => pseudoLocalize(super.visitAddActivity);
+
+  @override
+  String get visitRatingLabel => pseudoLocalize(super.visitRatingLabel);
+
+  @override
+  String visitRatingOption(int rating) =>
+      pseudoLocalize(super.visitRatingOption(rating));
+
+  @override
+  String get visitNotesLabel => pseudoLocalize(super.visitNotesLabel);
+
+  @override
+  String get visitAlbumLabel => pseudoLocalize(super.visitAlbumLabel);
+
+  @override
+  String get visitAlbumInvalid => pseudoLocalize(super.visitAlbumInvalid);
+
+  @override
+  String get visitTextInvalid => pseudoLocalize(super.visitTextInvalid);
+
+  @override
+  String get visitStampLabel => pseudoLocalize(super.visitStampLabel);
+
+  @override
+  String get visitMagnetLabel => pseudoLocalize(super.visitMagnetLabel);
+
+  @override
+  String get visitSaveButton => pseudoLocalize(super.visitSaveButton);
+
+  @override
+  String get visitDeleteButton => pseudoLocalize(super.visitDeleteButton);
+
+  @override
+  String get visitDeleteTitle => pseudoLocalize(super.visitDeleteTitle);
+
+  @override
+  String get visitDeleteMessage => pseudoLocalize(super.visitDeleteMessage);
+
+  @override
+  String get visitCancelButton => pseudoLocalize(super.visitCancelButton);
+
+  @override
+  String get visitNotFound => pseudoLocalize(super.visitNotFound);
+
+  @override
+  String get visitErrorStorage => pseudoLocalize(super.visitErrorStorage);
+
+  @override
+  String get visitErrorCorrupted => pseudoLocalize(super.visitErrorCorrupted);
+
+  @override
+  String get visitOpenHint => pseudoLocalize(super.visitOpenHint);
+
+  @override
+  String visitWithNames(String names) =>
+      pseudoLocalize(super.visitWithNames(names));
 }

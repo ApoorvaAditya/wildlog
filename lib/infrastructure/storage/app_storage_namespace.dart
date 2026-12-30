@@ -14,6 +14,9 @@ enum AppStorageNamespace implements StorageNamespace {
   /// The statuses the user set for parks.
   parkStatuses,
 
+  /// The user's visits.
+  visits,
+
   /// App-wide settings.
   settings,
 
@@ -23,6 +26,7 @@ enum AppStorageNamespace implements StorageNamespace {
   @override
   String get storageName => switch (this) {
     parkStatuses => 'park_statuses',
+    visits => 'visits',
     settings => 'settings',
     offlineCache => 'offline_cache',
   };
@@ -32,6 +36,7 @@ enum AppStorageNamespace implements StorageNamespace {
   @override
   StorageScope get scope => switch (this) {
     parkStatuses => StorageScope.user,
+    visits => StorageScope.user,
     settings => StorageScope.device,
     offlineCache => StorageScope.user,
   };
@@ -42,6 +47,7 @@ enum AppStorageNamespace implements StorageNamespace {
   @override
   List<StorageMigration> get migrations => switch (this) {
     parkStatuses => const [],
+    visits => const [],
     settings => const [],
     offlineCache => const [],
   };

@@ -1,0 +1,90 @@
+import 'package:fpdart/fpdart.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:wildlog/features/visits/domain/value_objects/visit_rating.dart';
+import 'package:wildlog/l10n/l10n.dart';
+import 'package:wildlog/theme/theme_context.dart';
+
+/// A rating of one to five peaks. Tapping the chosen peak again clears it,
+/// because a visit need not have a rating.
+class PeakRating extends StatelessWidget {
+  /// Creates the rating.
+  const new({required this.rating, required this.onChanged, super.key});
+
+  /// The chosen rating, if any.
+  final Option<VisitRating> rating;
+
+  /// Called with the new rating, or `None` when it is cleared.
+  final ValueChanged<Option<VisitRating>> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final chosen = rating.map((r) => r.value).getOrElse(() => 0);
+    final scheme = context.colorScheme;
+    return Row(
+      children: [
+        for (final value in [
+          for (var i = VisitRating.min; i <= VisitRating.max; i++) i,
+        ])
+          Semantics(
+            button: true,
+            selected: value == chosen,
+            label: context.l10n.visitRatingOption(value),
+            excludeSemantics: true,
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: () => onChanged(
+                value == chosen
+                    ? const None()
+                    : VisitRating.create(value).toOption(),
+              ),
+              child: Padding(
+                padding: EdgeInsets.all(context.spacing.xs),
+                child: CustomPaint(
+                  size: const Size(36, 28),
+                  painter: PeakPainter(
+                    color: value <= chosen
+                        ? scheme.primary
+                        : scheme.outlineVariant,
+                    filled: value <= chosen,
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// One mountain peak with a snow line, filled or outlined.
+class PeakPainter extends CustomPainter {
+  /// Creates the painter.
+  const new({required this.color, required this.filled});
+
+  /// The peak's colour.
+  final Color color;
+
+  /// Whether the peak is solid; otherwise it is an outline.
+  final bool filled;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final peak = Path()
+      ..moveTo(0, size.height)
+      ..lineTo(size.width * 0.5, 0)
+      ..lineTo(size.width, size.height)
+      ..close();
+    canvas.drawPath(
+      peak,
+      Paint()
+        ..color = color
+        ..style = filled ? PaintingStyle.fill : PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..strokeJoin = StrokeJoin.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(PeakPainter oldDelegate) =>
+      oldDelegate.color != color || oldDelegate.filled != filled;
+}

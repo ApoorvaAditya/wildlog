@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:app_core/testing.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,9 +17,13 @@ import 'package:wildlog/features/parks/presentation/routes/parks_routes.dart';
 import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
 import 'package:wildlog/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:wildlog/features/settings/presentation/pages/settings_page.dart';
+import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
+import 'package:wildlog/features/visits/presentation/pages/visit_form_page.dart';
 import 'package:wildlog/infrastructure/session/no_session_status.dart';
 import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/app_theme.dart';
+
+import '../features/parks/presentation/pages/parks_test_app.dart';
 
 class _MockParksBloc extends MockBloc<ParksEvent, ParksState>
     implements ParksBloc;
@@ -40,6 +45,9 @@ void main() {
     when(() => bloc.state).thenReturn(const ParksState.loading());
     getIt
       ..registerFactory<ParksBloc>(() => bloc)
+      ..registerFactory<VisitsBloc>(
+        () => visitsBlocWith(const VisitsState.loaded(visits: [])),
+      )
       ..registerFactory<OfflineDataBloc>(() {
         final offline = _MockOfflineBloc();
         when(() => offline.state).thenReturn(const OfflineDataState.idle());
@@ -82,6 +90,27 @@ void main() {
   testWidgets('a park location opens its page', (tester) async {
     await pumpRouter(tester, initialLocation: '/parks/zion');
     expect(find.byType(ParkView), findsOneWidget);
+  });
+
+  testWidgets('visit locations open the visit form', (tester) async {
+    getIt
+      ..registerSingleton<Clock>(FakeClock(DateTime.utc(2026, 12, 30)))
+      ..registerSingleton<IdGenerator>(SequentialIdGenerator());
+    for (final location in [
+      const NewVisitRoute(parkId: 'zion').location,
+      const EditVisitRoute(parkId: 'zion', visitId: 'v1').location,
+    ]) {
+      await pumpRouter(tester, initialLocation: location);
+      expect(find.byType(VisitFormPage), findsOneWidget, reason: location);
+    }
+    expect(
+      const EditVisitRoute(parkId: 'zion', visitId: 'v1').location,
+      '/parks/zion/visits/v1',
+    );
+    expect(
+      const NewVisitRoute(parkId: 'zion').location,
+      '/parks/zion/visits/new',
+    );
   });
 
   testWidgets('unknown locations show NotFoundPage and can go home', (

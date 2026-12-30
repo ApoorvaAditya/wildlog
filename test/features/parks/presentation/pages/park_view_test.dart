@@ -1,12 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:wildlog/features/parks/domain/failures/park_failure.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
 import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
+import 'package:wildlog/features/visits/domain/failures/visit_failure.dart';
+import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/theme/app_theme.dart';
 
+import '../../../visits/helpers.dart';
 import '../../helpers.dart';
 import 'parks_test_app.dart';
 
@@ -104,4 +108,76 @@ void main() {
       semantics.dispose();
     });
   }
+
+  group('visits', () {
+    testWidgets('with none, says so and offers to log one', (tester) async {
+      final visited = <String>[];
+      await pumpParksPage(
+        tester,
+        const ParkView(parkId: 'zion'),
+        bloc: parksBlocWith(loaded),
+        visited: visited,
+      );
+      await tester.scrollUntilVisible(find.text('Log a visit'), 100);
+      expect(find.text('Your visits'), findsOneWidget);
+      expect(find.text('No visits logged yet.'), findsOneWidget);
+      await tester.tap(find.text('Log a visit'));
+      await tester.pumpAndSettle();
+      expect(visited, ['/parks/zion/visits/new']);
+    });
+
+    testWidgets("lists this park's visits, newest first, and opens one", (
+      tester,
+    ) async {
+      final visited = <String>[];
+      final trip = visitOf(
+        first: '2026-04-10',
+        last: '2026-04-12',
+        companions: ['Sam', 'Lee'],
+      );
+      await pumpParksPage(
+        tester,
+        const ParkView(parkId: 'zion'),
+        bloc: parksBlocWith(loaded),
+        visits: visitsBlocWith(
+          VisitsState.loaded(
+            visits: [
+              trip,
+              visitOf(id: 2, first: '2019-07-04'),
+              visitOf(id: 3, park: 'yosemite'),
+            ],
+          ),
+        ),
+        visited: visited,
+      );
+      await tester.scrollUntilVisible(find.text('Log a visit'), 100);
+      expect(find.text('Apr 10, 2026 to Apr 12, 2026'), findsOneWidget);
+      expect(find.text('With Sam, Lee'), findsOneWidget);
+      expect(find.text('Jul 4, 2019'), findsOneWidget);
+      expect(find.text('Dec 1, 2026'), findsNothing);
+      expect(find.text('No visits logged yet.'), findsNothing);
+      await tester.tap(find.text('Jul 4, 2019'));
+      await tester.pumpAndSettle();
+      expect(visited, ['/parks/zion/visits/${idOf(2).value}']);
+    });
+
+    testWidgets('a failed save shows a snack bar', (tester) async {
+      await pumpParksPage(
+        tester,
+        const ParkView(parkId: 'zion'),
+        bloc: parksBlocWith(loaded),
+        visits: visitsBlocWith(
+          const VisitsState.loaded(visits: []),
+          stream: Stream.value(
+            const VisitsState.loaded(
+              visits: [],
+              failure: Some(VisitFailure.corruptedData()),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(find.text("Your saved visits couldn't be read."), findsOneWidget);
+    });
+  });
 }
