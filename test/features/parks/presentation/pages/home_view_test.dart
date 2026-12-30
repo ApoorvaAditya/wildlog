@@ -9,12 +9,14 @@ import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/domain/failures/park_failure.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
+import 'package:wildlog/features/parks/presentation/globe/park_globe.dart';
 import 'package:wildlog/features/parks/presentation/map/country_map.dart';
 import 'package:wildlog/features/parks/presentation/map/park_map_layout.dart';
 import 'package:wildlog/features/parks/presentation/pages/home_view.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_map.dart';
 import 'package:wildlog/theme/app_theme.dart';
 
+import '../../../../helpers/fake_globe.dart';
 import '../../helpers.dart';
 import 'parks_test_app.dart';
 
@@ -24,8 +26,32 @@ void main() {
     'yosemite': ParkStatus.needToGoBack,
   });
 
+  /// Switches the home screen to the flat map.
+  Future<void> showMap(WidgetTester tester) async {
+    await tester.tap(find.text('Map'));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('starts on the globe and taps on it open parks', (tester) async {
+    final visited = <String>[];
+    await pumpParksPage(
+      tester,
+      const HomeView(),
+      bloc: parksBlocWith(loaded),
+      visited: visited,
+    );
+    await tester.pump();
+    expect(find.byType(ParkGlobe), findsOneWidget);
+    expect(find.byType(ParkMap), findsNothing);
+    expect(FakeGlobe.current.count('parks'), 1);
+    FakeGlobe.current.tap(37.31, -113.04);
+    await tester.pumpAndSettle();
+    expect(visited, ['/parks/zion']);
+  });
+
   testWidgets('shows the counts and the map', (tester) async {
     await pumpParksPage(tester, const HomeView(), bloc: parksBlocWith(loaded));
+    await showMap(tester);
 
     final semantics = tester.ensureSemantics();
     expect(find.text('Wildlog'), findsOneWidget);
@@ -67,6 +93,7 @@ void main() {
       bloc: parksBlocWith(loaded),
       visited: visited,
     );
+    await showMap(tester);
     final map = find
         .descendant(
           of: find.byType(ParkMap),
@@ -98,6 +125,7 @@ void main() {
       bloc: parksBlocWith(loaded),
       visited: visited,
     );
+    await showMap(tester);
     await tester.ensureVisible(find.text('American Samoa'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('American Samoa'));
@@ -230,6 +258,9 @@ void main() {
       );
       expect(find.byType(ParkMap), findsNothing);
       expect(find.text('Map'), findsNothing);
+      expect(find.byType(ParkGlobe), findsOneWidget);
+      await tester.tap(find.text('List'));
+      await tester.pumpAndSettle();
       expect(find.text('Banff'), findsOneWidget);
       expect(find.text('AB'), findsNothing);
     });

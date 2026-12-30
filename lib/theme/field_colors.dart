@@ -3,8 +3,15 @@ import 'package:material_ui/material_ui.dart';
 /// Wildlog's palette: a ranger's field map at dusk. Spruce ground that gets
 /// a step lighter as things rise, bone text, and one blaze orange for action
 /// and finished parks. Screens read colours from the theme's `ColorScheme`,
-/// which `AppTheme` builds from these; only `AppTheme` reads them directly.
+/// which `AppTheme` builds from these; only `AppTheme` and the globe, which
+/// has no theme of its own, read them directly.
 abstract final class FieldColors {
+  /// Space behind the globe, which is always at night.
+  static const Color space = Color(0xFF000000);
+
+  /// No paint at all, such as the middle of a ring on the globe.
+  static const Color clear = Color(0x00000000);
+
   /// The ground.
   static const Color spruce = Color(0xFF0E2A1F);
 

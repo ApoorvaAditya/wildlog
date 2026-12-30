@@ -339,4 +339,14 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
 
   @override
   String get homeCountryLabel => pseudoLocalize(super.homeCountryLabel);
+
+  @override
+  String get homeViewGlobe => pseudoLocalize(super.homeViewGlobe);
+
+  @override
+  String get parkGlobeSemanticLabel =>
+      pseudoLocalize(super.parkGlobeSemanticLabel);
+
+  @override
+  String get parkGlobeUnavailable => pseudoLocalize(super.parkGlobeUnavailable);
 }

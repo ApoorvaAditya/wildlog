@@ -386,4 +386,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get homeCountryLabel => 'País';
+
+  @override
+  String get homeViewGlobe => 'Globo';
+
+  @override
+  String get parkGlobeSemanticLabel =>
+      'Globo de parques. Usa la lista para abrir uno.';
+
+  @override
+  String get parkGlobeUnavailable =>
+      'El globo no se puede mostrar en este dispositivo. El mapa y la lista siguen funcionando.';
 }

@@ -688,6 +688,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Country'**
   String get homeCountryLabel;
+
+  /// Choice on the home screen that shows the parks on a globe.
+  ///
+  /// In en, this message translates to:
+  /// **'Globe'**
+  String get homeViewGlobe;
+
+  /// Screen reader label of the globe on the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Globe of parks. Use the list to open one.'**
+  String get parkGlobeSemanticLabel;
+
+  /// Shown in place of the globe when the device cannot draw it.
+  ///
+  /// In en, this message translates to:
+  /// **'The globe can\'t be shown on this device. The map and the list still work.'**
+  String get parkGlobeUnavailable;
 }
 
 class _AppLocalizationsDelegate

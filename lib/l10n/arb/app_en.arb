@@ -477,5 +477,17 @@
   "homeCountryLabel": "Country",
   "@homeCountryLabel": {
     "description": "Screen reader label of the choice of country on the home screen."
+  },
+  "homeViewGlobe": "Globe",
+  "@homeViewGlobe": {
+    "description": "Choice on the home screen that shows the parks on a globe."
+  },
+  "parkGlobeSemanticLabel": "Globe of parks. Use the list to open one.",
+  "@parkGlobeSemanticLabel": {
+    "description": "Screen reader label of the globe on the home screen."
+  },
+  "parkGlobeUnavailable": "The globe can't be shown on this device. The map and the list still work.",
+  "@parkGlobeUnavailable": {
+    "description": "Shown in place of the globe when the device cannot draw it."
   }
 }
