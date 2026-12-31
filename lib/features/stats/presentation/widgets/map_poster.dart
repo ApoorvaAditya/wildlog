@@ -1,5 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:wildlog/design_system/contour_backdrop.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/presentation/map/country_map.dart';
 import 'package:wildlog/features/parks/presentation/map/park_map_layout.dart';

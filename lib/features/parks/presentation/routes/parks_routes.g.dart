@@ -17,11 +17,6 @@ RouteBase get $parksShellRoute => ShellRouteData.$route(
       factory: $HomeRoute._fromState,
       routes: [
         GoRouteData.$route(
-          path: 'stats',
-          hasOverriddenOnExit: false,
-          factory: $StatsRoute._fromState,
-        ),
-        GoRouteData.$route(
           path: 'parks/:parkId',
           hasOverriddenOnExit: false,
           factory: $ParkRoute._fromState,
@@ -40,6 +35,11 @@ RouteBase get $parksShellRoute => ShellRouteData.$route(
         ),
       ],
     ),
+    GoRouteData.$route(
+      path: '/ranking',
+      hasOverriddenOnExit: false,
+      factory: $RankingRoute._fromState,
+    ),
   ],
 );
 
@@ -53,26 +53,6 @@ mixin $HomeRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/');
-
-  @override
-  void go(BuildContext context) => context.go(location);
-
-  @override
-  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
-
-  @override
-  void pushReplacement(BuildContext context) =>
-      context.pushReplacement(location);
-
-  @override
-  void replace(BuildContext context) => context.replace(location);
-}
-
-mixin $StatsRoute on GoRouteData {
-  static StatsRoute _fromState(GoRouterState state) => const StatsRoute();
-
-  @override
-  String get location => GoRouteData.$location('/stats');
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -149,6 +129,26 @@ mixin $EditVisitRoute on GoRouteData {
   String get location => GoRouteData.$location(
     '/parks/${Uri.encodeComponent(_self.parkId)}/visits/${Uri.encodeComponent(_self.visitId)}',
   );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $RankingRoute on GoRouteData {
+  static RankingRoute _fromState(GoRouterState state) => const RankingRoute();
+
+  @override
+  String get location => GoRouteData.$location('/ranking');
 
   @override
   void go(BuildContext context) => context.go(location);

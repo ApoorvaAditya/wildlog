@@ -3,6 +3,7 @@ import 'package:cupertino_native_better/cupertino_native_better.dart'
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/design_system/ui_style.dart';
+import 'package:wildlog/theme/app_theme.dart';
 
 /// Single choice among the values of an enum: a native (Liquid Glass)
 /// segmented control on Apple platforms, a Material `SegmentedButton`
@@ -60,6 +61,10 @@ class AdaptiveSegmentedControl<T extends Enum> extends StatelessWidget {
     UiStyle.apple => CNSegmentedControl(
       labels: [for (final value in values) labelOf(value)],
       height: _appleHeight,
+      // The native control draws its own labels in the system font
+      // otherwise.
+      labelFontFamily: AppTheme.bodyFont,
+      selectedLabelFontFamily: AppTheme.bodyFont,
       selectedIndex: values.indexOf(selected),
       semanticLabel: semanticLabel,
       onValueChanged: (index) => onChanged(values[index]),

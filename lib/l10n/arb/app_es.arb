@@ -36,9 +36,6 @@
   "offlineDataClearButton": "Borrar datos sin conexión",
   "offlineDataCleared": "Datos sin conexión borrados.",
   "offlineDataClearFailed": "No se pudieron borrar todos los datos sin conexión. Inténtalo de nuevo.",
-  "homeViewSemanticLabel": "Mostrar parques como",
-  "homeViewMap": "Mapa",
-  "homeViewList": "Lista",
   "parkStatusCompleted": "Completado",
   "parkStatusMostlyComplete": "Casi completo",
   "parkStatusNeedToGoBack": "Hay que volver",
@@ -96,10 +93,6 @@
   "visitOpenHint": "Abre la visita",
   "visitWithNames": "Con {names}",
   "homeCountryLabel": "País",
-  "statsOpenTooltip": "Estadísticas",
-  "statsTitle": "Estadísticas",
-  "statsParksVisited": "{visited} de {total} parques visitados",
-  "statsParksCompleted": "{count, plural, =1{1 completado} other{{count} completados}}",
   "statsTotalsSection": "Totales",
   "statsNumber": "{count}",
   "statsDistanceNumber": "{value}",
@@ -137,5 +130,11 @@
   "parksVisitedSemanticLabel": "{visited} de {total} parques visitados, {share}",
   "parksShare": "{share}",
   "parkStatusCountShare": "{status}: {count}, {share}",
-  "parkStatusVisitedHint": "Registraste una visita aquí, así que no se puede marcar como no visitado."
+  "parkStatusVisitedHint": "Registraste una visita aquí, así que no se puede marcar como no visitado.",
+  "tabMap": "Mapa",
+  "tabRanking": "Clasificación",
+  "parkPickerTitle": "¿Qué parque visitaste?",
+  "parkPickerSearch": "Buscar parques",
+  "parkPickerEmpty": "Ningún parque tiene ese nombre.",
+  "statsSection": "Tus estadísticas"
 }

@@ -9,6 +9,7 @@ import 'package:wildlog/design_system/adaptive_buttons.dart';
 import 'package:wildlog/design_system/adaptive_confirmation.dart';
 import 'package:wildlog/design_system/adaptive_date_picker.dart';
 import 'package:wildlog/design_system/app_icon.dart';
+import 'package:wildlog/design_system/contour_backdrop.dart';
 import 'package:wildlog/design_system/user_text.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_id.dart';
@@ -81,9 +82,11 @@ class VisitFormView extends StatelessWidget {
           l10n,
         ),
     };
-    return Scaffold(
-      appBar: AppBar(title: Text(title)),
-      body: SafeArea(child: body),
+    return ContourBackdrop(
+      child: Scaffold(
+        appBar: AppBar(title: Text(title)),
+        body: SafeArea(child: body),
+      ),
     );
   }
 

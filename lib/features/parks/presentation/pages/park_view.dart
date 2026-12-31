@@ -4,6 +4,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/design_system/adaptive_buttons.dart';
+import 'package:wildlog/design_system/contour_backdrop.dart';
 import 'package:wildlog/design_system/grouped_list.dart';
 import 'package:wildlog/design_system/user_text.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
@@ -57,10 +58,12 @@ class _Frame extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(),
-    body: ParksSaveFailureListener(
-      child: VisitsFailureListener(child: SafeArea(child: child)),
+  Widget build(BuildContext context) => ContourBackdrop(
+    child: Scaffold(
+      appBar: AppBar(),
+      body: ParksSaveFailureListener(
+        child: VisitsFailureListener(child: SafeArea(child: child)),
+      ),
     ),
   );
 }

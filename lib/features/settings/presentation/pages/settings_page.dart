@@ -2,6 +2,7 @@ import 'package:app_responsive/app_responsive.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:wildlog/design_system/contour_backdrop.dart';
 import 'package:wildlog/features/offline_data/presentation/widgets/offline_data_section.dart';
 import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
 import 'package:wildlog/features/settings/domain/failures/settings_failure.dart';
@@ -19,25 +20,27 @@ class SettingsPage extends StatelessWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(context.l10n.settingsTitle)),
-    body: ConstrainedContent(
-      child: BlocConsumer<SettingsBloc, SettingsState>(
-        listenWhen: (previous, current) =>
-            previous != current && _failureOf(current).isSome(),
-        listener: (context, state) {
-          final failure = _failureOf(state).toNullable();
-          if (failure == null) return;
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(content: Text(failure.message(context.l10n))),
-            );
-        },
-        builder: (context, state) => switch (state) {
-          SettingsInitial() => const SizedBox.shrink(),
-          SettingsReady(:final settings) => _SettingsList(settings: settings),
-        },
+  Widget build(BuildContext context) => ContourBackdrop(
+    child: Scaffold(
+      appBar: AppBar(title: Text(context.l10n.settingsTitle)),
+      body: ConstrainedContent(
+        child: BlocConsumer<SettingsBloc, SettingsState>(
+          listenWhen: (previous, current) =>
+              previous != current && _failureOf(current).isSome(),
+          listener: (context, state) {
+            final failure = _failureOf(state).toNullable();
+            if (failure == null) return;
+            ScaffoldMessenger.of(context)
+              ..hideCurrentSnackBar()
+              ..showSnackBar(
+                SnackBar(content: Text(failure.message(context.l10n))),
+              );
+          },
+          builder: (context, state) => switch (state) {
+            SettingsInitial() => const SizedBox.shrink(),
+            SettingsReady(:final settings) => _SettingsList(settings: settings),
+          },
+        ),
       ),
     ),
   );

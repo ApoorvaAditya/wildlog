@@ -1,3 +1,5 @@
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show CupertinoTextThemeData, CupertinoThemeData;
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/theme/app_spacing.dart';
 import 'package:wildlog/theme/field_colors.dart';
@@ -51,10 +53,28 @@ abstract final class AppTheme {
       extensions: const [AppSpacing.regular],
     );
     return base.copyWith(
-      scaffoldBackgroundColor: colorScheme.surface,
+      // Screens are drawn over ContourBackdrop, which paints the surface.
+      scaffoldBackgroundColor: Colors.transparent,
+      // Cupertino widgets (menus, pickers) take their text from here, not
+      // from [ThemeData.fontFamily], and fall back to the system font.
+      cupertinoOverrideTheme: CupertinoThemeData(
+        textTheme: CupertinoTextThemeData(
+          textStyle: TextStyle(
+            fontFamily: bodyFont,
+            fontSize: 17,
+            color: colorScheme.onSurface,
+          ),
+          actionTextStyle: TextStyle(
+            fontFamily: bodyFont,
+            fontSize: 17,
+            color: colorScheme.primary,
+          ),
+        ),
+      ),
       textTheme: _text(base.textTheme),
       appBarTheme: AppBarTheme(
-        backgroundColor: colorScheme.surface,
+        // The contour lines run on under the bar.
+        backgroundColor: Colors.transparent,
         foregroundColor: colorScheme.onSurface,
         surfaceTintColor: Colors.transparent,
         titleTextStyle: base.textTheme.titleLarge?.copyWith(

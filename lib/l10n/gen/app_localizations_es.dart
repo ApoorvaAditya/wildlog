@@ -131,15 +131,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudieron borrar todos los datos sin conexión. Inténtalo de nuevo.';
 
   @override
-  String get homeViewSemanticLabel => 'Mostrar parques como';
-
-  @override
-  String get homeViewMap => 'Mapa';
-
-  @override
-  String get homeViewList => 'Lista';
-
-  @override
   String get parkStatusCompleted => 'Completado';
 
   @override
@@ -362,39 +353,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get homeCountryLabel => 'País';
-
-  @override
-  String get statsOpenTooltip => 'Estadísticas';
-
-  @override
-  String get statsTitle => 'Estadísticas';
-
-  @override
-  String statsParksVisited(int visited, int total) {
-    final intl.NumberFormat visitedNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String visitedString = visitedNumberFormat.format(visited);
-    final intl.NumberFormat totalNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String totalString = totalNumberFormat.format(total);
-
-    return '$visitedString de $totalString parques visitados';
-  }
-
-  @override
-  String statsParksCompleted(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$countString completados',
-      one: '1 completado',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get statsTotalsSection => 'Totales';
@@ -736,4 +694,22 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get parkStatusVisitedHint =>
       'Registraste una visita aquí, así que no se puede marcar como no visitado.';
+
+  @override
+  String get tabMap => 'Mapa';
+
+  @override
+  String get tabRanking => 'Clasificación';
+
+  @override
+  String get parkPickerTitle => '¿Qué parque visitaste?';
+
+  @override
+  String get parkPickerSearch => 'Buscar parques';
+
+  @override
+  String get parkPickerEmpty => 'Ningún parque tiene ese nombre.';
+
+  @override
+  String get statsSection => 'Tus estadísticas';
 }

@@ -5,6 +5,7 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/app/app_router.dart';
 import 'package:wildlog/app/stream_refresh_listenable.dart';
+import 'package:wildlog/design_system/contour_backdrop.dart';
 import 'package:wildlog/di/injection.dart';
 import 'package:wildlog/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:wildlog/features/settings/presentation/l10n/settings_presentation.dart';
@@ -79,6 +80,9 @@ class App extends HookWidget {
               localizationsDelegates: appLocalizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               routerConfig: router,
+              // Nothing shows through to the window, even between screens.
+              builder: (context, child) =>
+                  ContourBackdrop(child: child ?? const SizedBox.shrink()),
             ),
           },
         ),

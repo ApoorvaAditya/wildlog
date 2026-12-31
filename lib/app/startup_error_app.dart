@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:wildlog/design_system/contour_backdrop.dart';
 import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/app_theme.dart';
 import 'package:wildlog/theme/theme_context.dart';
@@ -19,17 +20,19 @@ class StartupErrorApp extends StatelessWidget {
     localizationsDelegates: appLocalizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Builder(
-      builder: (context) => Scaffold(
-        body: SafeArea(
-          child: Center(
-            child: Padding(
-              padding: EdgeInsets.all(context.spacing.md),
-              child: Semantics(
-                liveRegion: true,
-                child: Text(
-                  context.l10n.startupErrorMessage,
-                  textAlign: TextAlign.center,
-                  style: context.textTheme.bodyLarge,
+      builder: (context) => ContourBackdrop(
+        child: Scaffold(
+          body: SafeArea(
+            child: Center(
+              child: Padding(
+                padding: EdgeInsets.all(context.spacing.md),
+                child: Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    context.l10n.startupErrorMessage,
+                    textAlign: TextAlign.center,
+                    style: context.textTheme.bodyLarge,
+                  ),
                 ),
               ),
             ),

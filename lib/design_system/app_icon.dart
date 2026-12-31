@@ -55,6 +55,20 @@ abstract final class AppIcons {
     sfSymbol: 'gearshape',
   );
 
+  /// The map of parks.
+  static const AppIcon map = AppIcon._(
+    material: Icons.map_outlined,
+    cupertino: CupertinoIcons.map,
+    sfSymbol: 'map',
+  );
+
+  /// The user's ranking of parks.
+  static const AppIcon ranking = AppIcon._(
+    material: Icons.format_list_numbered,
+    cupertino: CupertinoIcons.list_number,
+    sfSymbol: 'list.number',
+  );
+
   /// Stats and totals.
   static const AppIcon stats = AppIcon._(
     material: Icons.insights_outlined,
