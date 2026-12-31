@@ -2,13 +2,11 @@ import 'package:app_responsive/app_responsive.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wildlog/design_system/adaptive_segmented_control.dart';
 import 'package:wildlog/features/offline_data/presentation/widgets/offline_data_section.dart';
 import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
 import 'package:wildlog/features/settings/domain/failures/settings_failure.dart';
 import 'package:wildlog/features/settings/domain/value_objects/app_language.dart';
 import 'package:wildlog/features/settings/domain/value_objects/locale_preference.dart';
-import 'package:wildlog/features/settings/domain/value_objects/theme_preference.dart';
 import 'package:wildlog/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:wildlog/features/settings/presentation/l10n/settings_presentation.dart';
 import 'package:wildlog/l10n/l10n.dart';
@@ -64,21 +62,6 @@ class _SettingsList extends StatelessWidget {
       child: ListView(
         padding: EdgeInsets.symmetric(vertical: context.spacing.sm),
         children: [
-          _SectionHeader(l10n.settingsThemeSection),
-          Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: context.spacing.md,
-              vertical: context.spacing.sm,
-            ),
-            child: AdaptiveSegmentedControl<ThemePreference>(
-              values: ThemePreference.values,
-              selected: settings.theme,
-              labelOf: (theme) => theme.label(l10n),
-              semanticLabel: l10n.settingsThemeSection,
-              onChanged: (theme) => bloc.add(SettingsEvent.themeChanged(theme)),
-            ),
-          ),
-          const Divider(),
           _SectionHeader(l10n.settingsLanguageSection),
           RadioGroup<LocalePreference>(
             groupValue: settings.locale,

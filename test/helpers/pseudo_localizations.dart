@@ -142,10 +142,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String get homeViewList => pseudoLocalize(super.homeViewList);
 
   @override
-  String parkStatusCount(String status, int count) =>
-      pseudoLocalize(super.parkStatusCount(status, count));
-
-  @override
   String get parkStatusCompleted => pseudoLocalize(super.parkStatusCompleted);
 
   @override
@@ -208,14 +204,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   @override
   String parksCompletedOfTotal(int total) =>
       pseudoLocalize(super.parksCompletedOfTotal(total));
-
-  @override
-  String get parksCompletedCaption =>
-      pseudoLocalize(super.parksCompletedCaption);
-
-  @override
-  String parksCompletedSemanticLabel(int completed, int total) =>
-      pseudoLocalize(super.parksCompletedSemanticLabel(completed, total));
 
   @override
   String get visitsSection => pseudoLocalize(super.visitsSection);
@@ -339,16 +327,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
 
   @override
   String get homeCountryLabel => pseudoLocalize(super.homeCountryLabel);
-
-  @override
-  String get homeViewGlobe => pseudoLocalize(super.homeViewGlobe);
-
-  @override
-  String get parkGlobeSemanticLabel =>
-      pseudoLocalize(super.parkGlobeSemanticLabel);
-
-  @override
-  String get parkGlobeUnavailable => pseudoLocalize(super.parkGlobeUnavailable);
 
   @override
   String get statsOpenTooltip => pseudoLocalize(super.statsOpenTooltip);
@@ -484,4 +462,23 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   @override
   String statsPosterParksVisited(int visited, int total) =>
       pseudoLocalize(super.statsPosterParksVisited(visited, total));
+
+  @override
+  String parksVisitedCaption(double share) =>
+      pseudoLocalize(super.parksVisitedCaption(share));
+
+  @override
+  String parksVisitedSemanticLabel(int visited, int total, double share) =>
+      pseudoLocalize(super.parksVisitedSemanticLabel(visited, total, share));
+
+  @override
+  String parksShare(double share) => pseudoLocalize(super.parksShare(share));
+
+  @override
+  String parkStatusCountShare(String status, int count, double share) =>
+      pseudoLocalize(super.parkStatusCountShare(status, count, share));
+
+  @override
+  String get parkStatusVisitedHint =>
+      pseudoLocalize(super.parkStatusVisitedHint);
 }

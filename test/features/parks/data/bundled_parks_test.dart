@@ -66,12 +66,17 @@ void main() {
     }
   });
 
-  test('the US lists the 64 national parks, each with its Park Service id', () {
+  test('the US lists the 65 national parks, each with its Park Service id', () {
     final us = catalogs.first;
-    expect(us.parks.length, 64);
+    expect(us.parks.length, 65);
     expect(
       us.parks.items.map((p) => p.name.value),
-      containsAll(['Chiricahua', 'Yellowstone', 'American Samoa']),
+      containsAll([
+        'Chiricahua',
+        'Yellowstone',
+        'American Samoa',
+        'Ocmulgee Mounds',
+      ]),
     );
     expect(us.parks.items.where((p) => p.sourceId('nps').isNone()), isEmpty);
   });

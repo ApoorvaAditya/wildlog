@@ -2,7 +2,7 @@
 
 A personal log of national park visits: a map of the parks with your counts,
 a status for each park (completed, mostly complete, need to go back, not
-visited) and, next, a log of visits. US national parks for now (all 64,
+visited) and, next, a log of visits. US national parks for now (all 65,
 Chiricahua included); the park list is a data file, so the app can grow to
 other countries. iPhone, Android and web.
 

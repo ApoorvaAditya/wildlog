@@ -53,20 +53,20 @@ Future<void> main() async {
       columns: 2,
       children: [
         GoldenTestScenario(
-          name: 'globe / light',
+          name: 'map / light',
           child: _screen(const HomeView()),
         ),
         GoldenTestScenario(
-          name: 'globe / dark',
+          name: 'map / dark',
           child: _screen(const HomeView(), theme: AppTheme.dark()),
         ),
         GoldenTestScenario.withTextScaleFactor(
-          name: 'globe / 2x text',
+          name: 'map / 2x text',
           textScaler: const TextScaler.linear(2),
           child: _screen(const HomeView()),
         ),
         GoldenTestScenario(
-          name: 'globe / right to left',
+          name: 'map / right to left',
           child: _screen(const HomeView(), textDirection: TextDirection.rtl),
         ),
       ],

@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:app_core/app_core.dart';
 import 'package:app_responsive/app_responsive.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -14,7 +12,6 @@ import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/domain/value_objects/country.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
-import 'package:wildlog/features/parks/presentation/globe/park_globe.dart';
 import 'package:wildlog/features/parks/presentation/map/country_map.dart';
 import 'package:wildlog/features/parks/presentation/map/park_map_layout.dart';
 import 'package:wildlog/features/parks/presentation/routes/parks_routes.dart';
@@ -29,9 +26,6 @@ import 'package:wildlog/theme/theme_context.dart';
 
 /// The ways the home screen shows parks.
 enum HomeLayout {
-  /// On a globe.
-  globe,
-
   /// On the country's flat map.
   map,
 
@@ -82,26 +76,21 @@ class HomeView extends StatelessWidget {
 class _Home extends HookWidget {
   const new({required this.countries, required this.overview});
 
-  /// Tallest the globe gets, so the page still shows what is around it.
-  static const double _globeHeight = 520;
-
   final NonEmptyList<Country> countries;
   final ParkOverview overview;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final layout = useState(HomeLayout.globe);
+    final layout = useState(HomeLayout.map);
     final country = overview.catalog.country;
     final mapLayout = useMemoized(
       () =>
           CountryMap.of(country).map((map) => ParkMapLayout.of(overview, map)),
       [overview],
     );
-    // A country without a flat map shows the globe in place of the map.
-    final shown = layout.value == HomeLayout.map && mapLayout.isNone()
-        ? HomeLayout.globe
-        : layout.value;
+    // A country without a flat map shows the list in place of the map.
+    final shown = mapLayout.isNone() ? HomeLayout.list : layout.value;
     void open(Park park) =>
         ParkRoute(parkId: park.id.value).push<void>(context);
 
@@ -133,38 +122,25 @@ class _Home extends HookWidget {
                 ),
               ),
             ParkCounts(overview: overview),
-            Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: context.spacing.md,
-                vertical: context.spacing.sm,
-              ),
-              child: AdaptiveSegmentedControl<HomeLayout>(
-                // A country without a flat map has the globe and the list.
-                values: [
-                  for (final value in HomeLayout.values)
-                    if (value != HomeLayout.map || mapLayout.isSome()) value,
-                ],
-                selected: shown,
-                labelOf: (value) => switch (value) {
-                  HomeLayout.globe => l10n.homeViewGlobe,
-                  HomeLayout.map => l10n.homeViewMap,
-                  HomeLayout.list => l10n.homeViewList,
-                },
-                semanticLabel: l10n.homeViewSemanticLabel,
-                onChanged: (value) => layout.value = value,
-              ),
-            ),
-            // A country without a flat map is shown as a list.
-            switch ((shown, mapLayout)) {
-              (HomeLayout.globe, _) => Padding(
-                padding: EdgeInsets.all(context.spacing.md),
-                child: LayoutBuilder(
-                  builder: (context, constraints) => SizedBox(
-                    height: math.min(constraints.maxWidth, _globeHeight),
-                    child: ParkGlobe(overview: overview, onParkSelected: open),
-                  ),
+            // A country without a flat map has only the list.
+            if (mapLayout.isSome())
+              Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: context.spacing.md,
+                  vertical: context.spacing.sm,
+                ),
+                child: AdaptiveSegmentedControl<HomeLayout>(
+                  values: HomeLayout.values,
+                  selected: shown,
+                  labelOf: (value) => switch (value) {
+                    HomeLayout.map => l10n.homeViewMap,
+                    HomeLayout.list => l10n.homeViewList,
+                  },
+                  semanticLabel: l10n.homeViewSemanticLabel,
+                  onChanged: (value) => layout.value = value,
                 ),
               ),
+            switch ((shown, mapLayout)) {
               (HomeLayout.map, Some(value: final mapLayout)) => Padding(
                 padding: EdgeInsets.symmetric(vertical: context.spacing.sm),
                 child: ParkMap(layout: mapLayout, onParkSelected: open),
