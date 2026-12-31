@@ -1,0 +1,100 @@
+import 'package:app_core/app_core.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:wildlog/features/parks/domain/entities/park.dart';
+import 'package:wildlog/features/parks/domain/value_objects/country.dart';
+import 'package:wildlog/features/parks/domain/value_objects/established_year.dart';
+import 'package:wildlog/features/parks/domain/value_objects/geo_point.dart';
+import 'package:wildlog/features/parks/domain/value_objects/month.dart';
+import 'package:wildlog/features/parks/domain/value_objects/park_id.dart';
+import 'package:wildlog/features/parks/domain/value_objects/park_name.dart';
+import 'package:wildlog/features/parks/domain/value_objects/region_code.dart';
+import 'package:wildlog/features/parks/domain/value_objects/source_id.dart';
+
+part 'park_model.freezed.dart';
+part 'park_model.g.dart';
+
+/// A park as written in a park data file. [regions] are ISO 3166-2 codes;
+/// [sources] maps whose data (such as `nps`) to the park's id there. Raw and
+/// unvalidated; [toDomain] validates.
+@freezed
+abstract class ParkModel with _$ParkModel {
+  /// Creates a model from raw fields.
+  const factory({
+    required String id,
+    required String name,
+    required List<String> regions,
+    required Map<String, String> sources,
+    required GeoPointModel location,
+    required int established,
+    required List<int> bestMonths,
+  }) = _ParkModel;
+
+  const new _();
+
+  /// Decodes a model from JSON.
+  factory fromJson(Map<String, dynamic> json) => _$ParkModelFromJson(json);
+
+  /// The park in [country], or `None` when any field is invalid (an unknown
+  /// region or month included).
+  Option<Park> toDomain(Country country) {
+    final regionCodes = _all(
+      regions.map((r) => RegionCode.create(r, country).toOption()),
+    );
+    final sourceIds = _all(
+      sources.entries.map(
+        (e) => SourceId.create(source: e.key, id: e.value).toOption(),
+      ),
+    );
+    final months = _all(bestMonths.map(Month.fromNumber));
+    return ParkId.create(id).toOption().flatMap(
+      (id) => ParkName.create(name).toOption().flatMap(
+        (name) => sourceIds.flatMap(
+          (sourceIds) => EstablishedYear.create(established).toOption().flatMap(
+            (established) => location.toDomain().flatMap(
+              (location) => regionCodes
+                  .flatMap(NonEmptyList.fromList)
+                  .flatMap(
+                    (regions) => months.map(
+                      (months) => Park(
+                        id: id,
+                        name: name,
+                        country: country,
+                        regions: regions,
+                        location: location,
+                        sourceIds: sourceIds,
+                        established: established,
+                        bestMonths: months.toSet(),
+                      ),
+                    ),
+                  ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Every value, or `None` when any is `None`.
+  static Option<List<T>> _all<T>(Iterable<Option<T>> options) =>
+      options.fold<Option<List<T>>>(
+        const Some([]),
+        (all, option) => all.flatMap((list) => option.map((v) => [...list, v])),
+      );
+}
+
+/// A point as written in the park data file.
+@freezed
+abstract class GeoPointModel with _$GeoPointModel {
+  /// Creates a model from raw fields.
+  const factory({required double lat, required double lng}) = _GeoPointModel;
+
+  const new _();
+
+  /// Decodes a model from JSON.
+  factory fromJson(Map<String, dynamic> json) => _$GeoPointModelFromJson(json);
+
+  /// The point, or `None` when out of range.
+  Option<GeoPoint> toDomain() =>
+      GeoPoint.create(latitude: lat, longitude: lng).toOption();
+}

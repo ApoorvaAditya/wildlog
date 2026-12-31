@@ -13,5 +13,5 @@ vars:
   package:
     type: string
     description: Dart package name of the app (pubspec.yaml `name:`)
-    default: template
+    default: wildlog
     prompt: App package name?

@@ -1,9 +1,9 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:template/features/settings/domain/entities/app_settings.dart';
-import 'package:template/features/settings/domain/value_objects/app_language.dart';
-import 'package:template/features/settings/domain/value_objects/locale_preference.dart';
-import 'package:template/features/settings/domain/value_objects/theme_preference.dart';
+import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
+import 'package:wildlog/features/settings/domain/value_objects/app_language.dart';
+import 'package:wildlog/features/settings/domain/value_objects/locale_preference.dart';
+import 'package:wildlog/features/settings/domain/value_objects/theme_preference.dart';
 
 part 'settings_model.freezed.dart';
 part 'settings_model.g.dart';

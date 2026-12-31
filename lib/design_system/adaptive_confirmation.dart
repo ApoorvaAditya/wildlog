@@ -1,7 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoAlertDialog, CupertinoDialogAction, showCupertinoDialog;
 import 'package:material_ui/material_ui.dart';
-import 'package:template/design_system/ui_style.dart';
+import 'package:wildlog/design_system/ui_style.dart';
 
 /// Asks before something that cannot be undone: an alert on Apple platforms, a
 /// Material dialog elsewhere.

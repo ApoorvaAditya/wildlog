@@ -1,31 +1,35 @@
 import 'package:app_core/app_core.dart';
+import 'package:app_core/testing.dart';
+import 'package:app_share/app_share.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/app/app_router.dart';
-import 'package:template/app/not_found_page.dart';
-import 'package:template/di/injection.dart';
-import 'package:template/features/counter/presentation/bloc/counter_bloc.dart';
-import 'package:template/features/counter/presentation/pages/counter_view.dart';
-import 'package:template/features/counter/presentation/routes/counter_route.dart';
-import 'package:template/features/offline_data/presentation/bloc/offline_data_bloc.dart';
-import 'package:template/features/posts/presentation/bloc/posts_bloc.dart';
-import 'package:template/features/posts/presentation/pages/posts_page.dart';
-import 'package:template/features/settings/domain/entities/app_settings.dart';
-import 'package:template/features/settings/presentation/bloc/settings_bloc.dart';
-import 'package:template/features/settings/presentation/pages/settings_page.dart';
-import 'package:template/infrastructure/session/no_session_status.dart';
-import 'package:template/l10n/l10n.dart';
-import 'package:template/theme/app_theme.dart';
+import 'package:wildlog/app/app_router.dart';
+import 'package:wildlog/app/not_found_page.dart';
+import 'package:wildlog/di/injection.dart';
+import 'package:wildlog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
+import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
+import 'package:wildlog/features/parks/presentation/pages/home_view.dart';
+import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
+import 'package:wildlog/features/parks/presentation/routes/parks_routes.dart';
+import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
+import 'package:wildlog/features/settings/presentation/bloc/settings_bloc.dart';
+import 'package:wildlog/features/settings/presentation/pages/settings_page.dart';
+import 'package:wildlog/features/stats/presentation/pages/stats_view.dart';
+import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
+import 'package:wildlog/features/visits/presentation/pages/visit_form_page.dart';
+import 'package:wildlog/infrastructure/session/no_session_status.dart';
+import 'package:wildlog/l10n/l10n.dart';
+import 'package:wildlog/theme/app_theme.dart';
 
-class _MockCounterBloc extends MockBloc<CounterEvent, CounterState>
-    implements CounterBloc;
+import '../features/parks/presentation/pages/parks_test_app.dart';
+import '../helpers/fake_share.dart';
 
-class _MockPostsBloc extends MockBloc<PostsEvent, PostsState>
-    implements PostsBloc;
+class _MockParksBloc extends MockBloc<ParksEvent, ParksState>
+    implements ParksBloc;
 
 class _MockOfflineBloc extends MockBloc<OfflineDataEvent, OfflineDataState>
     implements OfflineDataBloc;
@@ -40,10 +44,14 @@ void main() {
     settingsBloc = _MockSettingsBloc();
     when(() => settingsBloc.state)
         .thenReturn(const SettingsState.ready(AppSettings.defaults));
-    final bloc = _MockCounterBloc();
-    when(() => bloc.state).thenReturn(const CounterState.loading());
+    final bloc = _MockParksBloc();
+    when(() => bloc.state).thenReturn(const ParksState.loading());
     getIt
-      ..registerFactory<CounterBloc>(() => bloc)
+      ..registerFactory<ParksBloc>(() => bloc)
+      ..registerFactory<VisitsBloc>(
+        () => visitsBlocWith(const VisitsState.loaded(visits: [])),
+      )
+      ..registerSingleton<ShareService>(FakeShareService())
       ..registerFactory<OfflineDataBloc>(() {
         final offline = _MockOfflineBloc();
         when(() => offline.state).thenReturn(const OfflineDataState.idle());
@@ -74,13 +82,39 @@ void main() {
     );
   }
 
-  test('CounterRoute resolves to the root path', () {
-    expect(const CounterRoute().location, '/');
+  test('HomeRoute resolves to the root path', () {
+    expect(const HomeRoute().location, '/');
   });
 
-  testWidgets('starts on the counter screen', (tester) async {
+  testWidgets('starts on the home screen', (tester) async {
     await pumpRouter(tester);
-    expect(find.byType(CounterView), findsOneWidget);
+    expect(find.byType(HomeView), findsOneWidget);
+  });
+
+  testWidgets('a park location opens its page', (tester) async {
+    await pumpRouter(tester, initialLocation: '/parks/zion');
+    expect(find.byType(ParkView), findsOneWidget);
+  });
+
+  testWidgets('visit locations open the visit form', (tester) async {
+    getIt
+      ..registerSingleton<Clock>(FakeClock(DateTime.utc(2026, 12, 30)))
+      ..registerSingleton<IdGenerator>(SequentialIdGenerator());
+    for (final location in [
+      const NewVisitRoute(parkId: 'zion').location,
+      const EditVisitRoute(parkId: 'zion', visitId: 'v1').location,
+    ]) {
+      await pumpRouter(tester, initialLocation: location);
+      expect(find.byType(VisitFormPage), findsOneWidget, reason: location);
+    }
+    expect(
+      const EditVisitRoute(parkId: 'zion', visitId: 'v1').location,
+      '/parks/zion/visits/v1',
+    );
+    expect(
+      const NewVisitRoute(parkId: 'zion').location,
+      '/parks/zion/visits/new',
+    );
   });
 
   testWidgets('unknown locations show NotFoundPage and can go home', (
@@ -93,19 +127,7 @@ void main() {
     // Not pumpAndSettle: the loading spinner animates forever.
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    expect(find.byType(CounterView), findsOneWidget);
-  });
-
-  testWidgets('the posts button opens PostsPage', (tester) async {
-    final postsBloc = _MockPostsBloc();
-    when(() => postsBloc.state).thenReturn(const PostsState.empty());
-    getIt.registerFactory<PostsBloc>(() => postsBloc);
-
-    await pumpRouter(tester);
-    await tester.tap(find.byTooltip('Open posts'));
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
-    expect(find.byType(PostsPage), findsOneWidget);
+    expect(find.byType(HomeView), findsOneWidget);
   });
 
   testWidgets('the settings button opens SettingsPage', (tester) async {
@@ -116,9 +138,17 @@ void main() {
     expect(find.byType(SettingsPage), findsOneWidget);
   });
 
+  testWidgets('the stats button opens StatsView', (tester) async {
+    await pumpRouter(tester);
+    await tester.tap(find.byTooltip('Stats'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(StatsView), findsOneWidget);
+  });
+
   group('auth gate', () {
     final policy = AuthRoutePolicy.gated(
-      signInLocation: '/posts',
+      signInLocation: '/settings',
       homeLocation: '/',
     ).getOrElse(() => fail('valid policy'));
 
@@ -127,11 +157,6 @@ void main() {
     ) async {
       when(() => settingsBloc.state)
           .thenReturn(const SettingsState.ready(AppSettings.defaults));
-      getIt.registerFactory<PostsBloc>(() {
-        final posts = _MockPostsBloc();
-        when(() => posts.state).thenReturn(const PostsState.loading());
-        return posts;
-      });
       final router = createAppRouter(
         session: const NoSessionStatus(),
         policy: policy,
@@ -149,8 +174,8 @@ void main() {
         ),
       );
       await tester.pump();
-      expect(find.byType(CounterView), findsNothing);
-      expect(find.byType(PostsPage), findsOneWidget);
+      expect(find.byType(HomeView), findsNothing);
+      expect(find.byType(SettingsPage), findsOneWidget);
     });
   });
 }

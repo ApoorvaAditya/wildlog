@@ -1,11 +1,11 @@
 import 'package:app_core/app_core.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
-import 'package:template/features/settings/application/update_settings.dart';
-import 'package:template/features/settings/domain/entities/app_settings.dart';
-import 'package:template/features/settings/domain/failures/settings_failure.dart';
-import 'package:template/features/settings/domain/repositories/i_settings_repository.dart';
-import 'package:template/features/settings/domain/value_objects/theme_preference.dart';
+import 'package:wildlog/features/settings/application/update_settings.dart';
+import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
+import 'package:wildlog/features/settings/domain/failures/settings_failure.dart';
+import 'package:wildlog/features/settings/domain/repositories/i_settings_repository.dart';
+import 'package:wildlog/features/settings/domain/value_objects/theme_preference.dart';
 
 /// Saves a new [ThemePreference] and returns the updated settings.
 @injectable

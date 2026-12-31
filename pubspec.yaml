@@ -1,4 +1,4 @@
-name: template
+name: wildlog
 description: A Flutter template following Clean Architecture/DDD principles.
 publish_to: 'none'
 version: 1.0.0+1
@@ -31,6 +31,7 @@ workspace:
   - packages/app_supabase
   - packages/app_update
   - packages/app_url
+  - packages/world_globe
 
 environment:
   sdk: ^3.14.0
@@ -41,6 +42,8 @@ dependencies:
     path: packages/app_core
   app_responsive:
     path: packages/app_responsive
+  app_share:
+    path: packages/app_share
   bloc_concurrency: ^0.3.2
   connectivity_plus: ^7.3.2
   cupertino_icons: ^2.0.0
@@ -72,6 +75,10 @@ dependencies:
   package_info_plus: ^10.2.2
   retrofit: ^4.10.0
   sentry_flutter: ^10.10.0
+  web: ^1.1.2
+  webview_flutter: ^4.14.1
+  world_globe:
+    path: packages/world_globe
 dev_dependencies:
   alchemist: ^0.15.0
   bloc_lint: ^0.4.5
@@ -94,10 +101,30 @@ dev_dependencies:
   retrofit_generator: ^10.3.4
   sentry_dart_plugin: ^3.9.0
   very_good_analysis: ^11.1.0
+  webview_flutter_platform_interface: ^2.14.0
 
 flutter:
   uses-material-design: true
   generate: true
+  assets:
+    # The park data file of each country (see docs/park-data.md).
+    - assets/parks/
+    - assets/globe/
+  # Bundled so the look works offline. SIL Open Font License; the license
+  # texts are next to the files.
+  fonts:
+    - family: ZillaSlab
+      fonts:
+        - asset: assets/fonts/ZillaSlab-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/ZillaSlab-Bold.ttf
+          weight: 700
+    - family: Overpass
+      fonts:
+        - asset: assets/fonts/Overpass-Variable.ttf
+    - family: OverpassMono
+      fonts:
+        - asset: assets/fonts/OverpassMono-Variable.ttf
 
 # Debug-symbol upload for obfuscated release builds (tool/build_release.dart).
 # Credentials come from the environment, never from this file:

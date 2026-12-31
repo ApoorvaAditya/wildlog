@@ -1,0 +1,108 @@
+import 'package:alchemist/alchemist.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
+import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
+import 'package:wildlog/features/parks/presentation/pages/home_view.dart';
+import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
+import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
+import 'package:wildlog/theme/app_theme.dart';
+
+import '../../../../helpers/golden.dart';
+import '../../../visits/helpers.dart';
+import '../../helpers.dart';
+import 'parks_test_app.dart';
+
+Widget _screen(
+  Widget page, {
+  ThemeData? theme,
+  TextDirection textDirection = TextDirection.ltr,
+}) => goldenScreen(
+  MultiBlocProvider(
+    providers: [
+      BlocProvider<ParksBloc>.value(
+        value: parksBlocWith(
+          loadedOf({
+            'zion': ParkStatus.completed,
+            'yosemite': ParkStatus.needToGoBack,
+          }),
+        ),
+      ),
+      BlocProvider<VisitsBloc>.value(
+        value: visitsBlocWith(
+          VisitsState.loaded(
+            visits: [
+              fullVisit(),
+              visitOf(id: 2, first: '2024-05-03'),
+            ],
+          ),
+        ),
+      ),
+    ],
+    child: page,
+  ),
+  theme: theme,
+  textDirection: textDirection,
+);
+
+Future<void> main() async {
+  await goldenTest(
+    'HomeView',
+    fileName: 'home_view',
+    builder: () => GoldenTestGroup(
+      columns: 2,
+      children: [
+        GoldenTestScenario(
+          name: 'globe / light',
+          child: _screen(const HomeView()),
+        ),
+        GoldenTestScenario(
+          name: 'globe / dark',
+          child: _screen(const HomeView(), theme: AppTheme.dark()),
+        ),
+        GoldenTestScenario.withTextScaleFactor(
+          name: 'globe / 2x text',
+          textScaler: const TextScaler.linear(2),
+          child: _screen(const HomeView()),
+        ),
+        GoldenTestScenario(
+          name: 'globe / right to left',
+          child: _screen(const HomeView(), textDirection: TextDirection.rtl),
+        ),
+      ],
+    ),
+  );
+
+  await goldenTest(
+    'ParkView',
+    fileName: 'park_view',
+    builder: () => GoldenTestGroup(
+      columns: 2,
+      children: [
+        GoldenTestScenario(
+          name: 'light',
+          child: _screen(const ParkView(parkId: 'zion')),
+        ),
+        GoldenTestScenario(
+          name: 'dark',
+          child: _screen(
+            const ParkView(parkId: 'zion'),
+            theme: AppTheme.dark(),
+          ),
+        ),
+        GoldenTestScenario.withTextScaleFactor(
+          name: '2x text',
+          textScaler: const TextScaler.linear(2),
+          child: _screen(const ParkView(parkId: 'zion')),
+        ),
+        GoldenTestScenario(
+          name: 'right to left',
+          child: _screen(
+            const ParkView(parkId: 'zion'),
+            textDirection: TextDirection.rtl,
+          ),
+        ),
+      ],
+    ),
+  );
+}

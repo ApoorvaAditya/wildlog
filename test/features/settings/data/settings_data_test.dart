@@ -2,13 +2,13 @@ import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/features/settings/data/datasources/settings_local_data_source.dart';
-import 'package:template/features/settings/data/datasources/settings_local_data_source_impl.dart';
-import 'package:template/features/settings/data/models/settings_model.dart';
-import 'package:template/features/settings/data/repositories/settings_repository_impl.dart';
-import 'package:template/features/settings/domain/entities/app_settings.dart';
-import 'package:template/features/settings/domain/failures/settings_failure.dart';
-import 'package:template/features/settings/domain/value_objects/theme_preference.dart';
+import 'package:wildlog/features/settings/data/datasources/settings_local_data_source.dart';
+import 'package:wildlog/features/settings/data/datasources/settings_local_data_source_impl.dart';
+import 'package:wildlog/features/settings/data/models/settings_model.dart';
+import 'package:wildlog/features/settings/data/repositories/settings_repository_impl.dart';
+import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
+import 'package:wildlog/features/settings/domain/failures/settings_failure.dart';
+import 'package:wildlog/features/settings/domain/value_objects/theme_preference.dart';
 
 import '../helpers.dart';
 

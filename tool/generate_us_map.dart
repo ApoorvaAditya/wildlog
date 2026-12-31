@@ -1,0 +1,204 @@
+// Generates `lib/features/parks/presentation/map/us_state_outlines.g.dart`:
+// the outline of every US state (and DC) as `const` lists of points, already
+// projected with d3's `geoAlbersUsa` (scale 1300, translate [487.5, 305]) to
+// fit a 975 x 610 viewport, with Alaska and Hawaii in insets.
+//
+// The source is `states-albers-10m.json` from the us-atlas package (ISC
+// license, derived from the Census Bureau's 2017 cartographic boundaries):
+//   npm pack us-atlas@3.0.1 && tar xzf us-atlas-3.0.1.tgz
+//   fvm dart run tool/generate_us_map.dart package/states-albers-10m.json
+//
+// Compiling the outlines in means the map cannot fail to load. Park pins are
+// projected at runtime by `AlbersUsaProjection`, which uses the same
+// parameters, and a test checks that each park lands inside its state.
+import 'dart:convert';
+import 'dart:io';
+
+const String _output =
+    'lib/features/parks/presentation/map/us_state_outlines.g.dart';
+
+/// Census FIPS code to the ISO 3166-2 code of that state.
+const Map<String, String> _regionOfFips = {
+  '01': 'US-AL',
+  '02': 'US-AK',
+  '04': 'US-AZ',
+  '05': 'US-AR',
+  '06': 'US-CA',
+  '08': 'US-CO',
+  '09': 'US-CT',
+  '10': 'US-DE',
+  '11': 'US-DC',
+  '12': 'US-FL',
+  '13': 'US-GA',
+  '15': 'US-HI',
+  '16': 'US-ID',
+  '17': 'US-IL',
+  '18': 'US-IN',
+  '19': 'US-IA',
+  '20': 'US-KS',
+  '21': 'US-KY',
+  '22': 'US-LA',
+  '23': 'US-ME',
+  '24': 'US-MD',
+  '25': 'US-MA',
+  '26': 'US-MI',
+  '27': 'US-MN',
+  '28': 'US-MS',
+  '29': 'US-MO',
+  '30': 'US-MT',
+  '31': 'US-NE',
+  '32': 'US-NV',
+  '33': 'US-NH',
+  '34': 'US-NJ',
+  '35': 'US-NM',
+  '36': 'US-NY',
+  '37': 'US-NC',
+  '38': 'US-ND',
+  '39': 'US-OH',
+  '40': 'US-OK',
+  '41': 'US-OR',
+  '42': 'US-PA',
+  '44': 'US-RI',
+  '45': 'US-SC',
+  '46': 'US-SD',
+  '47': 'US-TN',
+  '48': 'US-TX',
+  '49': 'US-UT',
+  '50': 'US-VT',
+  '51': 'US-VA',
+  '53': 'US-WA',
+  '54': 'US-WV',
+  '55': 'US-WI',
+  '56': 'US-WY',
+};
+
+void main(List<String> args) {
+  if (args.length != 1) {
+    stderr.writeln(
+      'usage: fvm dart run tool/generate_us_map.dart <states-albers-10m.json>',
+    );
+    exitCode = 64;
+    return;
+  }
+  final topology = jsonDecode(File(args.single).readAsStringSync());
+  if (topology is! Map<String, Object?>) {
+    stderr.writeln('generate_us_map: not a TopoJSON object');
+    exitCode = 65;
+    return;
+  }
+  final outlines = decodeStates(topology);
+  File(_output).writeAsStringSync(render(outlines));
+  stdout.writeln('wrote $_output (${outlines.length} states)');
+}
+
+/// Decodes the `states` object of a quantized [topology] into rings of
+/// `x, y` pairs, keyed by ISO 3166-2 code.
+Map<String, List<List<double>>> decodeStates(Map<String, Object?> topology) {
+  final transform = topology['transform'];
+  final arcsJson = topology['arcs'];
+  final objects = topology['objects'];
+  if (transform is! Map<String, Object?> ||
+      arcsJson is! List<Object?> ||
+      objects is! Map<String, Object?>) {
+    return const {};
+  }
+  final scale = _pair(transform['scale']);
+  final translate = _pair(transform['translate']);
+
+  // Absolute coordinates of every arc (TopoJSON stores deltas).
+  final arcs = [
+    for (final arc in arcsJson.whereType<List<Object?>>())
+      () {
+        var x = 0;
+        var y = 0;
+        return [
+          for (final point in arc.whereType<List<Object?>>())
+            () {
+              x += _int(point[0]);
+              y += _int(point[1]);
+              return (x * scale.$1 + translate.$1, y * scale.$2 + translate.$2);
+            }(),
+        ];
+      }(),
+  ];
+
+  List<double> ring(List<Object?> indexes) {
+    final points = <(double, double)>[];
+    for (final index in indexes.map(_int)) {
+      final arc = index >= 0 ? arcs[index] : arcs[~index].reversed.toList();
+      points.addAll(points.isEmpty ? arc : arc.skip(1));
+    }
+    return [
+      for (final (x, y) in points) ...[_round(x), _round(y)],
+    ];
+  }
+
+  final states = objects['states'];
+  final geometries = states is Map<String, Object?>
+      ? states['geometries']
+      : null;
+  final out = <String, List<List<double>>>{};
+  for (final geometry
+      in (geometries is List<Object?> ? geometries : const <Object?>[])
+          .whereType<Map<String, Object?>>()) {
+    final region = _regionOfFips[geometry['id']];
+    final arcsOf = geometry['arcs'];
+    if (region == null || arcsOf is! List<Object?>) continue;
+    final polygons = switch (geometry['type']) {
+      'Polygon' => [arcsOf],
+      'MultiPolygon' => arcsOf.whereType<List<Object?>>().toList(),
+      _ => const <List<Object?>>[],
+    };
+    out[region] = [
+      for (final polygon in polygons)
+        for (final r in polygon.whereType<List<Object?>>()) ring(r),
+    ];
+  }
+  return out;
+}
+
+/// The Dart source of the generated file.
+String render(Map<String, List<List<double>>> outlines) {
+  final out = StringBuffer()
+    ..writeln('// GENERATED by tool/generate_us_map.dart: do not edit.')
+    ..writeln('// Source: us-atlas 3.0.1 states-albers-10m.json (ISC license,')
+    ..writeln(
+      "// derived from the Census Bureau's 2017 cartographic boundaries).",
+    )
+    ..writeln('// coverage:ignore-file')
+    ..writeln('// ignore_for_file: type=lint')
+    ..writeln()
+    ..writeln('/// Width of the viewport the outlines are projected into.')
+    ..writeln('const double usMapWidth = 975;')
+    ..writeln()
+    ..writeln('/// Height of the viewport the outlines are projected into.')
+    ..writeln('const double usMapHeight = 610;')
+    ..writeln()
+    ..writeln(
+      "/// Each state's rings as flat `x0, y0, x1, y1, ...` lists, in the",
+    )
+    ..writeln('/// 975 x 610 Albers USA viewport. Keyed by ISO 3166-2 code.')
+    ..writeln('const Map<String, List<List<double>>> usStateOutlines = {');
+  final regions = outlines.keys.toList()..sort();
+  for (final region in regions) {
+    out.writeln("  '$region': [");
+    for (final ring in outlines[region] ?? const <List<double>>[]) {
+      out.writeln('    [${ring.map(_format).join(',')}],');
+    }
+    out.writeln('  ],');
+  }
+  out.writeln('};');
+  return out.toString();
+}
+
+(double, double) _pair(Object? value) => switch (value) {
+  [final num a, final num b] => (a.toDouble(), b.toDouble()),
+  _ => (1, 0),
+};
+
+int _int(Object? value) => value is num ? value.toInt() : 0;
+
+double _round(double value) => (value * 10).roundToDouble() / 10;
+
+String _format(double value) =>
+    value == value.roundToDouble() ? value.toInt().toString() : '$value';

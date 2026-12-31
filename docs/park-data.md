@@ -1,0 +1,91 @@
+# Park data and the map
+
+## The park data
+
+The app is built for any country; only the US ships so far. Adding a country
+is a data change, plus a flat map if it should have one (see below).
+
+- `assets/parks/index.json` lists the countries, in the order the app offers
+  them. The first is the one the app opens on.
+- `assets/parks/<country code>.json` lists the parks of one country.
+
+Both are bundled with the app and read through `AssetReader`, so the app
+never shows an empty park list. The plan is to also publish the same files
+at a fixed address and fetch them with the offline fallback of
+`fetchWithFallback`, so a new park (like Chiricahua in October 2026) or a
+new country reaches users without an app update; the bundled copies then
+stay as the first-run fallback.
+
+```json
+{
+  "schemaVersion": 1,
+  "countries": [{ "code": "US", "name": "United States" }]
+}
+```
+
+```json
+{
+  "schemaVersion": 2,
+  "country": "US",
+  "kind": "nationalPark",
+  "updated": "2026-12-29",
+  "parks": [
+    {
+      "id": "zion",
+      "name": "Zion",
+      "sources": { "nps": "zion" },
+      "regions": ["US-UT"],
+      "location": { "lat": 37.3, "lng": -113.05 },
+      "established": 1919,
+      "bestMonths": [4, 5, 9, 10]
+    }
+  ]
+}
+```
+
+- A country `code` is ISO 3166-1 alpha-2; `name` is its English name.
+- `id` is a stable slug: statuses and visits refer to it, so never change
+  one once shipped. Ids must be unique across all countries; give parks
+  outside the US a country prefix, such as `ca-banff`.
+- `regions` are ISO 3166-2 codes of the park's own country (`US-UT`,
+  territories included: `US-AS`, `US-VI`). The app writes the part after
+  the dash next to the park's name.
+- `sources` maps whose data to the park's id there. `nps` is the US
+  National Park Service's park code, for its photos and descriptions later
+  (Sequoia and Kings Canyon share `seki`). Another country would use its
+  own agency, such as `pc` for Parks Canada.
+- `location` is a point the pin can stand on; for parks that are mostly
+  water it is the main visitor area.
+- `bestMonths` are rough suggestions, not agency data.
+- An app refuses a park file of another `schemaVersion` and an index of a
+  newer one, and leaves out (and logs) any park or country with an invalid
+  field rather than hiding the others.
+
+`test/features/parks/data/bundled_parks_test.dart` checks the index and
+every country's file: every park valid, ids unique across countries, every
+region of a mapped park outlined, and the 64 US parks with their Park
+Service codes.
+
+## The flat map
+
+A flat map needs its own projection, so it is code: `CountryMap.of` in
+`lib/features/parks/presentation/map/country_map.dart` returns one for the
+US (`UsMap`) and none for any other country, whose parks are then shown as
+a list. Outlines are keyed by ISO 3166-2 code.
+
+The state outlines are compiled into
+`lib/features/parks/presentation/map/us_state_outlines.g.dart`, so the map
+cannot fail to load. They come from us-atlas 3.0.1 (ISC license, derived
+from the Census Bureau's 2017 cartographic boundaries), already projected
+with d3's `geoAlbersUsa` into a 975 x 610 viewport. To regenerate:
+
+```bash
+npm pack us-atlas@3.0.1 && tar xzf us-atlas-3.0.1.tgz
+fvm dart run tool/generate_us_map.dart package/states-albers-10m.json
+```
+
+Pins are projected at runtime by `AlbersUsaProjection`, a port of the same
+projection. A test checks that every park's pin lands in (or, for parks that
+are mostly water, right next to) one of its states. Parks the projection
+cannot place, such as American Samoa and the Virgin Islands, are listed as
+chips under the map.

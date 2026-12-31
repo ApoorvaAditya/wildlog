@@ -98,74 +98,8 @@ abstract class AppLocalizations {
   /// Application name shown in the OS task switcher and browser tab.
   ///
   /// In en, this message translates to:
-  /// **'DDD Template'**
+  /// **'Wildlog'**
   String get appTitle;
-
-  /// Title of the counter screen app bar.
-  ///
-  /// In en, this message translates to:
-  /// **'Counter'**
-  String get counterAppBarTitle;
-
-  /// Caption shown above the counter number.
-  ///
-  /// In en, this message translates to:
-  /// **'Current value'**
-  String get counterValueLabel;
-
-  /// The counter number, formatted for the current locale.
-  ///
-  /// In en, this message translates to:
-  /// **'{value}'**
-  String counterValue(int value);
-
-  /// Screen reader text for the counter number.
-  ///
-  /// In en, this message translates to:
-  /// **'Current value: {value}'**
-  String counterValueSemanticLabel(int value);
-
-  /// Tooltip and screen reader label for the increase button.
-  ///
-  /// In en, this message translates to:
-  /// **'Increase counter'**
-  String get counterIncrementTooltip;
-
-  /// Tooltip and screen reader label for the decrease button.
-  ///
-  /// In en, this message translates to:
-  /// **'Decrease counter'**
-  String get counterDecrementTooltip;
-
-  /// Screen reader hint describing keyboard shortcuts on the counter screen.
-  ///
-  /// In en, this message translates to:
-  /// **'Use the arrow keys or + and − to change the value'**
-  String get counterKeyboardHint;
-
-  /// Error shown when local storage fails.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t access saved data. Please try again.'**
-  String get counterErrorStorage;
-
-  /// Error shown when stored counter data is invalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved counter data couldn\'t be read.'**
-  String get counterErrorCorruptedData;
-
-  /// Error shown when a change would go under the minimum.
-  ///
-  /// In en, this message translates to:
-  /// **'The counter can\'t go below {min}.'**
-  String counterErrorBelowMinimum(int min);
-
-  /// Error shown when a change would go over the maximum.
-  ///
-  /// In en, this message translates to:
-  /// **'The counter can\'t go above {max}.'**
-  String counterErrorAboveMaximum(int max);
 
   /// Screen reader label for loading indicators.
   ///
@@ -347,30 +281,6 @@ abstract class AppLocalizations {
   /// **'Your saved settings couldn\'t be read, so defaults are in use.'**
   String get settingsErrorCorruptedData;
 
-  /// Title of the posts screen.
-  ///
-  /// In en, this message translates to:
-  /// **'Posts'**
-  String get postsTitle;
-
-  /// Shown when the posts list is empty.
-  ///
-  /// In en, this message translates to:
-  /// **'There are no posts yet.'**
-  String get postsEmpty;
-
-  /// Tooltip and screen reader label for the posts button.
-  ///
-  /// In en, this message translates to:
-  /// **'Open posts'**
-  String get postsOpenTooltip;
-
-  /// Banner above the posts list when it is a saved copy because the server could not be reached.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'re offline. Showing posts saved on {date}.'**
-  String postsOfflineNotice(DateTime date);
-
   /// Section title on the settings screen for saved copies of data.
   ///
   /// In en, this message translates to:
@@ -400,6 +310,624 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t clear all offline data. Please try again.'**
   String get offlineDataClearFailed;
+
+  /// Label of the control that switches the home screen between the map and the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Show parks as'**
+  String get homeViewSemanticLabel;
+
+  /// Home screen option that shows parks on a map.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get homeViewMap;
+
+  /// Home screen option that shows parks as a list.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get homeViewList;
+
+  /// How many parks have a status, e.g. "Completed: 12".
+  ///
+  /// In en, this message translates to:
+  /// **'{status}: {count}'**
+  String parkStatusCount(String status, int count);
+
+  /// Park status: the user has seen what they wanted to see.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get parkStatusCompleted;
+
+  /// Park status: visited and saw most of it.
+  ///
+  /// In en, this message translates to:
+  /// **'Mostly complete'**
+  String get parkStatusMostlyComplete;
+
+  /// Park status: visited but wants to go back.
+  ///
+  /// In en, this message translates to:
+  /// **'Need to go back'**
+  String get parkStatusNeedToGoBack;
+
+  /// Park status: not been there yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not visited'**
+  String get parkStatusNotVisited;
+
+  /// Header of the status choices on a park page.
+  ///
+  /// In en, this message translates to:
+  /// **'Your status'**
+  String get parkStatusSection;
+
+  /// When a park was established.
+  ///
+  /// In en, this message translates to:
+  /// **'Established {year}'**
+  String parkEstablished(DateTime year);
+
+  /// The best months to visit a park, as a list of month names.
+  ///
+  /// In en, this message translates to:
+  /// **'Best months: {months}'**
+  String parkBestMonths(String months);
+
+  /// Shown when a link opens a park that is not in the park list.
+  ///
+  /// In en, this message translates to:
+  /// **'This park isn\'t in Wildlog.'**
+  String get parkNotFound;
+
+  /// Error: the park data file could not be read.
+  ///
+  /// In en, this message translates to:
+  /// **'Wildlog couldn\'t read its list of parks.'**
+  String get parkErrorCatalogUnavailable;
+
+  /// Error: the park data file holds no valid park.
+  ///
+  /// In en, this message translates to:
+  /// **'Wildlog\'s list of parks is damaged.'**
+  String get parkErrorCatalogCorrupted;
+
+  /// Error: local storage failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your park statuses couldn\'t be read or saved on this device.'**
+  String get parkErrorStorage;
+
+  /// Error: stored statuses are unreadable; the next save replaces them.
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved statuses couldn\'t be read. Setting a status saves them again.'**
+  String get parkErrorCorruptedProgress;
+
+  /// Screen reader text for the map, which is not navigable by screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Map of parks. Use the list to open one.'**
+  String get parkMapSemanticLabel;
+
+  /// Header of the parks in territories the map does not show.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on the map'**
+  String get parkMapOffMap;
+
+  /// Screen reader hint on a park row.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the park'**
+  String get parkOpenHint;
+
+  /// Second line of a park in the list: its state codes and the user's status.
+  ///
+  /// In en, this message translates to:
+  /// **'{regions} · {status}'**
+  String parkListSubtitle(String regions, String status);
+
+  /// A big count of parks on the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}'**
+  String parksCountNumber(int count);
+
+  /// After the big number of completed parks: out of how many.
+  ///
+  /// In en, this message translates to:
+  /// **'/ {total}'**
+  String parksCompletedOfTotal(int total);
+
+  /// Caption under the number of completed parks.
+  ///
+  /// In en, this message translates to:
+  /// **'parks completed'**
+  String get parksCompletedCaption;
+
+  /// Screen reader text for the number of completed parks.
+  ///
+  /// In en, this message translates to:
+  /// **'{completed} of {total} parks completed'**
+  String parksCompletedSemanticLabel(int completed, int total);
+
+  /// Header of the visits on a park page.
+  ///
+  /// In en, this message translates to:
+  /// **'Your visits'**
+  String get visitsSection;
+
+  /// Shown on a park page with no visits.
+  ///
+  /// In en, this message translates to:
+  /// **'No visits logged yet.'**
+  String get visitsEmpty;
+
+  /// Button that opens the form for a new visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a visit'**
+  String get visitAddButton;
+
+  /// Title of the form for a new visit.
+  ///
+  /// In en, this message translates to:
+  /// **'New visit'**
+  String get visitNewTitle;
+
+  /// Title of the form that changes a visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit visit'**
+  String get visitEditTitle;
+
+  /// Label of the first day of a visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrive'**
+  String get visitArriveLabel;
+
+  /// Label of the last day of a visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get visitLeaveLabel;
+
+  /// A day of a visit.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String visitDate(DateTime date);
+
+  /// The days of a visit that spans more than one day.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} to {last}'**
+  String visitDates(DateTime first, DateTime last);
+
+  /// Error: leave is before arrive.
+  ///
+  /// In en, this message translates to:
+  /// **'The last day can\'t be before the first.'**
+  String get visitDatesInvalid;
+
+  /// Label of the people the user went with.
+  ///
+  /// In en, this message translates to:
+  /// **'With'**
+  String get visitWithLabel;
+
+  /// Hint of the field to add a person.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a name'**
+  String get visitCompanionHint;
+
+  /// Button that adds the typed person.
+  ///
+  /// In en, this message translates to:
+  /// **'Add person'**
+  String get visitAddCompanion;
+
+  /// Screen reader label to remove a person or activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String visitRemoveTooltip(String name);
+
+  /// Label of where the user stayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Stayed at'**
+  String get visitStayedAtLabel;
+
+  /// Label of the activities of a visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Did'**
+  String get visitActivitiesLabel;
+
+  /// Hint of the field to add an activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an activity'**
+  String get visitActivityHint;
+
+  /// Hint of the optional AllTrails link of a new activity.
+  ///
+  /// In en, this message translates to:
+  /// **'AllTrails link (optional)'**
+  String get visitActivityLinkHint;
+
+  /// Error: the AllTrails link is not valid.
+  ///
+  /// In en, this message translates to:
+  /// **'That isn\'t an AllTrails link.'**
+  String get visitActivityLinkInvalid;
+
+  /// Button that adds the typed activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Add activity'**
+  String get visitAddActivity;
+
+  /// Label of the rating of a visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get visitRatingLabel;
+
+  /// Screen reader label of a rating choice.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating} of 5'**
+  String visitRatingOption(int rating);
+
+  /// Label of the notes of a visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get visitNotesLabel;
+
+  /// Label of the shared album link of a visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Photos album link'**
+  String get visitAlbumLabel;
+
+  /// Error: the album link is not valid.
+  ///
+  /// In en, this message translates to:
+  /// **'That isn\'t a Google Photos album link.'**
+  String get visitAlbumInvalid;
+
+  /// Error: a text field is longer than allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'This is too long.'**
+  String get visitTextInvalid;
+
+  /// Switch: the user got the passport stamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Passport stamp'**
+  String get visitStampLabel;
+
+  /// Switch: the user got a magnet.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnet'**
+  String get visitMagnetLabel;
+
+  /// Button that saves the visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get visitSaveButton;
+
+  /// Button that deletes the visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete visit'**
+  String get visitDeleteButton;
+
+  /// Title of the confirmation before deleting a visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this visit?'**
+  String get visitDeleteTitle;
+
+  /// Message of the confirmation before deleting a visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Its notes, people and activities are deleted too.'**
+  String get visitDeleteMessage;
+
+  /// Button that closes the confirmation without deleting.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get visitCancelButton;
+
+  /// Shown when a link opens a visit that does not exist.
+  ///
+  /// In en, this message translates to:
+  /// **'This visit isn\'t in Wildlog.'**
+  String get visitNotFound;
+
+  /// Error: local storage failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your visits couldn\'t be read or saved on this device.'**
+  String get visitErrorStorage;
+
+  /// Error: stored visits are unreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved visits couldn\'t be read.'**
+  String get visitErrorCorrupted;
+
+  /// Screen reader hint on a visit row.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the visit'**
+  String get visitOpenHint;
+
+  /// Who the user went with, on a visit row.
+  ///
+  /// In en, this message translates to:
+  /// **'With {names}'**
+  String visitWithNames(String names);
+
+  /// Screen reader label of the choice of country on the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get homeCountryLabel;
+
+  /// Choice on the home screen that shows the parks on a globe.
+  ///
+  /// In en, this message translates to:
+  /// **'Globe'**
+  String get homeViewGlobe;
+
+  /// Screen reader label of the globe on the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Globe of parks. Use the list to open one.'**
+  String get parkGlobeSemanticLabel;
+
+  /// Shown in place of the globe when the device cannot draw it.
+  ///
+  /// In en, this message translates to:
+  /// **'The globe can\'t be shown on this device. The map and the list still work.'**
+  String get parkGlobeUnavailable;
+
+  /// Button on the home screen that opens the stats.
+  ///
+  /// In en, this message translates to:
+  /// **'Stats'**
+  String get statsOpenTooltip;
+
+  /// Title of the stats screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Stats'**
+  String get statsTitle;
+
+  /// Headline of the stats screen.
+  ///
+  /// In en, this message translates to:
+  /// **'{visited} of {total} parks visited'**
+  String statsParksVisited(int visited, int total);
+
+  /// Under the stats headline: parks the user marked completed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 completed} other{{count} completed}}'**
+  String statsParksCompleted(int count);
+
+  /// Header of the totals on the stats screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Totals'**
+  String get statsTotalsSection;
+
+  /// A big number in the totals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}'**
+  String statsNumber(int count);
+
+  /// A distance in the totals, in miles or kilometers.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}'**
+  String statsDistanceNumber(double value);
+
+  /// Label under the number of visits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{visit} other{visits}}'**
+  String statsVisitsLabel(int count);
+
+  /// Label under the number of days spent on visits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{day in parks} other{days in parks}}'**
+  String statsDaysLabel(int count);
+
+  /// Label under the number of nights spent on visits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{night} other{nights}}'**
+  String statsNightsLabel(int count);
+
+  /// Label under the number of passport stamps.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{passport stamp} other{passport stamps}}'**
+  String statsStampsLabel(int count);
+
+  /// Label under the number of magnets.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{magnet} other{magnets}}'**
+  String statsMagnetsLabel(int count);
+
+  /// Label under the number of hikes with stats from a GPX file.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{hike recorded} other{hikes recorded}}'**
+  String statsHikesLabel(int count);
+
+  /// Label under the miles of the recorded hikes.
+  ///
+  /// In en, this message translates to:
+  /// **'miles hiked'**
+  String get statsMilesLabel;
+
+  /// Label under the kilometers of the recorded hikes.
+  ///
+  /// In en, this message translates to:
+  /// **'km hiked'**
+  String get statsKilometersLabel;
+
+  /// Label under the feet climbed on the recorded hikes.
+  ///
+  /// In en, this message translates to:
+  /// **'feet climbed'**
+  String get statsFeetLabel;
+
+  /// Label under the meters climbed on the recorded hikes.
+  ///
+  /// In en, this message translates to:
+  /// **'meters climbed'**
+  String get statsMetersLabel;
+
+  /// Header of the milestones on the stats screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get statsMilestonesSection;
+
+  /// A milestone: this many parks visited.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{First park} other{{count} parks}}'**
+  String statsMilestoneParks(int count);
+
+  /// A milestone: every park of the country visited.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count} parks'**
+  String statsMilestoneEveryPark(int count);
+
+  /// A milestone: every park of the country marked completed.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count} completed'**
+  String statsMilestoneEveryParkCompleted(int count);
+
+  /// A milestone: this many passport stamps.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} stamps'**
+  String statsMilestoneStamps(int count);
+
+  /// A milestone: this many magnets.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} magnets'**
+  String statsMilestoneMagnets(int count);
+
+  /// A milestone: this many nights on visits.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} nights'**
+  String statsMilestoneNights(int count);
+
+  /// Under a milestone not reached yet: how many are left.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} to go'**
+  String statsMilestoneToGo(int count);
+
+  /// Under a milestone the user has reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Earned'**
+  String get statsMilestoneEarned;
+
+  /// Header of the years on the stats screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Year by year'**
+  String get statsYearsSection;
+
+  /// A year on the stats screen.
+  ///
+  /// In en, this message translates to:
+  /// **'{year}'**
+  String statsYearHeading(int year);
+
+  /// How many parks the user visited for the first time in a year.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No new parks} =1{1 new park} other{{count} new parks}}'**
+  String statsYearNewParks(int count);
+
+  /// How many visits a year had.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 visit} other{{count} visits}}'**
+  String statsYearVisits(int count);
+
+  /// How many nights a year's visits had.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No nights} =1{1 night} other{{count} nights}}'**
+  String statsYearNights(int count);
+
+  /// Shown in place of the years when there are no visits.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a visit and its year shows here.'**
+  String get statsNoVisits;
+
+  /// Header of the map the user can share, on the stats screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your map'**
+  String get statsMapSection;
+
+  /// Button that shares the map as a picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Share map'**
+  String get statsShareMap;
+
+  /// Text shared beside the picture of the map.
+  ///
+  /// In en, this message translates to:
+  /// **'{visited} of {total} parks, logged with Wildlog'**
+  String statsShareText(int visited, int total);
+
+  /// Shown when the map could not be shared.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing isn\'t available here.'**
+  String get statsShareUnavailable;
+
+  /// Big line on the shared picture: parks visited of all parks.
+  ///
+  /// In en, this message translates to:
+  /// **'{visited} of {total} parks'**
+  String statsPosterParksVisited(int visited, int total);
 }
 
 class _AppLocalizationsDelegate

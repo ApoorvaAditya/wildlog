@@ -2,7 +2,7 @@ import 'package:app_core/app_core.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 import 'package:injectable/injectable.dart';
-import 'package:template/infrastructure/storage/hive_key_value_storage.dart';
+import 'package:wildlog/infrastructure/storage/hive_key_value_storage.dart';
 
 /// [KeyValueStorageFactory] that gives each namespace its own Hive box.
 ///

@@ -1,6 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart';
-import 'package:template/design_system/ui_style.dart';
+import 'package:wildlog/design_system/ui_style.dart';
 
 /// An icon in every vocabulary: a Material glyph, a Cupertino glyph for what
 /// Flutter draws on Apple platforms, and an SF Symbol for native controls.
@@ -48,18 +48,18 @@ abstract final class AppIcons {
     sfSymbol: 'minus',
   );
 
-  /// A list of posts.
-  static const AppIcon posts = AppIcon._(
-    material: Icons.article_outlined,
-    cupertino: CupertinoIcons.list_bullet,
-    sfSymbol: 'list.bullet',
-  );
-
   /// Settings.
   static const AppIcon settings = AppIcon._(
     material: Icons.settings_outlined,
     cupertino: CupertinoIcons.gear,
     sfSymbol: 'gearshape',
+  );
+
+  /// Stats and totals.
+  static const AppIcon stats = AppIcon._(
+    material: Icons.insights_outlined,
+    cupertino: CupertinoIcons.chart_bar,
+    sfSymbol: 'chart.bar',
   );
 
   /// The option that is on.

@@ -1,7 +1,8 @@
+import 'package:app_share/app_share.dart';
 import 'package:get_it/get_it.dart';
 import 'package:injectable/injectable.dart';
-import 'package:template/config/app_config.dart';
-import 'package:template/di/injection.config.dart';
+import 'package:wildlog/config/app_config.dart';
+import 'package:wildlog/di/injection.config.dart';
 
 /// Global service locator. Only the composition root (bootstrap, pages that
 /// create blocs) should read from it; everything else gets constructor
@@ -16,7 +17,10 @@ final GetIt getIt = GetIt.instance;
 /// e.g. production with `@Environment('production')`.
 // AppConfig is registered by hand above `getIt.init()`, from the validated
 // build-time values, so the generator must not expect an annotation for it.
-@InjectableInit(ignoreUnregisteredTypes: [AppConfig])
+@InjectableInit(
+  ignoreUnregisteredTypes: [AppConfig],
+  externalPackageModulesBefore: [ExternalModule(AppSharePackageModule)],
+)
 Future<void> configureDependencies(AppConfig config) async {
   getIt.registerSingleton<AppConfig>(config);
   await getIt.init(environment: config.environment.name);

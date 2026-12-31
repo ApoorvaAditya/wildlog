@@ -4,24 +4,30 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/app/not_found_page.dart';
-import 'package:template/features/counter/domain/failures/counter_failure.dart';
-import 'package:template/features/counter/presentation/bloc/counter_bloc.dart';
-import 'package:template/features/counter/presentation/pages/counter_view.dart';
-import 'package:template/features/offline_data/presentation/bloc/offline_data_bloc.dart';
-import 'package:template/features/settings/domain/entities/app_settings.dart';
-import 'package:template/features/settings/presentation/bloc/settings_bloc.dart';
-import 'package:template/features/settings/presentation/pages/settings_page.dart';
-import 'package:template/l10n/l10n.dart';
-import 'package:template/theme/app_theme.dart';
+import 'package:wildlog/app/not_found_page.dart';
+import 'package:wildlog/design_system/user_text.dart';
+import 'package:wildlog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
+import 'package:wildlog/features/parks/domain/failures/park_failure.dart';
+import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
+import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
+import 'package:wildlog/features/parks/presentation/pages/home_view.dart';
+import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
+import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
+import 'package:wildlog/features/settings/presentation/bloc/settings_bloc.dart';
+import 'package:wildlog/features/settings/presentation/pages/settings_page.dart';
+import 'package:wildlog/features/stats/presentation/pages/stats_view.dart';
+import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
+import 'package:wildlog/features/visits/presentation/pages/visit_form_view.dart';
+import 'package:wildlog/l10n/l10n.dart';
+import 'package:wildlog/theme/app_theme.dart';
 
 // The generator lives in tool/, outside this package's lib.
 import '../../tool/pseudo_localizations.dart';
-import '../helpers/fixtures.dart';
+import '../features/parks/helpers.dart';
+import '../features/parks/presentation/pages/parks_test_app.dart';
+import '../features/visits/helpers.dart';
+import '../helpers/fake_share.dart';
 import '../helpers/pseudo.dart';
-
-class _MockCounterBloc extends MockBloc<CounterEvent, CounterState>
-    implements CounterBloc;
 
 class _MockSettingsBloc extends MockBloc<SettingsEvent, SettingsState>
     implements SettingsBloc;
@@ -61,10 +67,14 @@ Future<void> _pump(
 }
 
 /// Every text on screen that is not pseudo-localized, except texts written in
-/// their own language on purpose (language names carry a `locale`).
+/// their own language on purpose (language names carry a `locale`) and text
+/// the user wrote ([UserText]).
 List<String> _unlocalized(WidgetTester tester) => [
-  for (final text in tester.widgetList<Text>(find.byType(Text)))
-    if (text.locale == null && !isPseudoLocalized(text.data ?? ''))
+  for (final element in tester.elementList(find.byType(Text)))
+    if (element.widget case final Text text
+        when element.findAncestorWidgetOfExactType<UserText>() == null &&
+            text.locale == null &&
+            !isPseudoLocalized(text.data ?? ''))
       text.data ?? '',
 ];
 
@@ -113,22 +123,48 @@ void main() {
           expect(_unlocalized(tester), isEmpty);
         });
 
+        final loaded = loadedOf({'zion': ParkStatus.needToGoBack});
         for (final entry in {
-          'loaded': CounterState.loaded(counterOf(123456)),
-          'error': const CounterState.error(CounterFailure.storage()),
+          'home': (loaded, const HomeView()),
+          'home error': (
+            const ParksState.error(ParkFailure.catalogUnavailable()),
+            const HomeView(),
+          ),
+          'park': (loaded, const ParkView(parkId: 'zion')),
+          'stats': (loaded, StatsView(share: FakeShareService())),
+          'park not found': (loaded, const ParkView(parkId: 'acadia')),
+          'new visit': (
+            loaded,
+            VisitFormView(
+              parkId: 'zion',
+              today: dayOf('2026-12-30'),
+              newId: () => idOf(99),
+            ),
+          ),
+          'visit': (
+            loaded,
+            VisitFormView(
+              parkId: 'zion',
+              visitId: idOf(7).value,
+              today: dayOf('2026-12-30'),
+              newId: () => idOf(99),
+            ),
+          ),
         }.entries) {
-          testWidgets('CounterView (${entry.key})', (tester) async {
-            final bloc = _MockCounterBloc();
-            whenListen(
-              bloc,
-              const Stream<CounterState>.empty(),
-              initialState: entry.value,
-            );
+          testWidgets(entry.key, (tester) async {
+            final (state, screen) = entry.value;
             await _pump(
               tester,
-              BlocProvider<CounterBloc>.value(
-                value: bloc,
-                child: const CounterView(),
+              MultiBlocProvider(
+                providers: [
+                  BlocProvider<ParksBloc>.value(value: parksBlocWith(state)),
+                  BlocProvider<VisitsBloc>.value(
+                    value: visitsBlocWith(
+                      VisitsState.loaded(visits: [fullVisit()]),
+                    ),
+                  ),
+                ],
+                child: screen,
               ),
               scale: 2,
               direction: direction,

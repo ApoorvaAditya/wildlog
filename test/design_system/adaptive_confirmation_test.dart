@@ -2,7 +2,7 @@ import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoAlertDialog, CupertinoDialogAction;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/design_system/adaptive_confirmation.dart';
+import 'package:wildlog/design_system/adaptive_confirmation.dart';
 
 import '../helpers/pump_app.dart';
 

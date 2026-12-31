@@ -1,7 +1,7 @@
 import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/infrastructure/logging/crash_reporting_app_logger.dart';
+import 'package:wildlog/infrastructure/logging/crash_reporting_app_logger.dart';
 
 class _MockLogger extends Mock implements AppLogger;
 

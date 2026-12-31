@@ -10,69 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'DDD Template';
-
-  @override
-  String get counterAppBarTitle => 'Counter';
-
-  @override
-  String get counterValueLabel => 'Current value';
-
-  @override
-  String counterValue(int value) {
-    final intl.NumberFormat valueNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String valueString = valueNumberFormat.format(value);
-
-    return '$valueString';
-  }
-
-  @override
-  String counterValueSemanticLabel(int value) {
-    final intl.NumberFormat valueNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String valueString = valueNumberFormat.format(value);
-
-    return 'Current value: $valueString';
-  }
-
-  @override
-  String get counterIncrementTooltip => 'Increase counter';
-
-  @override
-  String get counterDecrementTooltip => 'Decrease counter';
-
-  @override
-  String get counterKeyboardHint =>
-      'Use the arrow keys or + and − to change the value';
-
-  @override
-  String get counterErrorStorage =>
-      'Couldn\'t access saved data. Please try again.';
-
-  @override
-  String get counterErrorCorruptedData =>
-      'Saved counter data couldn\'t be read.';
-
-  @override
-  String counterErrorBelowMinimum(int min) {
-    final intl.NumberFormat minNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String minString = minNumberFormat.format(min);
-
-    return 'The counter can\'t go below $minString.';
-  }
-
-  @override
-  String counterErrorAboveMaximum(int max) {
-    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
-      localeName,
-    );
-    final String maxString = maxNumberFormat.format(max);
-
-    return 'The counter can\'t go above $maxString.';
-  }
+  String get appTitle => 'Wildlog';
 
   @override
   String get loadingSemanticLabel => 'Loading';
@@ -178,23 +116,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your saved settings couldn\'t be read, so defaults are in use.';
 
   @override
-  String get postsTitle => 'Posts';
-
-  @override
-  String get postsEmpty => 'There are no posts yet.';
-
-  @override
-  String get postsOpenTooltip => 'Open posts';
-
-  @override
-  String postsOfflineNotice(DateTime date) {
-    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
-    final String dateString = dateDateFormat.format(date);
-
-    return 'You\'re offline. Showing posts saved on $dateString.';
-  }
-
-  @override
   String get offlineDataSection => 'Offline data';
 
   @override
@@ -210,4 +131,593 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get offlineDataClearFailed =>
       'Couldn\'t clear all offline data. Please try again.';
+
+  @override
+  String get homeViewSemanticLabel => 'Show parks as';
+
+  @override
+  String get homeViewMap => 'Map';
+
+  @override
+  String get homeViewList => 'List';
+
+  @override
+  String parkStatusCount(String status, int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$status: $countString';
+  }
+
+  @override
+  String get parkStatusCompleted => 'Completed';
+
+  @override
+  String get parkStatusMostlyComplete => 'Mostly complete';
+
+  @override
+  String get parkStatusNeedToGoBack => 'Need to go back';
+
+  @override
+  String get parkStatusNotVisited => 'Not visited';
+
+  @override
+  String get parkStatusSection => 'Your status';
+
+  @override
+  String parkEstablished(DateTime year) {
+    final intl.DateFormat yearDateFormat = intl.DateFormat.y(localeName);
+    final String yearString = yearDateFormat.format(year);
+
+    return 'Established $yearString';
+  }
+
+  @override
+  String parkBestMonths(String months) {
+    return 'Best months: $months';
+  }
+
+  @override
+  String get parkNotFound => 'This park isn\'t in Wildlog.';
+
+  @override
+  String get parkErrorCatalogUnavailable =>
+      'Wildlog couldn\'t read its list of parks.';
+
+  @override
+  String get parkErrorCatalogCorrupted =>
+      'Wildlog\'s list of parks is damaged.';
+
+  @override
+  String get parkErrorStorage =>
+      'Your park statuses couldn\'t be read or saved on this device.';
+
+  @override
+  String get parkErrorCorruptedProgress =>
+      'Your saved statuses couldn\'t be read. Setting a status saves them again.';
+
+  @override
+  String get parkMapSemanticLabel => 'Map of parks. Use the list to open one.';
+
+  @override
+  String get parkMapOffMap => 'Not on the map';
+
+  @override
+  String get parkOpenHint => 'Opens the park';
+
+  @override
+  String parkListSubtitle(String regions, String status) {
+    return '$regions · $status';
+  }
+
+  @override
+  String parksCountNumber(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString';
+  }
+
+  @override
+  String parksCompletedOfTotal(int total) {
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '/ $totalString';
+  }
+
+  @override
+  String get parksCompletedCaption => 'parks completed';
+
+  @override
+  String parksCompletedSemanticLabel(int completed, int total) {
+    final intl.NumberFormat completedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String completedString = completedNumberFormat.format(completed);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$completedString of $totalString parks completed';
+  }
+
+  @override
+  String get visitsSection => 'Your visits';
+
+  @override
+  String get visitsEmpty => 'No visits logged yet.';
+
+  @override
+  String get visitAddButton => 'Log a visit';
+
+  @override
+  String get visitNewTitle => 'New visit';
+
+  @override
+  String get visitEditTitle => 'Edit visit';
+
+  @override
+  String get visitArriveLabel => 'Arrive';
+
+  @override
+  String get visitLeaveLabel => 'Leave';
+
+  @override
+  String visitDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String visitDates(DateTime first, DateTime last) {
+    final intl.DateFormat firstDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String firstString = firstDateFormat.format(first);
+    final intl.DateFormat lastDateFormat = intl.DateFormat.yMMMd(localeName);
+    final String lastString = lastDateFormat.format(last);
+
+    return '$firstString to $lastString';
+  }
+
+  @override
+  String get visitDatesInvalid => 'The last day can\'t be before the first.';
+
+  @override
+  String get visitWithLabel => 'With';
+
+  @override
+  String get visitCompanionHint => 'Add a name';
+
+  @override
+  String get visitAddCompanion => 'Add person';
+
+  @override
+  String visitRemoveTooltip(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get visitStayedAtLabel => 'Stayed at';
+
+  @override
+  String get visitActivitiesLabel => 'Did';
+
+  @override
+  String get visitActivityHint => 'Add an activity';
+
+  @override
+  String get visitActivityLinkHint => 'AllTrails link (optional)';
+
+  @override
+  String get visitActivityLinkInvalid => 'That isn\'t an AllTrails link.';
+
+  @override
+  String get visitAddActivity => 'Add activity';
+
+  @override
+  String get visitRatingLabel => 'Rating';
+
+  @override
+  String visitRatingOption(int rating) {
+    final intl.NumberFormat ratingNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String ratingString = ratingNumberFormat.format(rating);
+
+    return '$ratingString of 5';
+  }
+
+  @override
+  String get visitNotesLabel => 'Notes';
+
+  @override
+  String get visitAlbumLabel => 'Google Photos album link';
+
+  @override
+  String get visitAlbumInvalid => 'That isn\'t a Google Photos album link.';
+
+  @override
+  String get visitTextInvalid => 'This is too long.';
+
+  @override
+  String get visitStampLabel => 'Passport stamp';
+
+  @override
+  String get visitMagnetLabel => 'Magnet';
+
+  @override
+  String get visitSaveButton => 'Save';
+
+  @override
+  String get visitDeleteButton => 'Delete visit';
+
+  @override
+  String get visitDeleteTitle => 'Delete this visit?';
+
+  @override
+  String get visitDeleteMessage =>
+      'Its notes, people and activities are deleted too.';
+
+  @override
+  String get visitCancelButton => 'Cancel';
+
+  @override
+  String get visitNotFound => 'This visit isn\'t in Wildlog.';
+
+  @override
+  String get visitErrorStorage =>
+      'Your visits couldn\'t be read or saved on this device.';
+
+  @override
+  String get visitErrorCorrupted => 'Your saved visits couldn\'t be read.';
+
+  @override
+  String get visitOpenHint => 'Opens the visit';
+
+  @override
+  String visitWithNames(String names) {
+    return 'With $names';
+  }
+
+  @override
+  String get homeCountryLabel => 'Country';
+
+  @override
+  String get homeViewGlobe => 'Globe';
+
+  @override
+  String get parkGlobeSemanticLabel =>
+      'Globe of parks. Use the list to open one.';
+
+  @override
+  String get parkGlobeUnavailable =>
+      'The globe can\'t be shown on this device. The map and the list still work.';
+
+  @override
+  String get statsOpenTooltip => 'Stats';
+
+  @override
+  String get statsTitle => 'Stats';
+
+  @override
+  String statsParksVisited(int visited, int total) {
+    final intl.NumberFormat visitedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String visitedString = visitedNumberFormat.format(visited);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$visitedString of $totalString parks visited';
+  }
+
+  @override
+  String statsParksCompleted(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString completed',
+      one: '1 completed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statsTotalsSection => 'Totals';
+
+  @override
+  String statsNumber(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString';
+  }
+
+  @override
+  String statsDistanceNumber(double value) {
+    final intl.NumberFormat valueNumberFormat =
+        intl.NumberFormat.decimalPatternDigits(
+          locale: localeName,
+          decimalDigits: 1,
+        );
+    final String valueString = valueNumberFormat.format(value);
+
+    return '$valueString';
+  }
+
+  @override
+  String statsVisitsLabel(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'visits',
+      one: 'visit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsDaysLabel(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days in parks',
+      one: 'day in parks',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsNightsLabel(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'nights',
+      one: 'night',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsStampsLabel(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'passport stamps',
+      one: 'passport stamp',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsMagnetsLabel(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'magnets',
+      one: 'magnet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsHikesLabel(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'hikes recorded',
+      one: 'hike recorded',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statsMilesLabel => 'miles hiked';
+
+  @override
+  String get statsKilometersLabel => 'km hiked';
+
+  @override
+  String get statsFeetLabel => 'feet climbed';
+
+  @override
+  String get statsMetersLabel => 'meters climbed';
+
+  @override
+  String get statsMilestonesSection => 'Milestones';
+
+  @override
+  String statsMilestoneParks(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString parks',
+      one: 'First park',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsMilestoneEveryPark(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'All $countString parks';
+  }
+
+  @override
+  String statsMilestoneEveryParkCompleted(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'All $countString completed';
+  }
+
+  @override
+  String statsMilestoneStamps(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString stamps';
+  }
+
+  @override
+  String statsMilestoneMagnets(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString magnets';
+  }
+
+  @override
+  String statsMilestoneNights(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString nights';
+  }
+
+  @override
+  String statsMilestoneToGo(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString to go';
+  }
+
+  @override
+  String get statsMilestoneEarned => 'Earned';
+
+  @override
+  String get statsYearsSection => 'Year by year';
+
+  @override
+  String statsYearHeading(int year) {
+    return '$year';
+  }
+
+  @override
+  String statsYearNewParks(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString new parks',
+      one: '1 new park',
+      zero: 'No new parks',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsYearVisits(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString visits',
+      one: '1 visit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsYearNights(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString nights',
+      one: '1 night',
+      zero: 'No nights',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statsNoVisits => 'Log a visit and its year shows here.';
+
+  @override
+  String get statsMapSection => 'Your map';
+
+  @override
+  String get statsShareMap => 'Share map';
+
+  @override
+  String statsShareText(int visited, int total) {
+    final intl.NumberFormat visitedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String visitedString = visitedNumberFormat.format(visited);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$visitedString of $totalString parks, logged with Wildlog';
+  }
+
+  @override
+  String get statsShareUnavailable => 'Sharing isn\'t available here.';
+
+  @override
+  String statsPosterParksVisited(int visited, int total) {
+    final intl.NumberFormat visitedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String visitedString = visitedNumberFormat.format(visited);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$visitedString of $totalString parks';
+  }
 }

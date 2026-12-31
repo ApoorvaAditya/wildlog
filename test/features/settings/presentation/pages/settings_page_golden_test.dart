@@ -2,12 +2,12 @@ import 'package:alchemist/alchemist.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/features/offline_data/presentation/bloc/offline_data_bloc.dart';
-import 'package:template/features/settings/domain/entities/app_settings.dart';
-import 'package:template/features/settings/domain/value_objects/theme_preference.dart';
-import 'package:template/features/settings/presentation/bloc/settings_bloc.dart';
-import 'package:template/features/settings/presentation/pages/settings_page.dart';
-import 'package:template/theme/app_theme.dart';
+import 'package:wildlog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
+import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
+import 'package:wildlog/features/settings/domain/value_objects/theme_preference.dart';
+import 'package:wildlog/features/settings/presentation/bloc/settings_bloc.dart';
+import 'package:wildlog/features/settings/presentation/pages/settings_page.dart';
+import 'package:wildlog/theme/app_theme.dart';
 
 import '../../../../helpers/golden.dart';
 import '../../helpers.dart';

@@ -1,7 +1,7 @@
 import 'package:app_core/app_core.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:meta/meta.dart';
-import 'package:template/features/settings/data/models/settings_model.dart';
+import 'package:wildlog/features/settings/data/models/settings_model.dart';
 
 /// Local storage contract for settings. Never throws: every problem is a
 /// [StorageFailure].

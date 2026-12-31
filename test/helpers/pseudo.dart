@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/widgets.dart';
-import 'package:template/l10n/l10n.dart';
+import 'package:wildlog/l10n/l10n.dart';
 
 import 'pseudo_localizations.dart';
 

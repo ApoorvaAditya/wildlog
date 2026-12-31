@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:template/l10n/l10n.dart';
-import 'package:template/theme/app_theme.dart';
+import 'package:wildlog/l10n/l10n.dart';
+import 'package:wildlog/theme/app_theme.dart';
 
 /// Pumps [widget] inside a [MaterialApp] configured like the real app.
 extension PumpApp on WidgetTester {

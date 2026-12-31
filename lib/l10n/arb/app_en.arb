@@ -1,76 +1,8 @@
 {
   "@@locale": "en",
-  "appTitle": "DDD Template",
+  "appTitle": "Wildlog",
   "@appTitle": {
     "description": "Application name shown in the OS task switcher and browser tab."
-  },
-  "counterAppBarTitle": "Counter",
-  "@counterAppBarTitle": {
-    "description": "Title of the counter screen app bar."
-  },
-  "counterValueLabel": "Current value",
-  "@counterValueLabel": {
-    "description": "Caption shown above the counter number."
-  },
-  "counterValue": "{value}",
-  "@counterValue": {
-    "description": "The counter number, formatted for the current locale.",
-    "placeholders": {
-      "value": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "counterValueSemanticLabel": "Current value: {value}",
-  "@counterValueSemanticLabel": {
-    "description": "Screen reader text for the counter number.",
-    "placeholders": {
-      "value": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "counterIncrementTooltip": "Increase counter",
-  "@counterIncrementTooltip": {
-    "description": "Tooltip and screen reader label for the increase button."
-  },
-  "counterDecrementTooltip": "Decrease counter",
-  "@counterDecrementTooltip": {
-    "description": "Tooltip and screen reader label for the decrease button."
-  },
-  "counterKeyboardHint": "Use the arrow keys or + and − to change the value",
-  "@counterKeyboardHint": {
-    "description": "Screen reader hint describing keyboard shortcuts on the counter screen."
-  },
-  "counterErrorStorage": "Couldn't access saved data. Please try again.",
-  "@counterErrorStorage": {
-    "description": "Error shown when local storage fails."
-  },
-  "counterErrorCorruptedData": "Saved counter data couldn't be read.",
-  "@counterErrorCorruptedData": {
-    "description": "Error shown when stored counter data is invalid."
-  },
-  "counterErrorBelowMinimum": "The counter can't go below {min}.",
-  "@counterErrorBelowMinimum": {
-    "description": "Error shown when a change would go under the minimum.",
-    "placeholders": {
-      "min": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "counterErrorAboveMaximum": "The counter can't go above {max}.",
-  "@counterErrorAboveMaximum": {
-    "description": "Error shown when a change would go over the maximum.",
-    "placeholders": {
-      "max": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
   },
   "loadingSemanticLabel": "Loading",
   "@loadingSemanticLabel": {
@@ -192,28 +124,6 @@
   "@settingsErrorCorruptedData": {
     "description": "Shown when stored settings are invalid."
   },
-  "postsTitle": "Posts",
-  "@postsTitle": {
-    "description": "Title of the posts screen."
-  },
-  "postsEmpty": "There are no posts yet.",
-  "@postsEmpty": {
-    "description": "Shown when the posts list is empty."
-  },
-  "postsOpenTooltip": "Open posts",
-  "@postsOpenTooltip": {
-    "description": "Tooltip and screen reader label for the posts button."
-  },
-  "postsOfflineNotice": "You're offline. Showing posts saved on {date}.",
-  "@postsOfflineNotice": {
-    "description": "Banner above the posts list when it is a saved copy because the server could not be reached.",
-    "placeholders": {
-      "date": {
-        "type": "DateTime",
-        "format": "yMMMd"
-      }
-    }
-  },
   "offlineDataSection": "Offline data",
   "@offlineDataSection": {
     "description": "Section title on the settings screen for saved copies of data."
@@ -233,5 +143,651 @@
   "offlineDataClearFailed": "Couldn't clear all offline data. Please try again.",
   "@offlineDataClearFailed": {
     "description": "Shown when some saved copies could not be deleted."
+  },
+  "homeViewSemanticLabel": "Show parks as",
+  "@homeViewSemanticLabel": {
+    "description": "Label of the control that switches the home screen between the map and the list."
+  },
+  "homeViewMap": "Map",
+  "@homeViewMap": {
+    "description": "Home screen option that shows parks on a map."
+  },
+  "homeViewList": "List",
+  "@homeViewList": {
+    "description": "Home screen option that shows parks as a list."
+  },
+  "parkStatusCount": "{status}: {count}",
+  "@parkStatusCount": {
+    "description": "How many parks have a status, e.g. \"Completed: 12\".",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "parkStatusCompleted": "Completed",
+  "@parkStatusCompleted": {
+    "description": "Park status: the user has seen what they wanted to see."
+  },
+  "parkStatusMostlyComplete": "Mostly complete",
+  "@parkStatusMostlyComplete": {
+    "description": "Park status: visited and saw most of it."
+  },
+  "parkStatusNeedToGoBack": "Need to go back",
+  "@parkStatusNeedToGoBack": {
+    "description": "Park status: visited but wants to go back."
+  },
+  "parkStatusNotVisited": "Not visited",
+  "@parkStatusNotVisited": {
+    "description": "Park status: not been there yet."
+  },
+  "parkStatusSection": "Your status",
+  "@parkStatusSection": {
+    "description": "Header of the status choices on a park page."
+  },
+  "parkEstablished": "Established {year}",
+  "@parkEstablished": {
+    "description": "When a park was established.",
+    "placeholders": {
+      "year": {
+        "type": "DateTime",
+        "format": "y"
+      }
+    }
+  },
+  "parkBestMonths": "Best months: {months}",
+  "@parkBestMonths": {
+    "description": "The best months to visit a park, as a list of month names.",
+    "placeholders": {
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "parkNotFound": "This park isn't in Wildlog.",
+  "@parkNotFound": {
+    "description": "Shown when a link opens a park that is not in the park list."
+  },
+  "parkErrorCatalogUnavailable": "Wildlog couldn't read its list of parks.",
+  "@parkErrorCatalogUnavailable": {
+    "description": "Error: the park data file could not be read."
+  },
+  "parkErrorCatalogCorrupted": "Wildlog's list of parks is damaged.",
+  "@parkErrorCatalogCorrupted": {
+    "description": "Error: the park data file holds no valid park."
+  },
+  "parkErrorStorage": "Your park statuses couldn't be read or saved on this device.",
+  "@parkErrorStorage": {
+    "description": "Error: local storage failed."
+  },
+  "parkErrorCorruptedProgress": "Your saved statuses couldn't be read. Setting a status saves them again.",
+  "@parkErrorCorruptedProgress": {
+    "description": "Error: stored statuses are unreadable; the next save replaces them."
+  },
+  "parkMapSemanticLabel": "Map of parks. Use the list to open one.",
+  "@parkMapSemanticLabel": {
+    "description": "Screen reader text for the map, which is not navigable by screen readers."
+  },
+  "parkMapOffMap": "Not on the map",
+  "@parkMapOffMap": {
+    "description": "Header of the parks in territories the map does not show."
+  },
+  "parkOpenHint": "Opens the park",
+  "@parkOpenHint": {
+    "description": "Screen reader hint on a park row."
+  },
+  "parkListSubtitle": "{regions} · {status}",
+  "@parkListSubtitle": {
+    "description": "Second line of a park in the list: its state codes and the user's status.",
+    "placeholders": {
+      "regions": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "parksCountNumber": "{count}",
+  "@parksCountNumber": {
+    "description": "A big count of parks on the home screen.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "parksCompletedOfTotal": "/ {total}",
+  "@parksCompletedOfTotal": {
+    "description": "After the big number of completed parks: out of how many.",
+    "placeholders": {
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "parksCompletedCaption": "parks completed",
+  "@parksCompletedCaption": {
+    "description": "Caption under the number of completed parks."
+  },
+  "parksCompletedSemanticLabel": "{completed} of {total} parks completed",
+  "@parksCompletedSemanticLabel": {
+    "description": "Screen reader text for the number of completed parks.",
+    "placeholders": {
+      "completed": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "visitsSection": "Your visits",
+  "@visitsSection": {
+    "description": "Header of the visits on a park page."
+  },
+  "visitsEmpty": "No visits logged yet.",
+  "@visitsEmpty": {
+    "description": "Shown on a park page with no visits."
+  },
+  "visitAddButton": "Log a visit",
+  "@visitAddButton": {
+    "description": "Button that opens the form for a new visit."
+  },
+  "visitNewTitle": "New visit",
+  "@visitNewTitle": {
+    "description": "Title of the form for a new visit."
+  },
+  "visitEditTitle": "Edit visit",
+  "@visitEditTitle": {
+    "description": "Title of the form that changes a visit."
+  },
+  "visitArriveLabel": "Arrive",
+  "@visitArriveLabel": {
+    "description": "Label of the first day of a visit."
+  },
+  "visitLeaveLabel": "Leave",
+  "@visitLeaveLabel": {
+    "description": "Label of the last day of a visit."
+  },
+  "visitDate": "{date}",
+  "@visitDate": {
+    "description": "A day of a visit.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
+  "visitDates": "{first} to {last}",
+  "@visitDates": {
+    "description": "The days of a visit that spans more than one day.",
+    "placeholders": {
+      "first": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      },
+      "last": {
+        "type": "DateTime",
+        "format": "yMMMd"
+      }
+    }
+  },
+  "visitDatesInvalid": "The last day can't be before the first.",
+  "@visitDatesInvalid": {
+    "description": "Error: leave is before arrive."
+  },
+  "visitWithLabel": "With",
+  "@visitWithLabel": {
+    "description": "Label of the people the user went with."
+  },
+  "visitCompanionHint": "Add a name",
+  "@visitCompanionHint": {
+    "description": "Hint of the field to add a person."
+  },
+  "visitAddCompanion": "Add person",
+  "@visitAddCompanion": {
+    "description": "Button that adds the typed person."
+  },
+  "visitRemoveTooltip": "Remove {name}",
+  "@visitRemoveTooltip": {
+    "description": "Screen reader label to remove a person or activity.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "visitStayedAtLabel": "Stayed at",
+  "@visitStayedAtLabel": {
+    "description": "Label of where the user stayed."
+  },
+  "visitActivitiesLabel": "Did",
+  "@visitActivitiesLabel": {
+    "description": "Label of the activities of a visit."
+  },
+  "visitActivityHint": "Add an activity",
+  "@visitActivityHint": {
+    "description": "Hint of the field to add an activity."
+  },
+  "visitActivityLinkHint": "AllTrails link (optional)",
+  "@visitActivityLinkHint": {
+    "description": "Hint of the optional AllTrails link of a new activity."
+  },
+  "visitActivityLinkInvalid": "That isn't an AllTrails link.",
+  "@visitActivityLinkInvalid": {
+    "description": "Error: the AllTrails link is not valid."
+  },
+  "visitAddActivity": "Add activity",
+  "@visitAddActivity": {
+    "description": "Button that adds the typed activity."
+  },
+  "visitRatingLabel": "Rating",
+  "@visitRatingLabel": {
+    "description": "Label of the rating of a visit."
+  },
+  "visitRatingOption": "{rating} of 5",
+  "@visitRatingOption": {
+    "description": "Screen reader label of a rating choice.",
+    "placeholders": {
+      "rating": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "visitNotesLabel": "Notes",
+  "@visitNotesLabel": {
+    "description": "Label of the notes of a visit."
+  },
+  "visitAlbumLabel": "Google Photos album link",
+  "@visitAlbumLabel": {
+    "description": "Label of the shared album link of a visit."
+  },
+  "visitAlbumInvalid": "That isn't a Google Photos album link.",
+  "@visitAlbumInvalid": {
+    "description": "Error: the album link is not valid."
+  },
+  "visitTextInvalid": "This is too long.",
+  "@visitTextInvalid": {
+    "description": "Error: a text field is longer than allowed."
+  },
+  "visitStampLabel": "Passport stamp",
+  "@visitStampLabel": {
+    "description": "Switch: the user got the passport stamp."
+  },
+  "visitMagnetLabel": "Magnet",
+  "@visitMagnetLabel": {
+    "description": "Switch: the user got a magnet."
+  },
+  "visitSaveButton": "Save",
+  "@visitSaveButton": {
+    "description": "Button that saves the visit."
+  },
+  "visitDeleteButton": "Delete visit",
+  "@visitDeleteButton": {
+    "description": "Button that deletes the visit."
+  },
+  "visitDeleteTitle": "Delete this visit?",
+  "@visitDeleteTitle": {
+    "description": "Title of the confirmation before deleting a visit."
+  },
+  "visitDeleteMessage": "Its notes, people and activities are deleted too.",
+  "@visitDeleteMessage": {
+    "description": "Message of the confirmation before deleting a visit."
+  },
+  "visitCancelButton": "Cancel",
+  "@visitCancelButton": {
+    "description": "Button that closes the confirmation without deleting."
+  },
+  "visitNotFound": "This visit isn't in Wildlog.",
+  "@visitNotFound": {
+    "description": "Shown when a link opens a visit that does not exist."
+  },
+  "visitErrorStorage": "Your visits couldn't be read or saved on this device.",
+  "@visitErrorStorage": {
+    "description": "Error: local storage failed."
+  },
+  "visitErrorCorrupted": "Your saved visits couldn't be read.",
+  "@visitErrorCorrupted": {
+    "description": "Error: stored visits are unreadable."
+  },
+  "visitOpenHint": "Opens the visit",
+  "@visitOpenHint": {
+    "description": "Screen reader hint on a visit row."
+  },
+  "visitWithNames": "With {names}",
+  "@visitWithNames": {
+    "description": "Who the user went with, on a visit row.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCountryLabel": "Country",
+  "@homeCountryLabel": {
+    "description": "Screen reader label of the choice of country on the home screen."
+  },
+  "homeViewGlobe": "Globe",
+  "@homeViewGlobe": {
+    "description": "Choice on the home screen that shows the parks on a globe."
+  },
+  "parkGlobeSemanticLabel": "Globe of parks. Use the list to open one.",
+  "@parkGlobeSemanticLabel": {
+    "description": "Screen reader label of the globe on the home screen."
+  },
+  "parkGlobeUnavailable": "The globe can't be shown on this device. The map and the list still work.",
+  "@parkGlobeUnavailable": {
+    "description": "Shown in place of the globe when the device cannot draw it."
+  },
+  "statsOpenTooltip": "Stats",
+  "@statsOpenTooltip": {
+    "description": "Button on the home screen that opens the stats."
+  },
+  "statsTitle": "Stats",
+  "@statsTitle": {
+    "description": "Title of the stats screen."
+  },
+  "statsParksVisited": "{visited} of {total} parks visited",
+  "@statsParksVisited": {
+    "description": "Headline of the stats screen.",
+    "placeholders": {
+      "visited": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsParksCompleted": "{count, plural, =1{1 completed} other{{count} completed}}",
+  "@statsParksCompleted": {
+    "description": "Under the stats headline: parks the user marked completed.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsTotalsSection": "Totals",
+  "@statsTotalsSection": {
+    "description": "Header of the totals on the stats screen."
+  },
+  "statsNumber": "{count}",
+  "@statsNumber": {
+    "description": "A big number in the totals.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsDistanceNumber": "{value}",
+  "@statsDistanceNumber": {
+    "description": "A distance in the totals, in miles or kilometers.",
+    "placeholders": {
+      "value": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "statsVisitsLabel": "{count, plural, =1{visit} other{visits}}",
+  "@statsVisitsLabel": {
+    "description": "Label under the number of visits.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsDaysLabel": "{count, plural, =1{day in parks} other{days in parks}}",
+  "@statsDaysLabel": {
+    "description": "Label under the number of days spent on visits.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsNightsLabel": "{count, plural, =1{night} other{nights}}",
+  "@statsNightsLabel": {
+    "description": "Label under the number of nights spent on visits.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsStampsLabel": "{count, plural, =1{passport stamp} other{passport stamps}}",
+  "@statsStampsLabel": {
+    "description": "Label under the number of passport stamps.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsMagnetsLabel": "{count, plural, =1{magnet} other{magnets}}",
+  "@statsMagnetsLabel": {
+    "description": "Label under the number of magnets.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsHikesLabel": "{count, plural, =1{hike recorded} other{hikes recorded}}",
+  "@statsHikesLabel": {
+    "description": "Label under the number of hikes with stats from a GPX file.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsMilesLabel": "miles hiked",
+  "@statsMilesLabel": {
+    "description": "Label under the miles of the recorded hikes."
+  },
+  "statsKilometersLabel": "km hiked",
+  "@statsKilometersLabel": {
+    "description": "Label under the kilometers of the recorded hikes."
+  },
+  "statsFeetLabel": "feet climbed",
+  "@statsFeetLabel": {
+    "description": "Label under the feet climbed on the recorded hikes."
+  },
+  "statsMetersLabel": "meters climbed",
+  "@statsMetersLabel": {
+    "description": "Label under the meters climbed on the recorded hikes."
+  },
+  "statsMilestonesSection": "Milestones",
+  "@statsMilestonesSection": {
+    "description": "Header of the milestones on the stats screen."
+  },
+  "statsMilestoneParks": "{count, plural, =1{First park} other{{count} parks}}",
+  "@statsMilestoneParks": {
+    "description": "A milestone: this many parks visited.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsMilestoneEveryPark": "All {count} parks",
+  "@statsMilestoneEveryPark": {
+    "description": "A milestone: every park of the country visited.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsMilestoneEveryParkCompleted": "All {count} completed",
+  "@statsMilestoneEveryParkCompleted": {
+    "description": "A milestone: every park of the country marked completed.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsMilestoneStamps": "{count} stamps",
+  "@statsMilestoneStamps": {
+    "description": "A milestone: this many passport stamps.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsMilestoneMagnets": "{count} magnets",
+  "@statsMilestoneMagnets": {
+    "description": "A milestone: this many magnets.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsMilestoneNights": "{count} nights",
+  "@statsMilestoneNights": {
+    "description": "A milestone: this many nights on visits.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsMilestoneToGo": "{count} to go",
+  "@statsMilestoneToGo": {
+    "description": "Under a milestone not reached yet: how many are left.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsMilestoneEarned": "Earned",
+  "@statsMilestoneEarned": {
+    "description": "Under a milestone the user has reached."
+  },
+  "statsYearsSection": "Year by year",
+  "@statsYearsSection": {
+    "description": "Header of the years on the stats screen."
+  },
+  "statsYearHeading": "{year}",
+  "@statsYearHeading": {
+    "description": "A year on the stats screen.",
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "statsYearNewParks": "{count, plural, =0{No new parks} =1{1 new park} other{{count} new parks}}",
+  "@statsYearNewParks": {
+    "description": "How many parks the user visited for the first time in a year.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsYearVisits": "{count, plural, =1{1 visit} other{{count} visits}}",
+  "@statsYearVisits": {
+    "description": "How many visits a year had.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsYearNights": "{count, plural, =0{No nights} =1{1 night} other{{count} nights}}",
+  "@statsYearNights": {
+    "description": "How many nights a year's visits had.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsNoVisits": "Log a visit and its year shows here.",
+  "@statsNoVisits": {
+    "description": "Shown in place of the years when there are no visits."
+  },
+  "statsMapSection": "Your map",
+  "@statsMapSection": {
+    "description": "Header of the map the user can share, on the stats screen."
+  },
+  "statsShareMap": "Share map",
+  "@statsShareMap": {
+    "description": "Button that shares the map as a picture."
+  },
+  "statsShareText": "{visited} of {total} parks, logged with Wildlog",
+  "@statsShareText": {
+    "description": "Text shared beside the picture of the map.",
+    "placeholders": {
+      "visited": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsShareUnavailable": "Sharing isn't available here.",
+  "@statsShareUnavailable": {
+    "description": "Shown when the map could not be shared."
+  },
+  "statsPosterParksVisited": "{visited} of {total} parks",
+  "@statsPosterParksVisited": {
+    "description": "Big line on the shared picture: parks visited of all parks.",
+    "placeholders": {
+      "visited": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
   }
 }

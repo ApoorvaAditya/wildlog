@@ -8,11 +8,11 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:template/app/startup_error_app.dart';
-import 'package:template/bootstrap.dart';
-import 'package:template/config/app_config.dart';
-import 'package:template/config/config_failure.dart';
-import 'package:template/di/injection.dart';
+import 'package:wildlog/app/startup_error_app.dart';
+import 'package:wildlog/bootstrap.dart';
+import 'package:wildlog/config/app_config.dart';
+import 'package:wildlog/config/config_failure.dart';
+import 'package:wildlog/di/injection.dart';
 
 class _MockLogger extends Mock implements AppLogger;
 

@@ -69,6 +69,13 @@ jobs:
           dart analyze --fatal-infos
           dart run bloc_tools:bloc lint .
 
+      # app_desktop_shell builds native assets (cnativeapi) for its tests,
+      # which need the GTK, X11 and Xi headers.
+      - name: Linux libraries for the desktop shell package
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pkg-config libgtk-3-dev libx11-dev libxi-dev
+
       - name: Package tests and coverage (app_core and every package, 100% each)
         run: dart run tool/check_packages.dart
 
@@ -104,12 +111,29 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y clang cmake ninja-build pkg-config \
-            libgtk-3-dev liblzma-dev libstdc++-12-dev libsecret-1-dev xvfb
+            libgtk-3-dev liblzma-dev libstdc++-12-dev libsecret-1-dev \
+            libcurl4-openssl-dev xvfb gnome-keyring dbus-x11
       - run: flutter pub get
       - name: Integration tests
+        # The keystore test needs an unlocked keyring: without one, libsecret
+        # aborts the app. flutter drive reads the results from the app.
+        # The login keyring is a plain-text one, so the daemon never asks
+        # for a password.
         run: |
-          xvfb-run flutter test integration_test -d linux \
-            --dart-define-from-file=config/development.json
+          keyrings="$HOME/.local/share/keyrings"
+          mkdir -p "$keyrings"
+          printf '[keyring]\ndisplay-name=login\nctime=0\nmtime=0\nlock-on-idle=false\nlock-after=false\n' \
+            > "$keyrings/login.keyring"
+          echo -n login > "$keyrings/default"
+          for test in integration_test/*_test.dart; do
+            TARGET="$test" dbus-run-session -- bash -ec '
+              echo -n "" | gnome-keyring-daemon --unlock --components=secrets \
+                > /dev/null
+              xvfb-run flutter drive --driver=test_driver/integration_test.dart \
+                --target="$TARGET" -d linux \
+                --dart-define-from-file=config/development.json
+            '
+          done
 
   # Release builds for every platform, only on main to save CI minutes.
   build:
@@ -159,7 +183,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y clang cmake ninja-build pkg-config \
-            libgtk-3-dev liblzma-dev libstdc++-12-dev libsecret-1-dev
+            libgtk-3-dev liblzma-dev libstdc++-12-dev libsecret-1-dev \
+            libcurl4-openssl-dev
       - run: flutter pub get
       - name: Build ${{ matrix.target }}
         shell: bash

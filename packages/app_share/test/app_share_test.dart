@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:app_core/app_core.dart';
 import 'package:app_share/app_share.dart';
 import 'package:flutter/widgets.dart';
@@ -24,7 +26,52 @@ class _FakePlatform extends SharePlatform {
 ShareAnchor anchor() =>
     ShareAnchor.fromRect(const Rect.fromLTWH(10, 20, 30, 40))!;
 
+/// The smallest bytes that pass as a PNG: its signature and one more byte.
+Uint8List png() => Uint8List.fromList([...ShareImage.pngSignature, 0]);
+
 void main() {
+  group('ShareImage', () {
+    test('needs PNG bytes and a plain .png name', () {
+      expect(ShareImage.create(png(), fileName: 'my map.png').isRight(), true);
+      expect(
+        ShareImage.create(png(), fileName: 'map_2026-x.png').isRight(),
+        true,
+      );
+      for (final name in ['map.jpg', '.png', 'a/b.png', '-x.png', '']) {
+        expect(
+          ShareImage.create(png(), fileName: name).isLeft(),
+          true,
+          reason: name,
+        );
+      }
+      expect(
+        ShareImage.create(
+          Uint8List.fromList(ShareImage.pngSignature),
+          fileName: 'map.png',
+        ).isLeft(),
+        true,
+      );
+      expect(
+        ShareImage.create(
+          Uint8List.fromList([1, ...ShareImage.pngSignature.skip(1), 0]),
+          fileName: 'map.png',
+        ).isLeft(),
+        true,
+      );
+      expect(
+        ShareImage.create(
+          Uint8List.fromList('${'a' * 101}.png'.codeUnits),
+          fileName: 'map.png',
+        ).isLeft(),
+        true,
+      );
+      expect(
+        ShareImage.create(png(), fileName: '${'a' * 101}.png').isLeft(),
+        true,
+      );
+    });
+  });
+
   group('ShareText', () {
     test('is trimmed, 1 to 10000 characters', () {
       expect(
@@ -142,6 +189,39 @@ void main() {
       await service.shareLink(link, anchor());
       expect(platform.shared.single.uri, Uri.parse('https://example.com/x'));
       expect(platform.shared.single.text, isNull);
+    });
+
+    test('shares an image with its text, anchored', () async {
+      final text = ShareText.create(
+        'My parks',
+        subject: const Some('Wildlog'),
+      ).getOrElse((f) => fail('$f'));
+      final image = ShareImage.create(
+        png(),
+        fileName: 'map.png',
+        text: Some(text),
+      ).getOrElse((f) => fail('$f'));
+      expect(
+        await service.shareImage(image, anchor()),
+        right<ShareFailure, ShareOutcome>(ShareOutcome.shared),
+      );
+      final params = platform.shared.single;
+      expect(params.files?.single.mimeType, 'image/png');
+      expect(await params.files?.single.readAsBytes(), png());
+      expect(params.fileNameOverrides, ['map.png']);
+      expect(params.text, 'My parks');
+      expect(params.subject, 'Wildlog');
+      expect(params.sharePositionOrigin, anchor().rect);
+    });
+
+    test('shares an image alone', () async {
+      final image = ShareImage.create(
+        png(),
+        fileName: 'map.png',
+      ).getOrElse((f) => fail('$f'));
+      await service.shareImage(image, anchor());
+      expect(platform.shared.single.text, isNull);
+      expect(platform.shared.single.subject, isNull);
     });
 
     test('maps every outcome', () async {
