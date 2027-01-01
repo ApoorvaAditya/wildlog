@@ -30,6 +30,16 @@ void main() {
       'National and State Parks',
       'Zion National and State Parks',
     ),
+    (
+      ParkDesignation.nationalParkReserve,
+      'National Park Reserve',
+      'Zion National Park Reserve',
+    ),
+    (
+      ParkDesignation.nationalParkAndReserve,
+      'National Park and Reserve',
+      'Zion National Park and Reserve',
+    ),
   ]) {
     testWidgets('${designation.name}: one heading, "$heading"', (tester) async {
       final semantics = tester.ensureSemantics();

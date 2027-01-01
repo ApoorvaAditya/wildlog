@@ -42,6 +42,14 @@ class ParkSignName extends StatelessWidget {
         l10n.parkDesignationStateParks,
         l10n.parkDesignationStateParksName(name),
       ),
+      ParkDesignation.nationalParkReserve => (
+        l10n.parkDesignationReserve,
+        l10n.parkDesignationReserveName(name),
+      ),
+      ParkDesignation.nationalParkAndReserve => (
+        l10n.parkDesignationAndReserve,
+        l10n.parkDesignationAndReserveName(name),
+      ),
     };
     // "National Park of" comes before the name.
     final above = park.designation == ParkDesignation.nationalParkOf;
