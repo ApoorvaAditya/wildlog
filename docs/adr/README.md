@@ -32,6 +32,7 @@ Short records of the decisions this template is built on: what the situation was
 | 26 | [Park photos and descriptions are bundled](0026-park-photos-and-descriptions-are-bundled.md) |
 | 27 | [Sheets, notices and tabs behave like the platform](0027-sheets-notices-and-tabs-behave-like-the-platform.md) |
 | 28 | [A segmented choice is drawn in the app's look](0028-a-segmented-choice-is-drawn-in-the-apps-look.md) |
+| 29 | [Photo stamps say the description and list the credits by the year](0029-photo-stamps-say-the-description-and-list-the-credits.md) |
 
 ## Adding one
 

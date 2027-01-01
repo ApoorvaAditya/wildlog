@@ -71,7 +71,10 @@ void main() {
     await pump(tester);
     expect(find.text('2 visits'), findsNothing);
     expect(find.bySemanticsLabel('2 visits'), findsOneWidget);
-    expect(find.bySemanticsLabel('4 days in parks'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel('4 days in national parks since 2025'),
+      findsOneWidget,
+    );
     // The total, and the year the nights were in.
     expect(find.bySemanticsLabel('2 nights'), findsNWidgets(2));
     expect(find.bySemanticsLabel('1 hike recorded'), findsOneWidget);

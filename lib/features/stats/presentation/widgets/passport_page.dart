@@ -197,7 +197,7 @@ class _Lettering extends StatelessWidget {
         ),
         Text(
           word.toUpperCase(),
-          style: context.textTheme.labelMedium?.copyWith(
+          style: (context.textTheme.labelMedium ?? const TextStyle()).copyWith(
             color: ink,
             fontSize: wordSize,
             fontWeight: FontWeight.w700,
@@ -311,15 +311,14 @@ class _Stamps extends StatelessWidget {
                   bottom: page.since.map(
                     (year) => l10n.statsPassportSince(year).toUpperCase(),
                   ),
-                  style:
-                      context.textTheme.labelMedium?.copyWith(
+                  style: (context.textTheme.labelMedium ?? const TextStyle())
+                      .copyWith(
                         color: colors.primary,
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
                         fontVariations: const [FontVariation('wght', 700)],
                         letterSpacing: 0,
-                      ) ??
-                      TextStyle(color: colors.primary),
+                      ),
                   ink: colors.primary,
                 ),
                 child: Padding(
