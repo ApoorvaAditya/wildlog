@@ -4,6 +4,7 @@ import 'package:app_core/testing.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fpdart/fpdart.dart' show None;
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/app/not_found_page.dart';
 import 'package:wildlog/design_system/contour_backdrop.dart';
@@ -17,6 +18,8 @@ import 'package:wildlog/features/parks/presentation/pages/home_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/ranking_view.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_picker.dart';
+import 'package:wildlog/features/plans/presentation/bloc/park_plans_bloc.dart';
+import 'package:wildlog/features/plans/presentation/widgets/plan_editor.dart';
 import 'package:wildlog/features/ranking/domain/failures/ranking_failure.dart';
 import 'package:wildlog/features/ranking/presentation/bloc/ranking_bloc.dart';
 import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
@@ -32,6 +35,7 @@ import 'package:wildlog/theme/app_theme.dart';
 import '../../tool/pseudo_localizations.dart';
 import '../features/parks/helpers.dart';
 import '../features/parks/presentation/pages/parks_test_app.dart';
+import '../features/plans/helpers.dart';
 import '../features/ranking/helpers.dart';
 import '../features/visits/helpers.dart';
 import '../helpers/fake_share.dart';
@@ -174,6 +178,20 @@ void main() {
               child: const RankingView(),
             ),
           ),
+          'plan editor': (
+            loaded,
+            // Its label and hint are the caller's, so they are the app's own
+            // pseudo strings.
+            Scaffold(
+              body: SingleChildScrollView(
+                child: PlanEditor(
+                  label: pseudoLocalize('Next time'),
+                  hint: pseudoLocalize('Add what to do next time'),
+                  current: const None(),
+                ),
+              ),
+            ),
+          ),
           'park picker': (
             loaded,
             Scaffold(body: ParkPicker(catalog: catalogOf())),
@@ -225,6 +243,9 @@ void main() {
                   ),
                   BlocProvider<RankingBloc>.value(
                     value: rankingBlocWith(rankedOf(['zion'])),
+                  ),
+                  BlocProvider<ParkPlansBloc>.value(
+                    value: plansBlocWith(plannedOf()),
                   ),
                 ],
                 child: screen,

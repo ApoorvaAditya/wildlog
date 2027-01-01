@@ -416,12 +416,14 @@ void main() {
       await tester.scrollUntilVisible(find.text('Log a visit'), 100);
       await tester.ensureVisible(find.text('Log a visit'));
       await tester.pumpAndSettle();
-      expect(find.text('Apr 10, 2026 to Apr 12, 2026'), findsOneWidget);
+      expect(find.text('Apr 10 – 12'), findsOneWidget);
       expect(find.text('With Sam, Lee'), findsOneWidget);
-      expect(find.text('Jul 4, 2019'), findsOneWidget);
-      expect(find.text('Dec 1, 2026'), findsNothing);
+      expect(find.text('Jul 4'), findsOneWidget);
+      expect(find.text('Dec 1'), findsNothing);
       expect(find.text('No visits logged yet.'), findsNothing);
-      await tester.tap(find.text('Jul 4, 2019'));
+      await tester.ensureVisible(find.text('Jul 4'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Jul 4'));
       await tester.pumpAndSettle();
       expect(visited, ['/parks/zion/visits/${idOf(2).value}']);
     });

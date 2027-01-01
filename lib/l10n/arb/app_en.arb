@@ -1064,5 +1064,121 @@
         "type": "String"
       }
     }
+  },
+  "planNextTime": "Next time",
+  "@planNextTime": {
+    "description": "Label of what the user still wants to do at a park they visited."
+  },
+  "planToSee": "To see",
+  "@planToSee": {
+    "description": "Label of what the user wants to see at a park not visited yet."
+  },
+  "planNextTimePrompt": "Add what to do next time",
+  "@planNextTimePrompt": {
+    "description": "Shown while a visited park has no plan."
+  },
+  "planToSeePrompt": "Add what you want to see",
+  "@planToSeePrompt": {
+    "description": "Shown while a park not visited yet has no plan."
+  },
+  "planEditHint": "Edits your plan",
+  "@planEditHint": {
+    "description": "Screen reader hint on the plan of a park."
+  },
+  "planErrorStorage": "Your plans couldn't be read or saved on this device.",
+  "@planErrorStorage": {
+    "description": "Error: local storage failed."
+  },
+  "planErrorCorrupted": "Your saved plans couldn't be read.",
+  "@planErrorCorrupted": {
+    "description": "Error: stored plans are unreadable."
+  },
+  "trailDay": "{date}",
+  "@trailDay": {
+    "description": "The day of a one-day visit, without the year.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd"
+      }
+    }
+  },
+  "trailRange": "{first} – {last}",
+  "@trailRange": {
+    "description": "The days of a visit that spans two months, without years.",
+    "placeholders": {
+      "first": {
+        "type": "DateTime",
+        "format": "MMMd"
+      },
+      "last": {
+        "type": "DateTime",
+        "format": "MMMd"
+      }
+    }
+  },
+  "trailSameMonth": "{first} – {lastDay}",
+  "@trailSameMonth": {
+    "description": "The days of a visit within one month. Use the pair that reads right: month first or month last.",
+    "placeholders": {
+      "first": {
+        "type": "DateTime",
+        "format": "MMMd"
+      },
+      "lastDay": {
+        "type": "DateTime",
+        "format": "d"
+      },
+      "firstDay": {
+        "type": "DateTime",
+        "format": "d"
+      },
+      "last": {
+        "type": "DateTime",
+        "format": "MMMd"
+      }
+    }
+  },
+  "trailYears": "{first}–{last}",
+  "@trailYears": {
+    "description": "The years of a visit over New Year.",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "trailDayCount": "{count, plural, =1{1 day} other{{count} days}}",
+  "@trailDayCount": {
+    "description": "How long a visit was.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trailYearAndDays": "{years}  •  {days}",
+  "@trailYearAndDays": {
+    "description": "The year of a visit and how long it was.",
+    "placeholders": {
+      "years": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "trailStayedAt": "Stayed at {place}",
+  "@trailStayedAt": {
+    "description": "Where the user stayed on a visit.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
   }
 }

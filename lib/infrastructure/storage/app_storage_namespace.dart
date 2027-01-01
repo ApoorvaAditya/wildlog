@@ -20,6 +20,9 @@ enum AppStorageNamespace implements StorageNamespace {
   /// The user's ranking of parks.
   parkRankings,
 
+  /// What the user still wants to do at parks.
+  parkPlans,
+
   /// App-wide settings.
   settings,
 
@@ -31,6 +34,7 @@ enum AppStorageNamespace implements StorageNamespace {
     parkStatuses => 'park_statuses',
     visits => 'visits',
     parkRankings => 'park_rankings',
+    parkPlans => 'park_plans',
     settings => 'settings',
     offlineCache => 'offline_cache',
   };
@@ -42,6 +46,7 @@ enum AppStorageNamespace implements StorageNamespace {
     parkStatuses => StorageScope.user,
     visits => StorageScope.user,
     parkRankings => StorageScope.user,
+    parkPlans => StorageScope.user,
     settings => StorageScope.device,
     offlineCache => StorageScope.user,
   };
@@ -54,6 +59,7 @@ enum AppStorageNamespace implements StorageNamespace {
     parkStatuses => const [],
     visits => const [],
     parkRankings => const [],
+    parkPlans => const [],
     settings => const [],
     offlineCache => const [],
   };

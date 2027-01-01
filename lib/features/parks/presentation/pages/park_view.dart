@@ -6,29 +6,25 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wildlog/design_system/adaptive_buttons.dart';
 import 'package:wildlog/design_system/contour_backdrop.dart';
-import 'package:wildlog/design_system/grouped_list.dart';
 import 'package:wildlog/design_system/section_heading.dart';
-import 'package:wildlog/design_system/user_text.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_id.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
-import 'package:wildlog/features/parks/presentation/routes/parks_routes.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_description_text.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_name_text.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_photo_header.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_sign_name.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_status_picker.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_visit_facts_row.dart';
+import 'package:wildlog/features/parks/presentation/widgets/park_visit_trail.dart';
 import 'package:wildlog/features/parks/presentation/widgets/parks_status_views.dart';
 import 'package:wildlog/features/ranking/domain/entities/ranked_park.dart';
 import 'package:wildlog/features/ranking/domain/value_objects/country_code.dart';
 import 'package:wildlog/features/ranking/presentation/bloc/ranking_bloc.dart';
 import 'package:wildlog/features/stats/domain/entities/park_visit_facts.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
-import 'package:wildlog/features/visits/presentation/l10n/visit_presentation.dart';
 import 'package:wildlog/features/visits/presentation/widgets/visits_failure_listener.dart';
 import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/theme_context.dart';
@@ -281,7 +277,7 @@ class _Park extends HookWidget {
                           ),
                         ),
                       ),
-                      _ParkVisits(park: park),
+                      ParkVisitTrail(park: park),
                     ],
                   ),
                 ),
@@ -290,60 +286,6 @@ class _Park extends HookWidget {
           ],
         ),
       ),
-    );
-  }
-}
-
-/// The visits to [park], newest first, and the button for a new one.
-class _ParkVisits extends StatelessWidget {
-  const new({required this.park});
-
-  final Park park;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final visits = context.watch<VisitsBloc>().state.visitsTo(park.id);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        SectionHeading(l10n.visitsSection),
-        if (visits.isEmpty)
-          Padding(
-            padding: EdgeInsets.only(bottom: context.spacing.md),
-            child: Text(
-              l10n.visitsEmpty,
-              style: context.textTheme.bodyMedium?.copyWith(
-                color: context.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          )
-        else
-          GroupedSection(
-            children: [
-              for (final visit in visits)
-                Semantics(
-                  hint: l10n.visitOpenHint,
-                  child: GroupedRow(
-                    title: Text(visitDatesText(l10n, visit.dates)),
-                    subtitle: visitCompanionsText(
-                      l10n,
-                      visit,
-                    ).map<Widget>(UserText.new).toNullable(),
-                    onTap: () => EditVisitRoute(
-                      parkId: park.id.value,
-                      visitId: visit.id.value,
-                    ).push<void>(context),
-                  ),
-                ),
-            ],
-          ),
-        AdaptiveButton(
-          label: l10n.visitAddButton,
-          onPressed: () =>
-              NewVisitRoute(parkId: park.id.value).push<void>(context),
-        ),
-      ],
     );
   }
 }

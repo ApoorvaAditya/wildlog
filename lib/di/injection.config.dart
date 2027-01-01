@@ -39,6 +39,21 @@ import 'package:wildlog/features/parks/domain/repositories/i_park_repository.dar
     as _i629;
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart'
     as _i1062;
+import 'package:wildlog/features/plans/application/change_park_plan.dart'
+    as _i437;
+import 'package:wildlog/features/plans/application/get_park_plans.dart' as _i37;
+import 'package:wildlog/features/plans/data/datasources/park_plan_local_data_source.dart'
+    as _i119;
+import 'package:wildlog/features/plans/data/datasources/park_plan_local_data_source_impl.dart'
+    as _i752;
+import 'package:wildlog/features/plans/data/park_plans_data_module.dart'
+    as _i923;
+import 'package:wildlog/features/plans/data/repositories/park_plan_repository_impl.dart'
+    as _i658;
+import 'package:wildlog/features/plans/domain/repositories/i_park_plan_repository.dart'
+    as _i865;
+import 'package:wildlog/features/plans/presentation/bloc/park_plans_bloc.dart'
+    as _i252;
 import 'package:wildlog/features/ranking/application/change_ranking.dart'
     as _i89;
 import 'package:wildlog/features/ranking/application/get_rankings.dart'
@@ -128,6 +143,7 @@ extension GetItInjectableX on _i174.GetIt {
     final timeModule = _$TimeModule();
     final loggingModule = _$LoggingModule();
     final settingsDataModule = _$SettingsDataModule();
+    final parkPlansDataModule = _$ParkPlansDataModule();
     final visitsDataModule = _$VisitsDataModule();
     final rankingDataModule = _$RankingDataModule();
     final parksDataModule = _$ParksDataModule();
@@ -176,6 +192,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i130.KeyValueStorageFactory>(),
       ),
       instanceName: 'settings',
+      preResolve: true,
+    );
+    await gh.singletonAsync<_i130.KeyValueStorage>(
+      () => parkPlansDataModule.parkPlansKeyValueStorage(
+        gh<_i130.KeyValueStorageFactory>(),
+      ),
+      instanceName: 'parkPlans',
       preResolve: true,
     );
     await gh.singletonAsync<_i130.KeyValueStorage>(
@@ -235,6 +258,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i483.ParkProgressLocalDataSource>(
       () => _i1031.ParkProgressLocalDataSourceImpl(
         gh<_i130.KeyValueStorage>(instanceName: 'parkStatuses'),
+      ),
+    );
+    gh.lazySingleton<_i119.ParkPlanLocalDataSource>(
+      () => _i752.ParkPlanLocalDataSourceImpl(
+        gh<_i130.KeyValueStorage>(instanceName: 'parkPlans'),
       ),
     );
     gh.lazySingleton<_i130.AppLogger>(
@@ -315,6 +343,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i130.AppLogger>(),
       ),
     );
+    gh.lazySingleton<_i865.IParkPlanRepository>(
+      () => _i658.ParkPlanRepositoryImpl(
+        gh<_i119.ParkPlanLocalDataSource>(),
+        gh<_i130.Clock>(),
+        gh<_i130.AppLogger>(),
+      ),
+    );
     gh.lazySingleton<_i180.ISettingsRepository>(
       () => _i706.SettingsRepositoryImpl(
         gh<_i353.SettingsLocalDataSource>(),
@@ -346,6 +381,12 @@ extension GetItInjectableX on _i174.GetIt {
       () =>
           _i212.RankingBloc(gh<_i489.GetRankings>(), gh<_i89.ChangeRanking>()),
     );
+    gh.factory<_i437.ChangeParkPlan>(
+      () => _i437.ChangeParkPlan(gh<_i865.IParkPlanRepository>()),
+    );
+    gh.factory<_i37.GetParkPlans>(
+      () => _i37.GetParkPlans(gh<_i865.IParkPlanRepository>()),
+    );
     gh.factory<_i470.GetSettings>(
       () => _i470.GetSettings(gh<_i180.ISettingsRepository>()),
     );
@@ -367,6 +408,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1032.GetVisits>(),
         gh<_i1032.SaveVisit>(),
         gh<_i1032.DeleteVisit>(),
+      ),
+    );
+    gh.factory<_i252.ParkPlansBloc>(
+      () => _i252.ParkPlansBloc(
+        gh<_i37.GetParkPlans>(),
+        gh<_i437.ChangeParkPlan>(),
       ),
     );
     gh.factory<_i779.SettingsBloc>(
@@ -391,6 +438,8 @@ class _$TimeModule extends _i879.TimeModule {}
 class _$LoggingModule extends _i650.LoggingModule {}
 
 class _$SettingsDataModule extends _i900.SettingsDataModule {}
+
+class _$ParkPlansDataModule extends _i923.ParkPlansDataModule {}
 
 class _$VisitsDataModule extends _i967.VisitsDataModule {}
 
