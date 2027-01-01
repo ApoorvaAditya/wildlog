@@ -47,8 +47,10 @@ and web (desktop builds exist because the template has them).
   the globe in PR 12.
 - GPX import is ON HOLD (needs the `gpx` package; Apoorva said "Add share
   sheet for now").
-- NPS photo and description need Apoorva's free NPS API key. Asked Dec 30,
-  no answer yet.
+- NPS photos and descriptions are bundled (ADR 26), fetched once with the
+  public demo key; no key from Apoorva is needed.
+- Anything Apoorva asks to see first is built on its own branch and kept off
+  main until they pick.
 - PocketBase sync and sign-in: not started (needs the `pocketbase` package,
   ask first).
 - Theme switch: remove from settings (done in PR 12). The theme follows the
@@ -64,7 +66,7 @@ and web (desktop builds exist because the template has them).
 
 ## Architecture (short)
 
-Read `README.md`, `docs/architecture.md` and `docs/adr/` (ADRs 1 to 24;
+Read `README.md`, `docs/architecture.md` and `docs/adr/` (ADRs 1 to 27;
 ADR 20, the globe, is superseded). Key points:
 
 - Pub workspace, DDD layers per feature under `lib/features/<feature>/`
@@ -104,6 +106,7 @@ ADR 20, the globe, is superseded). Key points:
 | 1 to 4 | Dependabot: Gradle 9.9.4, Android plugin 9.5.3, Kotlin 2.5.0, GitHub Actions |
 | 13 | The shell: contour backdrop, tab bar, header, add button with park picker, stats under the map (see below) |
 | 14 | Inset maps and zoom, the ranking, the calendar, the ticket visit form, "National Park" lettering (see below) |
+| 15 | The Jan 1 feedback list (see below) |
 
 ## The shell (PR 13)
 
@@ -123,8 +126,9 @@ ADR 20, the globe, is superseded). Key points:
 
 - Insets (Alaska, Hawaii, American Samoa, Virgin Islands) are data on
   `CountryMap`; `tool/generate_us_map.dart` makes the outlines (ADR 23).
-  `ZoomableParkMap` zooms 1x to 8x by pinch, double tap or buttons.
-- `lib/features/ranking` stores one ordered list per country (ADR 22).
+  `ZoomableParkMap` zooms 1x to 8x by pinch or double tap.
+- `lib/features/ranking` stores one ordered list per country (ADR 22) and
+  shows every visited park (ADR 25).
 - `lib/features/calendar` is worked out from the visits and stores nothing.
   A park's colour comes from its id (`lib/theme/park_colors.dart`).
 - The visit form is a permit with its own theme, `AppTheme.ticket`; its
@@ -132,13 +136,31 @@ ADR 20, the globe, is superseded). Key points:
 - `ParkSignName` sets the official designation in Yellowtail (Apache 2.0).
   Parks that are not plainly "National Park" say so in `us.json`.
 
+## Jan 1 feedback (PR 15)
+
+- `MainScaffold` takes `slivers`; its header scrolls away with them. Gaps
+  come from `AppSpacing`, whose comments say which gap goes where.
+- `EvenGrid` fills every row; `AppCard`, `SectionHeading`,
+  `showAdaptiveSheet` and `showNotice` are the shared pieces (ADR 27).
+- The status cards on the map tab each open a list of their parks. That list
+  is how a screen reader reaches a park that has not been visited.
+- Calendar stays are bars with the park's name, up to three lanes a week.
+- Park pages have a bundled NPS photo and description (ADR 26), the stamp
+  status picker, and the park's number, visits and days.
+- Photos: `tool/fetch_park_photos.dart`, `docs/park-data.md`. The Everglades
+  photo came from a park photo contest and is credited as an NPS photo: check
+  its terms before a store release.
+
 ## Known issues
 
 - The calendar always opens at January, far from today late in the year.
 - There are 16 calendar colours for 65 parks, so some parks share one.
 - Reordering the ranking without a screen reader needs a drag.
 - Leaving the Map tab resets its zoom.
-
+- About half the park names do not fit a one-day bar in the calendar; they
+  wrap to two lines, then fade.
+- Logging a visit does not change the park's status, so the count on the map
+  tab can miss a park that the ranking lists.
 - Looked at on an iOS 26 simulator in the dark theme on Jan 1 (PR 14), and in
   both themes on Dec 31 (PR 13). Not yet run on Android.
 - Native buttons lay out differently from the stand-ins that tests draw: try
@@ -151,6 +173,29 @@ ADR 20, the globe, is superseded). Key points:
 - `release.yml` still uploads to Google Play as `com.template.template`;
   it must be `com.apoorvaaditya.wildlog` before the first upload.
 - Branch deletion has to be done by hand or with the GitHub setting.
+
+## Apoorva's feedback list (Jan 1)
+
+| # | Item | Status |
+|---|------|--------|
+| 1 | Percentage next to the number | Done in PR 15 |
+| 2 | Four status cards in one row, as a screenshot to judge | Branch `trial-four-cards`, waiting for a pick |
+| 3 | The title scrolls away | Done in PR 15 |
+| 4 | No zoom buttons | Done in PR 15 |
+| 5 | Finer outlines for American Samoa and the Virgin Islands | Done in PR 15 |
+| 6, 7, 16 | Even gaps, symmetry, full rows | Done in PR 15 (item 7 was cut off at "maybe the") |
+| 8 | Share is a button beside settings, no preview | Done in PR 15 |
+| 9, 11 | Every visited park is in the ranking; no add, remove or "not ranked yet" | Done in PR 15 |
+| 10 | Park photo and description | Done in PR 15 |
+| 12 | What else to take from the old spreadsheet | Visit number, visits and days done in PR 15; ideas for the rest are with Apoorva |
+| 13 | Liquid glass bottom bar, as screenshots to choose from | Branch `trial-glass-bar`, waiting for a pick |
+| 14 | Apple look instead of Material | Done in PR 15 |
+| 15 | The transitions each platform's users expect | Done in PR 15; replaces item 20 of the Dec 31 list |
+| 17 to 20 | Visit form: link label, title size, "Add visit", centred switches | Done in PR 15 |
+| 21, 23 | Calendar: names in bars that span the days, no legend | Done in PR 15 |
+| 22 | Contour lines stop at the page's edge | Done in PR 15 |
+| 24 | App icon P2 | Done in PR 15 |
+| 25 | Stamp status picker, smaller | Done in PR 15, waiting for a yes on the size |
 
 ## Apoorva's feedback list (Dec 31)
 
@@ -171,14 +216,14 @@ this handoff:
 | 10 | Plus button right of the bottom bar adds visits; the visit form should follow the design page more closely, e.g. the white ticket background | Done in PR 13 and PR 14 |
 | 11 | Many buttons don't use the app's font; make it consistent | Done in PR 13 |
 | 12 | Remove the option to change themes for now | Done in PR 12 |
-| 13 | Doesn't like the "Your status" picker; wants options | Three options drawn, waiting for Apoorva to pick: A status row with a sheet (recommended), B trail, C stamp album |
+| 13 | Doesn't like the "Your status" picker; wants options | Apoorva picked C, the stamps, smaller; done in PR 15 |
 | 14 | A park with a visit can't be set to Not visited | Done in PR 12 |
 | 15 | Visits UI on the park page will be reworked with Apoorva later | Leave as is |
 | 16 | Main number at the top is parks visited, not completed | Done in PR 12 |
 | 17 | Four cards below it: completed, mostly complete, need to go back, not visited | Done in PR 12 |
 | 18 | Include the new Ocmulgee national park | Done in PR 12 |
 | 19 | Wildlog name is very small at the top; make it a reasonable title size | Done in PR 13 |
-| 20 | Page transitions: no swipe from the right; expand from the tap (button, pin or card) | Not started |
+| 20 | Page transitions: no swipe from the right; expand from the tap (button, pin or card) | Replaced on Jan 1 by standard platform transitions |
 
 Notes on items (from the project's coordinator):
 
@@ -197,9 +242,6 @@ Notes on items (from the project's coordinator):
 - **9**: the icon is too big for the button; make it fit.
 - **10**: follow the design page's visit ticket (white ticket background)
   more closely: https://claude.ai/artifact/ByF83eas1tPDRE8dspuf3K
-- **13**: do NOT build a new picker yet. Bring Apoorva 2 or 3 options, each
-  with how it would work and look, with mockup pictures if possible, and
-  let them pick.
 - **15**: leave the park page's visits UI as it is; Apoorva will rework it
   with you later.
 - **18**: Ocmulgee Mounds was signed into law Dec 30, 2026, so the count
@@ -208,7 +250,6 @@ Notes on items (from the project's coordinator):
 
 ## What's left after the feedback
 
-- NPS photo and description on park pages (needs Apoorva's NPS API key).
 - GPX import (on hold; needs the `gpx` package and a yes).
 - PocketBase offline-first sync with optional sign-in (needs the
   `pocketbase` package and a yes).
@@ -216,5 +257,5 @@ Notes on items (from the project's coordinator):
 
 ## Next step
 
-In order: expand-from-tap transitions (20); the status picker once Apoorva
-has picked an option (13).
+Merge or drop the two trial branches once Apoorva has picked (items 2 and 13
+of the Jan 1 list).
