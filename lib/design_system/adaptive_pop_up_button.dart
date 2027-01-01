@@ -16,7 +16,7 @@ typedef PopUpOption<T> = ({T value, String label, Locale? locale});
 /// `CNPopUpButton` cannot give an option a language of its own.
 ///
 /// For more choices than fit next to each other; for a few, use an
-/// `AdaptiveSegmentedControl`.
+/// `FieldSegmentedControl`.
 class AdaptivePopUpButton<T> extends StatelessWidget {
   /// Creates the button. [selected] must be the value of one of [options].
   new({

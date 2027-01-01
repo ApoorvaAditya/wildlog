@@ -199,7 +199,8 @@ ADR 20, the globe, is superseded). Key points:
 | 25 | Stamp status picker, smaller | Done in PR 15, size approved; the stamp lands with an animation since PR 16 |
 
 Later on Jan 1, done in PR 16: no "Drag the handle" line on the ranking, and
-park descriptions justified. Short calendar names for the long park names are
+park descriptions justified, a picture on every milestone
+(`MilestoneScenePainter`), and a year switch in the app's own look (ADR 28). Short calendar names for the long park names are
 proposed, waiting for a pick.
 
 ## Apoorva's feedback list (Dec 31)
