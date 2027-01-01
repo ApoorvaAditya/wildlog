@@ -19,6 +19,7 @@ import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/ranking_view.dart';
 import 'package:wildlog/features/parks/presentation/routes/parks_routes.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_picker.dart';
+import 'package:wildlog/features/plans/presentation/bloc/park_plans_bloc.dart';
 import 'package:wildlog/features/ranking/presentation/bloc/ranking_bloc.dart';
 import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
 import 'package:wildlog/features/settings/presentation/bloc/settings_bloc.dart';
@@ -32,6 +33,7 @@ import 'package:wildlog/theme/app_theme.dart';
 
 import '../features/parks/helpers.dart';
 import '../features/parks/presentation/pages/parks_test_app.dart';
+import '../features/plans/helpers.dart';
 import '../features/ranking/helpers.dart';
 import '../helpers/fake_share.dart';
 
@@ -55,6 +57,7 @@ void main() {
         () => visitsBlocWith(const VisitsState.loaded(visits: [])),
       )
       ..registerFactory<RankingBloc>(() => rankingBlocWith(rankedOf()))
+      ..registerFactory<ParkPlansBloc>(() => plansBlocWith(plannedOf()))
       ..registerSingleton<ShareService>(FakeShareService())
       ..registerSingleton<Clock>(FakeClock(DateTime.utc(2026, 12, 30)))
       ..registerSingleton<IdGenerator>(SequentialIdGenerator())

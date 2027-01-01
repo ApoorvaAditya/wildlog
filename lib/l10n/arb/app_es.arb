@@ -177,5 +177,19 @@
   "parkMapRegionVirginIslands": "Islas Vírgenes",
   "parkMapRegionVisited": "{visited}/{total} · {share}",
   "parkMapRegionLabel": "{region}: {visited} de {total} {total, plural, =1{parque visitado} other{parques visitados}}, {share}",
-  "parkMapOpenPark": "Abrir {park}"
+  "parkMapOpenPark": "Abrir {park}",
+  "planNextTime": "La próxima vez",
+  "planToSee": "Por ver",
+  "planNextTimePrompt": "Añade qué hacer la próxima vez",
+  "planToSeePrompt": "Añade lo que quieres ver",
+  "planEditHint": "Edita tu plan",
+  "planErrorStorage": "No se han podido leer o guardar tus planes en este dispositivo.",
+  "planErrorCorrupted": "No se han podido leer tus planes guardados.",
+  "trailDay": "{date}",
+  "trailRange": "{first} – {last}",
+  "trailSameMonth": "{firstDay} – {last}",
+  "trailYears": "{first}–{last}",
+  "trailDayCount": "{count, plural, =1{1 día} other{{count} días}}",
+  "trailYearAndDays": "{years}  •  {days}",
+  "trailStayedAt": "Alojamiento: {place}"
 }

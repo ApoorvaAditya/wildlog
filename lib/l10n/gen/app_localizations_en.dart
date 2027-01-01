@@ -902,4 +902,89 @@ class AppLocalizationsEn extends AppLocalizations {
   String parkMapOpenPark(String park) {
     return 'Open $park';
   }
+
+  @override
+  String get planNextTime => 'Next time';
+
+  @override
+  String get planToSee => 'To see';
+
+  @override
+  String get planNextTimePrompt => 'Add what to do next time';
+
+  @override
+  String get planToSeePrompt => 'Add what you want to see';
+
+  @override
+  String get planEditHint => 'Edits your plan';
+
+  @override
+  String get planErrorStorage =>
+      'Your plans couldn\'t be read or saved on this device.';
+
+  @override
+  String get planErrorCorrupted => 'Your saved plans couldn\'t be read.';
+
+  @override
+  String trailDay(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.MMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String trailRange(DateTime first, DateTime last) {
+    final intl.DateFormat firstDateFormat = intl.DateFormat.MMMd(localeName);
+    final String firstString = firstDateFormat.format(first);
+    final intl.DateFormat lastDateFormat = intl.DateFormat.MMMd(localeName);
+    final String lastString = lastDateFormat.format(last);
+
+    return '$firstString – $lastString';
+  }
+
+  @override
+  String trailSameMonth(
+    DateTime first,
+    DateTime lastDay,
+    DateTime firstDay,
+    DateTime last,
+  ) {
+    final intl.DateFormat firstDateFormat = intl.DateFormat.MMMd(localeName);
+    final String firstString = firstDateFormat.format(first);
+    final intl.DateFormat lastDayDateFormat = intl.DateFormat.d(localeName);
+    final String lastDayString = lastDayDateFormat.format(lastDay);
+    final intl.DateFormat firstDayDateFormat = intl.DateFormat.d(localeName);
+    final String firstDayString = firstDayDateFormat.format(firstDay);
+    final intl.DateFormat lastDateFormat = intl.DateFormat.MMMd(localeName);
+    final String lastString = lastDateFormat.format(last);
+
+    return '$firstString – $lastDayString';
+  }
+
+  @override
+  String trailYears(String first, String last) {
+    return '$first–$last';
+  }
+
+  @override
+  String trailDayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trailYearAndDays(String years, String days) {
+    return '$years  •  $days';
+  }
+
+  @override
+  String trailStayedAt(String place) {
+    return 'Stayed at $place';
+  }
 }

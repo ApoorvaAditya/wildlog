@@ -1167,6 +1167,95 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open {park}'**
   String parkMapOpenPark(String park);
+
+  /// Label of what the user still wants to do at a park they visited.
+  ///
+  /// In en, this message translates to:
+  /// **'Next time'**
+  String get planNextTime;
+
+  /// Label of what the user wants to see at a park not visited yet.
+  ///
+  /// In en, this message translates to:
+  /// **'To see'**
+  String get planToSee;
+
+  /// Shown while a visited park has no plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Add what to do next time'**
+  String get planNextTimePrompt;
+
+  /// Shown while a park not visited yet has no plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Add what you want to see'**
+  String get planToSeePrompt;
+
+  /// Screen reader hint on the plan of a park.
+  ///
+  /// In en, this message translates to:
+  /// **'Edits your plan'**
+  String get planEditHint;
+
+  /// Error: local storage failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plans couldn\'t be read or saved on this device.'**
+  String get planErrorStorage;
+
+  /// Error: stored plans are unreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved plans couldn\'t be read.'**
+  String get planErrorCorrupted;
+
+  /// The day of a one-day visit, without the year.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String trailDay(DateTime date);
+
+  /// The days of a visit that spans two months, without years.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} – {last}'**
+  String trailRange(DateTime first, DateTime last);
+
+  /// The days of a visit within one month. Use the pair that reads right: month first or month last.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} – {lastDay}'**
+  String trailSameMonth(
+    DateTime first,
+    DateTime lastDay,
+    DateTime firstDay,
+    DateTime last,
+  );
+
+  /// The years of a visit over New Year.
+  ///
+  /// In en, this message translates to:
+  /// **'{first}–{last}'**
+  String trailYears(String first, String last);
+
+  /// How long a visit was.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String trailDayCount(int count);
+
+  /// The year of a visit and how long it was.
+  ///
+  /// In en, this message translates to:
+  /// **'{years}  •  {days}'**
+  String trailYearAndDays(String years, String days);
+
+  /// Where the user stayed on a visit.
+  ///
+  /// In en, this message translates to:
+  /// **'Stayed at {place}'**
+  String trailStayedAt(String place);
 }
 
 class _AppLocalizationsDelegate

@@ -4,7 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'visit_notes.freezed.dart';
 
-/// Free-form notes on a visit or an activity.
+/// Free-form notes on a visit or an activity, and the text of a park's plan.
 ///
 /// Always valid: trimmed, 1 to [maxLength] characters.
 @Freezed(copyWith: false)
