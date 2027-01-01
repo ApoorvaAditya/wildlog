@@ -101,8 +101,9 @@ void main() {
     }
   });
 
-  test('only the US has a flat map so far', () {
-    expect(CountryMap.of(unitedStates), isA<Some<CountryMap>>());
-    expect(CountryMap.of(countryOf('CA', 'Canada')), const None());
+  test('the US and Canada have a flat map, other countries none yet', () {
+    expect(CountryMap.of(unitedStates), const Some(UsMap()));
+    expect(CountryMap.of(countryOf('CA', 'Canada')), const Some(CanadaMap()));
+    expect(CountryMap.of(countryOf('NZ', 'New Zealand')), const None());
   });
 }

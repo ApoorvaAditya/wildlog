@@ -127,29 +127,29 @@ void main() {
   testWidgets('a country without a flat map lists its parks on the poster', (
     tester,
   ) async {
-    final canada = countryOf('CA', 'Canada');
+    final newZealand = countryOf('NZ', 'New Zealand');
     await pumpParksPage(
       tester,
       MapPoster(
         overview: ParkOverview(
           catalog: ParkCatalog(
-            country: canada,
+            country: newZealand,
             parks: catalogOf([
               parkOf(
-                id: 'banff',
-                name: 'Banff',
-                country: canada,
-                regions: const ['CA-AB'],
+                id: 'tongariro',
+                name: 'Tongariro',
+                country: newZealand,
+                regions: const ['NZ-MWT'],
               ),
             ]).parks,
           ),
-          progress: progressOf({'banff': ParkStatus.completed}),
+          progress: progressOf({'tongariro': ParkStatus.completed}),
         ),
       ),
       bloc: parksBlocWith(loaded),
     );
     expect(find.text('1 of 1 parks'), findsOneWidget);
-    expect(find.text('Banff'), findsOneWidget);
+    expect(find.text('Tongariro'), findsOneWidget);
     expect(find.byType(CustomPaint), findsWidgets);
   });
 

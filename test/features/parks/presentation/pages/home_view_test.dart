@@ -509,15 +509,16 @@ void main() {
     ) async {
       final visited = <String>[];
       //  (tester) async {
+      final newZealand = countryOf('NZ', 'New Zealand');
       final overview = ParkOverview(
         catalog: ParkCatalog(
-          country: canada,
+          country: newZealand,
           parks: NonEmptyList.fromList([
             parkOf(
-              id: 'ca-banff',
-              name: 'Banff',
-              regions: const ['CA-AB'],
-              country: canada,
+              id: 'nz-tongariro',
+              name: 'Tongariro',
+              regions: const ['NZ-MWT'],
+              country: newZealand,
             ),
           ]).getOrElse(() => fail('no park')),
         ),
@@ -527,21 +528,24 @@ void main() {
         tester,
         home(),
         bloc: parksBlocWith(
-          ParksState.loaded(countries: countries, overview: overview),
+          ParksState.loaded(
+            countries: NonEmptyList.of(newZealand),
+            overview: overview,
+          ),
         ),
         visited: visited,
       );
       expect(find.byType(ParkMap), findsNothing);
       final row = find.descendant(
         of: find.byType(ParkList),
-        matching: find.text('Banff'),
+        matching: find.text('Tongariro'),
       );
       expect(row, findsOneWidget);
-      expect(find.text('AB'), findsNothing);
+      expect(find.text('MWT'), findsNothing);
 
       await tester.tap(row);
       await tester.pumpAndSettle();
-      expect(visited, ['/parks/ca-banff']);
+      expect(visited, ['/parks/nz-tongariro']);
     });
   });
 }

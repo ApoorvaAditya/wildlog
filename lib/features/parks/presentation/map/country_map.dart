@@ -1,6 +1,8 @@
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart' show Rect;
 import 'package:wildlog/features/parks/domain/value_objects/country.dart';
+import 'package:wildlog/features/parks/presentation/map/ca_province_outlines.g.dart';
+import 'package:wildlog/features/parks/presentation/map/canada_projection.dart';
 import 'package:wildlog/features/parks/presentation/map/map_area.dart';
 import 'package:wildlog/features/parks/presentation/map/us_projections.dart';
 import 'package:wildlog/features/parks/presentation/map/us_state_outlines.g.dart';
@@ -14,6 +16,7 @@ abstract interface class CountryMap {
   /// The flat map of [country], or `None` when there is none yet.
   static Option<CountryMap> of(Country country) => switch (country.code) {
     'US' => const Some(UsMap()),
+    'CA' => const Some(CanadaMap()),
     _ => const None(),
   };
 
@@ -82,4 +85,23 @@ final class UsMap implements CountryMap {
 
   @override
   List<MapInset> get insets => _insets;
+}
+
+/// Canada, whole: its parks lie no closer together than those of the US, so
+/// zooming is enough to tell them apart.
+final class CanadaMap implements CountryMap {
+  /// Creates the map.
+  const new();
+
+  static final MapArea _canada = MapArea(
+    window: const Rect.fromLTWH(0, 0, 979, 836),
+    outlines: caProvinceOutlines,
+    projection: canadaProjection,
+  );
+
+  @override
+  MapArea get main => _canada;
+
+  @override
+  List<MapInset> get insets => const [];
 }

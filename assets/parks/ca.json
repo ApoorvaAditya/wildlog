@@ -1,0 +1,1070 @@
+{
+  "schemaVersion": 2,
+  "country": "CA",
+  "kind": "nationalPark",
+  "updated": "2027-01-01",
+  "parks": [
+    {
+      "id": "ca-akami-uapishku-kakkasuak-mealy-mountains",
+      "name": "Akami-Uapishkᵁ-KakKasuak-Mealy Mountains",
+      "designation": "nationalParkReserve",
+      "sources": {
+        "pc": "mealy"
+      },
+      "regions": [
+        "CA-NL"
+      ],
+      "location": {
+        "lat": 53.4,
+        "lng": -59.4
+      },
+      "established": 2015,
+      "bestMonths": [
+        7,
+        8,
+        9
+      ],
+      "description": "This reserve in Labrador runs from the bare, rounded tops of the Mealy Mountains down to the sandy shores of the Labrador Sea. Between them lie boreal forest, bogs and salmon rivers. Innu, Inuit and other people of Labrador still hunt, fish and travel here. There are no roads into it, so visitors arrive by boat, small plane or snowmobile."
+    },
+    {
+      "id": "ca-aulavik",
+      "name": "Aulavik",
+      "sources": {
+        "pc": "aulavik"
+      },
+      "regions": [
+        "CA-NT"
+      ],
+      "location": {
+        "lat": 73.7,
+        "lng": -119.9
+      },
+      "established": 1992,
+      "bestMonths": [
+        6,
+        7,
+        8
+      ],
+      "description": "Aulavik covers the northern part of Banks Island, high above the Arctic Circle. The Thomsen River, one of the most northerly rivers that can be paddled in North America, flows through treeless lowlands where muskoxen and Peary caribou graze. The name means \"place where people travel\" in Inuvialuktun. The only practical way in is by chartered plane."
+    },
+    {
+      "id": "ca-auyuittuq",
+      "name": "Auyuittuq",
+      "sources": {
+        "pc": "auyuittuq"
+      },
+      "regions": [
+        "CA-NU"
+      ],
+      "location": {
+        "lat": 67,
+        "lng": -65.2
+      },
+      "established": 1976,
+      "bestMonths": [
+        3,
+        4,
+        7,
+        8
+      ],
+      "description": "Auyuittuq, \"the land that never melts\" in Inuktitut, lies on the Cumberland Peninsula of Baffin Island. Glaciers, fjords and sheer granite peaks surround the Akshayuk Pass, a long valley that hikers and skiers cross on foot. Mount Thor has one of the tallest vertical cliffs on Earth."
+    },
+    {
+      "id": "ca-banff",
+      "name": "Banff",
+      "sources": {
+        "pc": "banff"
+      },
+      "regions": [
+        "CA-AB"
+      ],
+      "location": {
+        "lat": 51.18,
+        "lng": -115.57
+      },
+      "established": 1885,
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "Banff is Canada's first national park, set aside in 1885 around the hot springs at the foot of Sulphur Mountain. It covers 6,641 square kilometres of the Rocky Mountains, with glaciers, evergreen forest and lakes such as Lake Louise, Moraine Lake and Peyto Lake. The town of Banff lies inside the park, in the valley of the Bow River."
+    },
+    {
+      "id": "ca-bruce-peninsula",
+      "name": "Bruce Peninsula",
+      "sources": {
+        "pc": "bruce"
+      },
+      "regions": [
+        "CA-ON"
+      ],
+      "location": {
+        "lat": 45.23,
+        "lng": -81.52
+      },
+      "established": 1987,
+      "bestMonths": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "description": "The park protects cliffs of the Niagara Escarpment where they drop into the clear water of Georgian Bay. Visitors come for the sea cave called the Grotto, cobble beaches and a rugged stretch of the Bruce Trail. Orchids, black bears and massasauga rattlesnakes live in its forests and wetlands."
+    },
+    {
+      "id": "ca-cape-breton-highlands",
+      "name": "Cape Breton Highlands",
+      "sources": {
+        "pc": "cbreton"
+      },
+      "regions": [
+        "CA-NS"
+      ],
+      "location": {
+        "lat": 46.72,
+        "lng": -60.66
+      },
+      "established": 1936,
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "description": "High, windswept plateaus meet the sea at the northern end of Cape Breton Island. About a third of the Cabot Trail, one of Canada's best-known scenic drives, runs through the park past cliffs, beaches and deep river canyons. Opened in 1936, it was the first national park in the Atlantic provinces."
+    },
+    {
+      "id": "ca-elk-island",
+      "name": "Elk Island",
+      "sources": {
+        "pc": "elkisland"
+      },
+      "regions": [
+        "CA-AB"
+      ],
+      "location": {
+        "lat": 53.61,
+        "lng": -112.86
+      },
+      "established": 1913,
+      "bestMonths": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "Less than an hour's drive east of Edmonton, this fenced park was created to protect one of the last herds of elk in the area. It became a centre for saving the bison, and both plains and wood bison live here today. Aspen woods, meadows and small lakes cover its low hills, and the night sky is kept dark for stargazing."
+    },
+    {
+      "id": "ca-forillon",
+      "name": "Forillon",
+      "sources": {
+        "pc": "forillon"
+      },
+      "regions": [
+        "CA-QC"
+      ],
+      "location": {
+        "lat": 48.85,
+        "lng": -64.32
+      },
+      "established": 1970,
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "description": "Forillon stands at the tip of the Gaspé Peninsula, where the Appalachian Mountains end in limestone cliffs above the Gulf of St. Lawrence. Seabirds nest on the cliffs, and seals and whales feed offshore. It was the first national park in Quebec. Families who lived and fished here were made to leave when it was created, and their story is told in the park."
+    },
+    {
+      "id": "ca-fundy",
+      "name": "Fundy",
+      "sources": {
+        "pc": "fundy"
+      },
+      "regions": [
+        "CA-NB"
+      ],
+      "location": {
+        "lat": 45.6,
+        "lng": -65
+      },
+      "established": 1948,
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "description": "Fundy lies on the Bay of Fundy, which has the highest tides in the world. At low tide visitors can walk on the ocean floor at places like Alma Beach, and a few hours later the sea covers it again. Inland there are more than 25 waterfalls and over 100 kilometres of trails through Acadian forest."
+    },
+    {
+      "id": "ca-georgian-bay-islands",
+      "name": "Georgian Bay Islands",
+      "sources": {
+        "pc": "georg"
+      },
+      "regions": [
+        "CA-ON"
+      ],
+      "location": {
+        "lat": 44.87,
+        "lng": -79.87
+      },
+      "established": 1929,
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "description": "The park is made up of 63 islands or parts of islands in Georgian Bay, and can only be reached by boat. Wind-bent pines grow on the bare rock of the Canadian Shield in the north, and hardwood forest covers the south. Beausoleil Island, the largest, has the trails, cabins and most of the campsites."
+    },
+    {
+      "id": "ca-glacier",
+      "name": "Glacier",
+      "sources": {
+        "pc": "glacier"
+      },
+      "regions": [
+        "CA-BC"
+      ],
+      "location": {
+        "lat": 51.3,
+        "lng": -117.52
+      },
+      "established": 1886,
+      "bestMonths": [
+        7,
+        8,
+        9
+      ],
+      "description": "Glacier protects steep peaks, old forest and active glaciers in the Selkirk Mountains of British Columbia. The railway and later the Trans-Canada Highway crossed them by Rogers Pass, in the middle of the park. Snowfall here is very heavy, and avalanches are set off on purpose in winter to keep the road and the railway open."
+    },
+    {
+      "id": "ca-grasslands",
+      "name": "Grasslands",
+      "sources": {
+        "pc": "grasslands"
+      },
+      "regions": [
+        "CA-SK"
+      ],
+      "location": {
+        "lat": 49.13,
+        "lng": -107.55
+      },
+      "established": 1981,
+      "bestMonths": [
+        5,
+        6,
+        9
+      ],
+      "description": "Grasslands keeps one of the few large pieces of undisturbed mixed-grass prairie left in Canada. Plains bison, black-tailed prairie dogs and pronghorn live in its West Block, while the East Block has badlands where dinosaur bones have been found. Far from any city, it is one of the darkest places in the country to see the stars."
+    },
+    {
+      "id": "ca-gros-morne",
+      "name": "Gros Morne",
+      "sources": {
+        "pc": "grosmorne"
+      },
+      "regions": [
+        "CA-NL"
+      ],
+      "location": {
+        "lat": 49.6,
+        "lng": -57.75
+      },
+      "established": 1973,
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "Gros Morne, on the west coast of Newfoundland, is a World Heritage Site for what its rocks show about how continents move. On the Tablelands visitors walk on rock from the Earth's mantle, which is normally deep underground. Western Brook Pond is a freshwater fjord between cliffs about 600 metres high."
+    },
+    {
+      "id": "ca-gulf-islands",
+      "name": "Gulf Islands",
+      "designation": "nationalParkReserve",
+      "sources": {
+        "pc": "gulf"
+      },
+      "regions": [
+        "CA-BC"
+      ],
+      "location": {
+        "lat": 48.78,
+        "lng": -123.15
+      },
+      "established": 2003,
+      "bestMonths": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "The reserve is spread over islands, islets and reefs in the Salish Sea between Vancouver and Victoria. Its summers are dry and sunny, and Garry oak and red-barked arbutus trees grow above the shore. Most places are reached by ferry, kayak or private boat, and seals, otters and orcas swim in the water around them."
+    },
+    {
+      "id": "ca-gwaii-haanas",
+      "name": "Gwaii Haanas",
+      "designation": "nationalParkReserve",
+      "sources": {
+        "pc": "gwaiihaanas"
+      },
+      "regions": [
+        "CA-BC"
+      ],
+      "location": {
+        "lat": 52.35,
+        "lng": -131.45
+      },
+      "established": 1988,
+      "bestMonths": [
+        6,
+        7,
+        8
+      ],
+      "description": "Gwaii Haanas, \"Islands of Beauty\" in the Haida language, covers the southern part of the Haida Gwaii archipelago. The Haida Nation and the Government of Canada look after it together. Carved cedar poles still stand at SG̱ang Gwaay, a former village that is a World Heritage Site. There are no roads, so visitors come by boat or floatplane."
+    },
+    {
+      "id": "ca-ivvavik",
+      "name": "Ivvavik",
+      "sources": {
+        "pc": "ivvavik"
+      },
+      "regions": [
+        "CA-YT"
+      ],
+      "location": {
+        "lat": 69.2,
+        "lng": -140.1
+      },
+      "established": 1984,
+      "bestMonths": [
+        6,
+        7
+      ],
+      "description": "Ivvavik was the first national park in Canada created by a land claim agreement with Indigenous people. Its name means \"a place for giving birth\" in Inuvialuktun, as the Porcupine caribou herd comes to the coastal plain here to calve. The Firth River runs through the British Mountains to the Beaufort Sea, across land that the last ice age left free of glaciers."
+    },
+    {
+      "id": "ca-jasper",
+      "name": "Jasper",
+      "sources": {
+        "pc": "jasper"
+      },
+      "regions": [
+        "CA-AB"
+      ],
+      "location": {
+        "lat": 52.87,
+        "lng": -118.08
+      },
+      "established": 1907,
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "No national park in the Canadian Rockies is bigger than Jasper, which covers about 11,000 square kilometres of mountains, glaciers, lakes and rivers. Maligne Lake, Athabasca Falls and the edge of the Columbia Icefield are among its best-known places. Elk, bighorn sheep and bears are often seen along its roads. A wildfire in July 2024 burned part of the town of Jasper and the forest around it."
+    },
+    {
+      "id": "ca-kejimkujik",
+      "name": "Kejimkujik",
+      "sources": {
+        "pc": "kejimkujik"
+      },
+      "regions": [
+        "CA-NS"
+      ],
+      "location": {
+        "lat": 44.38,
+        "lng": -65.22
+      },
+      "established": 1974,
+      "bestMonths": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "description": "Kejimkujik lies among the lakes, rivers and forests of southwestern Nova Scotia, where Mi'kmaq have paddled and carried canoes for thousands of years. Their petroglyphs can be seen on guided walks, and the inland park is also a national historic site. A separate part on the Atlantic coast protects white beaches, lagoons and seals."
+    },
+    {
+      "id": "ca-kluane",
+      "name": "Kluane",
+      "designation": "nationalParkAndReserve",
+      "sources": {
+        "pc": "kluane"
+      },
+      "regions": [
+        "CA-YT"
+      ],
+      "location": {
+        "lat": 60.62,
+        "lng": -138.4
+      },
+      "established": 1976,
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "Kluane holds Canada's highest mountain, Mount Logan at 5,959 metres, and some of the largest icefields outside the polar regions. Glaciers flow from the Saint Elias Mountains towards green valleys with Dall sheep and grizzly bears. Part of it is still a reserve, because the land claim of the White River First Nation has not been settled."
+    },
+    {
+      "id": "ca-kootenay",
+      "name": "Kootenay",
+      "sources": {
+        "pc": "kootenay"
+      },
+      "regions": [
+        "CA-BC"
+      ],
+      "location": {
+        "lat": 50.66,
+        "lng": -115.98
+      },
+      "established": 1920,
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "Kootenay follows the highway between Banff and the Columbia Valley, through a strip of land given to Canada in return for building the road. Along it are the narrow gorge of Marble Canyon, the ochre-coloured Paint Pots and the hot pools of Radium. Fossils of some of the earliest complex animals have been found in its mountains."
+    },
+    {
+      "id": "ca-kouchibouguac",
+      "name": "Kouchibouguac",
+      "sources": {
+        "pc": "kouchibouguac"
+      },
+      "regions": [
+        "CA-NB"
+      ],
+      "location": {
+        "lat": 46.83,
+        "lng": -64.95
+      },
+      "established": 1979,
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "On the eastern shore of New Brunswick, a line of sandy barrier islands shelters the lagoons, salt marshes and forest of Kouchibouguac. The sea is warm enough for swimming in summer at Kellys Beach, which is reached by a boardwalk over the lagoon. Seals rest on the sandbars, and terns and piping plovers nest on the dunes."
+    },
+    {
+      "id": "ca-la-mauricie",
+      "name": "La Mauricie",
+      "sources": {
+        "pc": "mauricie"
+      },
+      "regions": [
+        "CA-QC"
+      ],
+      "location": {
+        "lat": 46.8,
+        "lng": -72.97
+      },
+      "established": 1970,
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "description": "La Mauricie is a land of forested hills and about 150 lakes in the Laurentian Mountains of Quebec. People come to canoe, camp and drive the parkway between its two entrances, above all when the leaves turn in autumn. Moose, black bears, beavers and the rare wood turtle live in the park."
+    },
+    {
+      "id": "ca-mingan-archipelago",
+      "name": "Mingan Archipelago",
+      "designation": "nationalParkReserve",
+      "sources": {
+        "pc": "mingan"
+      },
+      "regions": [
+        "CA-QC"
+      ],
+      "location": {
+        "lat": 50.2122,
+        "lng": -63.7497
+      },
+      "established": 1984,
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "About a thousand islands, islets and reefs lie along the north shore of the Gulf of St. Lawrence. On the limestone ones, waves and frost have carved tall pillars, the largest group of its kind in Canada. Puffins, terns and eiders nest here, and boats carry visitors out from Havre-Saint-Pierre and Longue-Pointe-de-Mingan."
+    },
+    {
+      "id": "ca-mount-revelstoke",
+      "name": "Mount Revelstoke",
+      "sources": {
+        "pc": "revelstoke"
+      },
+      "regions": [
+        "CA-BC"
+      ],
+      "location": {
+        "lat": 51.05,
+        "lng": -118.1
+      },
+      "established": 1914,
+      "bestMonths": [
+        7,
+        8,
+        9
+      ],
+      "description": "A winding road climbs from the town of Revelstoke to subalpine meadows near the top of the mountain, which fill with wildflowers in August. Below them is inland rainforest with very old western redcedars. The park covers 260 square kilometres of the Selkirk Mountains, not far from Glacier National Park."
+    },
+    {
+      "id": "ca-naatsihchoh",
+      "name": "Nááts'įhch'oh",
+      "designation": "nationalParkReserve",
+      "sources": {
+        "pc": "naatsihchoh"
+      },
+      "regions": [
+        "CA-NT"
+      ],
+      "location": {
+        "lat": 62.5,
+        "lng": -128.2
+      },
+      "established": 2014,
+      "bestMonths": [
+        7,
+        8
+      ],
+      "description": "This reserve protects the upper waters of the South Nahanni River in the Mackenzie Mountains, next to Nahanni National Park Reserve. It is named after a mountain that is sacred to the Dene, and is looked after together with the Sahtu Dene and Métis. Paddlers set out from the Moose Ponds, near the head of the river. Mountain caribou, grizzly bears and Dall sheep live here."
+    },
+    {
+      "id": "ca-nahanni",
+      "name": "Nahanni",
+      "designation": "nationalParkReserve",
+      "sources": {
+        "pc": "nahanni"
+      },
+      "regions": [
+        "CA-NT"
+      ],
+      "location": {
+        "lat": 61.61,
+        "lng": -125.74
+      },
+      "established": 1976,
+      "bestMonths": [
+        6,
+        7,
+        8
+      ],
+      "description": "The South Nahanni River runs through four great canyons in the Mackenzie Mountains. At Virginia Falls, or Náįlįcho, it drops more than 90 metres, about twice the height of Niagara Falls. Nahanni was one of the first places on the World Heritage List, in 1978, and most visitors arrive by floatplane."
+    },
+    {
+      "id": "ca-pacific-rim",
+      "name": "Pacific Rim",
+      "designation": "nationalParkReserve",
+      "sources": {
+        "pc": "pacificrim"
+      },
+      "regions": [
+        "CA-BC"
+      ],
+      "location": {
+        "lat": 49.05,
+        "lng": -125.72
+      },
+      "established": 1970,
+      "bestMonths": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "The reserve has three parts on the west coast of Vancouver Island: Long Beach, the Broken Group Islands and the West Coast Trail. Surfers ride the waves at Long Beach all year, and temperate rainforest of cedar, hemlock and spruce grows right behind the sand. The West Coast Trail is a hard hike of 75 kilometres along a shore known for shipwrecks."
+    },
+    {
+      "id": "ca-pituamkek",
+      "name": "Pituamkek",
+      "designation": "nationalParkReserve",
+      "sources": {
+        "pc": "pituamkek"
+      },
+      "regions": [
+        "CA-PE"
+      ],
+      "location": {
+        "lat": 46.61,
+        "lng": -63.79
+      },
+      "established": 2024,
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "Pituamkek is a chain of barrier islands with sand dunes off the northwest coast of Prince Edward Island. It is a sacred place for the Mi'kmaq, who have lived with it for thousands of years and look after it together with Parks Canada. Created in 2024, it is the newest of Canada's national parks and reserves."
+    },
+    {
+      "id": "ca-point-pelee",
+      "name": "Point Pelee",
+      "sources": {
+        "pc": "pelee"
+      },
+      "regions": [
+        "CA-ON"
+      ],
+      "location": {
+        "lat": 41.95,
+        "lng": -82.52
+      },
+      "established": 1918,
+      "bestMonths": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "Point Pelee is a narrow spit of sand, forest and marsh that reaches into Lake Erie, and its tip is the southernmost point of mainland Canada. Birds crossing the lake rest here on their way north, which makes May the busiest month for birdwatchers. In autumn monarch butterflies gather before they fly to Mexico."
+    },
+    {
+      "id": "ca-prince-albert",
+      "name": "Prince Albert",
+      "sources": {
+        "pc": "princealbert"
+      },
+      "regions": [
+        "CA-SK"
+      ],
+      "location": {
+        "lat": 53.92,
+        "lng": -106.08
+      },
+      "established": 1927,
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "Prince Albert lies where the prairie gives way to the northern forest in central Saskatchewan. A herd of plains bison roams free in its southwest, and white pelicans nest on Lavallée Lake. The conservationist Grey Owl lived in a cabin on Ajawaan Lake, which visitors still paddle or hike to. Most visitors stay in the small lakeside town of Waskesiu."
+    },
+    {
+      "id": "ca-prince-edward-island",
+      "name": "Prince Edward Island",
+      "sources": {
+        "pc": "pei-ipe"
+      },
+      "regions": [
+        "CA-PE"
+      ],
+      "location": {
+        "lat": 46.42,
+        "lng": -63.08
+      },
+      "established": 1937,
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "The park follows the north shore of the island, with red sandstone cliffs, long beaches and sand dunes held together by marram grass. At Greenwich a floating boardwalk crosses a pond to rare parabolic dunes. Piping plovers nest on the beaches, and the farmhouse that inspired \"Anne of Green Gables\" stands at Cavendish."
+    },
+    {
+      "id": "ca-pukaskwa",
+      "name": "Pukaskwa",
+      "sources": {
+        "pc": "pukaskwa"
+      },
+      "regions": [
+        "CA-ON"
+      ],
+      "location": {
+        "lat": 48.59,
+        "lng": -86.29
+      },
+      "established": 1978,
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "Pukaskwa protects a long wild stretch of the north shore of Lake Superior, with rocky headlands, driftwood beaches and boreal forest. The 60-kilometre Coastal Hiking Trail starts at Hattie Cove, the only part that a road reaches. It crosses the White River on a suspension bridge high above Chigamiwinigum Falls."
+    },
+    {
+      "id": "ca-qausuittuq",
+      "name": "Qausuittuq",
+      "sources": {
+        "pc": "qausuittuq"
+      },
+      "regions": [
+        "CA-NU"
+      ],
+      "location": {
+        "lat": 76,
+        "lng": -100
+      },
+      "established": 2015,
+      "bestMonths": [
+        7,
+        8
+      ],
+      "description": "Qausuittuq covers the northwest of Bathurst Island and smaller islands around it, in the High Arctic. Its name means \"place where the sun doesn't rise\" in Inuktitut, as winter here is months of darkness. The park was created to protect the endangered Peary caribou, which the Inuit of Resolute Bay depend on."
+    },
+    {
+      "id": "ca-quttinirpaaq",
+      "name": "Quttinirpaaq",
+      "sources": {
+        "pc": "quttinirpaaq"
+      },
+      "regions": [
+        "CA-NU"
+      ],
+      "location": {
+        "lat": 81.83,
+        "lng": -71.3
+      },
+      "established": 1988,
+      "bestMonths": [
+        6,
+        7,
+        8
+      ],
+      "description": "Quttinirpaaq, \"top of the world\" in Inuktitut, is at the northern end of Ellesmere Island. It is the most northerly park in Canada, a polar desert with ice caps and the highest peak of eastern North America, Barbeau Peak. Lake Hazen warms the land around it enough for muskoxen, Arctic hares and wolves. Only a few dozen people visit each year."
+    },
+    {
+      "id": "ca-riding-mountain",
+      "name": "Riding Mountain",
+      "sources": {
+        "pc": "riding"
+      },
+      "regions": [
+        "CA-MB"
+      ],
+      "location": {
+        "lat": 50.66,
+        "lng": -99.97
+      },
+      "established": 1933,
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "Riding Mountain rises above the Manitoba prairie like an island of forest in a sea of farmland. Boreal forest, hardwood forest and grassland meet here, and a herd of bison grazes near Lake Audy. The lakeside town of Wasagaming on Clear Lake keeps its log buildings from the 1930s."
+    },
+    {
+      "id": "ca-sable-island",
+      "name": "Sable Island",
+      "designation": "nationalParkReserve",
+      "sources": {
+        "pc": "sable"
+      },
+      "regions": [
+        "CA-NS"
+      ],
+      "location": {
+        "lat": 43.93,
+        "lng": -59.91
+      },
+      "established": 2013,
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "Sable Island is a thin crescent of sand dunes in the Atlantic, about 300 kilometres southeast of Halifax. Several hundred wild horses live here, and the world's largest colony of grey seals gathers on its beaches in winter. More than 350 ships have been wrecked around it. Visitors need permission and arrive by small plane or boat."
+    },
+    {
+      "id": "ca-sirmilik",
+      "name": "Sirmilik",
+      "sources": {
+        "pc": "sirmilik"
+      },
+      "regions": [
+        "CA-NU"
+      ],
+      "location": {
+        "lat": 73.2,
+        "lng": -78.6
+      },
+      "established": 1999,
+      "bestMonths": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "description": "Sirmilik, \"place of glaciers\" in Inuktitut, takes in most of Bylot Island and part of northern Baffin Island. Glaciers run down from the mountains of Bylot Island to the sea, and its cliffs hold huge colonies of thick-billed murres and kittiwakes. Hikers find red sandstone hoodoos around Eclipse Sound. Most trips start from Pond Inlet or Arctic Bay."
+    },
+    {
+      "id": "ca-terra-nova",
+      "name": "Terra Nova",
+      "sources": {
+        "pc": "terranova"
+      },
+      "regions": [
+        "CA-NL"
+      ],
+      "location": {
+        "lat": 48.53,
+        "lng": -53.95
+      },
+      "established": 1957,
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "On the east coast of Newfoundland, long rocky fingers of land reach into the sheltered water of Bonavista Bay. Trails lead through boreal forest and bogs to lookouts and quiet coves, where icebergs sometimes drift by in early summer. Terra Nova was the first national park in the province, created in 1957."
+    },
+    {
+      "id": "ca-thaidene-nene",
+      "name": "Thaidene Nëné",
+      "designation": "nationalParkReserve",
+      "sources": {
+        "pc": "thaidene-nene"
+      },
+      "regions": [
+        "CA-NT"
+      ],
+      "location": {
+        "lat": 62.7,
+        "lng": -109.9
+      },
+      "established": 2019,
+      "bestMonths": [
+        6,
+        7,
+        8
+      ],
+      "description": "Thaidene Nëné, \"Land of the Ancestors\" in Dënesųłıné, lies around the East Arm of Great Slave Lake, the deepest lake in North America. Here the boreal forest thins out into tundra, among red cliffs, islands and waterfalls. Łutsël K'é Dene First Nation looks after it together with Parks Canada. Visitors arrive by boat or plane."
+    },
+    {
+      "id": "ca-thousand-islands",
+      "name": "Thousand Islands",
+      "sources": {
+        "pc": "1000"
+      },
+      "regions": [
+        "CA-ON"
+      ],
+      "location": {
+        "lat": 44.45,
+        "lng": -75.86
+      },
+      "established": 1904,
+      "bestMonths": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "description": "The park's granite islands are the worn tops of ancient mountains that now stand in the St. Lawrence River. It was created in 1904 as St. Lawrence Islands National Park, the first in Canada east of the Rockies. Most of it is reached by boat or kayak, and there are trails on the mainland near Mallorytown Landing."
+    },
+    {
+      "id": "ca-torngat-mountains",
+      "name": "Torngat Mountains",
+      "sources": {
+        "pc": "torngats"
+      },
+      "regions": [
+        "CA-NL"
+      ],
+      "location": {
+        "lat": 59.3,
+        "lng": -63.8
+      },
+      "established": 2005,
+      "bestMonths": [
+        7,
+        8
+      ],
+      "description": "The Torngat Mountains rise straight from the fjords at the northern tip of Labrador and include the highest peaks of mainland Canada east of the Rockies. Polar bears hunt along the coast, and caribou cross the valleys. This is an Inuit homeland, and Inuit guides and bear guards go with the visitors. The name comes from an Inuktitut word for \"place of spirits\"."
+    },
+    {
+      "id": "ca-tuktut-nogait",
+      "name": "Tuktut Nogait",
+      "sources": {
+        "pc": "tuktutnogait"
+      },
+      "regions": [
+        "CA-NT"
+      ],
+      "location": {
+        "lat": 68.8,
+        "lng": -121.75
+      },
+      "established": 1996,
+      "bestMonths": [
+        6,
+        7,
+        8
+      ],
+      "description": "Tuktut Nogait means \"young caribou\" in Inuvialuktun, and the Bluenose-West caribou herd has its calves here. Treeless hills are cut by the deep canyons and waterfalls of the Hornaday and Brock rivers, where falcons and other birds of prey nest. It lies north of the Arctic Circle near Paulatuk, and only a handful of people visit each year."
+    },
+    {
+      "id": "ca-ukkusiksalik",
+      "name": "Ukkusiksalik",
+      "sources": {
+        "pc": "ukkusiksalik"
+      },
+      "regions": [
+        "CA-NU"
+      ],
+      "location": {
+        "lat": 65.6,
+        "lng": -89
+      },
+      "established": 2003,
+      "bestMonths": [
+        7,
+        8
+      ],
+      "description": "The park surrounds Wager Bay, an inlet that reaches about 100 kilometres inland from Hudson Bay. Strong tides make a waterfall that runs both ways where the bay meets Ford Lake. Polar bears, caribou and seals live here, and more than 500 archaeological sites tell of the people who used the land. Its name refers to the soapstone found here for carving pots and lamps."
+    },
+    {
+      "id": "ca-vuntut",
+      "name": "Vuntut",
+      "sources": {
+        "pc": "vuntut"
+      },
+      "regions": [
+        "CA-YT"
+      ],
+      "location": {
+        "lat": 68.4,
+        "lng": -139.9
+      },
+      "established": 1995,
+      "bestMonths": [
+        6,
+        7,
+        8
+      ],
+      "description": "Vuntut, \"among the lakes\" in Gwich'in, lies in the north of Yukon. Its south is part of Old Crow Flats, a plain with thousands of shallow lakes where hundreds of thousands of water birds gather. The Porcupine caribou herd passes through in spring and autumn. The Vuntut Gwitchin help to look after the park, which has no roads or trails."
+    },
+    {
+      "id": "ca-wapusk",
+      "name": "Wapusk",
+      "sources": {
+        "pc": "wapusk"
+      },
+      "regions": [
+        "CA-MB"
+      ],
+      "location": {
+        "lat": 57.8,
+        "lng": -93.3
+      },
+      "established": 1996,
+      "bestMonths": [
+        2,
+        3,
+        10,
+        11
+      ],
+      "description": "Wapusk, the Cree word for polar bear, protects one of the largest places in the world where polar bears dig their dens. It lies on Hudson Bay south of Churchill, Manitoba, in low country of peat bogs, lakes and permafrost. Visitors need a licensed guide, and come mostly in late winter for bears with their cubs or in autumn as the bears wait for the sea ice."
+    },
+    {
+      "id": "ca-waterton-lakes",
+      "name": "Waterton Lakes",
+      "sources": {
+        "pc": "waterton"
+      },
+      "regions": [
+        "CA-AB"
+      ],
+      "location": {
+        "lat": 49.05,
+        "lng": -113.91
+      },
+      "established": 1895,
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "In the southwest corner of Alberta the prairie runs straight into the Rocky Mountains, with almost no foothills between. Upper Waterton Lake, the deepest in the Canadian Rockies, reaches across the border into Montana. In 1932 the park was joined with Glacier National Park in the United States as the first International Peace Park in the world."
+    },
+    {
+      "id": "ca-wood-buffalo",
+      "name": "Wood Buffalo",
+      "sources": {
+        "pc": "woodbuffalo"
+      },
+      "regions": [
+        "CA-AB",
+        "CA-NT"
+      ],
+      "location": {
+        "lat": 59.4,
+        "lng": -113
+      },
+      "established": 1922,
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "Wood Buffalo is the largest national park in Canada, at 44,741 square kilometres bigger than Switzerland. It was created to protect the last free-roaming herds of wood bison. The last wild flock of whooping cranes nests in its wetlands, and salt springs have left white plains in the forest. Much of the Peace-Athabasca Delta, one of the largest inland deltas in the world, is also in the park."
+    },
+    {
+      "id": "ca-yoho",
+      "name": "Yoho",
+      "sources": {
+        "pc": "yoho"
+      },
+      "regions": [
+        "CA-BC"
+      ],
+      "location": {
+        "lat": 51.4,
+        "lng": -116.49
+      },
+      "established": 1886,
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "description": "Yoho is named after a Cree word for awe and wonder. On the western slope of the Rockies, it has Takakkaw Falls, which drops more than 370 metres, the turquoise Emerald Lake and the Natural Bridge over the Kicking Horse River. The Burgess Shale fossils, high on the mountainsides, show sea animals from 508 million years ago. The village of Field is the base for visitors."
+    }
+  ]
+}
