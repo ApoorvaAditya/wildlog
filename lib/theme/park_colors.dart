@@ -51,7 +51,8 @@ abstract final class ParkColors {
   static Color of(String parkId, Brightness brightness) {
     // Not `hashCode`, which may change between runs. The numbers stay small
     // enough to be exact on the web. The modulus was picked because it
-    // spreads the parks of the United States evenly over the colours.
+    // spreads the parks of the United States better than others tried: 1 to
+    // 6 parks on a colour.
     final hash = parkId.codeUnits.fold(
       0,
       (hash, unit) => (hash * 31 + unit) % 999983,

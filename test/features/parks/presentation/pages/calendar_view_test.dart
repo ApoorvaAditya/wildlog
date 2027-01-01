@@ -350,10 +350,86 @@ void main() {
     }
   }
 
+  /// Opens the sheet of a day spent in six parks.
+  Future<void> openSheet(
+    WidgetTester tester, {
+    ThemeData? theme,
+    Size size = _phone,
+    double scale = 1,
+    TextDirection direction = TextDirection.ltr,
+  }) async {
+    await _pump(
+      tester,
+      theme: theme,
+      size: size,
+      scale: scale,
+      direction: direction,
+      parks: ParksState.loaded(
+        countries: NonEmptyList.fromList([unitedStates])
+            .getOrElse(() => fail('no country')),
+        overview: ParkOverview(
+          catalog: catalogOf(_manyParks),
+          progress: ParkProgress.empty,
+        ),
+      ),
+      visits: [
+        for (final (i, park) in _manyParks.indexed)
+          visitOf(id: i + 1, park: park.id.value, first: '2027-01-05'),
+      ],
+    );
+    final day = find.bySemanticsLabel(RegExp('January 5, 2027: '));
+    await tester.scrollUntilVisible(
+      day,
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(day);
+    await tester.pumpAndSettle();
+    await tester.tap(day);
+    await tester.pumpAndSettle();
+    expect(find.byType(BottomSheet), findsOneWidget);
+  }
+
+  for (final direction in TextDirection.values) {
+    testWidgets('the day sheet fits 2x text (${direction.name})', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await openSheet(
+        tester,
+        size: const Size(320, 640),
+        scale: 2,
+        direction: direction,
+      );
+
+      expect(tester.takeException(), isNull);
+      await tester.scrollUntilVisible(
+        find.widgetWithText(ListTile, 'Park f'),
+        100,
+        scrollable: find.byType(Scrollable).last,
+      );
+      expect(tester.takeException(), isNull);
+      semantics.dispose();
+    });
+  }
+
   for (final (name, theme) in [
     ('light', AppTheme.light()),
     ('dark', AppTheme.dark()),
   ]) {
+    testWidgets('the day sheet meets accessibility guidelines ($name)', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await openSheet(tester, theme: theme);
+
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+      semantics.dispose();
+    });
+
     testWidgets('meets accessibility guidelines ($name)', (tester) async {
       final semantics = tester.ensureSemantics();
       await _pump(
