@@ -1,5 +1,5 @@
 import 'package:fpdart/fpdart.dart';
-import 'package:material_ui/material_ui.dart' show Alignment, Rect;
+import 'package:material_ui/material_ui.dart' show Rect;
 import 'package:wildlog/features/parks/domain/value_objects/country.dart';
 import 'package:wildlog/features/parks/presentation/map/map_area.dart';
 import 'package:wildlog/features/parks/presentation/map/us_projections.dart';
@@ -22,9 +22,6 @@ abstract interface class CountryMap {
 
   /// The places [main] leaves out, in the order they are shown.
   List<MapInset> get insets;
-
-  /// The corner of [main] without parks, where the zoom buttons go.
-  Alignment get freeCorner;
 }
 
 /// The US: the 48 states between Canada and Mexico, with insets for Alaska,
@@ -85,8 +82,4 @@ final class UsMap implements CountryMap {
 
   @override
   List<MapInset> get insets => _insets;
-
-  // Below California, where Albers USA has Alaska and Hawaii.
-  @override
-  Alignment get freeCorner => Alignment.bottomLeft;
 }

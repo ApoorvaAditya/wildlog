@@ -9,7 +9,7 @@ import 'package:wildlog/features/parks/presentation/map/park_map_layout.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_map_painter.dart';
 import 'package:wildlog/theme/theme_context.dart';
 
-/// A [MapCamera] that gestures and buttons move. Made by [useMapZoom].
+/// A [MapCamera] that gestures move. Made by [useMapZoom].
 final class MapZoom {
   const new _(this._camera, this._flight, this._route);
 
@@ -36,12 +36,11 @@ final class MapZoom {
     _flight.forward(from: 0);
   }
 
-  /// Goes one step closer to what is at [at], a fraction of the view.
-  void zoomIn({Offset at = MapCamera.center}) =>
-      glideTo(_destination.zoomedIn(at: at));
-
-  /// Goes one step back.
-  void zoomOut() => glideTo(_destination.zoomedOut());
+  /// Goes back to the whole map when it shows, or is about to show, only a
+  /// part of it; else closer to what is at [at], a fraction of the view.
+  void toggle({required Offset at}) => glideTo(
+    _destination.isZoomed ? MapCamera.whole : _destination.zoomedIn(at: at),
+  );
 
   void _advance() {
     final (:from, :to) = _route.value;
@@ -76,7 +75,8 @@ MapZoom useMapZoom() {
 
 /// A map that two fingers zoom, a double tap zooms in on, and one finger
 /// moves while it is zoomed. While the whole map shows, one finger is left to
-/// the page, which can then scroll. Tapping a pin calls [onParkSelected].
+/// the page, which can then scroll; a second double tap, or pinching out,
+/// gets back there. Tapping a pin calls [onParkSelected].
 ///
 /// Screen readers can't use it: give it a label and another way to do the
 /// same.
@@ -141,10 +141,7 @@ class ZoomableParkMap extends HookWidget {
             },
             onDoubleTapDown: (details) =>
                 doubleTap.value = inView(details.localPosition),
-            // From as close as it gets, back to the whole map.
-            onDoubleTap: () => camera.value.canZoomIn
-                ? zoom.zoomIn(at: doubleTap.value)
-                : zoom.glideTo(MapCamera.whole),
+            onDoubleTap: () => zoom.toggle(at: doubleTap.value),
             child: RawGestureDetector(
               gestures: {
                 _MapScaleRecognizer:

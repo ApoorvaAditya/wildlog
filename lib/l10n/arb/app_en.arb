@@ -203,9 +203,9 @@
   "@parkErrorCorruptedProgress": {
     "description": "Error: stored statuses are unreadable; the next save replaces them."
   },
-  "parkMapSemanticLabel": "Map of parks. To open a park, use the status buttons above the map.",
+  "parkMapSemanticLabel": "Map of parks. To open a park, use the status cards above the map.",
   "@parkMapSemanticLabel": {
-    "description": "Screen reader text for the map, whose pins screen readers can't reach. The status buttons are the cards that count parks by status; each lists its parks."
+    "description": "Screen reader text for the map, whose pins screen readers can't reach. The status cards above the map open lists of parks."
   },
   "parkMapOffMap": "Not on the map",
   "@parkMapOffMap": {
@@ -986,7 +986,7 @@
   "@parkMapRegionVirginIslands": {
     "description": "Name of the small map of the US Virgin Islands."
   },
-  "parkMapRegionVisited": "{visited}/{total} visited · {share}",
+  "parkMapRegionVisited": "{visited}/{total} · {share}",
   "@parkMapRegionVisited": {
     "description": "Under a small map, e.g. of Alaska: the parks visited there of all parks there, and their share.",
     "placeholders": {
@@ -1030,32 +1030,6 @@
     "description": "Screen reader action on a small map: opens one of its parks.",
     "placeholders": {
       "park": {
-        "type": "String"
-      }
-    }
-  },
-  "parkMapZoomIn": "Zoom in",
-  "@parkMapZoomIn": {
-    "description": "Button that shows the map from closer."
-  },
-  "parkMapZoomOut": "Zoom out",
-  "@parkMapZoomOut": {
-    "description": "Button that shows the map from further away."
-  },
-  "parkMapZoomInRegion": "Zoom in on {region}",
-  "@parkMapZoomInRegion": {
-    "description": "Button that shows a small map, e.g. of Alaska, from closer.",
-    "placeholders": {
-      "region": {
-        "type": "String"
-      }
-    }
-  },
-  "parkMapZoomOutRegion": "Show all of {region}",
-  "@parkMapZoomOutRegion": {
-    "description": "Button that shows the whole of a small map, e.g. of Alaska, again.",
-    "placeholders": {
-      "region": {
         "type": "String"
       }
     }

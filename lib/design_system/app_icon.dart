@@ -48,20 +48,6 @@ abstract final class AppIcons {
     sfSymbol: 'minus',
   );
 
-  /// See from closer.
-  static const AppIcon zoomIn = AppIcon._(
-    material: Icons.zoom_in,
-    cupertino: CupertinoIcons.zoom_in,
-    sfSymbol: 'plus.magnifyingglass',
-  );
-
-  /// See from further away.
-  static const AppIcon zoomOut = AppIcon._(
-    material: Icons.zoom_out,
-    cupertino: CupertinoIcons.zoom_out,
-    sfSymbol: 'minus.magnifyingglass',
-  );
-
   /// Send something to someone.
   static const AppIcon share = AppIcon._(
     material: Icons.share_outlined,
