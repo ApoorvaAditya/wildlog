@@ -104,7 +104,8 @@ class _Frame extends StatelessWidget {
                   valueListenable: photo.gone,
                   builder: (context, gone, _) => AnnotatedRegion(
                     value: AppTheme.overlayStyle(switch (photo.isTopDark) {
-                      _ when gone > 0.5 => context.colorScheme.brightness,
+                      // Its darker middle is behind them by then.
+                      _ when gone > 0 => context.colorScheme.brightness,
                       true => Brightness.dark,
                       false => Brightness.light,
                     }),
