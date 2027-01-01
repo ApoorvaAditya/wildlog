@@ -34,6 +34,20 @@ void main() {
     ]);
   });
 
+  testWidgets('a screen reader can press a peak', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final picked = <Option<VisitRating>>[];
+    await tester.pumpApp(
+      Scaffold(
+        body: PeakRating(rating: const None(), onChanged: picked.add),
+      ),
+    );
+    tester.semantics.tap(find.semantics.byLabel('2 of 5'));
+    expect(picked.map((r) => r.map((v) => v.value)), const [Some(2)]);
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    semantics.dispose();
+  });
+
   test('the painters repaint only when they change', () {
     const peak = PeakPainter(color: Colors.red, filled: true);
     expect(peak.shouldRepaint(peak), isFalse);

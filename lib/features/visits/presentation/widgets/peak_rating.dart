@@ -22,6 +22,10 @@ class PeakRating extends StatelessWidget {
   Widget build(BuildContext context) {
     final chosen = rating.map((r) => r.value).getOrElse(() => 0);
     final scheme = context.colorScheme;
+    // Tapping the chosen peak again clears it.
+    void pick(int value) => onChanged(
+      value == chosen ? const None() : VisitRating.create(value).toOption(),
+    );
     return Row(
       children: [
         for (final value in [
@@ -29,16 +33,13 @@ class PeakRating extends StatelessWidget {
         ])
           Semantics(
             button: true,
+            onTap: () => pick(value),
             selected: value == chosen,
             label: context.l10n.visitRatingOption(value),
             excludeSemantics: true,
             child: InkWell(
               customBorder: const CircleBorder(),
-              onTap: () => onChanged(
-                value == chosen
-                    ? const None()
-                    : VisitRating.create(value).toOption(),
-              ),
+              onTap: () => pick(value),
               child: SizedBox.square(
                 dimension: kMinInteractiveDimension,
                 child: Center(
