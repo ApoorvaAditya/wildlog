@@ -143,7 +143,7 @@
   "calendarDayVisits": "{date}: {parks}",
   "calendarToday": "Hoy, {day}",
   "calendarMoreParks": "+{count}",
-  "calendarLegendLabel": "Parques por color",
+  "calendarYearLabel": "Año",
   "calendarNoVisits": "No hay visitas registradas en {year}.",
   "rankingYourTitle": "Tu clasificación",
   "rankingHelp": "Arrastra el asa para poner tu favorito primero.",

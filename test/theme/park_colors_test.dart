@@ -35,6 +35,22 @@ void main() {
     expect(ParkColors.onLight, hasLength(ParkColors.onDark.length));
   });
 
+  for (final brightness in Brightness.values) {
+    test('text can be read on every colour (${brightness.name})', () {
+      final colors = switch (brightness) {
+        Brightness.dark => ParkColors.onDark,
+        Brightness.light => ParkColors.onLight,
+      };
+      for (final color in colors) {
+        expect(
+          _contrast(ParkColors.inkOn(brightness), color),
+          greaterThanOrEqualTo(4.5),
+          reason: '$color',
+        );
+      }
+    });
+  }
+
   for (final (name, theme, colors) in [
     ('light', AppTheme.light(), ParkColors.onLight),
     ('dark', AppTheme.dark(), ParkColors.onDark),

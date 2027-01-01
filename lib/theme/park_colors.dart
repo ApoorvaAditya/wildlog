@@ -2,10 +2,11 @@ import 'package:material_ui/material_ui.dart';
 
 /// The colour a park has on the calendar. It follows from the park's id, so
 /// a park keeps its colour whatever else is visited or added to the park
-/// list. Every colour stands out (3:1 or more) from the cards of its theme.
+/// list. Every colour stands out (3:1 or more) from the cards of its theme,
+/// and carries the ink of [inkOn] (4.5:1 or more).
 ///
 /// There are more parks than colours that can be told apart, so colour never
-/// stands alone: the parks of a day are also named.
+/// stands alone: the parks are also named.
 abstract final class ParkColors {
   /// For dark grounds.
   static const List<Color> onDark = [
@@ -46,6 +47,13 @@ abstract final class ParkColors {
     Color(0xFF3F586A),
     Color(0xFF5C5A00),
   ];
+
+  /// Text on a park's colour, on a ground of [brightness]: dark on the
+  /// bright colours, white on the deep ones.
+  static Color inkOn(Brightness brightness) => switch (brightness) {
+    Brightness.dark => const Color(0xFF06150F),
+    Brightness.light => const Color(0xFFFFFFFF),
+  };
 
   /// The colour of the park with id [parkId] on a ground of [brightness].
   static Color of(String parkId, Brightness brightness) {

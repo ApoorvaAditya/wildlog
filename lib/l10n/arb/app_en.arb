@@ -834,9 +834,9 @@
       }
     }
   },
-  "calendarLegendLabel": "Parks by colour",
-  "@calendarLegendLabel": {
-    "description": "Screen reader label of the list that says which colour is which park."
+  "calendarYearLabel": "Year",
+  "@calendarYearLabel": {
+    "description": "Screen reader label of the control that chooses the calendar's year."
   },
   "calendarNoVisits": "No visits logged in {year}.",
   "@calendarNoVisits": {
