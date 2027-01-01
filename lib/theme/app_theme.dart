@@ -89,13 +89,6 @@ abstract final class AppTheme {
     Brightness.light => Brightness.dark,
   }, highContrast: highContrast);
 
-  /// The colours of an earned milestone's patch. It is a thing, like the
-  /// stamp, so it looks the same whatever the theme.
-  static final ColorScheme patchColors = _colors(
-    Brightness.dark,
-    highContrast: false,
-  );
-
   /// Status bar icons that show on a ground of the theme's [brightness].
   static SystemUiOverlayStyle overlayStyle(Brightness brightness) =>
       SystemUiOverlayStyle(

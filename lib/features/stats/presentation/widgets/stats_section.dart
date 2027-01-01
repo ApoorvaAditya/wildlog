@@ -2,14 +2,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wildlog/design_system/even_grid.dart';
 import 'package:wildlog/design_system/section_heading.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/presentation/widgets/parks_status_views.dart';
 import 'package:wildlog/features/stats/domain/entities/park_stats.dart';
 import 'package:wildlog/features/stats/presentation/widgets/distance_units.dart';
-import 'package:wildlog/features/stats/presentation/widgets/milestone_badge.dart';
 import 'package:wildlog/features/stats/presentation/widgets/passport_page.dart';
 import 'package:wildlog/features/stats/presentation/widgets/year_stamps_card.dart';
 import 'package:wildlog/features/visits/domain/entities/visit.dart';
@@ -18,8 +16,8 @@ import 'package:wildlog/features/visits/presentation/l10n/visit_failure_message.
 import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/theme_context.dart';
 
-/// The user's stats for [overview]'s country: totals as a passport page,
-/// milestones and each year with its new parks as photo stamps. Laid out in
+/// The user's stats for [overview]'s country: totals as a passport page and
+/// each year with its new parks as photo stamps. Laid out in
 /// a column, for a screen that scrolls. Expects a [VisitsBloc] above it.
 class StatsSection extends StatelessWidget {
   /// Creates the section.
@@ -100,14 +98,6 @@ class _Stats extends HookWidget {
               ? const None()
               : Some(stats.years.last.year),
           units: units,
-        ),
-        SectionHeading(l10n.statsMilestonesSection),
-        EvenGrid(
-          minCellWidth: MilestoneBadge.size,
-          children: [
-            for (final milestone in stats.milestones)
-              MilestoneBadge(milestone: milestone),
-          ],
         ),
         SectionHeading(l10n.statsYearsSection),
         if (stats.years.isEmpty)

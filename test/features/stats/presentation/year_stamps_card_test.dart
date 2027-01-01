@@ -128,7 +128,6 @@ void main() {
     expect(find.bySemanticsLabel('2 nights'), findsOneWidget);
     expect(stamps, findsNothing);
     expect(find.text('See all'), findsNothing);
-    expect(find.textContaining('Photos:'), findsNothing);
   });
 
   for (final count in [1, 4]) {
@@ -173,8 +172,7 @@ void main() {
     expect(pressed, [parks[1], parks[4]]);
   });
 
-  testWidgets('says the name and the picture, and credits each photographer '
-      'once', (tester) async {
+  testWidgets('says the name and the picture', (tester) async {
     final semantics = tester.ensureSemantics();
     final parks = [
       _park('zion', 'Zion', credit: 'NPS / A'),
@@ -184,12 +182,9 @@ void main() {
       _park('olympic', 'Olympic'),
     ];
     await pump(tester, parks, bundle: PhotoBundle(hasFile: true));
-    // Only an opened year credits.
-    expect(find.textContaining('Photos:'), findsNothing);
     await tester.tap(find.text('See all'));
     await tester.pumpAndSettle();
     await load(tester);
-    expect(find.text('Photos: NPS / A; NPS / B'), findsOneWidget);
     final zion = tester.getSemantics(stamps.first).getSemanticsData();
     expect(zion.label, 'Zion. Red cliffs');
     expect(zion.hint, 'Opens the park');
@@ -198,12 +193,57 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('credits a year that has no tile', (tester) async {
-    await pump(tester, [
-      _park('zion', 'Zion', credit: 'NPS / A'),
-    ], bundle: PhotoBundle(hasFile: true));
-    await load(tester);
-    expect(find.text('Photos: NPS / A'), findsOneWidget);
+  for (final direction in TextDirection.values) {
+    testWidgets('opens and folds bit by bit, ${direction.name}', (
+      tester,
+    ) async {
+      await pump(tester, _parks(6), direction: direction);
+      final card = find.byType(YearStampsCard);
+      final folded = tester.getSize(card).height;
+      final small = tester.getRect(stamps.at(1));
+
+      await tester.tap(find.text('See all'));
+      await tester.pump();
+      // The open stamp starts where the folded one is.
+      final second = find.ancestor(of: find.text('Park 2'), matching: stamps);
+      expect(tester.getRect(second).left, closeTo(small.left, 0.5));
+      expect(tester.getRect(second).width, closeTo(small.width, 0.5));
+      await tester.pump(const Duration(milliseconds: 175));
+      final halfway = tester.getSize(card).height;
+      final growing = tester.getRect(second).width;
+      await tester.pumpAndSettle();
+      final open = tester.getSize(card).height;
+      expect(halfway, allOf(greaterThan(folded), lessThan(open)));
+      final large = tester.getRect(second).width;
+      expect(growing, allOf(greaterThan(small.width), lessThan(large)));
+
+      await tester.tap(find.text('Hide the new parks'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 175));
+      expect(
+        tester.getSize(card).height,
+        allOf(greaterThan(folded), lessThan(open)),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.getSize(card).height, folded);
+      expect(tester.getRect(stamps.at(1)), small);
+    });
+  }
+
+  testWidgets('opens at once with reduced motion', (tester) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await pump(tester, _parks(6));
+    final folded = tester.getSize(find.byType(YearStampsCard)).height;
+    await tester.tap(find.text('See all'));
+    await tester.pump();
+    await tester.pump();
+    expect(
+      tester.getSize(find.byType(YearStampsCard)).height,
+      greaterThan(folded + 50),
+    );
+    expect(stamps, findsNWidgets(6));
   });
 
   testWidgets('a picture that cannot be read is drawn, and not described', (

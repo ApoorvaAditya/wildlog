@@ -929,12 +929,6 @@ abstract class AppLocalizations {
   /// **'Hide the new parks'**
   String get statsYearHide;
 
-  /// Who took the pictures on a year's photo stamps.
-  ///
-  /// In en, this message translates to:
-  /// **'Photos: {credits}'**
-  String statsPhotoCredits(String credits);
-
   /// Button that shares the map as a picture.
   ///
   /// In en, this message translates to:

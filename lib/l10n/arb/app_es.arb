@@ -139,7 +139,6 @@
   "statsYearSeeAll": "Ver todos",
   "statsYearSeeAllLabel": "Ver los {count} parques nuevos de {year}",
   "statsYearHide": "Ocultar los parques nuevos",
-  "statsPhotoCredits": "Fotos: {credits}",
   "statsShareMap": "Compartir mapa",
   "statsShareText": "{visited} de {total} parques, registrados con Wildlog",
   "statsShareUnavailable": "No se puede compartir aquí.",

@@ -112,6 +112,7 @@ ADR 20, the globe, is superseded). Key points:
 | 17 | The second Jan 1 feedback list (see below) |
 | 18 | Passport stats, photo-stamp years, visits trail with "Next time", plain strip above the park photo |
 | 19 | Photo behind the status bar again, its credit at the foot of the page |
+| 20 | Stats stamped straight on the ground, years that open smoothly, milestones off the home page for now |
 
 ## The shell (PR 13)
 
@@ -217,7 +218,7 @@ Short calendar names were declined: leave the calendar's names as they are.
 | 5 | 16 milestones | Done: lower 48, Alaska and islands, counted from parks visited (`ParkArea`) |
 | 6 | Visits on the park page | Picked V2, the trail; done in PR 18 with a "Next time" text per park (ADR 30) |
 | 7 | Better limits on the days of a visit | Done: arrive by today, leave up to 60 days later, and Leave moves with Arrive |
-| 8, 9 | New look for Your stats and the years | Picked S2 and Y2, done in PR 18 (ADR 29) |
+| 8, 9 | New look for Your stats and the years | Picked S2 and Y2, done in PR 18 (ADR 29); S2's white page was dropped in PR 20 for P4, stamps straight on the ground |
 | 10 | One-time import of the spreadsheet | Done outside the app, straight into the visits store on the phone; nothing of it is in this public repo |
 | 11 | Rating | Removed; the ranking says it per park. Old stored visits with a rating still load |
 | 12 | Less space between the description and "Read more" | Done |
@@ -287,6 +288,10 @@ Notes on items (from the project's coordinator):
 - Store listings and releases (`docs/releasing.md`, `docs/store/`).
 
 ## Next step
+
+Milestones are off the home page until Apoorva picks new pictures for them, in
+the look of mail stamps. Their rules (`Milestone.all`) and names in the ARB
+files stay; the round patches were removed in PR 20.
 
 Build forests and monuments the way Apoorva picks (item 4 of the second list),
 then drop the trial branch.

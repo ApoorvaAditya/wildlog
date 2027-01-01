@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/design_system/app_card.dart';
 import 'package:wildlog/design_system/app_icon.dart';
@@ -15,9 +14,9 @@ import 'package:wildlog/theme/theme_context.dart';
 
 /// One year: its counts and its new parks as photo stamps. A year with more
 /// than [previewCount] new parks shows that many and a tile that opens all
-/// of them, with their names. A year with up to [previewCount] shows them all,
-/// with names, and has no tile. Who took the photos is said wherever all are
-/// shown (ADR 29).
+/// of them, with their names: the stamps grow into their places while the card
+/// gets taller. A year with up to [previewCount] shows them all, with names,
+/// and has no tile.
 class YearStampsCard extends HookWidget {
   /// Shows [year] and reports a pressed park to [onParkSelected].
   const new({required this.year, required this.onParkSelected, super.key});
@@ -43,6 +42,10 @@ class YearStampsCard extends HookWidget {
   /// The widest a stamp gets.
   static const double _maxSide = 140;
 
+  /// How long a year takes to open or fold.
+  static const Duration _opening = Duration(milliseconds: 350);
+  static const Curve _curve = Curves.easeInOutCubic;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -55,36 +58,150 @@ class YearStampsCard extends HookWidget {
     final isOpen = useState(false);
     // Or the list would fold an opened year that is scrolled away.
     useAutomaticKeepAlive(wantKeepAlive: isOpen.value);
-    final parks = year.newParks;
-    final hasTile = parks.length > previewCount;
+    final isStill = MediaQuery.disableAnimationsOf(context);
+    final duration = isStill ? Duration.zero : _opening;
+    final opening = useAnimationController(duration: duration);
+    void open({required bool isOpening}) {
+      isOpen.value = isOpening;
+      opening.animateTo(isOpening ? 1 : 0, curve: _curve);
+    }
+
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: context.spacing.sm,
         children: [
           _Header(year: year),
-          if (parks.isNotEmpty)
+          if (year.newParks.isNotEmpty)
             LayoutBuilder(
-              builder: (context, constraints) => hasTile && !isOpen.value
-                  ? _preview(
-                      context,
-                      constraints.maxWidth,
-                      inks,
-                      onOpen: () => isOpen.value = true,
-                    )
-                  : _all(context, constraints.maxWidth, inks),
-            ),
-          if (parks.isNotEmpty && (!hasTile || isOpen.value))
-            ..._credits(context),
-          if (hasTile && isOpen.value)
-            Center(
-              child: _Link(
-                label: l10n.statsYearHide,
-                onTap: () => isOpen.value = false,
-              ),
+              builder: (context, constraints) {
+                final sizes = _sizesIn(context, constraints.maxWidth);
+                if (year.newParks.length <= previewCount) {
+                  return _all(
+                    context,
+                    inks,
+                    sizes,
+                    const AlwaysStoppedAnimation(1),
+                  );
+                }
+                final shown = isOpen.value
+                    ? Column(
+                        key: const ValueKey(true),
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        spacing: context.spacing.sm,
+                        children: [
+                          _all(context, inks, sizes, opening),
+                          Center(
+                            child: _Link(
+                              label: l10n.statsYearHide,
+                              onTap: () => open(isOpening: false),
+                            ),
+                          ),
+                        ],
+                      )
+                    : SizedBox(
+                        key: const ValueKey(false),
+                        width: double.infinity,
+                        child: _preview(
+                          context,
+                          inks,
+                          sizes,
+                          opening,
+                          onOpen: () => open(isOpening: true),
+                        ),
+                      );
+                // An animated size cannot take no time.
+                if (isStill) return shown;
+                return AnimatedSize(
+                  duration: duration,
+                  curve: _curve,
+                  alignment: Alignment.topCenter,
+                  child: AnimatedSwitcher(
+                    duration: duration,
+                    layoutBuilder: (current, previous) => Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        // What goes does not hold the card open.
+                        for (final child in previous)
+                          Positioned(
+                            key: child.key,
+                            top: 0,
+                            left: 0,
+                            right: 0,
+                            child: IgnorePointer(
+                              child: ExcludeSemantics(child: child),
+                            ),
+                          ),
+                        ?current,
+                      ],
+                    ),
+                    child: shown,
+                  ),
+                );
+              },
             ),
         ],
       ),
+    );
+  }
+
+  /// How many stamps stand in a line of a card `width` wide and how large
+  /// they are, folded and open.
+  _Sizes _sizesIn(BuildContext context, double width) {
+    final gap = context.spacing.sm;
+    final scaler = MediaQuery.textScalerOf(context);
+    final isRow = scaler.scale(10) > 10 * _rowScale;
+    const allInLine = previewCount + 1;
+    // One line when the five are large enough to press, otherwise two.
+    final folded = isRow
+        ? previewCount
+        : width >= allInLine * _target + previewCount * gap
+        ? allInLine
+        : 3;
+    final least = scaler.scale(_namedSide);
+    final open = math.max(1, ((width + gap) / (least + gap)).floor());
+    return (
+      isRow: isRow,
+      foldedColumns: folded,
+      foldedSide: _sideOf(width, folded, gap),
+      openColumns: open,
+      openSide: _sideOf(width, open, gap),
+    );
+  }
+
+  /// `stamp`, the one at `index`, on its way between its places in the folded
+  /// and the open year as `opening` goes from 0 to 1. Only those in the first
+  /// line of both move; the others fade where they are.
+  Widget _moving(
+    BuildContext context, {
+    required int index,
+    required double side,
+    required _Sizes sizes,
+    required Animation<double> opening,
+    required Widget stamp,
+  }) {
+    if (index >= math.min(sizes.foldedColumns, sizes.openColumns) ||
+        index >= previewCount) {
+      return stamp;
+    }
+    final isLtr = Directionality.of(context) == TextDirection.ltr;
+    return AnimatedBuilder(
+      animation: opening,
+      child: stamp,
+      builder: (context, stamp) {
+        final now =
+            sizes.foldedSide +
+            (sizes.openSide - sizes.foldedSide) * opening.value;
+        final shift = index * (now - side);
+        return Transform.translate(
+          offset: Offset(isLtr ? shift : -shift, 0),
+          child: Transform.scale(
+            alignment: isLtr ? Alignment.topLeft : Alignment.topRight,
+            scale: now / side,
+            child: stamp,
+          ),
+        );
+      },
     );
   }
 
@@ -96,30 +213,30 @@ class YearStampsCard extends HookWidget {
 
   Widget _preview(
     BuildContext context,
-    double width,
-    ColorScheme inks, {
+    ColorScheme inks,
+    _Sizes sizes,
+    Animation<double> opening, {
     required VoidCallback onOpen,
   }) {
     final l10n = context.l10n;
     final gap = context.spacing.sm;
     final more = year.newParks.length - previewCount;
-    final isRow = MediaQuery.textScalerOf(context).scale(10) > 10 * _rowScale;
-    const allInLine = previewCount + 1;
-    // One line when the five are large enough to press, otherwise two.
-    final columns = isRow
-        ? previewCount
-        : width >= allInLine * _target + previewCount * gap
-        ? allInLine
-        : 3;
-    final side = _sideOf(width, columns, gap);
+    final side = sizes.foldedSide;
     final stamps = [
-      for (final park in year.newParks.take(previewCount))
-        ParkPhotoStamp(
-          key: ValueKey(park.id),
-          park: park,
+      for (final (index, park) in year.newParks.take(previewCount).indexed)
+        _moving(
+          context,
+          index: index,
           side: side,
-          inks: inks,
-          onTap: () => onParkSelected(park),
+          sizes: sizes,
+          opening: opening,
+          stamp: ParkPhotoStamp(
+            key: ValueKey(park.id),
+            park: park,
+            side: side,
+            inks: inks,
+            onTap: () => onParkSelected(park),
+          ),
         ),
     ];
     final tile = _MoreTile(
@@ -146,7 +263,7 @@ class YearStampsCard extends HookWidget {
         ),
       ],
     );
-    if (isRow) {
+    if (sizes.isRow) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: gap,
@@ -167,45 +284,44 @@ class YearStampsCard extends HookWidget {
   }
 
   /// Every new park, with its name.
-  Widget _all(BuildContext context, double width, ColorScheme inks) {
-    final gap = context.spacing.sm;
-    final least = MediaQuery.textScalerOf(context).scale(_namedSide);
-    final columns = math.max(1, ((width + gap) / (least + gap)).floor());
-    final side = _sideOf(width, columns, gap);
-    return Wrap(
-      spacing: gap,
-      runSpacing: context.spacing.md,
-      children: [
-        for (final park in year.newParks)
-          ParkPhotoStamp(
+  Widget _all(
+    BuildContext context,
+    ColorScheme inks,
+    _Sizes sizes,
+    Animation<double> opening,
+  ) => Wrap(
+    spacing: context.spacing.sm,
+    runSpacing: context.spacing.md,
+    children: [
+      for (final (index, park) in year.newParks.indexed)
+        _moving(
+          context,
+          index: index,
+          side: sizes.openSide,
+          sizes: sizes,
+          opening: opening,
+          stamp: ParkPhotoStamp(
             key: ValueKey(park.id),
             park: park,
-            side: side,
+            side: sizes.openSide,
             inks: inks,
             hasName: true,
             onTap: () => onParkSelected(park),
           ),
-      ],
-    );
-  }
-
-  /// Who took the photos, once each; nothing when there are none.
-  List<Widget> _credits(BuildContext context) {
-    final credits = {
-      for (final park in year.newParks)
-        if (park.photo case Some(value: final photo)) photo.credit,
-    };
-    return [
-      if (credits.isNotEmpty)
-        Text(
-          context.l10n.statsPhotoCredits(credits.join('; ')),
-          style: context.textTheme.bodySmall?.copyWith(
-            color: context.colorScheme.onSurfaceVariant,
-          ),
         ),
-    ];
-  }
+    ],
+  );
 }
+
+/// How the stamps of a year stand, folded and open. With `isRow` the tile
+/// that opens it has a line of its own.
+typedef _Sizes = ({
+  bool isRow,
+  int foldedColumns,
+  double foldedSide,
+  int openColumns,
+  double openSide,
+});
 
 /// The year, and what was done in it.
 class _Header extends StatelessWidget {
