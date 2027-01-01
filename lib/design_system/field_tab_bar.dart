@@ -45,12 +45,13 @@ class FieldTabBar extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: Container(
-              constraints: const BoxConstraints(minHeight: height),
-              decoration: BoxDecoration(
-                color: colors.surfaceContainer,
+            // A Material, not a Container, so the tabs' ink shows on it.
+            child: Material(
+              color: colors.surfaceContainer,
+              clipBehavior: Clip.antiAlias,
+              shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: colors.outlineVariant),
+                side: BorderSide(color: colors.outlineVariant),
               ),
               child: Row(
                 children: [
@@ -75,6 +76,7 @@ class FieldTabBar extends StatelessWidget {
               label: addLabel,
               excludeSemantics: true,
               enabled: onAdd != null,
+              onTap: onAdd,
               child: Material(
                 color: onAdd == null
                     ? colors.onSurface.withValues(alpha: 0.12)
@@ -118,14 +120,16 @@ class _Tab extends StatelessWidget {
       button: true,
       selected: isSelected,
       label: tab.label,
+      onTap: onTap,
       excludeSemantics: true,
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
         onTap: onTap,
-        child: Padding(
+        child: Container(
+          constraints: const BoxConstraints(minHeight: FieldTabBar.height),
           padding: EdgeInsets.symmetric(vertical: context.spacing.xs),
           child: Column(
             mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(tab.icon.of(context), color: color, size: 22),
               Text(

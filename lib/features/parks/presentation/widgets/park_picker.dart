@@ -38,55 +38,58 @@ class ParkPicker extends HookWidget {
       for (final park in catalog.parks.items)
         if (park.name.value.toLowerCase().contains(needle)) park,
     ];
+    // Everything scrolls as one, so results can be reached over the keyboard
+    // on a small screen with large text.
     return FractionallySizedBox(
       heightFactor: 0.85,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: context.spacing.md),
-            child: Semantics(
-              header: true,
-              child: Text(
-                l10n.parkPickerTitle,
-                style: context.textTheme.titleLarge,
+      child: SingleChildScrollView(
+        padding: EdgeInsets.only(
+          bottom:
+              MediaQuery.viewInsetsOf(context).bottom +
+              MediaQuery.paddingOf(context).bottom,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: context.spacing.md),
+              child: Semantics(
+                header: true,
+                child: Text(
+                  l10n.parkPickerTitle,
+                  style: context.textTheme.titleLarge,
+                ),
               ),
             ),
-          ),
-          Padding(
-            padding: EdgeInsets.all(context.spacing.md),
-            child: TextField(
-              autofocus: true,
-              decoration: InputDecoration(
-                labelText: l10n.parkPickerSearch,
-                border: const OutlineInputBorder(),
+            Padding(
+              padding: EdgeInsets.all(context.spacing.md),
+              child: TextField(
+                autofocus: true,
+                decoration: InputDecoration(
+                  labelText: l10n.parkPickerSearch,
+                  border: const OutlineInputBorder(),
+                ),
+                onChanged: (value) => query.value = value,
               ),
-              onChanged: (value) => query.value = value,
             ),
-          ),
-          Expanded(
-            child: parks.isEmpty
-                ? Padding(
-                    padding: EdgeInsets.all(context.spacing.md),
-                    child: Text(
-                      l10n.parkPickerEmpty,
-                      textAlign: TextAlign.center,
-                      style: context.textTheme.bodyLarge?.copyWith(
-                        color: context.colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  )
-                : ListView(
-                    children: [
-                      for (final park in parks)
-                        ListTile(
-                          title: ParkNameText(park),
-                          onTap: () => Navigator.of(context).pop(park),
-                        ),
-                    ],
+            if (parks.isEmpty)
+              Padding(
+                padding: EdgeInsets.all(context.spacing.md),
+                child: Text(
+                  l10n.parkPickerEmpty,
+                  textAlign: TextAlign.center,
+                  style: context.textTheme.bodyLarge?.copyWith(
+                    color: context.colorScheme.onSurfaceVariant,
                   ),
-          ),
-        ],
+                ),
+              ),
+            for (final park in parks)
+              ListTile(
+                title: ParkNameText(park),
+                onTap: () => Navigator.of(context).pop(park),
+              ),
+          ],
+        ),
       ),
     );
   }

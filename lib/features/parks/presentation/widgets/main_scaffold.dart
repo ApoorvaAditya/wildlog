@@ -100,7 +100,7 @@ class _Header extends StatelessWidget {
           context.spacing.md,
           context.spacing.xs,
           context.spacing.sm,
-          0,
+          context.spacing.xs,
         ),
         child: Row(
           children: [

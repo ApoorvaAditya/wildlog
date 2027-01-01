@@ -225,7 +225,7 @@ class _ParkVisits extends StatelessWidget {
                   onTap: () => EditVisitRoute(
                     parkId: park.id.value,
                     visitId: visit.id.value,
-                  ).go(context),
+                  ).push<void>(context),
                 ),
               ),
           ],
@@ -233,7 +233,8 @@ class _ParkVisits extends StatelessWidget {
         SizedBox(height: context.spacing.sm),
         AdaptiveButton(
           label: l10n.visitAddButton,
-          onPressed: () => NewVisitRoute(parkId: park.id.value).go(context),
+          onPressed: () =>
+              NewVisitRoute(parkId: park.id.value).push<void>(context),
         ),
       ],
     );

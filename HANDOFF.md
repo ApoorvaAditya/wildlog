@@ -1,7 +1,6 @@
 # Wildlog handoff (Dec 31, 2026)
 
-This file lets a fresh Claude Code session take over Wildlog cold. It is on
-branch `wildlog-feedback-2`, which holds work in progress (see "Half done").
+This file lets a fresh Claude Code session take over Wildlog cold.
 
 ## Goal
 
@@ -90,7 +89,7 @@ ADR 20, the globe, is superseded). Key points:
   gnome-keyring set up so `flutter_secure_storage` works), and on pushes to
   main a `build` job for web, Android, Linux, Windows, macOS, iOS.
 
-## Built and merged (main = 9cb7ab8)
+## Built and merged
 
 | PR | What |
 |----|------|
@@ -100,77 +99,36 @@ ADR 20, the globe, is superseded). Key points:
 | 8 | Night globe (since removed in PR 12) |
 | 9 | Stats: totals, milestones, each year (ADR 21) |
 | 10 | CI: libcurl for the Linux build |
-| 11 | Share a picture of the map (stats screen) |
+| 11 | Share a picture of the map |
+| 12 | Globe removed, Ocmulgee Mounds added (65 parks), parks visited leads, four status cards, theme switch removed |
+| 1 to 4 | Dependabot: Gradle 9.9.4, Android plugin 9.5.3, Kotlin 2.5.0, GitHub Actions |
+| 13 | The shell: contour backdrop, tab bar, header, add button with park picker, stats under the map (see below) |
 
-Main built green on every platform after PR 11.
+## The shell (PR 13)
 
-## Open branches and PRs
-
-- **PR 12, `wildlog-feedback-1`** (open, not merged, checks were still
-  running at handoff): drops the globe, adds Ocmulgee Mounds (65 parks),
-  headline is parks visited with a percentage, four status cards, theme
-  switch removed, Not visited blocked when a park has a visit. Feedback
-  items 1, 6, 12, 14, 16, 17, 18. Locally: analyze clean, 487 tests pass,
-  100% coverage. Next: when green, rebase onto main if behind,
-  squash-merge, delete the branch.
-- **`wildlog-feedback-2`** (this branch, no PR, stacked on
-  `wildlog-feedback-1`): work in progress, see below.
-- Dependabot PRs 1 to 4 (Gradle, Kotlin, Android plugin, GitHub Actions)
-  are open and untouched.
-
-## Half done on `wildlog-feedback-2`
-
-Committed as work in progress. `flutter analyze lib` is clean, but the
-TESTS HAVE NOT BEEN UPDATED and will fail. What is in it:
-
-- `lib/design_system/contour_backdrop.dart`: `ContourBackdrop` and the
-  `ContourPainter` (moved out of `park_map.dart`). Every page's Scaffold is
-  wrapped in it, the MaterialApp builder too, and the theme's scaffold and
-  app bar backgrounds are now transparent (item 2).
-- `lib/design_system/field_tab_bar.dart`: `FieldTabBar`, a rounded bar of
-  tabs with the add button to its right (items 3 and 10, entry point).
-- `lib/features/parks/presentation/widgets/main_scaffold.dart`:
-  `MainScaffold` with a header (country pop-up button above a large
-  "Wildlog" title in Zilla Slab, settings button on the right) and the tab
-  bar. Tabs are Map and Ranking for now; Calendar is still to add
-  (`MainTab` enum). The add button opens `park_picker.dart` (a sheet with a
-  search field) and then the new-visit form (items 7, 19, 10).
-- `HomeView` now takes `share:` and shows counts, the map (or the list for
-  a country with no map) and `StatsSection` under it (item 8). The old
-  map/list switch and the stats screen and route are gone.
-  `lib/features/stats/presentation/pages/stats_view.dart` became
-  `widgets/stats_section.dart`.
-- `RankingView` at `/ranking`: for now just the park list. Tab routes use
-  `NoTransitionPage`.
-- Apple buttons: `AdaptiveIconButton` draws SF Symbols at 17 pt instead of
-  24 (item 9). Native buttons and the segmented control use Overpass
-  (`labelFontFamily`), and the theme's `cupertinoOverrideTheme` sets
-  Overpass for Cupertino menus and pickers (item 11). None of this has been
-  seen on a device.
-- ARB: added `tabMap`, `tabRanking`, `parkPickerTitle`, `parkPickerSearch`,
-  `parkPickerEmpty`, `statsSection`; removed `homeView*`, `statsOpenTooltip`,
-  `statsTitle`, `statsParksVisited`, `statsParksCompleted`. l10n and pseudo
-  localizations regenerated.
-
-To finish this branch:
-
-1. Update tests: `test/features/stats/presentation/stats_view_test.dart`
-   (now `StatsSection`), `home_view_test.dart` (`HomeView(share: ...)`, no
-   map/list switch, stats under the map), `test/app/app_router_test.dart`
-   (stats route test goes; add tab and add-button tests),
-   `test/l10n/pseudo_localization_test.dart` (the `stats` entry), new tests
-   for `FieldTabBar`, `MainScaffold`, `ParkPicker`, `ContourBackdrop`,
-   `RankingView`, the e2e flow in `integration_test/`.
-2. Regenerate goldens, get coverage back to 100%.
-3. Rebase onto main once PR 12 is merged, open the PR, merge on green.
+- `ContourBackdrop` (`lib/design_system/`) is the ground of every screen;
+  Scaffolds and app bars are transparent over it. It and the app bar theme
+  set the status bar icons (`AppTheme.overlayStyle`).
+- `FieldTabBar` is the rounded bar with the add button. `MainScaffold` puts
+  it under a header (country, app name, settings) for each `MainTab`: Map
+  and Ranking for now. Calendar is still to add.
+- The add button opens `ParkPicker`, then the new-visit form.
+- `HomeView` is counts, map (or list) and `StatsSection`; there is no stats
+  screen or map/list switch any more.
+- `RankingView` is just the park list for now.
+- Park pages and visit forms are opened with `push`, so that back returns
+  to the tab they were opened from.
 
 ## Known issues
 
-- Never run on a real device or simulator. Everything is checked by tests
-  and CI builds only.
-- The globe needed iOS 17 and macOS 14; PR 12 removes it and puts the
-  deployment targets back to iOS 15 and macOS 12. Until PR 12 merges, main
-  still needs iOS 17.
+- Looked at on an iOS 26 simulator, light and dark, on Dec 31. Not yet run
+  on a real device or on Android.
+- Goldens drawn on macOS can differ from CI's Linux ones by a few pixels on
+  curves. If `verify` fails on goldens only, take the `*_testImage.png`
+  files from its `golden-failures` artifact as the new goldens, after
+  looking at them.
+- `release.yml` still uploads to Google Play as `com.template.template`;
+  it must be `com.apoorvaaditya.wildlog` before the first upload.
 - Branch deletion has to be done by hand or with the GitHub setting.
 
 ## Apoorva's feedback list (Dec 31)
@@ -180,17 +138,17 @@ this handoff:
 
 | # | Item | Status |
 |---|------|--------|
-| 1 | Remove the globe view | Done in PR 12 (not merged) |
-| 2 | Contour lines as the background of the whole app, not just the map | Partly: built on `wildlog-feedback-2`, tests to update |
-| 3 | Bottom bar to switch pages: map, ranking, calendar, following the old HTML views somewhat; keep our design, but separate squares for Alaska, Hawaii, American Samoa and the Virgin Islands | Partly: bar with Map and Ranking on `wildlog-feedback-2`; Calendar, real ranking and the inset squares not started |
+| 1 | Remove the globe view | Done in PR 12 |
+| 2 | Contour lines as the background of the whole app, not just the map | Done in PR 13 |
+| 3 | Bottom bar to switch pages: map, ranking, calendar, following the old HTML views somewhat; keep our design, but separate squares for Alaska, Hawaii, American Samoa and the Virgin Islands | Partly: bar with Map and Ranking in PR 13; Calendar, real ranking and the inset squares not started |
 | 4 | Maps should zoom, some parks are hard to tap | Not started |
 | 5 | "National Park" under the park name in the national parks' curvy font, overlapping the name a little | Not started |
 | 6 | Percentage alongside fractions such as 2/64 | Done in PR 12 |
-| 7 | Top left: country name with a dropdown icon to pick the country, plus the app name Wildlog | Partly: on `wildlog-feedback-2` |
-| 8 | Stats on the map page, under the region maps | Partly: on `wildlog-feedback-2` (under the main map; the region squares don't exist yet) |
-| 9 | Settings button top right stays, but its icon is too big for the button | Partly: 17 pt symbol on `wildlog-feedback-2`, unchecked on device |
-| 10 | Plus button right of the bottom bar adds visits; the visit form should follow the design page more closely, e.g. the white ticket background | Partly: button and park picker on `wildlog-feedback-2`; ticket form not started |
-| 11 | Many buttons don't use the app's font; make it consistent | Partly: on `wildlog-feedback-2`, unchecked on device |
+| 7 | Top left: country name with a dropdown icon to pick the country, plus the app name Wildlog | Done in PR 13 |
+| 8 | Stats on the map page, under the region maps | Done in PR 13 (under the main map; the region squares don't exist yet) |
+| 9 | Settings button top right stays, but its icon is too big for the button | Done in PR 13 |
+| 10 | Plus button right of the bottom bar adds visits; the visit form should follow the design page more closely, e.g. the white ticket background | Partly: button and park picker in PR 13; ticket form not started |
+| 11 | Many buttons don't use the app's font; make it consistent | Done in PR 13 |
 | 12 | Remove the option to change themes for now | Done in PR 12 |
 | 13 | Doesn't like the "Your status" picker; wants options | Not started (options only, see notes) |
 | 14 | A park with a visit can't be set to Not visited | Done in PR 12 |
@@ -198,7 +156,7 @@ this handoff:
 | 16 | Main number at the top is parks visited, not completed | Done in PR 12 |
 | 17 | Four cards below it: completed, mostly complete, need to go back, not visited | Done in PR 12 |
 | 18 | Include the new Ocmulgee national park | Done in PR 12 |
-| 19 | Wildlog name is very small at the top; make it a reasonable title size | Partly: on `wildlog-feedback-2` |
+| 19 | Wildlog name is very small at the top; make it a reasonable title size | Done in PR 13 |
 | 20 | Page transitions: no swipe from the right; expand from the tap (button, pin or card) | Not started |
 
 Notes on items (from the project's coordinator):
@@ -237,11 +195,7 @@ Notes on items (from the project's coordinator):
 
 ## Next step
 
-1. Check PR 12's CI. When green: rebase onto main if behind, squash-merge,
-   delete `wildlog-feedback-1`.
-2. Finish `wildlog-feedback-2` (tests, goldens, coverage), rebase onto main,
-   open its PR, merge on green.
-3. Then, in order: map inset squares and zoom (3, 4); Ranking with drag to
-   reorder (3); Calendar (3); Yellowtail "National Park", ticket visit form,
-   expand-from-tap transitions (5, 10, 20); status picker options for
-   Apoorva to choose from (13).
+In order: map inset squares and zoom (3, 4); Ranking with drag to reorder
+(3); Calendar (3); Yellowtail "National Park", ticket visit form,
+expand-from-tap transitions (5, 10, 20); status picker options for Apoorva
+to choose from (13).

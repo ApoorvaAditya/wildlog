@@ -437,7 +437,7 @@
   },
   "statsTotalsSection": "Totals",
   "@statsTotalsSection": {
-    "description": "Header of the totals on the stats screen."
+    "description": "Header of the totals in the stats."
   },
   "statsNumber": "{count}",
   "@statsNumber": {
@@ -540,7 +540,7 @@
   },
   "statsMilestonesSection": "Milestones",
   "@statsMilestonesSection": {
-    "description": "Header of the milestones on the stats screen."
+    "description": "Header of the milestones in the stats."
   },
   "statsMilestoneParks": "{count, plural, =1{First park} other{{count} parks}}",
   "@statsMilestoneParks": {
@@ -618,11 +618,11 @@
   },
   "statsYearsSection": "Year by year",
   "@statsYearsSection": {
-    "description": "Header of the years on the stats screen."
+    "description": "Header of the years in the stats."
   },
   "statsYearHeading": "{year}",
   "@statsYearHeading": {
-    "description": "A year on the stats screen.",
+    "description": "A year in the stats.",
     "placeholders": {
       "year": {
         "type": "int"
@@ -665,7 +665,7 @@
   },
   "statsMapSection": "Your map",
   "@statsMapSection": {
-    "description": "Header of the map the user can share, on the stats screen."
+    "description": "Header of the map the user can share, in the stats."
   },
   "statsShareMap": "Share map",
   "@statsShareMap": {

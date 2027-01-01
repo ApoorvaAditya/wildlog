@@ -1,5 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoTextThemeData, CupertinoThemeData;
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/theme/app_spacing.dart';
 import 'package:wildlog/theme/field_colors.dart';
@@ -44,6 +45,18 @@ abstract final class AppTheme {
   static ThemeData highContrastDark() =>
       _build(Brightness.dark, highContrast: true);
 
+  /// Status bar icons that show on a ground of the theme's [brightness].
+  static SystemUiOverlayStyle overlayStyle(Brightness brightness) =>
+      SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        // iOS is told what the ground is, Android what the icons are.
+        statusBarBrightness: brightness,
+        statusBarIconBrightness: switch (brightness) {
+          Brightness.light => Brightness.dark,
+          Brightness.dark => Brightness.light,
+        },
+      );
+
   static ThemeData _build(Brightness brightness, {bool highContrast = false}) {
     final colorScheme = _colors(brightness, highContrast: highContrast);
     final base = ThemeData(
@@ -75,6 +88,9 @@ abstract final class AppTheme {
       appBarTheme: AppBarTheme(
         // The contour lines run on under the bar.
         backgroundColor: Colors.transparent,
+        // Without it the bar takes its transparent background for a dark one
+        // and draws white status bar icons on the light theme.
+        systemOverlayStyle: overlayStyle(colorScheme.brightness),
         foregroundColor: colorScheme.onSurface,
         surfaceTintColor: Colors.transparent,
         titleTextStyle: base.textTheme.titleLarge?.copyWith(

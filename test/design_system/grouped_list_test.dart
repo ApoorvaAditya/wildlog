@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/design_system/app_icon.dart';
+import 'package:wildlog/design_system/contour_backdrop.dart';
 import 'package:wildlog/design_system/grouped_list.dart';
 import 'package:wildlog/theme/app_theme.dart';
 
@@ -13,35 +14,38 @@ void main() {
     String? error,
     VoidCallback? onTap,
   }) => tester.pumpApp(
-    Scaffold(
-      body: ListView(
-        children: [
-          GroupedSection(
-            header: 'Reminders',
-            footer: 'Sent in the morning.',
-            error: error,
-            children: [
-              GroupedRow(
-                leading: const Icon(Icons.alarm),
-                title: const Text('Time'),
-                subtitle: const Text('Every day'),
-                trailing: const Text('8:00'),
-                onTap: onTap,
-              ),
-              const GroupedRow(title: Text('Sound')),
-            ],
-          ),
-          GroupedSection(
-            children: [
-              for (final choice in ['Daily', 'Weekly'])
-                GroupedRow.choice(
-                  title: Text(choice),
-                  isChosen: choice == 'Weekly',
-                  onTap: () {},
+    // The ground the app draws behind its transparent scaffolds.
+    ContourBackdrop(
+      child: Scaffold(
+        body: ListView(
+          children: [
+            GroupedSection(
+              header: 'Reminders',
+              footer: 'Sent in the morning.',
+              error: error,
+              children: [
+                GroupedRow(
+                  leading: const Icon(Icons.alarm),
+                  title: const Text('Time'),
+                  subtitle: const Text('Every day'),
+                  trailing: const Text('8:00'),
+                  onTap: onTap,
                 ),
-            ],
-          ),
-        ],
+                const GroupedRow(title: Text('Sound')),
+              ],
+            ),
+            GroupedSection(
+              children: [
+                for (final choice in ['Daily', 'Weekly'])
+                  GroupedRow.choice(
+                    title: Text(choice),
+                    isChosen: choice == 'Weekly',
+                    onTap: () {},
+                  ),
+              ],
+            ),
+          ],
+        ),
       ),
     ),
     theme: theme,

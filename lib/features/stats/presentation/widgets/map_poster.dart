@@ -84,7 +84,7 @@ class MapPoster extends StatelessWidget {
                       children: [
                         StatusMark(status: status),
                         SizedBox(width: context.spacing.xs),
-                        ParkNameText(park),
+                        Flexible(child: ParkNameText(park)),
                       ],
                     ),
                 ],

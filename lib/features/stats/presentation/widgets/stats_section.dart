@@ -11,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/design_system/adaptive_buttons.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_name_text.dart';
+import 'package:wildlog/features/parks/presentation/widgets/parks_status_views.dart';
 import 'package:wildlog/features/stats/domain/entities/park_stats.dart';
 import 'package:wildlog/features/stats/domain/entities/visit_totals.dart';
 import 'package:wildlog/features/stats/domain/entities/year_in_review.dart';
@@ -49,7 +50,7 @@ class StatsSection extends StatelessWidget {
         ),
         VisitsInitial() || VisitsLoading() => Padding(
           padding: EdgeInsets.all(context.spacing.lg),
-          child: const Center(child: CircularProgressIndicator.adaptive()),
+          child: const ParksLoadingView(),
         ),
       };
 }

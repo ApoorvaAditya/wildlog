@@ -4,6 +4,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:wildlog/design_system/adaptive_buttons.dart';
+import 'package:wildlog/design_system/field_tab_bar.dart';
 import 'package:wildlog/features/parks/domain/entities/park_catalog.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/domain/failures/park_failure.dart';
@@ -12,9 +13,14 @@ import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
 import 'package:wildlog/features/parks/presentation/map/country_map.dart';
 import 'package:wildlog/features/parks/presentation/map/park_map_layout.dart';
 import 'package:wildlog/features/parks/presentation/pages/home_view.dart';
+import 'package:wildlog/features/parks/presentation/widgets/park_list.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_map.dart';
+import 'package:wildlog/features/parks/presentation/widgets/park_picker.dart';
+import 'package:wildlog/features/stats/presentation/widgets/stats_section.dart';
+import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/theme/app_theme.dart';
 
+import '../../../../helpers/fake_share.dart';
 import '../../helpers.dart';
 import 'parks_test_app.dart';
 
@@ -24,18 +30,44 @@ void main() {
     'yosemite': ParkStatus.needToGoBack,
   });
 
-  /// Switches the home screen to the flat map.
-  Future<void> showMap(WidgetTester tester) async {
-    await tester.tap(find.text('Map'));
-    await tester.pumpAndSettle();
+  late FakeShareService share;
+  setUp(() => share = FakeShareService());
+
+  Widget home() => HomeView(share: share);
+
+  /// A screen tall enough that everything the home screen scrolls is built.
+  void useTallScreen(WidgetTester tester) {
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(800, 4000);
+    addTearDown(tester.view.reset);
   }
 
-  testWidgets('shows the counts and the map', (tester) async {
-    await pumpParksPage(tester, const HomeView(), bloc: parksBlocWith(loaded));
-    await showMap(tester);
+  /// The add button beside the tab bar.
+  final addButton = find.byWidgetPredicate(
+    (widget) => widget is Tooltip && widget.message == 'Log a visit',
+  );
+
+  /// The text [label] on the tab bar.
+  Finder tab(String label) =>
+      find.descendant(of: find.byType(FieldTabBar), matching: find.text(label));
+
+  testWidgets('shows the name, the country, the counts and the map', (
+    tester,
+  ) async {
+    await pumpParksPage(tester, home(), bloc: parksBlocWith(loaded));
 
     final semantics = tester.ensureSemantics();
-    expect(find.text('Wildlog'), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is Text &&
+            widget.data == 'Wildlog' &&
+            widget.style?.fontFamily == AppTheme.slabFont,
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('United States'), findsOneWidget);
     expect(find.text('2 / 3', findRichText: true), findsOneWidget);
     expect(find.text('parks visited · 67%'), findsOneWidget);
     expect(find.bySemanticsLabel('2 of 3 parks visited, 67%'), findsOneWidget);
@@ -44,38 +76,39 @@ void main() {
     expect(find.bySemanticsLabel('Need to go back: 1, 33%'), findsOneWidget);
     expect(find.bySemanticsLabel('Not visited: 1, 33%'), findsOneWidget);
     expect(find.byType(ParkMap), findsOneWidget);
+    expect(find.byType(ParkList), findsNothing);
     expect(find.text('Not on the map'), findsOneWidget);
+    expect(tab('Map'), findsOneWidget);
+    expect(tab('Ranking'), findsOneWidget);
     semantics.dispose();
   });
 
-  testWidgets('switches to the list and opens a park', (tester) async {
-    final visited = <String>[];
-    await pumpParksPage(
-      tester,
-      const HomeView(),
-      bloc: parksBlocWith(loaded),
-      visited: visited,
+  testWidgets('shows the stats under the map, sharing through share', (
+    tester,
+  ) async {
+    useTallScreen(tester);
+    await pumpParksPage(tester, home(), bloc: parksBlocWith(loaded));
+
+    final section = tester.widget<StatsSection>(find.byType(StatsSection));
+    expect(section.share, same(share));
+    expect(
+      tester.getTopLeft(find.text('Your stats')).dy,
+      greaterThan(tester.getBottomLeft(find.byType(ParkMap)).dy),
     );
-
-    await tester.tap(find.text('List'));
-    await tester.pumpAndSettle();
-    expect(find.byType(ParkMap), findsNothing);
-    expect(find.text('UT · Completed'), findsOneWidget);
-
-    await tester.tap(find.text('Zion'));
-    await tester.pumpAndSettle();
-    expect(visited, ['/parks/zion']);
+    expect(
+      tester.getTopLeft(find.byType(StatsSection)).dy,
+      greaterThan(tester.getTopLeft(find.text('Your stats')).dy),
+    );
   });
 
   testWidgets('a pin on the map opens its park', (tester) async {
     final visited = <String>[];
     await pumpParksPage(
       tester,
-      const HomeView(),
+      home(),
       bloc: parksBlocWith(loaded),
       visited: visited,
     );
-    await showMap(tester);
     final map = find
         .descendant(
           of: find.byType(ParkMap),
@@ -105,14 +138,17 @@ void main() {
     final visited = <String>[];
     await pumpParksPage(
       tester,
-      const HomeView(),
+      home(),
       bloc: parksBlocWith(loaded),
       visited: visited,
     );
-    await showMap(tester);
-    await tester.ensureVisible(find.text('American Samoa'));
+    final chip = find.descendant(
+      of: find.byType(ParkMap),
+      matching: find.text('American Samoa'),
+    );
+    await tester.ensureVisible(chip);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('American Samoa'));
+    await tester.tap(chip);
     await tester.pumpAndSettle();
     expect(visited, ['/parks/american-samoa']);
   });
@@ -121,7 +157,7 @@ void main() {
     final visited = <String>[];
     await pumpParksPage(
       tester,
-      const HomeView(),
+      home(),
       bloc: parksBlocWith(loaded),
       visited: visited,
     );
@@ -134,37 +170,102 @@ void main() {
     expect(visited, ['/settings']);
   });
 
-  testWidgets('opens the stats', (tester) async {
+  testWidgets('the ranking tab goes to the ranking', (tester) async {
     final visited = <String>[];
     await pumpParksPage(
       tester,
-      const HomeView(),
+      home(),
       bloc: parksBlocWith(loaded),
       visited: visited,
     );
-    tester
-        .widgetList<AdaptiveIconButton>(find.byType(AdaptiveIconButton))
-        .singleWhere((button) => button.label == 'Stats')
-        .onPressed
-        ?.call();
+    await tester.tap(tab('Ranking'));
     await tester.pumpAndSettle();
-    expect(visited, ['/stats']);
+    expect(visited, ['/ranking']);
+  });
+
+  testWidgets('the add button asks for the park, then opens the form', (
+    tester,
+  ) async {
+    final visited = <String>[];
+    await pumpParksPage(
+      tester,
+      home(),
+      bloc: parksBlocWith(loaded),
+      visited: visited,
+    );
+    await tester.tap(addButton);
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(
+        of: find.byType(ParkPicker),
+        matching: find.widgetWithText(ListTile, 'Zion'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(visited, ['/parks/zion/visits/new']);
+  });
+
+  testWidgets('closing the park picker adds nothing', (tester) async {
+    final visited = <String>[];
+    await pumpParksPage(
+      tester,
+      home(),
+      bloc: parksBlocWith(loaded),
+      visited: visited,
+    );
+    await tester.tap(addButton);
+    await tester.pumpAndSettle();
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+    expect(find.byType(ParkPicker), findsNothing);
+    expect(visited, isEmpty);
+  });
+
+  testWidgets('screen readers can use the tabs and the add button', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await pumpParksPage(tester, home(), bloc: parksBlocWith(loaded));
+    for (final label in ['Map', 'Ranking', 'Log a visit']) {
+      expect(
+        tester.getSemantics(find.bySemanticsLabel(label)),
+        isSemantics(isButton: true, hasTapAction: true),
+        reason: label,
+      );
+    }
+    semantics.dispose();
   });
 
   testWidgets('shows a spinner while loading', (tester) async {
     await pumpParksPage(
       tester,
-      const HomeView(),
+      home(),
       bloc: parksBlocWith(const ParksState.loading()),
     );
     expect(find.bySemanticsLabel('Loading'), findsOneWidget);
+    // There is no park to add a visit to yet.
+    await tester.tap(addButton);
+    await tester.pump();
+    expect(find.byType(ParkPicker), findsNothing);
+  });
+
+  testWidgets('waits for the visits before the stats', (tester) async {
+    useTallScreen(tester);
+    await pumpParksPage(
+      tester,
+      home(),
+      bloc: parksBlocWith(loaded),
+      visits: visitsBlocWith(const VisitsState.loading()),
+    );
+    expect(find.byType(ParkMap), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
   });
 
   testWidgets('shows an error with a retry', (tester) async {
     final bloc = parksBlocWith(
       const ParksState.error(ParkFailure.catalogUnavailable()),
     );
-    await pumpParksPage(tester, const HomeView(), bloc: bloc);
+    await pumpParksPage(tester, home(), bloc: bloc);
     expect(
       find.text("Wildlog couldn't read its list of parks."),
       findsOneWidget,
@@ -180,7 +281,7 @@ void main() {
   testWidgets('reports a status that could not be saved', (tester) async {
     await pumpParksPage(
       tester,
-      const HomeView(),
+      home(),
       bloc: parksBlocWith(
         loaded,
         stream: Stream.value(
@@ -203,7 +304,7 @@ void main() {
       final semantics = tester.ensureSemantics();
       await pumpParksPage(
         tester,
-        const HomeView(),
+        home(),
         bloc: parksBlocWith(loaded),
         theme: theme,
       );
@@ -211,7 +312,8 @@ void main() {
       await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
       await expectLater(tester, meetsGuideline(textContrastGuideline));
-      await tester.tap(find.text('List'));
+      // Down to the stats under the map.
+      await tester.drag(find.byType(ListView), const Offset(0, -600));
       await tester.pumpAndSettle();
       await expectLater(tester, meetsGuideline(textContrastGuideline));
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
@@ -228,7 +330,7 @@ void main() {
       final bloc = parksBlocWith(
         ParksState.loaded(countries: countries, overview: overviewOf()),
       );
-      await pumpParksPage(tester, const HomeView(), bloc: bloc);
+      await pumpParksPage(tester, home(), bloc: bloc);
       await tester.tap(find.text('United States'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Canada').last);
@@ -236,7 +338,11 @@ void main() {
       verify(() => bloc.add(ParksEvent.countryChosen(canada))).called(1);
     });
 
-    testWidgets('a country without a flat map is a list', (tester) async {
+    testWidgets('a country without a flat map is a list that opens parks', (
+      tester,
+    ) async {
+      final visited = <String>[];
+      //  (tester) async {
       final overview = ParkOverview(
         catalog: ParkCatalog(
           country: canada,
@@ -253,16 +359,23 @@ void main() {
       );
       await pumpParksPage(
         tester,
-        const HomeView(),
+        home(),
         bloc: parksBlocWith(
           ParksState.loaded(countries: countries, overview: overview),
         ),
+        visited: visited,
       );
       expect(find.byType(ParkMap), findsNothing);
-      expect(find.text('Map'), findsNothing);
-      expect(find.text('List'), findsNothing);
-      expect(find.text('Banff'), findsOneWidget);
+      final row = find.descendant(
+        of: find.byType(ParkList),
+        matching: find.text('Banff'),
+      );
+      expect(row, findsOneWidget);
       expect(find.text('AB'), findsNothing);
+
+      await tester.tap(row);
+      await tester.pumpAndSettle();
+      expect(visited, ['/parks/ca-banff']);
     });
   });
 }

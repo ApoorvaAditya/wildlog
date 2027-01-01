@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:wildlog/design_system/contour_backdrop.dart';
 import 'package:wildlog/features/offline_data/application/clear_offline_data.dart';
 import 'package:wildlog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
 import 'package:wildlog/features/offline_data/presentation/widgets/offline_data_section.dart';
@@ -73,10 +74,13 @@ void main() {
         initialState: state,
       );
       return tester.pumpApp(
-        Scaffold(
-          body: BlocProvider<OfflineDataBloc>.value(
-            value: bloc,
-            child: const OfflineDataSection(),
+        // The ground the app draws behind its transparent scaffolds.
+        ContourBackdrop(
+          child: Scaffold(
+            body: BlocProvider<OfflineDataBloc>.value(
+              value: bloc,
+              child: const OfflineDataSection(),
+            ),
           ),
         ),
         theme: theme,

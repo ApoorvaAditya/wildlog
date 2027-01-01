@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:app_core/app_core.dart';
+import 'package:app_share/app_share.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,6 +15,7 @@ import 'package:wildlog/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:wildlog/infrastructure/session/no_session_status.dart';
 
 import '../features/settings/helpers.dart';
+import '../helpers/fake_share.dart';
 
 class _MockParksBloc extends MockBloc<ParksEvent, ParksState>
     implements ParksBloc;
@@ -52,7 +54,8 @@ void main() {
       ..registerFactory<ParksBloc>(() => parksBloc)
       ..registerFactory<SettingsBloc>(() => settingsBloc)
       ..registerSingleton<SessionStatus>(const NoSessionStatus())
-      ..registerSingleton<AuthRoutePolicy>(AuthRoutePolicy.open);
+      ..registerSingleton<AuthRoutePolicy>(AuthRoutePolicy.open)
+      ..registerSingleton<ShareService>(FakeShareService());
   });
 
   tearDown(getIt.reset);

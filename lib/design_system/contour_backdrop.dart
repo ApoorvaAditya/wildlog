@@ -1,10 +1,11 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:wildlog/theme/app_theme.dart';
 import 'package:wildlog/theme/theme_context.dart';
 
 /// The ground of every screen: the theme's surface with faint contour
-/// lines over it, behind [child].
+/// lines over it, behind [child], and status bar icons that show on it.
 class ContourBackdrop extends StatelessWidget {
   /// Draws the ground behind [child].
   const new({required this.child, super.key});
@@ -13,11 +14,14 @@ class ContourBackdrop extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => ColoredBox(
-    color: context.colorScheme.surface,
-    child: CustomPaint(
-      painter: ContourPainter(color: context.colorScheme.onSurface),
-      child: child,
+  Widget build(BuildContext context) => AnnotatedRegion(
+    value: AppTheme.overlayStyle(context.colorScheme.brightness),
+    child: ColoredBox(
+      color: context.colorScheme.surface,
+      child: CustomPaint(
+        painter: ContourPainter(color: context.colorScheme.onSurface),
+        child: child,
+      ),
     ),
   );
 }

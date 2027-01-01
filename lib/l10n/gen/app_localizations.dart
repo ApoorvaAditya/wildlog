@@ -653,7 +653,7 @@ abstract class AppLocalizations {
   /// **'Country'**
   String get homeCountryLabel;
 
-  /// Header of the totals on the stats screen.
+  /// Header of the totals in the stats.
   ///
   /// In en, this message translates to:
   /// **'Totals'**
@@ -731,7 +731,7 @@ abstract class AppLocalizations {
   /// **'meters climbed'**
   String get statsMetersLabel;
 
-  /// Header of the milestones on the stats screen.
+  /// Header of the milestones in the stats.
   ///
   /// In en, this message translates to:
   /// **'Milestones'**
@@ -785,13 +785,13 @@ abstract class AppLocalizations {
   /// **'Earned'**
   String get statsMilestoneEarned;
 
-  /// Header of the years on the stats screen.
+  /// Header of the years in the stats.
   ///
   /// In en, this message translates to:
   /// **'Year by year'**
   String get statsYearsSection;
 
-  /// A year on the stats screen.
+  /// A year in the stats.
   ///
   /// In en, this message translates to:
   /// **'{year}'**
@@ -821,7 +821,7 @@ abstract class AppLocalizations {
   /// **'Log a visit and its year shows here.'**
   String get statsNoVisits;
 
-  /// Header of the map the user can share, on the stats screen.
+  /// Header of the map the user can share, in the stats.
   ///
   /// In en, this message translates to:
   /// **'Your map'**

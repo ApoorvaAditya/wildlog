@@ -3,17 +3,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/design_system/adaptive_buttons.dart';
+import 'package:wildlog/design_system/contour_backdrop.dart';
 import 'package:wildlog/features/parks/domain/entities/park_catalog.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
-import 'package:wildlog/features/parks/domain/failures/park_failure.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
-import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
 import 'package:wildlog/features/stats/domain/entities/milestone.dart';
 import 'package:wildlog/features/stats/domain/entities/visit_totals.dart';
-import 'package:wildlog/features/stats/presentation/pages/stats_view.dart';
 import 'package:wildlog/features/stats/presentation/widgets/distance_units.dart';
 import 'package:wildlog/features/stats/presentation/widgets/map_poster.dart';
 import 'package:wildlog/features/stats/presentation/widgets/milestone_badge.dart';
+import 'package:wildlog/features/stats/presentation/widgets/stats_section.dart';
 import 'package:wildlog/features/visits/domain/failures/visit_failure.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/l10n/l10n.dart';
@@ -23,6 +22,22 @@ import '../../../helpers/fake_share.dart';
 import '../../parks/helpers.dart';
 import '../../parks/presentation/pages/parks_test_app.dart';
 import '../../visits/helpers.dart';
+
+/// The section as the home screen shows it: over the ground, in a screen
+/// that scrolls.
+Widget _section(FakeShareService share) => ContourBackdrop(
+  child: Scaffold(
+    body: SingleChildScrollView(
+      child: StatsSection(
+        overview: overviewOf({
+          'zion': ParkStatus.completed,
+          'yosemite': ParkStatus.needToGoBack,
+        }),
+        share: share,
+      ),
+    ),
+  ),
+);
 
 /// Taps Share map and waits, on the real clock, until the picture reaches
 /// [share], since drawing and encoding it is real work.
@@ -48,34 +63,29 @@ void main() {
     'yosemite': ParkStatus.needToGoBack,
   });
 
-  Future<void> pump(
-    WidgetTester tester, {
-    ParksState? parks,
-    VisitsState? visits,
-  }) => pumpParksPage(
-    tester,
-    StatsView(share: share),
-    bloc: parksBlocWith(parks ?? loaded),
-    visits: visitsBlocWith(
-      visits ??
-          VisitsState.loaded(
-            visits: [
-              fullVisit(),
-              visitOf(id: 2, park: 'yosemite', first: '2025-08-01'),
-            ],
-          ),
-    ),
-  );
+  Future<void> pump(WidgetTester tester, {VisitsState? visits}) =>
+      pumpParksPage(
+        tester,
+        _section(share),
+        bloc: parksBlocWith(loaded),
+        visits: visitsBlocWith(
+          visits ??
+              VisitsState.loaded(
+                visits: [
+                  fullVisit(),
+                  visitOf(id: 2, park: 'yosemite', first: '2025-08-01'),
+                ],
+              ),
+        ),
+      );
 
-  testWidgets('shows the parks, totals, milestones and years', (tester) async {
+  testWidgets('shows the totals, milestones and years', (tester) async {
     await pump(tester);
-    expect(find.text('Stats'), findsOneWidget);
-    expect(find.text('2 of 3 parks visited'), findsOneWidget);
-    expect(find.text('1 completed'), findsOneWidget);
     expect(find.text('2 visits'), findsNothing);
     expect(find.bySemanticsLabel('2 visits'), findsOneWidget);
     expect(find.bySemanticsLabel('4 days in parks'), findsOneWidget);
-    expect(find.bySemanticsLabel('2 nights'), findsOneWidget);
+    // The total, and the year the nights were in.
+    expect(find.bySemanticsLabel('2 nights'), findsNWidgets(2));
     expect(find.bySemanticsLabel('1 hike recorded'), findsOneWidget);
     expect(find.bySemanticsLabel('5.0 miles hiked'), findsOneWidget);
     expect(find.bySemanticsLabel('1,476 feet climbed'), findsOneWidget);
@@ -87,6 +97,7 @@ void main() {
     expect(find.bySemanticsLabel('All 3 parks, 1 to go'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('2025'), 200);
     expect(find.text('2026'), findsOneWidget);
+    // The years name their new parks; the poster below does not.
     expect(find.text('Zion'), findsOneWidget);
     expect(find.text('Yosemite'), findsOneWidget);
     expect(find.text('1 new park'), findsNWidgets(2));
@@ -101,17 +112,10 @@ void main() {
     expect(find.bySemanticsLabel(RegExp('hike')), findsNothing);
   });
 
-  testWidgets('waits for the parks and the visits', (tester) async {
+  testWidgets('waits for the visits', (tester) async {
     await pump(tester, visits: const VisitsState.loading());
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
-  });
-
-  testWidgets('says when the parks could not be loaded', (tester) async {
-    await pump(
-      tester,
-      parks: const ParksState.error(ParkFailure.catalogUnavailable()),
-    );
-    expect(find.text('Try again'), findsOneWidget);
+    expect(find.bySemanticsLabel('Loading'), findsOneWidget);
   });
 
   testWidgets('says when the visits could not be loaded', (tester) async {
@@ -193,7 +197,7 @@ void main() {
       final semantics = tester.ensureSemantics();
       await pumpParksPage(
         tester,
-        StatsView(share: share),
+        _section(share),
         bloc: parksBlocWith(loaded),
         visits: visitsBlocWith(VisitsState.loaded(visits: [fullVisit()])),
         theme: theme,
