@@ -53,6 +53,9 @@ const Map<String, _Picture> _pictures = {
   ),
   'american-samoa': _Picture(
     'https://www.nps.gov/common/uploads/structured_data/3C84F8DB-1DD8-B71B-0BD434E17818331B.jpg',
+    alt:
+        'White sand beach and turquoise water on Ofu Island, with green '
+        'peaks beyond.',
   ),
   'arches': _Picture(
     'https://www.nps.gov/common/uploads/structured_data/3C7A0B2B-1DD8-B71B-0BE0E26B0740AA6B.jpg',
@@ -85,9 +88,7 @@ const Map<String, _Picture> _pictures = {
   'channel-islands': _Picture.gallery(
     'https://www.nps.gov/npgallery/GetAsset/EF269C25-155D-4519-3EA5-CD8BB029721A',
     credit: 'NPS',
-    alt:
-        'Anacapa Island’s steep, isolated slopes provide excellent nesting '
-        'sites for a variety of land and sea birds.',
+    alt: 'Aerial view of Anacapa Island surrounded by ocean.',
   ),
   'chiricahua': _Picture(
     'https://www.nps.gov/common/uploads/structured_data/3AA42DAB-A4B2-BF29-C512A967630CAFDD.jpg',
@@ -127,6 +128,8 @@ const Map<String, _Picture> _pictures = {
   ),
   'grand-canyon': _Picture(
     'https://www.nps.gov/common/uploads/structured_data/6DB76AE7-D151-6009-38541DF5F185BA0F.jpg',
+    alt:
+        'Winter clouds and fog around a snow-covered promontory in the canyon.',
   ),
   'grand-teton': _Picture(
     'https://www.nps.gov/common/uploads/structured_data/769E01AF-98C8-ECA3-7799030A09A7F685.jpg',
@@ -151,6 +154,7 @@ const Map<String, _Picture> _pictures = {
   ),
   'hot-springs': _Picture(
     'https://www.nps.gov/common/uploads/structured_data/2417D601-FF9E-BFD8-5C6BD4375064FAD1.jpg',
+    alt: 'Stone entrance pillars in front of a row of four bathhouses.',
   ),
   'indiana-dunes': _Picture(
     'https://www.nps.gov/common/uploads/structured_data/9253EDFB-AAFD-E111-B985CD2747F5C48F.jpg',
@@ -162,7 +166,7 @@ const Map<String, _Picture> _pictures = {
     'https://www.nps.gov/common/uploads/structured_data/94563175-E49B-7FC9-C054DDB9EB3B4217.jpg',
   ),
   'katmai': _Picture(
-    'https://www.nps.gov/common/uploads/structured_data/3C7A32DB-1DD8-B71B-0B37F66E9D0832AF.jpg',
+    'https://www.nps.gov/common/uploads/structured_data/3C7A35BF-1DD8-B71B-0BB1644AA6CF4C8B.jpg',
   ),
   'kenai-fjords': _Picture(
     'https://www.nps.gov/common/uploads/structured_data/BCC539E0-C12C-F7DF-5A919EE253882B5A.jpg',
@@ -190,6 +194,7 @@ const Map<String, _Picture> _pictures = {
   ),
   'new-river-gorge': _Picture(
     'https://www.nps.gov/common/uploads/structured_data/3C7E8F1F-1DD8-B71B-0B03B737CD7AE489.jpg',
+    alt: 'The New River curving around a forested mountain, seen from above.',
   ),
   'north-cascades': _Picture(
     'https://www.nps.gov/common/uploads/structured_data/3C7A5CC2-1DD8-B71B-0BC0F615561921EE.jpg',
@@ -209,6 +214,7 @@ const Map<String, _Picture> _pictures = {
   ),
   'redwood': _Picture(
     'https://www.nps.gov/common/uploads/structured_data/98E40FEC-B73D-6A30-593481BBD8E895D3.jpg',
+    alt: 'A trail through ferns among tall redwood trunks.',
   ),
   'rocky-mountain': _Picture(
     'https://www.nps.gov/common/uploads/structured_data/085DF23D-B12F-CD2D-A986EAE0DCC8B633.jpg',
@@ -278,7 +284,9 @@ Future<void> main(List<String> arguments) async {
     if (unit == null || picture == null) {
       throw StateError('No Park Service data or picture for $id');
     }
-    final full = File('${downloads.path}/$id');
+    // Named by the picture, so a changed choice is fetched anew.
+    final name = Uri.parse(picture.url).pathSegments.last;
+    final full = File('${downloads.path}/$name');
     if (!full.existsSync()) await _download(client, picture.url, full);
     total += await _cut(full, File('$_photos/$id.jpg'), downloads);
 

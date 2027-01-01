@@ -41,7 +41,7 @@ stay as the first-run fallback.
       "description": "Follow the paths where people have walked...",
       "photo": {
         "credit": "NPS Photo / Shane Carte",
-        "alt": "A triangular sandstone mountain overlooks green foliage."
+        "alt": "A triangular sandstone mountain overlooks green and yellow foliage. ..."
       }
     }
   ]
@@ -101,10 +101,15 @@ fvm dart run tool/fetch_park_photos.dart /tmp/nps/parks.json /tmp/nps/full
   Yellowstone, so the script holds the one on
   [its page](https://www.nps.gov/yell/index.htm).
 - The credit is kept as given. The alternative text is the Service's, with a
-  capital and a full stop; the script replaces the ones for Biscayne,
-  Ocmulgee Mounds and Saguaro, which did not say what the picture shows.
+  capital and a full stop; the script replaces those that said too
+  little, described something else or had a typo (American Samoa, Biscayne,
+  Channel Islands, Grand Canyon, Hot Springs, New River Gorge, Ocmulgee
+  Mounds, Redwood and Saguaro).
 - Pictures show the park's landscape and are credited to the Park Service,
-  which makes them public domain. Pictures for Channel Islands and Sequoia come from the Service's photo
+  whose own work is public domain. A credit naming NPS does not prove a
+  staff photographer took it: Everglades' picture is from a park photo contest
+  (`NPS Photo by Nathanael Hartman`), so check its rights before publishing.
+  Pictures for Channel Islands and Sequoia come from the Service's photo
   galleries, as the ones the `parks` endpoint lists did not fit.
 - Black Canyon of the Gunnison, Death Valley and Kings Canyon have originals
   a little smaller than 1200 x 800 and are scaled up.
