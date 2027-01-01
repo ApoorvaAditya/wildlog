@@ -7,6 +7,7 @@ import 'package:wildlog/design_system/contour_backdrop.dart';
 import 'package:wildlog/features/parks/domain/entities/park_catalog.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
+import 'package:wildlog/features/parks/presentation/widgets/zoomable_park_map.dart';
 import 'package:wildlog/features/stats/domain/entities/milestone.dart';
 import 'package:wildlog/features/stats/domain/entities/visit_totals.dart';
 import 'package:wildlog/features/stats/presentation/widgets/distance_units.dart';
@@ -158,6 +159,29 @@ void main() {
     button.onPressed?.call();
     await tester.pump();
     expect(share.images, isEmpty);
+  });
+
+  testWidgets('the poster shows the insets as a picture, and lists parks that '
+      'are on no map', (tester) async {
+    await pumpParksPage(
+      tester,
+      SingleChildScrollView(
+        child: MapPoster(
+          overview: overviewOf().copyWith(
+            catalog: catalogOf([...sampleParks, alaskaParks.first, guamPark]),
+          ),
+        ),
+      ),
+      bloc: parksBlocWith(loaded),
+    );
+    expect(find.text('Alaska'), findsOneWidget);
+    expect(find.text('American Samoa'), findsOneWidget);
+    expect(find.text('War in the Pacific'), findsOneWidget);
+    expect(find.byType(ZoomableParkMap), findsNothing);
+    expect(find.byType(AdaptiveIconButton), findsNothing);
+    for (final ink in tester.widgetList<InkWell>(find.byType(InkWell))) {
+      expect(ink.onTap, isNull);
+    }
   });
 
   testWidgets('a country without a flat map lists its parks on the poster', (

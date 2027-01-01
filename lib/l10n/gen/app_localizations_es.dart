@@ -218,7 +218,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String parkMapRegionSemanticLabel(
+  String parkMapRegionLabel(
     String region,
     int visited,
     int total,

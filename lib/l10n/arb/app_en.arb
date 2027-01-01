@@ -245,8 +245,8 @@
       }
     }
   },
-  "parkMapRegionSemanticLabel": "{region}: {visited} of {total} {total, plural, =1{park} other{parks}} visited, {share}",
-  "@parkMapRegionSemanticLabel": {
+  "parkMapRegionLabel": "{region}: {visited} of {total} {total, plural, =1{park} other{parks}} visited, {share}",
+  "@parkMapRegionLabel": {
     "description": "Screen reader text for a small map, e.g. \"Alaska: 2 of 8 parks visited, 25%\".",
     "placeholders": {
       "region": {

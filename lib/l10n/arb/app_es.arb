@@ -55,7 +55,7 @@
   "parkMapRegionAmericanSamoa": "Samoa Americana",
   "parkMapRegionVirginIslands": "Islas Vírgenes",
   "parkMapRegionVisited": "{visited}/{total} {total, plural, =1{visitado} other{visitados}} · {share}",
-  "parkMapRegionSemanticLabel": "{region}: {visited} de {total} {total, plural, =1{parque visitado} other{parques visitados}}, {share}",
+  "parkMapRegionLabel": "{region}: {visited} de {total} {total, plural, =1{parque visitado} other{parques visitados}}, {share}",
   "parkMapOpenPark": "Abrir {park}",
   "parkMapZoomIn": "Acercar",
   "parkMapZoomOut": "Alejar",

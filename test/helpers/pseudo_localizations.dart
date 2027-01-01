@@ -199,14 +199,12 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
       pseudoLocalize(super.parkMapRegionVisited(visited, total, share));
 
   @override
-  String parkMapRegionSemanticLabel(
+  String parkMapRegionLabel(
     String region,
     int visited,
     int total,
     double share,
-  ) => pseudoLocalize(
-    super.parkMapRegionSemanticLabel(region, visited, total, share),
-  );
+  ) => pseudoLocalize(super.parkMapRegionLabel(region, visited, total, share));
 
   @override
   String parkMapOpenPark(String park) =>

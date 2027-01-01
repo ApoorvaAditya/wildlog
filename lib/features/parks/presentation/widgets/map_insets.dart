@@ -97,7 +97,7 @@ class _InsetCard extends HookWidget {
     return Semantics(
       container: true,
       explicitChildNodes: true,
-      label: l10n.parkMapRegionSemanticLabel(name, visited, total, share),
+      label: l10n.parkMapRegionLabel(name, visited, total, share),
       button: onlyPark != null,
       hint: onlyPark == null ? null : l10n.parkOpenHint,
       onTap: onlyPark,

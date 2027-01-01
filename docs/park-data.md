@@ -73,19 +73,26 @@ A flat map needs its own projection, so it is code: `CountryMap.of` in
 US (`UsMap`) and none for any other country, whose parks are then shown as
 a list. Outlines are keyed by ISO 3166-2 code.
 
-The state outlines are compiled into
+A map has a main area and insets for what lies too far away (ADR 23): for the
+US Alaska, Hawaii, American Samoa and the Virgin Islands. Each area has its
+own outlines, projection and window.
+
+The outlines are compiled into
 `lib/features/parks/presentation/map/us_state_outlines.g.dart`, so the map
 cannot fail to load. They come from us-atlas 3.0.1 (ISC license, derived
-from the Census Bureau's 2017 cartographic boundaries), already projected
-with d3's `geoAlbersUsa` into a 975 x 610 viewport. To regenerate:
+from the Census Bureau's 2017 cartographic boundaries). Its
+`states-albers-10m.json` has the states already projected with d3's
+`geoAlbersUsa` into a 975 x 610 viewport, but not the territories. Those come
+from its `states-10m.json`, in degrees, and are projected by the tool. To
+regenerate:
 
 ```bash
 npm pack us-atlas@3.0.1 && tar xzf us-atlas-3.0.1.tgz
-fvm dart run tool/generate_us_map.dart package/states-albers-10m.json
+fvm dart run tool/generate_us_map.dart \
+  package/states-albers-10m.json package/states-10m.json
 ```
 
-Pins are projected at runtime by `AlbersUsaProjection`, a port of the same
-projection. A test checks that every park's pin lands in (or, for parks that
-are mostly water, right next to) one of its states. Parks the projection
-cannot place, such as American Samoa and the Virgin Islands, are listed as
-chips under the map.
+Pins are projected at runtime by `UsProjections`, which the tool uses too. A
+test checks that every park's pin lands in (or, for parks that are mostly
+water, right next to) one of its states. A park that is on no area is listed
+as a chip under the maps.

@@ -175,12 +175,11 @@ class ZoomableParkMap extends HookWidget {
                             ),
                           );
                         }
-                        ..onEnd = (details) {
+                        // Also when one of two fingers lifts: the other may
+                        // never move again.
+                        ..onEnd = (_) {
                           final settled = camera.value.settled;
-                          if (details.pointerCount == 0 &&
-                              settled != camera.value) {
-                            zoom.glideTo(settled);
-                          }
+                          if (settled != camera.value) zoom.glideTo(settled);
                         },
                     ),
               },

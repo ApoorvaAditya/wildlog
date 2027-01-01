@@ -65,8 +65,8 @@ Park parkOf({
   bestMonths: bestMonths,
 );
 
-/// Zion (Utah), Yosemite (California) and American Samoa, which is off the
-/// map.
+/// Zion (Utah), Yosemite (California) and American Samoa, which has an
+/// inset.
 final List<Park> sampleParks = [
   parkOf(),
   parkOf(
@@ -89,6 +89,36 @@ final List<Park> sampleParks = [
     bestMonths: const {},
   ),
 ];
+
+/// Lake Clark and Kenai Fjords, neighbours on the inset of Alaska.
+final List<Park> alaskaParks = [
+  parkOf(
+    id: 'lake-clark',
+    name: 'Lake Clark',
+    regions: const ['US-AK'],
+    latitude: 60.97,
+    longitude: -153.42,
+    npsCode: 'lacl',
+  ),
+  parkOf(
+    id: 'kenai-fjords',
+    name: 'Kenai Fjords',
+    regions: const ['US-AK'],
+    latitude: 60.19,
+    longitude: -149.63,
+    npsCode: 'kefj',
+  ),
+];
+
+/// A park that is on no map.
+final Park guamPark = parkOf(
+  id: 'war-in-the-pacific',
+  name: 'War in the Pacific',
+  regions: const ['US-GU'],
+  latitude: 13.45,
+  longitude: 144.78,
+  npsCode: 'wapa',
+);
 
 /// A catalog of [parks] (sorted by name, like the repository does).
 ParkCatalog catalogOf([List<Park>? parks]) => ParkCatalog(

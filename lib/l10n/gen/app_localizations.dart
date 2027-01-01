@@ -429,7 +429,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'{region}: {visited} of {total} {total, plural, =1{park} other{parks}} visited, {share}'**
-  String parkMapRegionSemanticLabel(
+  String parkMapRegionLabel(
     String region,
     int visited,
     int total,
