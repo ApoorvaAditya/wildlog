@@ -410,6 +410,17 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
       pseudoLocalize(super.statsMilestoneEveryPark(count));
 
   @override
+  String get statsMilestoneLower48 =>
+      pseudoLocalize(super.statsMilestoneLower48);
+
+  @override
+  String get statsMilestoneAlaska => pseudoLocalize(super.statsMilestoneAlaska);
+
+  @override
+  String get statsMilestoneIslands =>
+      pseudoLocalize(super.statsMilestoneIslands);
+
+  @override
   String statsMilestoneEveryParkCompleted(int count) =>
       pseudoLocalize(super.statsMilestoneEveryParkCompleted(count));
 

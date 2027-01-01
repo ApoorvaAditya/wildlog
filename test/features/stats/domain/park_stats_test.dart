@@ -1,7 +1,14 @@
+import 'dart:io';
+
+import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
+import 'package:wildlog/features/parks/data/models/park_catalog_model.dart';
+import 'package:wildlog/features/parks/domain/entities/park_catalog.dart';
+import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
 import 'package:wildlog/features/stats/domain/entities/milestone.dart';
+import 'package:wildlog/features/stats/domain/entities/park_area.dart';
 import 'package:wildlog/features/stats/domain/entities/park_stats.dart';
 import 'package:wildlog/features/stats/domain/entities/visit_totals.dart';
 import 'package:wildlog/features/visits/domain/entities/activity.dart';
@@ -143,12 +150,108 @@ void main() {
     });
   });
 
+  group('park areas', () {
+    final canada = countryOf('CA', 'Canada');
+
+    test('put every park of the US in one area, by its regions', () {
+      expect(
+        [
+          for (final region in ['US-UT', 'US-AK', 'US-HI', 'US-AS', 'US-VI'])
+            ParkArea.of(parkOf(regions: [region])),
+        ],
+        const [
+          Some(ParkArea.lower48),
+          Some(ParkArea.alaska),
+          Some(ParkArea.islands),
+          Some(ParkArea.islands),
+          Some(ParkArea.islands),
+        ],
+      );
+      expect(
+        ParkArea.of(parkOf(regions: const ['US-WY', 'US-MT', 'US-ID'])),
+        const Some(ParkArea.lower48),
+      );
+      expect(
+        ParkArea.of(parkOf(country: canada, regions: const ['CA-AB'])),
+        const None(),
+      );
+    });
+
+    List<(MilestoneKind, int, int)> areaMilestones(ParkOverview overview) => [
+      for (final m in ParkStats.of(overview, const []).milestones)
+        if (const {
+          MilestoneKind.lower48Parks,
+          MilestoneKind.alaskaParks,
+          MilestoneKind.islandParks,
+        }.contains(m.kind))
+          (m.kind, m.current, m.target),
+    ];
+
+    test('count the parks of each area the catalog has', () {
+      final overview = ParkOverview(
+        catalog: catalogOf([...sampleParks, ...alaskaParks]),
+        progress: progressOf({
+          'zion': ParkStatus.completed,
+          'lake-clark': ParkStatus.needToGoBack,
+          'kenai-fjords': ParkStatus.mostlyComplete,
+        }),
+      );
+      expect(areaMilestones(overview), [
+        (MilestoneKind.lower48Parks, 1, 2),
+        (MilestoneKind.alaskaParks, 2, 2),
+        (MilestoneKind.islandParks, 0, 1),
+      ]);
+    });
+
+    test('leave out an area without parks', () {
+      expect(areaMilestones(overviewOf()).map((m) => m.$1), [
+        MilestoneKind.lower48Parks,
+        MilestoneKind.islandParks,
+      ]);
+    });
+
+    test('are none for a country without areas', () {
+      final overview = ParkOverview(
+        catalog: ParkCatalog(
+          country: canada,
+          parks: NonEmptyList.of(
+            parkOf(id: 'banff', country: canada, regions: const ['CA-AB']),
+          ),
+        ),
+        progress: progressOf(const {}),
+      );
+      expect(areaMilestones(overview), isEmpty);
+    });
+
+    test('split the bundled US parks 53, 8 and 4', () {
+      final catalog =
+          decodeJsonModel(
+                File('assets/parks/us.json').readAsStringSync(),
+                ParkCatalogModel.fromJson,
+              )
+              .flatMap((m) => m.toDomain(unitedStates))
+              .getOrElse(() => fail('invalid us.json'));
+      final overview = ParkOverview(
+        catalog: catalog,
+        progress: progressOf(const {}),
+      );
+      expect(areaMilestones(overview).map((m) => m.$3), [53, 8, 4]);
+      expect(ParkStats.of(overview, const []).milestones, hasLength(16));
+    });
+  });
+
   group('Milestone', () {
     List<Milestone> milestones({int visited = 0, int stamps = 0}) =>
         Milestone.all(
           parksVisited: visited,
           parksCompleted: 0,
           parksTotal: 64,
+          areas: const {
+            // Out of order: the milestones have an order of their own.
+            ParkArea.islands: (visited: 0, total: 4),
+            ParkArea.lower48: (visited: 0, total: 52),
+            ParkArea.alaska: (visited: 0, total: 8),
+          },
           totals: VisitTotals.of([
             for (var i = 0; i < stamps; i++)
               _with(visitOf(id: i + 1), stamp: true),
@@ -161,6 +264,9 @@ void main() {
         (MilestoneKind.parksVisited, 10),
         (MilestoneKind.parksVisited, 25),
         (MilestoneKind.parksVisited, 50),
+        (MilestoneKind.lower48Parks, 52),
+        (MilestoneKind.alaskaParks, 8),
+        (MilestoneKind.islandParks, 4),
         (MilestoneKind.parksVisited, 64),
         (MilestoneKind.parksCompleted, 64),
         (MilestoneKind.stamps, 10),
@@ -178,7 +284,7 @@ void main() {
       final ten = all[1];
       final twentyFive = all[2];
       final fifty = all[3];
-      final stamps = all[6];
+      final stamps = all[9];
       expect((ten.isEarned, ten.remaining), (true, 0));
       expect((twentyFive.isEarned, twentyFive.remaining), (true, 0));
       expect((fifty.isEarned, fifty.remaining), (false, 25));

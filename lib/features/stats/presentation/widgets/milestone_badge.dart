@@ -15,7 +15,7 @@ class MilestoneBadge extends StatelessWidget {
   final Milestone milestone;
 
   /// Width and height of the patch.
-  static const double size = 88;
+  static const double size = 76;
 
   /// The name of [milestone], such as "25 parks".
   static String nameOf(AppLocalizations l10n, Milestone milestone) => switch ((
@@ -31,6 +31,9 @@ class MilestoneBadge extends StatelessWidget {
     (MilestoneKind.parksVisited, false) => l10n.statsMilestoneParks(
       milestone.target,
     ),
+    (MilestoneKind.lower48Parks, _) => l10n.statsMilestoneLower48,
+    (MilestoneKind.alaskaParks, _) => l10n.statsMilestoneAlaska,
+    (MilestoneKind.islandParks, _) => l10n.statsMilestoneIslands,
     (MilestoneKind.stamps, _) => l10n.statsMilestoneStamps(milestone.target),
     (MilestoneKind.magnets, _) => l10n.statsMilestoneMagnets(milestone.target),
     (MilestoneKind.nights, _) => l10n.statsMilestoneNights(milestone.target),

@@ -809,6 +809,24 @@ abstract class AppLocalizations {
   /// **'All {count} parks'**
   String statsMilestoneEveryPark(int count);
 
+  /// A milestone: every park of the 48 bordering US states visited.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower 48 complete'**
+  String get statsMilestoneLower48;
+
+  /// A milestone: every park of Alaska visited.
+  ///
+  /// In en, this message translates to:
+  /// **'Alaska complete'**
+  String get statsMilestoneAlaska;
+
+  /// A milestone: every park of Hawaii, American Samoa and the US Virgin Islands visited.
+  ///
+  /// In en, this message translates to:
+  /// **'Islands complete'**
+  String get statsMilestoneIslands;
+
   /// A milestone: every park of the country marked completed.
   ///
   /// In en, this message translates to:

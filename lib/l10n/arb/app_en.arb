@@ -607,6 +607,18 @@
       }
     }
   },
+  "statsMilestoneLower48": "Lower 48 complete",
+  "@statsMilestoneLower48": {
+    "description": "A milestone: every park of the 48 bordering US states visited."
+  },
+  "statsMilestoneAlaska": "Alaska complete",
+  "@statsMilestoneAlaska": {
+    "description": "A milestone: every park of Alaska visited."
+  },
+  "statsMilestoneIslands": "Islands complete",
+  "@statsMilestoneIslands": {
+    "description": "A milestone: every park of Hawaii, American Samoa and the US Virgin Islands visited."
+  },
   "statsMilestoneEveryParkCompleted": "All {count} completed",
   "@statsMilestoneEveryParkCompleted": {
     "description": "A milestone: every park of the country marked completed.",

@@ -7,6 +7,7 @@ import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
 import 'package:wildlog/features/parks/presentation/widgets/zoomable_park_map.dart';
 import 'package:wildlog/features/stats/domain/entities/milestone.dart';
+import 'package:wildlog/features/stats/domain/entities/park_area.dart';
 import 'package:wildlog/features/stats/domain/entities/visit_totals.dart';
 import 'package:wildlog/features/stats/presentation/widgets/distance_units.dart';
 import 'package:wildlog/features/stats/presentation/widgets/map_poster.dart';
@@ -22,6 +23,11 @@ import 'package:wildlog/theme/app_theme.dart';
 import '../../parks/helpers.dart';
 import '../../parks/presentation/pages/parks_test_app.dart';
 import '../../visits/helpers.dart';
+
+/// Every area, with [visited] of its parks visited.
+Map<ParkArea, ({int visited, int total})> _areas({int visited = 0}) => {
+  for (final area in ParkArea.values) area: (visited: visited, total: 12),
+};
 
 /// The section as the home screen shows it: over the ground, in a screen
 /// that scrolls.
@@ -192,6 +198,7 @@ void main() {
                 parksVisited: 0,
                 parksCompleted: 0,
                 parksTotal: 64,
+                areas: _areas(),
                 totals: VisitTotals.of(const []),
               ))
                 MilestoneBadge.nameOf(l10n, m),
@@ -208,6 +215,9 @@ void main() {
             '10 parks',
             '25 parks',
             '50 parks',
+            'Lower 48 complete',
+            'Alaska complete',
+            'Islands complete',
             'All 64 parks',
             'All 64 completed',
             '10 stamps',
@@ -229,6 +239,7 @@ void main() {
       parksVisited: isEarned ? 65 : 0,
       parksCompleted: isEarned ? 65 : 0,
       parksTotal: 65,
+      areas: _areas(visited: isEarned ? 12 : 0),
       totals: VisitTotals.of([
         if (isEarned)
           for (var i = 0; i < 100; i++)
@@ -240,7 +251,9 @@ void main() {
 
     test('there is more in the picture the higher the goal', () {
       expect(all(isEarned: false).map(MilestoneScenePainter.tierOf), [
-        0, 1, 2, 3, 4, 0, // Parks, then all of them completed.
+        0, 1, 2, 3, // Parks.
+        0, 0, 0, // Areas.
+        4, 0, // Every park visited, then completed.
         0, 1, 2, // Stamps.
         0, 1, // Magnets.
         0, 1, // Nights.
@@ -271,7 +284,7 @@ void main() {
         expect(tester.takeException(), isNull);
         expect(
           find.text(isEarned ? 'Earned' : '10 to go'),
-          isEarned ? findsNWidgets(13) : findsNWidgets(3),
+          isEarned ? findsNWidgets(16) : findsNWidgets(3),
         );
       });
     }

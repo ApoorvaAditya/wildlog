@@ -539,6 +539,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get statsMilestoneLower48 => 'Lower 48 complete';
+
+  @override
+  String get statsMilestoneAlaska => 'Alaska complete';
+
+  @override
+  String get statsMilestoneIslands => 'Islands complete';
+
+  @override
   String statsMilestoneEveryParkCompleted(int count) {
     final intl.NumberFormat countNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
