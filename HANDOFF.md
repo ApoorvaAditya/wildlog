@@ -139,8 +139,11 @@ ADR 20, the globe, is superseded). Key points:
 - Reordering the ranking without a screen reader needs a drag.
 - Leaving the Map tab resets its zoom.
 
-- Looked at on an iOS 26 simulator, light and dark, on Dec 31. Not yet run
-  on a real device or on Android.
+- Looked at on an iOS 26 simulator in the dark theme on Jan 1 (PR 14), and in
+  both themes on Dec 31 (PR 13). Not yet run on Android.
+- Native buttons lay out differently from the stand-ins that tests draw: try
+  new screens on an iOS 26 simulator before merging (PR 14 found a home
+  screen that failed only there).
 - Goldens drawn on macOS can differ from CI's Linux ones by a few pixels on
   curves. If `verify` fails on goldens only, take the `*_testImage.png`
   files from its `golden-failures` artifact as the new goldens, after
