@@ -287,9 +287,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get visitDatesInvalid => 'The last day can\'t be before the first.';
-
-  @override
   String get visitWithLabel => 'With';
 
   @override

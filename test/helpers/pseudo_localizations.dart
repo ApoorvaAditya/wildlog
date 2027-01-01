@@ -260,9 +260,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
       pseudoLocalize(super.visitDates(first, last));
 
   @override
-  String get visitDatesInvalid => pseudoLocalize(super.visitDatesInvalid);
-
-  @override
   String get visitWithLabel => pseudoLocalize(super.visitWithLabel);
 
   @override

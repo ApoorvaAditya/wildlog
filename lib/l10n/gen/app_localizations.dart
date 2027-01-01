@@ -539,12 +539,6 @@ abstract class AppLocalizations {
   /// **'{first} to {last}'**
   String visitDates(DateTime first, DateTime last);
 
-  /// Error: leave is before arrive.
-  ///
-  /// In en, this message translates to:
-  /// **'The last day can\'t be before the first.'**
-  String get visitDatesInvalid;
-
   /// Label of the people the user went with.
   ///
   /// In en, this message translates to:

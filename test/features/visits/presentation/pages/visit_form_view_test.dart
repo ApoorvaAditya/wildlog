@@ -1,3 +1,7 @@
+import 'package:cupertino_native_better/cupertino_native_better.dart'
+    show CNButton;
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoDatePicker;
+import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
@@ -88,6 +92,35 @@ VisitDraft _savedDraft(MockVisitsBloc bloc) {
     VisitsSaved(:final draft) => draft,
     _ => fail('not a save: $event'),
   };
+}
+
+final ThemeData _apple = AppTheme.light().copyWith(
+  platform: TargetPlatform.iOS,
+);
+
+/// Taps [field], then [day] in Material's picker, then OK.
+Future<void> _pickDay(WidgetTester tester, Finder field, String day) async {
+  await tester.tap(field);
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(day));
+  await tester.tap(find.text('OK'));
+  await tester.pumpAndSettle();
+}
+
+CupertinoDatePicker _wheels(WidgetTester tester) =>
+    tester.widget(find.byType(CupertinoDatePicker));
+
+/// Presses the native button [label], which cannot be tapped in a test.
+Future<void> _pressCn(WidgetTester tester, String label) async {
+  tester
+      .widget<CNButton>(
+        find.byWidgetPredicate(
+          (w) => w is CNButton && w.semanticLabel == label,
+        ),
+      )
+      .onPressed
+      ?.call();
+  await tester.pumpAndSettle();
 }
 
 /// The field with [label] as its heading or, if it has none, as its hint.
@@ -211,36 +244,110 @@ void main() {
     );
   });
 
-  testWidgets('picking days: arriving later moves the last day along', (
-    tester,
-  ) async {
+  testWidgets('picking days stays within the limits', (tester) async {
     final bloc = visitsBlocWith(const VisitsState.loaded(visits: []));
     await _pumpForm(tester, visitsBloc: bloc);
-    // Leave before arriving: invalid.
-    await tester.tap(find.text('Dec 30, 2026').last);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('1'));
-    await tester.tap(find.text('OK'));
-    await tester.pumpAndSettle();
-    expect(
-      find.text("The last day can't be before the first."),
-      findsOneWidget,
-    );
 
-    // Arrive on the 31st: the last day follows.
-    await tester.tap(find.text('Dec 30, 2026'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('31'));
-    await tester.tap(find.text('OK'));
-    await tester.pumpAndSettle();
-    expect(find.text('Dec 31, 2026'), findsNWidgets(2));
+    // In the middle of a trip: leaving is still to come.
+    await _pickDay(tester, find.text('Dec 30, 2026').last, '31');
+    expect(find.text('Dec 31, 2026'), findsOneWidget);
+
+    // Arriving is not: tomorrow cannot be picked.
+    await _pickDay(tester, find.text('Dec 30, 2026'), '31');
+    expect(find.text('Dec 30, 2026'), findsOneWidget);
+
+    // Arriving earlier moves the leave day along.
+    await _pickDay(tester, find.text('Dec 30, 2026'), '28');
+    expect(find.text('Dec 28, 2026'), findsOneWidget);
+    expect(find.text('Dec 29, 2026'), findsOneWidget);
+
+    // Leaving before arriving cannot be picked.
+    await _pickDay(tester, find.text('Dec 29, 2026'), '27');
+    expect(find.text('Dec 29, 2026'), findsOneWidget);
 
     // Closing the picker changes nothing.
-    await tester.tap(find.text('Dec 31, 2026').first);
+    await tester.tap(find.text('Dec 28, 2026'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
-    expect(find.text('Dec 31, 2026'), findsNWidgets(2));
+
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(_savedDraft(bloc).dates, datesOf('2026-12-28', '2026-12-29'));
+  });
+
+  testWidgets("Apple's wheels have the same limits", (tester) async {
+    final bloc = visitsBlocWith(const VisitsState.loaded(visits: []));
+    await _pumpForm(tester, visitsBloc: bloc, theme: _apple);
+
+    await tester.tap(find.text('Dec 30, 2026').first);
+    await tester.pumpAndSettle();
+    expect(_wheels(tester).minimumDate, DateTime(1926));
+    expect(_wheels(tester).maximumDate, DateTime(2026, 12, 30));
+    // Down: an earlier year.
+    await tester.drag(
+      find.text('2026'),
+      const Offset(0, 40),
+      kind: PointerDeviceKind.mouse,
+    );
+    await tester.pumpAndSettle();
+    await _pressCn(tester, 'Done');
+    expect(find.text('Dec 30, 2025'), findsNWidgets(2));
+
+    await tester.tap(find.text('Dec 30, 2025').last);
+    await tester.pumpAndSettle();
+    expect(_wheels(tester).minimumDate, DateTime(2025, 12, 30));
+    expect(_wheels(tester).maximumDate, DateTime(2026, 2, 28));
+    await _pressCn(tester, 'Done');
+    await _pressCn(tester, 'Save');
+    expect(_savedDraft(bloc).dates, datesOf('2025-12-30'));
+  });
+
+  group('opening a picker never changes a stored day outside the limits', () {
+    for (final (name, first, last, shown) in [
+      (
+        'in the future and long',
+        '2027-03-01',
+        '2027-06-01',
+        ['Mar 1, 2027', 'Jun 1, 2027'],
+      ),
+      (
+        'before the earliest',
+        '1900-05-01',
+        '1900-05-02',
+        ['May 1, 1900', 'May 2, 1900'],
+      ),
+    ]) {
+      for (final apple in [false, true]) {
+        testWidgets('$name, ${apple ? 'Apple' : 'Material'}', (tester) async {
+          final visit = visitOf(first: first, last: last);
+          final bloc = visitsBlocWith(VisitsState.loaded(visits: [visit]));
+          await _pumpForm(
+            tester,
+            visitId: visit.id.value,
+            visitsBloc: bloc,
+            theme: apple ? _apple : null,
+          );
+          for (final day in shown) {
+            await tester.tap(find.text(day));
+            await tester.pumpAndSettle();
+            if (apple) {
+              await _pressCn(tester, 'Done');
+            } else {
+              await tester.tap(find.text('OK'));
+              await tester.pumpAndSettle();
+            }
+          }
+          if (apple) {
+            await _pressCn(tester, 'Save');
+          } else {
+            await tester.tap(find.text('Save'));
+            await tester.pumpAndSettle();
+          }
+          expect(_savedDraft(bloc).dates, visit.dates);
+        });
+      }
+    }
   });
 
   testWidgets('deleting asks first, then deletes and goes back', (

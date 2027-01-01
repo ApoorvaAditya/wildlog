@@ -14,7 +14,7 @@ void main() {
   final l10n = AppLocalizationsEn();
   setUpAll(initializeDateFormatting);
 
-  test('the permit paper repaints only when they change', () {
+  test('the permit paper repaints only when it changes', () {
     const paper = PermitPaperPainter(
       part: PermitPart.tear,
       paper: Colors.white,

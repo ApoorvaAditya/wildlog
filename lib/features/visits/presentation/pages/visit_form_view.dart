@@ -39,8 +39,8 @@ import 'package:wildlog/theme/theme_context.dart';
 /// location, so they are checked against the loaded parks and visits.
 class VisitFormView extends StatelessWidget {
   /// Creates the form for a visit to [parkId]; a new visit unless [visitId]
-  /// is given. [today] is the first and last day of a new visit, and
-  /// [newId] gives ids to new activities.
+  /// is given. [today] is the first and last day of a new visit and the latest
+  /// day to arrive on; [newId] gives ids to new activities.
   const new({
     required this.parkId,
     required this.today,
@@ -55,7 +55,7 @@ class VisitFormView extends StatelessWidget {
   /// The visit's id as it appears in the location, when editing one.
   final String? visitId;
 
-  /// Today, for a new visit's days.
+  /// Today, for a new visit's days and the latest arrival.
   final CalendarDate today;
 
   /// A new id for each activity added.
@@ -160,8 +160,7 @@ class _VisitForm extends HookWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final start = visit.toNullable();
-    final first = useState(start?.dates.first ?? today);
-    final last = useState(start?.dates.last ?? today);
+    final dates = useState(start?.dates ?? VisitDates.singleDay(today));
     final companions = useState<List<PersonName>>(start?.companions ?? []);
     final activities = useState<List<Activity>>(start?.activities ?? []);
     final stamp = useState(start?.souvenirs.passportStamp ?? false);
@@ -196,7 +195,6 @@ class _VisitForm extends HookWidget {
       ]),
     );
 
-    final dates = VisitDates.create(first: first.value, last: last.value);
     final parsedNotes = _optionalText(notes.text, VisitNotes.create);
     final parsedStay = _optionalText(stayedAt.text, PlaceName.create);
     final parsedAlbum = _optionalText(album.text, GooglePhotosAlbumUrl.create);
@@ -217,7 +215,7 @@ class _VisitForm extends HookWidget {
       ($) => VisitDraft(
         id: visit.map((v) => v.id),
         parkId: park.id,
-        dates: $(dates.toOption()),
+        dates: dates.value,
         notes: $(parsedNotes.toOption()),
         companions: companions.value,
         activities: activities.value,
@@ -253,21 +251,19 @@ class _VisitForm extends HookWidget {
     }
 
     Future<void> pick({required bool arrive}) async {
+      final current = dates.value;
+      final limits = arrive ? current.arriveLimits(today) : current.leaveLimits;
       final picked = await pickDate(
         context,
         title: arrive ? l10n.visitArriveLabel : l10n.visitLeaveLabel,
-        initial: arrive ? first.value : last.value,
-        first: CalendarDate.of(DateTime.utc(1872)),
-        last: CalendarDate.of(DateTime.utc(today.local.year + 1, 12, 31)),
+        initial: arrive ? current.first : current.last,
+        first: limits.first,
+        last: limits.last,
       );
       if (picked == null) return;
-      if (arrive) {
-        first.value = picked;
-        // Arriving after the old leave day moves it along.
-        if (last.value.isBefore(picked)) last.value = picked;
-      } else {
-        last.value = picked;
-      }
+      dates.value = arrive
+          ? current.arrivingOn(picked)
+          : current.leavingOn(picked);
     }
 
     // Read the fields when called: a keyboard's Done can come before the
@@ -334,24 +330,16 @@ class _VisitForm extends HookWidget {
                 children: [
                   PermitDateField(
                     label: l10n.visitArriveLabel,
-                    date: first.value,
+                    date: dates.value.first,
                     onPressed: () => pick(arrive: true),
                   ),
                   PermitDateField(
                     label: l10n.visitLeaveLabel,
-                    date: last.value,
+                    date: dates.value.last,
                     onPressed: () => pick(arrive: false),
                   ),
                 ],
               ),
-              if (dates.isLeft())
-                Padding(
-                  padding: EdgeInsets.only(top: spacing.xs),
-                  child: Semantics(
-                    liveRegion: true,
-                    child: _DatesError(l10n.visitDatesInvalid),
-                  ),
-                ),
             ],
             body: [
               Column(
@@ -479,20 +467,6 @@ class _VisitForm extends HookWidget {
       ),
     );
   }
-}
-
-class _DatesError extends StatelessWidget {
-  const new(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Text(
-    text,
-    style: context.textTheme.bodySmall?.copyWith(
-      color: context.colorScheme.error,
-    ),
-  );
 }
 
 /// Two fields that share the width half and half, as high as each other, or

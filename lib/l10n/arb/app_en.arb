@@ -348,10 +348,6 @@
       }
     }
   },
-  "visitDatesInvalid": "The last day can't be before the first.",
-  "@visitDatesInvalid": {
-    "description": "Error: leave is before arrive."
-  },
   "visitWithLabel": "With",
   "@visitWithLabel": {
     "description": "Label of the people the user went with."
