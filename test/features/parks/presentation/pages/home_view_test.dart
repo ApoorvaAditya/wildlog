@@ -25,12 +25,14 @@ import 'package:wildlog/features/parks/presentation/widgets/park_map.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_picker.dart';
 import 'package:wildlog/features/parks/presentation/widgets/zoomable_park_map.dart';
 import 'package:wildlog/features/stats/presentation/widgets/milestone_badge.dart';
+import 'package:wildlog/features/stats/presentation/widgets/park_photo_stamp.dart';
 import 'package:wildlog/features/stats/presentation/widgets/share_map_button.dart';
 import 'package:wildlog/features/stats/presentation/widgets/stats_section.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/theme/app_theme.dart';
 
 import '../../../../helpers/fake_share.dart';
+import '../../../visits/helpers.dart';
 import '../../helpers.dart';
 import 'parks_test_app.dart';
 
@@ -293,6 +295,25 @@ void main() {
       tester.getTopLeft(find.byType(StatsSection)).dy,
       greaterThan(tester.getTopLeft(find.text('Your stats')).dy),
     );
+  });
+
+  testWidgets('a photo stamp of a year opens its park', (tester) async {
+    useTallScreen(tester);
+    final visited = <String>[];
+    await pumpParksPage(
+      tester,
+      home(),
+      bloc: parksBlocWith(loaded),
+      visits: visitsBlocWith(VisitsState.loaded(visits: [fullVisit()])),
+      visited: visited,
+    );
+    final stamp = find.byType(ParkPhotoStamp);
+    await tester.ensureVisible(stamp);
+    await tester.pumpAndSettle();
+
+    await tester.tap(stamp);
+    await tester.pumpAndSettle();
+    expect(visited, ['/parks/zion']);
   });
 
   testWidgets('a pin on the map opens its park', (tester) async {

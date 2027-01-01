@@ -4,6 +4,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/design_system/app_card.dart';
+import 'package:wildlog/design_system/app_icon.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_stamp_painter.dart';
 import 'package:wildlog/features/stats/domain/entities/year_in_review.dart';
@@ -14,8 +15,9 @@ import 'package:wildlog/theme/theme_context.dart';
 
 /// One year: its counts and its new parks as photo stamps. A year with more
 /// than [previewCount] new parks shows that many and a tile that opens all
-/// of them, with their names; a year with fewer than that and one more shows
-/// them all. Who took the photos is said wherever all are shown (ADR 29).
+/// of them, with their names. A year with up to [previewCount] shows them all,
+/// with names, and has no tile. Who took the photos is said wherever all are
+/// shown (ADR 29).
 class YearStampsCard extends HookWidget {
   /// Shows [year] and reports a pressed park to [onParkSelected].
   const new({required this.year, required this.onParkSelected, super.key});
@@ -362,7 +364,7 @@ class _Link extends StatelessWidget {
                         ),
                       ),
                     ),
-                    Icon(Icons.expand_less, color: ink),
+                    Icon(AppIcons.fold.of(context), size: 20, color: ink),
                   ],
                 ),
               ),

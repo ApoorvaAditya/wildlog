@@ -184,6 +184,7 @@ class _Lettering extends StatelessWidget {
     fit: BoxFit.scaleDown,
     child: Column(
       mainAxisSize: MainAxisSize.min,
+      spacing: 3,
       children: [
         Text(
           number,

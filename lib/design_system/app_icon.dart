@@ -131,4 +131,11 @@ abstract final class AppIcons {
     cupertino: CupertinoIcons.chevron_up_chevron_down,
     sfSymbol: 'chevron.up.chevron.down',
   );
+
+  /// Fold what was opened.
+  static const AppIcon fold = AppIcon._(
+    material: Icons.expand_less,
+    cupertino: CupertinoIcons.chevron_up,
+    sfSymbol: 'chevron.up',
+  );
 }
