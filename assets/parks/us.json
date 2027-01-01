@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "country": "US",
   "kind": "nationalPark",
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "parks": [
     {
       "id": "acadia",
@@ -24,7 +24,12 @@
         8,
         9,
         10
-      ]
+      ],
+      "description": "Acadia National Park protects the natural beauty of the highest rocky headlands along the Atlantic coastline of the United States, an abundance of habitats, and a rich cultural heritage. At 4 million visits a year, it's one of the top 10 most-visited national parks in the United States. Visitors enjoy 27 miles of historic motor roads, 158 miles of hiking trails, and 45 miles of carriage roads.",
+      "photo": {
+        "credit": "NPS Photo by Kelsey Graczyk",
+        "alt": "On a mountain summit with open ocean in the distance, people walk along a trail and enjoy scenery."
+      }
     },
     {
       "id": "american-samoa",
@@ -46,7 +51,12 @@
         7,
         8,
         9
-      ]
+      ],
+      "description": "The National Park of American Samoa invites you to discover the vibrant culture and stunning landscapes of the South Pacific. Experience a world unlike any other, where natural beauty and cultural heritage are protected for future generations. Join us in exploring these islands of sacred earth!",
+      "photo": {
+        "credit": "NPS Photo / Eymard Bangcoro",
+        "alt": "Ofu Island."
+      }
     },
     {
       "id": "arches",
@@ -67,7 +77,12 @@
         5,
         9,
         10
-      ]
+      ],
+      "description": "Discover a landscape of contrasting colors, land forms, and textures unlike any other. The park has over 2,000 natural stone arches, hundreds of soaring pinnacles, massive rock fins, and giant balanced rocks. This red-rock wonderland will amaze you with its formations, refresh you with its trails, and inspire you with its sunsets.",
+      "photo": {
+        "credit": "NPS Photo",
+        "alt": "A stone arch."
+      }
     },
     {
       "id": "badlands",
@@ -88,7 +103,12 @@
         6,
         9,
         10
-      ]
+      ],
+      "description": "The rugged beauty of the Badlands draws visitors from around the world. These striking geologic deposits contain one of the world’s richest fossil beds. Ancient horses and rhinos once roamed here. The park’s 244,000 acres protect an expanse of mixed-grass prairie where bison, bighorn sheep, prairie dogs, and black-footed ferrets live today.",
+      "photo": {
+        "credit": "NPS Photo",
+        "alt": "Layered badlands formations behind fields of green grass under cloudy and billowing clouds."
+      }
     },
     {
       "id": "big-bend",
@@ -111,7 +131,12 @@
         4,
         11,
         12
-      ]
+      ],
+      "description": "There is a place in Far West Texas where night skies are dark as coal and rivers carve temple-like canyons in ancient limestone. Here, at the end of the road, hundreds of bird species take refuge in a solitary mountain range surrounded by weather-beaten desert. Tenacious cactus bloom in sublime southwestern sun, and species diversity is the best in the country. This magical place is Big Bend...",
+      "photo": {
+        "credit": "NPS / B. Trester",
+        "alt": "Santa Elena Canyon."
+      }
     },
     {
       "id": "biscayne",
@@ -133,7 +158,12 @@
         3,
         4,
         12
-      ]
+      ],
+      "description": "Within sight of Miami, yet worlds away, Biscayne protects a rare combination of aquamarine waters, emerald islands, and fish-bejeweled coral reefs. Evidence of 10,000 years of human history is here too; from prehistoric tribes to shipwrecks, and pineapple farmers to presidents. For many, the park is a boating, fishing, and diving destination, while others enjoy a warm breeze and peaceful scenery.",
+      "photo": {
+        "credit": "NPS photo",
+        "alt": "Boca Chita Key and its lighthouse, with downtown Miami beyond."
+      }
     },
     {
       "id": "black-canyon-of-the-gunnison",
@@ -154,7 +184,12 @@
         6,
         9,
         10
-      ]
+      ],
+      "description": "Big enough to be overwhelming, yet still intimate enough to feel the pulse of time. Come see some of the steepest cliffs, oldest rock, and craggiest spires in North America. Forces of nature and the Gunnison River sculpted this canyon over two million years. The result is a vertical wilderness of rock, water, and sky.",
+      "photo": {
+        "credit": "NPS Photo/Lynch",
+        "alt": "Black Canyon near Painted Wall."
+      }
     },
     {
       "id": "bryce-canyon",
@@ -175,7 +210,12 @@
         6,
         9,
         10
-      ]
+      ],
+      "description": "Hoodoos (irregular columns of rock) exist on every continent, but here is the largest concentration found anywhere on Earth. Situated along a high plateau at the top of the Grand Staircase, the park's high elevations include numerous life communities, fantastic dark skies, and geological wonders that defy description.",
+      "photo": {
+        "credit": "NPS Photo / Peter Densmore",
+        "alt": "A red rock landscape and plateau forest glows with the morning sun."
+      }
     },
     {
       "id": "canyonlands",
@@ -196,7 +236,12 @@
         5,
         9,
         10
-      ]
+      ],
+      "description": "Canyonlands is a wilderness of canyons, buttes, and spires carved by the Colorado River and Green River. The park is divided into four distinct districts; no roads join them together. The districts share similar desert ecosystems, but each one provides unique opportunities for adventure and discovery.",
+      "photo": {
+        "credit": "NPS/Neal Herbert",
+        "alt": "A broad stone arch with rock pinnacles in the distance."
+      }
     },
     {
       "id": "capitol-reef",
@@ -217,7 +262,12 @@
         5,
         9,
         10
-      ]
+      ],
+      "description": "Located in south-central Utah in the heart of red rock country, Capitol Reef National Park is a hidden treasure filled with cliffs, canyons, domes, and bridges in the Waterpocket Fold, a geologic monocline (a wrinkle on the earth) extending almost 100 miles.",
+      "photo": {
+        "credit": "NPS Photo",
+        "alt": "Exposed layers of rock in the Waterpocket fold."
+      }
     },
     {
       "id": "carlsbad-caverns",
@@ -240,7 +290,12 @@
         9,
         10,
         11
-      ]
+      ],
+      "description": "High ancient sea ledges, deep rocky canyons, flowering cactus, and desert wildlife—treasures above the ground in the Chihuahuan Desert. Hidden beneath the surface are more than 119 caves—formed when sulfuric acid dissolved limestone leaving behind caverns of all sizes.",
+      "photo": {
+        "credit": "NPS / Michael Larson",
+        "alt": "Photo of Giant Dome and Twin Domes in the Big Room."
+      }
     },
     {
       "id": "channel-islands",
@@ -262,7 +317,12 @@
         6,
         9,
         10
-      ]
+      ],
+      "description": "Channel Islands National Park encompasses five remarkable islands and their ocean environment, preserving and protecting a wealth of natural and cultural resources. Isolation over thousands of years has created unique animals, plants, and archeological resources found nowhere else on Earth and helped preserve a place where visitors can experience coastal southern California as it once was.",
+      "photo": {
+        "credit": "NPS",
+        "alt": "Anacapa Island’s steep, isolated slopes provide excellent nesting sites for a variety of land and sea birds."
+      }
     },
     {
       "id": "chiricahua",
@@ -284,7 +344,12 @@
         5,
         10,
         11
-      ]
+      ],
+      "description": "Explore rhyolite pinnacles and balanced rocks on foot or by car. Relax at the campground under star-filled, dark skies. See how a mountain range rising between two deserts creates a home for diverse wildlife. Imagine history here. Prehistoric peoples, Apaches, Buffalo Soldiers, Civilian Conservation Corps, ranchers, and homesteaders inhabited Chiricahua.",
+      "photo": {
+        "credit": "NPS 2025",
+        "alt": "Enormous balanced rocks with many pinnacles behind and trees in front."
+      }
     },
     {
       "id": "congaree",
@@ -305,7 +370,12 @@
         4,
         10,
         11
-      ]
+      ],
+      "description": "Astonishing biodiversity exists in Congaree National Park, the largest intact expanse of old growth bottomland hardwood forest remaining in the southeastern United States. Waters from the Congaree and Wateree Rivers sweep through the floodplain, carrying nutrients and sediments that nourish and rejuvenate this ecosystem and support the growth of national and state champion trees.",
+      "photo": {
+        "credit": "NPS Photo",
+        "alt": "A view of a bottomland/floodplain forest, with wide based cypress and tupelo trees, cypress knees."
+      }
     },
     {
       "id": "crater-lake",
@@ -325,7 +395,12 @@
         7,
         8,
         9
-      ]
+      ],
+      "description": "Crater Lake inspires awe. Native Americans witnessed its formation 7,700 years ago, when a violent eruption triggered the collapse of a tall peak. Scientists marvel at its purity—fed by rain and snow, it’s the deepest lake in the USA and one of the most pristine on Earth. Artists, photographers, and sightseers gaze in wonder at its blue water and stunning setting atop the Cascade Mountain Range.",
+      "photo": {
+        "credit": "NPS Photo",
+        "alt": "A view of Crater Lake and Wizard Island."
+      }
     },
     {
       "id": "cuyahoga-valley",
@@ -346,7 +421,12 @@
         6,
         9,
         10
-      ]
+      ],
+      "description": "Though a short distance from the urban areas of Cleveland and Akron, Cuyahoga Valley National Park seems worlds away. The park is a refuge for native plants and wildlife, and provides routes of discovery for visitors. The winding Cuyahoga River gives way to deep forests, rolling hills, and open farmlands. Walk or ride the Towpath Trail to follow the historic route of the Ohio & Erie Canal.",
+      "photo": {
+        "credit": "NPS Photo / D.J. Reiser",
+        "alt": "Viewed from above, people stand on a platform near frothy white water falling over a rocky ledge."
+      }
     },
     {
       "id": "death-valley",
@@ -369,7 +449,12 @@
         3,
         11,
         12
-      ]
+      ],
+      "description": "In this below-sea-level basin, steady drought and record summer heat make Death Valley a land of extremes. Yet, each extreme has a striking contrast. Towering peaks are frosted with winter snow. Rare rainstorms bring vast fields of wildflowers. Lush oases harbor tiny fish and refuge for wildlife and humans. Despite its morbid name, a great diversity of life thrives in Death Valley.",
+      "photo": {
+        "credit": "NPS Photo",
+        "alt": "Morning light on the badlands below Zabriskie Point."
+      }
     },
     {
       "id": "denali",
@@ -390,7 +475,12 @@
         6,
         7,
         8
-      ]
+      ],
+      "description": "Denali is six million acres of wild land, bisected by one ribbon of road. Travelers along it see the relatively low-elevation taiga forest give way to high alpine tundra and snowy mountains, culminating in North America's tallest peak, 20,310' Mount McKinley. Wild animals large and small roam un-fenced lands, living as they have for ages. Solitude, tranquility and wilderness await.",
+      "photo": {
+        "credit": "NPS Photo / Nathan Kostegian",
+        "alt": "Snowy mountains reflected in a pond."
+      }
     },
     {
       "id": "dry-tortugas",
@@ -413,7 +503,12 @@
         4,
         11,
         12
-      ]
+      ],
+      "description": "Almost 70 miles (113 km) west of Key West lies the remote Dry Tortugas National Park. This 100-square mile park is mostly open water with seven small islands. Accessible only by boat or seaplane, the park is known the world over as the home of magnificent Fort Jefferson, picturesque blue waters, superlative coral reefs and marine life, and the vast assortment of bird life that frequents the area.",
+      "photo": {
+        "credit": "NPS Photo / Brandon Cintron Gerena",
+        "alt": "An aerial view of the Dry Tortugas."
+      }
     },
     {
       "id": "everglades",
@@ -435,7 +530,12 @@
         3,
         4,
         12
-      ]
+      ],
+      "description": "Established in 1947 as the first national park created for its biodiversity, Everglades National Park protects 1.5 million acres of wetland, forest, and marine habitats and the native plants and animals that call it home. With several international designations, the park provides a major source of drinking water for local residents of South Florida and recreational opportunities for all.",
+      "photo": {
+        "credit": "NPS Photo by Nathanael Hartman",
+        "alt": "A dark sky gives way to a grassy view with a small pool of water in the center."
+      }
     },
     {
       "id": "gates-of-the-arctic",
@@ -456,7 +556,12 @@
         6,
         7,
         8
-      ]
+      ],
+      "description": "This vast landscape does not contain any roads or trails. Visitors discover intact ecosystems where people have lived with the land for over ten thousand years. Wild rivers meander through glacier-carved valleys, caribou migrate along age-old trails, endless summer light fades into aurora-lit night skies of winter. Virtually unchanged, except by the forces of nature.",
+      "photo": {
+        "credit": "NPS Photo / Sean Tevebaugh",
+        "alt": "Aerial view of the Alatna River as it winds through a valley."
+      }
     },
     {
       "id": "gateway-arch",
@@ -477,7 +582,12 @@
         5,
         9,
         10
-      ]
+      ],
+      "description": "Gateway Arch National Park commemorates President Jefferson’s vision of a continental nation, the individuals and cultural groups who helped shape its history, St. Louis’ role in westward expansion, and Dred and Harriet Scott, who sued for their freedom in the Old Courthouse.",
+      "photo": {
+        "credit": "NPS/Jennifer Clark",
+        "alt": "The Gateway Arch against clouds in a blue sky."
+      }
     },
     {
       "id": "glacier",
@@ -497,7 +607,12 @@
         7,
         8,
         9
-      ]
+      ],
+      "description": "A showcase of melting glaciers, alpine meadows, carved valleys, and spectacular lakes. With over 700 miles of trails, Glacier is a paradise for adventurous visitors seeking a landscape steeped in human culture. Relive the days of old through historic chalets, lodges, and the famous Going-to-the-Sun Road.",
+      "photo": {
+        "credit": "NPS Photo",
+        "alt": "The sun sets atop a ridge of mountains; a stream glistens in the mountain valley below."
+      }
     },
     {
       "id": "glacier-bay",
@@ -519,7 +634,12 @@
         6,
         7,
         8
-      ]
+      ],
+      "description": "Covering 3.3 million acres of rugged mountains, dynamic glaciers, temperate rainforest, wild coastlines and deep sheltered fjords, Glacier Bay National Park and Preserve is known as Homeland to the Huna and Yakutat Lingít, and is a highlight of Alaska's Inside Passage. From sea to summit, Glacier Bay offers limitless opportunities for adventure and inspiration.",
+      "photo": {
+        "credit": "NPS Photo",
+        "alt": "Sheltered waters of Glacier Bay."
+      }
     },
     {
       "id": "grand-canyon",
@@ -540,7 +660,12 @@
         5,
         9,
         10
-      ]
+      ],
+      "description": "Entirely within the state of Arizona, the park encompasses 278 miles (447 km) of the Colorado River and adjacent uplands. Located on the ancestral homelands of 11 present day Tribal Communities, Grand Canyon is one of the most spectacular examples of erosion anywhere in the world—a mile deep canyon unmatched in the incomparable vistas it offers visitors from both north and south rims.",
+      "photo": {
+        "credit": "NPS/M. Quinn",
+        "alt": "Winter clouds and fog passing around a snow covered promentary within a vast mile deep canyon."
+      }
     },
     {
       "id": "grand-teton",
@@ -561,7 +686,12 @@
         7,
         8,
         9
-      ]
+      ],
+      "description": "Soaring over a landscape rich with wildlife, pristine lakes, and majestic alpine vistas, the Teton Range stands as a testament to generations of stewards. For over 11,000 years, communities have thrived in the valley known as Jackson Hole, turning these mountains into more than just peaks—they embody imagination and enduring human connection.",
+      "photo": {
+        "credit": "NPS Photo/Tobiason",
+        "alt": "Granite mountains with a cloudy blue sky and green and yellow trees and plants in the foreground."
+      }
     },
     {
       "id": "great-basin",
@@ -582,7 +712,12 @@
         7,
         8,
         9
-      ]
+      ],
+      "description": "From the 13,063-foot summit of Wheeler Peak to the sagebrush-covered foothills, Great Basin National Park hosts a sample of the incredible diversity of the larger Great Basin region. Come and partake of the solitude of the wilderness, walk among ancient bristlecone pines, bask in the darkest of night skies, and explore mysterious subterranean passages. There's a lot more than just desert here.",
+      "photo": {
+        "credit": "NPS Photo",
+        "alt": "Blue sky with green trees in mountain cirque."
+      }
     },
     {
       "id": "great-sand-dunes",
@@ -604,7 +739,12 @@
         6,
         9,
         10
-      ]
+      ],
+      "description": "The tallest dunes in North America are the centerpiece in a diverse landscape of grasslands, wetlands, forests, alpine lakes, and tundra. Stay on a moonless night to experience countless stars in this International Dark Sky Park! Open 24 hours a day, 7 days a week year-round. There are no timed entries or reservations to visit.",
+      "photo": {
+        "credit": "NPS/Patrick Myers",
+        "alt": "Gold cottonwood trees, large dunes, a silver cloud, and snow-capped mountain."
+      }
     },
     {
       "id": "great-smoky-mountains",
@@ -626,7 +766,12 @@
         5,
         6,
         10
-      ]
+      ],
+      "description": "Ridge upon ridge of forest straddles the border between North Carolina and Tennessee in Great Smoky Mountains National Park. World renowned for its diversity of plant and animal life, the beauty of its ancient mountains, and the quality of its remnants of Southern Appalachian mountain culture, this is America's most visited national park. Plan your visit today!",
+      "photo": {
+        "credit": "NPS Photo",
+        "alt": "Bright gold and red leaves shine through the fog in a forest."
+      }
     },
     {
       "id": "guadalupe-mountains",
@@ -647,7 +792,12 @@
         4,
         10,
         11
-      ]
+      ],
+      "description": "Come experience mountains and canyons, desert and dunes, night skies and spectacular vistas within a place unlike any other. Guadalupe Mountains National Park protects the world's most extensive Permian fossil reef, the four highest peaks in Texas, an environmentally diverse collection of flora and fauna, and the stories of lives shaped through conflict, cooperation and survival.",
+      "photo": {
+        "credit": "NPS/Bieri",
+        "alt": "El Capitan with blooming claret cup cacti."
+      }
     },
     {
       "id": "haleakala",
@@ -669,7 +819,12 @@
         6,
         9,
         10
-      ]
+      ],
+      "description": "This special place vibrates with stories of ancient and modern Hawaiian culture and protects the bond between the land and its people. The park also cares for endangered species, some of which exist nowhere else. Come visit this special place - renew your spirit amid stark volcanic landscapes and sub-tropical rain forest with an unforgettable hike through the backcountry.",
+      "photo": {
+        "credit": "NPS",
+        "alt": "'Ahinahina blooms in Haleakala crater."
+      }
     },
     {
       "id": "hawaii-volcanoes",
@@ -690,7 +845,12 @@
         5,
         9,
         10
-      ]
+      ],
+      "description": "Hawai‘i Volcanoes National Park protects some of the most unique geological, biological, and cherished cultural landscapes in the world. Extending from sea level to 13,680 feet, the park encompasses the summits of two of the world's most active volcanoes - Kīlauea and Mauna Loa - and is a designated International Biosphere Reserve and UNESCO World Heritage Site.",
+      "photo": {
+        "credit": "NPS Photo",
+        "alt": "Fountains of molten lava erupting from within a crater next to a whirlwind formed from the eruption."
+      }
     },
     {
       "id": "hot-springs",
@@ -712,7 +872,12 @@
         5,
         10,
         11
-      ]
+      ],
+      "description": "Hot Springs National Park has a rich cultural past. The grand architecture of our historic bathhouses is equally matched by the natural curiosities that have been drawing people here for hundreds of years. Ancient thermal springs, mountain views, incredible geology, forested hikes, and abundant creeks – all in the middle of town – make Hot Springs National Park a unique and beautiful destination.",
+      "photo": {
+        "credit": "NPS photo",
+        "alt": "Stone entrance pillars in front of a row of four bathouses."
+      }
     },
     {
       "id": "indiana-dunes",
@@ -733,7 +898,12 @@
         7,
         8,
         9
-      ]
+      ],
+      "description": "Lake Michigan's might has influenced Indiana Dunes for millennia. Wind and waves have shaped the land, leaving a rich mosaic of habitats along these 15 miles of Indiana coast. Over 50 miles of trails lead through shifting sand dunes, quiet woodlands, sunny prairies and lush wetlands. Known for its striking plant and bird diversity, it's easy to find inspiration throughout the park’s 16,000 acres.",
+      "photo": {
+        "credit": "NPS Photo",
+        "alt": "Michigan Lake beach with green grassy dunes in the background, under a blue sky."
+      }
     },
     {
       "id": "isle-royale",
@@ -753,7 +923,12 @@
         7,
         8,
         9
-      ]
+      ],
+      "description": "Explore a rugged, isolated island far from our connected communities. Isle Royale offers adventures for backpackers, hikers, boaters, paddlers, and divers. Cross Lake Superior and make a commitment: Become a part of this island, and let it become a part of you. Find peace and refuge in island wilderness – because Isle Royale, in turn, finds refuge in us. Help Isle Royale stay wild.",
+      "photo": {
+        "credit": "NPS Photo / Paul Brown",
+        "alt": "Aerial View of Belle Harbor."
+      }
     },
     {
       "id": "joshua-tree",
@@ -775,7 +950,12 @@
         4,
         10,
         11
-      ]
+      ],
+      "description": "Two distinct desert ecosystems, the Mojave and the Colorado, come together in Joshua Tree National Park. A fascinating variety of plants and animals make their homes in a land sculpted by strong winds and occasional torrents of rain. Dark night skies, a rich cultural history, and surreal geologic features add to the wonder of this vast wilderness in southern California. Come explore for yourself!",
+      "photo": {
+        "credit": "NPS Photo / Samantha Laarman",
+        "alt": "Large rock formation with Joshua Trees on a desert landscape."
+      }
     },
     {
       "id": "katmai",
@@ -795,7 +975,12 @@
       "bestMonths": [
         7,
         9
-      ]
+      ],
+      "description": "A landscape is alive underneath our feet, filled with creatures that remind us what it is to be wild. Katmai was established in 1918 to protect the volcanically devastated region surrounding Novarupta and the Valley of Ten Thousand Smokes. Today, Katmai National Park and Preserve also protects 9,000 years of human history and important habitat for salmon and thousands of brown bears.",
+      "photo": {
+        "credit": "NPS/David Jacob",
+        "alt": "Bear standing at the edge of a waterfall while a salmon is leaping towards it."
+      }
     },
     {
       "id": "kenai-fjords",
@@ -815,7 +1000,12 @@
         6,
         7,
         8
-      ]
+      ],
+      "description": "At the edge of the Kenai Peninsula lies a land where the ice age lingers. Nearly 40 glaciers flow from the Harding Icefield, Kenai Fjords' crowning feature. Wildlife thrives in icy waters and lush forests along the fjords once carved by the vast expanse of ice. Today, shrinking glaciers bear witness to the effects of our changing climate.",
+      "photo": {
+        "credit": "NPS Photo, S. Rainone",
+        "alt": "A thin bay surrounded by mountains and ice."
+      }
     },
     {
       "id": "kings-canyon",
@@ -836,7 +1026,12 @@
         7,
         8,
         9
-      ]
+      ],
+      "description": "Huge mountains, rugged foothills, deep canyons, vast caverns, and the world’s largest trees exemplify the diversity of landscapes, life, and beauty here. Explore these pages to plan your visit or to learn about the plants and animals here and the threats they face. Ancient giant sequoias may seem invincible, but they, too are vulnerable.",
+      "photo": {
+        "credit": "NPS/Rick Cain",
+        "alt": "A deep canyon with a forested floor and steep granite cliffs."
+      }
     },
     {
       "id": "kobuk-valley",
@@ -856,7 +1051,12 @@
         6,
         7,
         8
-      ]
+      ],
+      "description": "Caribou, sand dunes, the Kobuk River, Onion Portage - just some of the facets of Kobuk Valley National Park. Thousands of caribou migrate through, their tracks crisscrossing sculpted dunes. The Kobuk River is an ancient and current corridor for people and wildlife. For 9000 years, people came to Onion Portage to harvest caribou as they swam the river. Even today, that rich tradition continues.",
+      "photo": {
+        "credit": "NPS Photo",
+        "alt": "Sun setting on sand dunes."
+      }
     },
     {
       "id": "lake-clark",
@@ -878,7 +1078,12 @@
         7,
         8,
         9
-      ]
+      ],
+      "description": "Lake Clark National Park and Preserve is a land of stunning beauty. Volcanoes steam, salmon run, bears forage, and craggy mountains reflect in shimmering turquoise lakes. Here, too, local people and culture still depend on the land and water. Venture into the park to become part of the wilderness.",
+      "photo": {
+        "credit": "NPS Photo / J.Mills",
+        "alt": "A colorful sky, an island with spruce trees, and mountains in the background reflect in a calm lake."
+      }
     },
     {
       "id": "lassen-volcanic",
@@ -898,7 +1103,12 @@
         7,
         8,
         9
-      ]
+      ],
+      "description": "Lassen Volcanic National Park is home to steaming fumaroles, meadows freckled with wildflowers, clear mountain lakes, and numerous volcanoes. Jagged peaks tell the story of its eruptive past while hot water continues to shape the land.",
+      "photo": {
+        "credit": "NPS Photo / Scott Arnaz",
+        "alt": "A frozen lake below snow-covered trees and peak."
+      }
     },
     {
       "id": "mammoth-cave",
@@ -919,7 +1129,12 @@
         5,
         9,
         10
-      ]
+      ],
+      "description": "Rolling hills, deep river valleys, and the world's longest known cave system. Mammoth Cave National Park is home to thousands of years of human history and a rich diversity of plant and animal life, earning it the title of UNESCO World Heritage Site and International Biosphere Region.",
+      "photo": {
+        "credit": "NPS Photo / J. Cooper",
+        "alt": "Looking out from a large cave entrance with falling water and green trees shown over the entrance."
+      }
     },
     {
       "id": "mesa-verde",
@@ -940,7 +1155,12 @@
         6,
         9,
         10
-      ]
+      ],
+      "description": "For over 700 years, the Ancestral Pueblo people built thriving communities on the mesas and in the cliffs of Mesa Verde. Today, the park protects the rich cultural heritage of 27 Pueblos and Tribes and offers visitors a spectacular window into the past. This World Heritage Site and International Dark Sky Park is home to over a thousand species, including several that live nowhere else on earth.",
+      "photo": {
+        "credit": "NPS Photo",
+        "alt": "Large cliff dwelling in cliff alcove."
+      }
     },
     {
       "id": "mount-rainier",
@@ -960,7 +1180,12 @@
         7,
         8,
         9
-      ]
+      ],
+      "description": "Ascending to 14,410 feet above sea level, Mount Rainier stands as an icon in the Washington landscape. An active volcano, Mount Rainier is the most glaciated peak in the contiguous U.S.A., spawning five major rivers. Subalpine wildflower meadows ring the icy volcano while ancient forest cloaks Mount Rainier’s lower slopes. Wildlife abounds in the park’s ecosystems. A lifetime of discovery awaits.",
+      "photo": {
+        "credit": "NPS Photo",
+        "alt": "A glaciated mountain framed by forested hillsides reflects in a still mountain lake."
+      }
     },
     {
       "id": "new-river-gorge",
@@ -982,7 +1207,12 @@
         6,
         9,
         10
-      ]
+      ],
+      "description": "A rugged, whitewater river flowing northward through deep canyons, the New River is among the oldest rivers on the continent. The park encompasses over 70,000 acres of land along the New River, is rich in cultural and natural history, and offers an abundance of scenic and recreational opportunities.",
+      "photo": {
+        "credit": "NPS photo/Louise McLaughlin",
+        "alt": "Bend in the river."
+      }
     },
     {
       "id": "north-cascades",
@@ -1002,7 +1232,12 @@
         7,
         8,
         9
-      ]
+      ],
+      "description": "Less than three hours from Seattle, an alpine landscape beckons. Discover communities of life adapted to moisture in the west and recurring fire in the east. Explore jagged peaks crowned by more than 300 glaciers. Listen to cascading waters in forested valleys. Witness a landscape sensitive to the Earth's changing climate. Help steward the ecological heart of the Cascades.",
+      "photo": {
+        "credit": "NPS Photo/D. Dixon",
+        "alt": "Trees surround the frame with glacier and mountains in the background."
+      }
     },
     {
       "id": "ocmulgee-mounds",
@@ -1024,7 +1259,12 @@
         5,
         10,
         11
-      ]
+      ],
+      "description": "Welcome to Ocmulgee Mounds National Historical Park. This park is a prehistoric American Indian site, where many different American Indian cultures occupied this land for thousands of years. American Indians first came here during the Paleo-Indian Period hunting Ice Age mammals. Around 900 CE, the Mississippian Period began, and people constructed mounds for their elite, which remain here today.",
+      "photo": {
+        "credit": "NPS",
+        "alt": "Grass-covered earthen mounds under a cloudy sky."
+      }
     },
     {
       "id": "olympic",
@@ -1045,7 +1285,12 @@
         7,
         8,
         9
-      ]
+      ],
+      "description": "With its incredible range of precipitation and elevation, diversity is the hallmark of Olympic National Park. Encompassing nearly a million acres, the park protects a vast wilderness, thousands of years of human history, and several distinctly different ecosystems, including glacier-capped mountains, old-growth temperate rain forests, and over 70 miles of wild coastline. Come explore!",
+      "photo": {
+        "credit": "NPS Photo",
+        "alt": "Hikers sit and watch the sun set behind snow-capped mountains."
+      }
     },
     {
       "id": "petrified-forest",
@@ -1066,7 +1311,12 @@
         5,
         9,
         10
-      ]
+      ],
+      "description": "A landscape where deep time lies fully on display, Petrified Forest National Park blends colorful badlands, vast grasslands, and one of the world’s largest and most vivid collections of petrified wood. Spanning more than 200 million years of geologic history, the park protects ancient fossils, ancestral Puebloan sites, habitat for desert animals, and a sweeping stretch of historic Route 66.",
+      "photo": {
+        "credit": "NPS Photo/Andrew V. Kearns",
+        "alt": "Many petrified logs lay on the ground and on eroded pedestals of clay."
+      }
     },
     {
       "id": "pinnacles",
@@ -1087,7 +1337,12 @@
         4,
         5,
         10
-      ]
+      ],
+      "description": "Around 23 million years ago, a series of volcanic eruptions shaped the landscape that is now Pinnacles National Park. The remnants of these ancient eruptions have formed a striking terrain of rocky spires and deep canyons. Visitors can explore diverse environments, from chaparral and oak woodlands to the cool, shaded depths of canyon floors.",
+      "photo": {
+        "credit": "NPS Photo/ Katherine Fielding",
+        "alt": "A massive rock spire with California condors flying above the peak."
+      }
     },
     {
       "id": "redwood",
@@ -1110,7 +1365,12 @@
         7,
         8,
         9
-      ]
+      ],
+      "description": "Renowned for the world’s tallest trees, Redwood’s landscapes span from open prairies and oak woodlands to pristine rivers and untamed coastline. This ancient home has supported people for thousands of years. The National Park Service and California State Parks now work to safeguard and rejuvenate these lands for everyone’s enjoyment, learning, and inspiration.",
+      "photo": {
+        "credit": "NPS / Steve Olson",
+        "alt": "Reddy-brown colored redwoods."
+      }
     },
     {
       "id": "rocky-mountain",
@@ -1131,7 +1391,12 @@
         7,
         8,
         9
-      ]
+      ],
+      "description": "Rocky Mountain National Park's 415 square miles (265,807 acres) encompasses a spectacular range of mountain environments. From meadows found in the montane life zone to glistening alpine lakes and up to the towering mountain peaks, there is something for everyone to discover. Along the way explore over 300 miles of hiking trails and incredible wildlife viewing.",
+      "photo": {
+        "credit": "NPS",
+        "alt": "Notchtop mountain with a frozen lake in the foreground."
+      }
     },
     {
       "id": "saguaro",
@@ -1154,7 +1419,12 @@
         4,
         11,
         12
-      ]
+      ],
+      "description": "Tucson, Arizona is home to the nation's largest cacti. The giant saguaro is the universal symbol of the American west. These majestic plants, found only in a small portion of the United States, are protected by Saguaro National Park, to the east and west of the modern city of Tucson. Here you have a chance to see these enormous cacti, silhouetted by the beauty of a magnificent desert sunset.",
+      "photo": {
+        "credit": "NPS Photo",
+        "alt": "Saguaro cacti and desert hills dusted with snow."
+      }
     },
     {
       "id": "sequoia",
@@ -1175,7 +1445,12 @@
         7,
         8,
         9
-      ]
+      ],
+      "description": "Huge mountains, rugged foothills, deep canyons, vast caverns, and the world’s largest trees exemplify the diversity of landscapes, life, and beauty here. Explore these pages to plan your visit or to learn about the plants and animals here and the threats they face. Ancient giant sequoias may seem invincible, but they, too are vulnerable.",
+      "photo": {
+        "credit": "NPS",
+        "alt": "Five large sequoias lined up horizontally in the forest with slightly burned bases."
+      }
     },
     {
       "id": "shenandoah",
@@ -1196,7 +1471,12 @@
         6,
         9,
         10
-      ]
+      ],
+      "description": "Just 75 miles from the bustle of Washington, D.C., Shenandoah National Park is a land bursting with cascading waterfalls, spectacular vistas, fields of wildflowers, and quiet wooded hollows. With over 200,000 acres of protected lands that are haven to deer, songbirds, and black bear, there's so much to explore...and your journey begins right here!",
+      "photo": {
+        "credit": "NPS Photo | Brett Raeburn",
+        "alt": "Winter views along the Appalachian Trail to Hightop Summit."
+      }
     },
     {
       "id": "theodore-roosevelt",
@@ -1216,7 +1496,12 @@
         5,
         6,
         9
-      ]
+      ],
+      "description": "When Theodore Roosevelt came to Dakota Territory to hunt bison in 1883, he was a skinny, young, spectacled dude from New York. He could not have imagined how his adventure in this remote and unfamiliar place would forever alter the course of the nation. The rugged landscape and strenuous life that TR experienced here would help shape a conservation policy that we still benefit from today.",
+      "photo": {
+        "credit": "NPS Photo / Mark Meyers",
+        "alt": "A colorfully striped butte in the foreground overlooks a dark green badlands landscape."
+      }
     },
     {
       "id": "virgin-islands",
@@ -1238,7 +1523,12 @@
         3,
         4,
         12
-      ]
+      ],
+      "description": "Go beyond Virgin Islands National Park's stunning white-sand beaches. Hike to historic plantation sites to learn about a challenging past when sugar and enslaved labor dominated life on the island. Visit the Indigenous Taino's ancient petroglyphs. Snorkel coral reefs to discover hidden marine life. Two-thirds of the island of St. John is national park, making it a unique destination for visitors.",
+      "photo": {
+        "credit": "NPS Photo",
+        "alt": "Turquoise water laps white sandy shore fringed with lush green vegetation."
+      }
     },
     {
       "id": "voyageurs",
@@ -1259,7 +1549,12 @@
         7,
         8,
         9
-      ]
+      ],
+      "description": "Voyageurs National Park spans 218,000 acres of lakes, forests, and streams in northern Minnesota. Established in 1975, the park is named after the French-Canadian Voyageurs who once navigated these abundant waters. Voyageurs National Park provides exceptional opportunities for recreation and exploration amidst landscapes rich in natural beauty, history, and cultural heritage.",
+      "photo": {
+        "credit": "NPS Photo / Billy Flynn",
+        "alt": "Photograph of lake in distance viewed through trees."
+      }
     },
     {
       "id": "white-sands",
@@ -1280,7 +1575,12 @@
         4,
         10,
         11
-      ]
+      ],
+      "description": "Rising from the heart of the Tularosa Basin is one of the world's great natural wonders - the glistening white sands of New Mexico. Great wave-like dunes of gypsum sand have engulfed 275 square miles of desert, creating the world's largest gypsum dunefield. White Sands National Park preserves a major portion of this unique dunefield, along with the plants and animals that live here.",
+      "photo": {
+        "credit": "NPS Photo",
+        "alt": "White dunes in foreground with sun setting behind mountain."
+      }
     },
     {
       "id": "wind-cave",
@@ -1300,7 +1600,12 @@
         5,
         6,
         9
-      ]
+      ],
+      "description": "Wind Cave National Park protects two very different worlds - one deep within the earth, the other a sunlit world of many resources. Bison, elk, and other wildlife roam the rolling prairie grasslands and forested hillsides of one of America's oldest national parks. Below the remnant island of intact prairie sits Wind Cave, one of the longest and most complex caves in the world.",
+      "photo": {
+        "credit": "NPS Photo",
+        "alt": "View of Wind Cave National Park from a ridge with scattered ponderosa pine trees and open grassland."
+      }
     },
     {
       "id": "wrangell-st-elias",
@@ -1321,7 +1626,12 @@
         6,
         7,
         8
-      ]
+      ],
+      "description": "Wrangell-St. Elias is a vast national park that rises from the ocean all the way up to 18,008 ft. At 13.2 million acres, the park is the same size as Yellowstone National Park, Yosemite National Park, and Switzerland combined! Within this wild landscape, people continue to live off the land as they have done for centuries. This rugged, beautiful land is filled with opportunities for adventure.",
+      "photo": {
+        "credit": "NPS Photo/ Neal Herbert",
+        "alt": "Glaciers loom over the ocean with large snowy mountains rising into blue skies."
+      }
     },
     {
       "id": "yellowstone",
@@ -1343,7 +1653,12 @@
         5,
         6,
         9
-      ]
+      ],
+      "description": "On March 1, 1872, Yellowstone became the first national park for all to enjoy the unique hydrothermal wonders. Today, millions of people come here each year to camp, hike, and enjoy the majesty of the park.",
+      "photo": {
+        "credit": "NPS/Jim Peaco",
+        "alt": "Brilliant blues and greens of a hot spring ringed by oranges, yellows, reds, and browns."
+      }
     },
     {
       "id": "yosemite",
@@ -1364,7 +1679,12 @@
         6,
         9,
         10
-      ]
+      ],
+      "description": "Not just a great valley, but a shrine to human foresight, the strength of granite, the power of glaciers, the persistence of life, and the tranquility of the High Sierra. First protected in 1864, Yosemite National Park is best known for its waterfalls, but within its nearly 1,200 square miles, you can find deep valleys, grand meadows, ancient giant sequoias, a vast wilderness area, and much more.",
+      "photo": {
+        "credit": "NPS / Cindy Jacoby",
+        "alt": "Glaciated valley with vertical cliffs."
+      }
     },
     {
       "id": "zion",
@@ -1385,7 +1705,12 @@
         5,
         9,
         10
-      ]
+      ],
+      "description": "Follow the paths where people have walked for thousands of years. Gaze up at massive sandstone cliffs of cream, pink, and red that soar into a brilliant blue sky. Experience the tall, stretching walls of a narrow slot canyon. Zion’s unique array of plants and animals will enchant you as you absorb the rich history of the past and enjoy the excitement of present-day adventures.",
+      "photo": {
+        "credit": "NPS Photo / Shane Carte",
+        "alt": "A triangular sandstone mountain overlooks green and yellow foliage. A cloudy blue sky is overhead."
+      }
     }
   ]
 }
