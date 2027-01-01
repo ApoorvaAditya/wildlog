@@ -1,23 +1,27 @@
 import 'package:app_responsive/app_responsive.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/design_system/adaptive_buttons.dart';
 import 'package:wildlog/design_system/contour_backdrop.dart';
 import 'package:wildlog/design_system/grouped_list.dart';
+import 'package:wildlog/design_system/section_heading.dart';
 import 'package:wildlog/design_system/user_text.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_id.dart';
-import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
-import 'package:wildlog/features/parks/presentation/l10n/park_presentation.dart';
 import 'package:wildlog/features/parks/presentation/routes/parks_routes.dart';
+import 'package:wildlog/features/parks/presentation/widgets/park_description_text.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_name_text.dart';
+import 'package:wildlog/features/parks/presentation/widgets/park_photo_header.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_sign_name.dart';
+import 'package:wildlog/features/parks/presentation/widgets/park_status_picker.dart';
+import 'package:wildlog/features/parks/presentation/widgets/park_visit_facts_row.dart';
 import 'package:wildlog/features/parks/presentation/widgets/parks_status_views.dart';
-import 'package:wildlog/features/parks/presentation/widgets/status_mark.dart';
+import 'package:wildlog/features/stats/domain/entities/park_visit_facts.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/features/visits/presentation/l10n/visit_presentation.dart';
 import 'package:wildlog/features/visits/presentation/widgets/visits_failure_listener.dart';
@@ -26,6 +30,8 @@ import 'package:wildlog/theme/theme_context.dart';
 
 /// One park: its facts and the user's status for it. [parkId] comes from
 /// the location, so it is checked against the loaded parks.
+/// One park: its picture and facts, and the user's status for it. [parkId]
+/// comes from the location, so it is checked against the loaded parks.
 class ParkView extends StatelessWidget {
   /// Creates the page of the park with id [parkId].
   const new({required this.parkId, super.key});
@@ -44,8 +50,10 @@ class ParkView extends StatelessWidget {
       ParksLoaded(:final overview) => switch (ParkId.create(parkId)
           .toOption()
           .flatMap(overview.catalog.byId)) {
-        Some(value: final park) => _Frame(
-          child: _Park(park: park, overview: overview),
+        Some(value: final park) => _Park(
+          key: ValueKey(park.id),
+          park: park,
+          overview: overview,
         ),
         None() => const _Frame(child: _NotFound()),
       },
@@ -53,20 +61,61 @@ class ParkView extends StatelessWidget {
   );
 }
 
-class _Frame extends StatelessWidget {
-  const new({required this.child});
+/// The frame of the page. With [hasPhoto] the content starts at the very top
+/// of the screen, under a bar that is clear until the page is scrolled.
+class _Frame extends HookWidget {
+  const new({required this.child, this.hasPhoto = false});
 
   final Widget child;
+  final bool hasPhoto;
 
   @override
-  Widget build(BuildContext context) => ContourBackdrop(
-    child: Scaffold(
-      appBar: AppBar(),
-      body: ParksSaveFailureListener(
-        child: VisitsFailureListener(child: SafeArea(child: child)),
+  Widget build(BuildContext context) {
+    final isUnder = useState(false);
+    final ground = context.colorScheme.surface;
+    final canGoBack = ModalRoute.canPopOf(context) ?? false;
+    return ContourBackdrop(
+      child: Scaffold(
+        extendBodyBehindAppBar: hasPhoto,
+        appBar: AppBar(
+          scrolledUnderElevation: 0,
+          // Text must not run under a clear bar.
+          backgroundColor: hasPhoto && isUnder.value ? ground : null,
+          // A disc of the ground keeps the arrow legible on any picture.
+          leading: hasPhoto && canGoBack
+              ? Center(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: ground.withValues(alpha: 0.8),
+                    ),
+                    child: const BackButton(),
+                  ),
+                )
+              : null,
+        ),
+        body: ParksSaveFailureListener(
+          child: VisitsFailureListener(
+            child: hasPhoto
+                ? NotificationListener<ScrollNotification>(
+                    onNotification: (scroll) {
+                      isUnder.value =
+                          scroll.metrics.pixels >
+                          ParkPhotoHeader.heightFor(
+                                MediaQuery.sizeOf(context).width,
+                              ) -
+                              MediaQuery.paddingOf(context).top -
+                              kToolbarHeight;
+                      return false;
+                    },
+                    child: child,
+                  )
+                : SafeArea(child: child),
+          ),
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _NotFound extends StatelessWidget {
@@ -85,8 +134,8 @@ class _NotFound extends StatelessWidget {
   );
 }
 
-class _Park extends StatelessWidget {
-  const new({required this.park, required this.overview});
+class _Park extends HookWidget {
+  const new({required this.park, required this.overview, super.key});
 
   final Park park;
   final ParkOverview overview;
@@ -99,91 +148,111 @@ class _Park extends StatelessWidget {
     final monthNames = months
         .map((m) => DateFormat.MMM(locale).format(DateTime.utc(2000, m.number)))
         .join(', ');
-    final current = overview.statusOf(park);
     final bloc = context.read<ParksBloc>();
+    final visits = context.watch<VisitsBloc>().state;
     // A park with a visit has been visited, whatever its status says.
-    final hasVisits = context
-        .watch<VisitsBloc>()
-        .state
-        .visitsTo(park.id)
-        .isNotEmpty;
+    final hasVisits = visits.visitsTo(park.id).isNotEmpty;
+    final facts = ParkVisitFacts.of(park.id, overview.catalog, switch (visits) {
+      VisitsLoaded(:final visits) => visits,
+      VisitsInitial() || VisitsLoading() || VisitsError() => const [],
+    });
+    // A picture that cannot be shown leaves the page as if there were none.
+    final isMissing = useState(false);
+    final photo = isMissing.value ? const None() : park.photo;
+    final quiet = context.colorScheme.onSurfaceVariant;
 
-    return ConstrainedContent(
-      child: ListView(
-        padding: EdgeInsets.all(context.spacing.md),
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(child: ParkSignName(park)),
-              SizedBox(width: context.spacing.sm),
-              StatusMark(status: current, size: 30),
-            ],
+    return _Frame(
+      hasPhoto: photo.isSome(),
+      child: Builder(
+        builder: (context) => ListView(
+          padding: EdgeInsets.only(
+            bottom: context.spacing.lg + MediaQuery.paddingOf(context).bottom,
           ),
-          SizedBox(height: context.spacing.xs),
-          // State codes are USPS abbreviations, read out in English.
-          Text(
-            park.regions.items.map((r) => r.local).join(', '),
-            locale: ParkNameText.dataLocale,
-            style: context.textTheme.titleMedium?.copyWith(
-              color: context.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          Text(
-            l10n.parkEstablished(DateTime.utc(park.established.value)),
-            style: context.textTheme.bodyMedium?.copyWith(
-              color: context.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          if (monthNames.isNotEmpty)
-            Text(
-              l10n.parkBestMonths(monthNames),
-              style: context.textTheme.bodyMedium?.copyWith(
-                color: context.colorScheme.onSurfaceVariant,
+          children: [
+            if (photo case Some(value: final photo))
+              ParkPhotoHeader(
+                parkId: park.id,
+                photo: photo,
+                onMissing: () => isMissing.value = true,
               ),
-            ),
-          SizedBox(height: context.spacing.lg),
-          Semantics(
-            header: true,
-            child: Text(
-              l10n.parkStatusSection,
-              style: context.textTheme.titleMedium,
-            ),
-          ),
-          SizedBox(height: context.spacing.sm),
-          Wrap(
-            spacing: context.spacing.sm,
-            runSpacing: context.spacing.sm,
-            children: [
-              for (final status in ParkStatus.values)
-                ChoiceChip(
-                  avatar: StatusMark(status: status),
-                  showCheckmark: false,
-                  label: Text(status.label(l10n)),
-                  selected: status == current,
-                  onSelected: hasVisits && !status.isVisited
-                      ? null
-                      : (_) => bloc.add(
+            SafeArea(
+              top: false,
+              bottom: false,
+              child: ConstrainedContent(
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    context.spacing.md,
+                    photo.isSome() ? context.spacing.xs : context.spacing.md,
+                    context.spacing.md,
+                    0,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ParkSignName(park),
+                      SizedBox(height: context.spacing.xs),
+                      // State codes are USPS abbreviations, read out in
+                      // English.
+                      Text(
+                        park.regions.items.map((r) => r.local).join(', '),
+                        locale: ParkNameText.dataLocale,
+                        style: context.textTheme.titleMedium?.copyWith(
+                          color: quiet,
+                        ),
+                      ),
+                      Text(
+                        l10n.parkEstablished(
+                          DateTime.utc(park.established.value),
+                        ),
+                        style: context.textTheme.bodyMedium?.copyWith(
+                          color: quiet,
+                        ),
+                      ),
+                      if (monthNames.isNotEmpty)
+                        Text(
+                          l10n.parkBestMonths(monthNames),
+                          style: context.textTheme.bodyMedium?.copyWith(
+                            color: quiet,
+                          ),
+                        ),
+                      if (park.description case Some(
+                        value: final description,
+                      )) ...[
+                        SizedBox(height: context.spacing.md),
+                        ParkDescriptionText(description),
+                      ],
+                      if (photo case Some(value: final photo)) ...[
+                        SizedBox(height: context.spacing.sm),
+                        Text(
+                          l10n.parkPhotoCredit(photo.credit),
+                          style: context.textTheme.bodySmall?.copyWith(
+                            color: quiet,
+                          ),
+                        ),
+                      ],
+                      if (facts case Some(value: final facts)) ...[
+                        SizedBox(height: context.spacing.md),
+                        ParkVisitFactsRow(facts),
+                      ],
+                      SectionHeading(l10n.parkStatusSection),
+                      ParkStatusPicker(
+                        status: overview.statusOf(park),
+                        hasVisits: hasVisits,
+                        onChanged: (status) => bloc.add(
                           ParksEvent.statusChanged(
                             parkId: park.id,
                             status: status,
                           ),
                         ),
+                      ),
+                      _ParkVisits(park: park),
+                    ],
+                  ),
                 ),
-            ],
-          ),
-          if (hasVisits) ...[
-            SizedBox(height: context.spacing.xs),
-            Text(
-              l10n.parkStatusVisitedHint,
-              style: context.textTheme.bodySmall?.copyWith(
-                color: context.colorScheme.onSurfaceVariant,
               ),
             ),
           ],
-          SizedBox(height: context.spacing.lg),
-          _ParkVisits(park: park),
-        ],
+        ),
       ),
     );
   }
@@ -202,28 +271,37 @@ class _ParkVisits extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        GroupedSection(
-          header: l10n.visitsSection,
-          footer: visits.isEmpty ? l10n.visitsEmpty : null,
-          children: [
-            for (final visit in visits)
-              Semantics(
-                hint: l10n.visitOpenHint,
-                child: GroupedRow(
-                  title: Text(visitDatesText(l10n, visit.dates)),
-                  subtitle: visitCompanionsText(
-                    l10n,
-                    visit,
-                  ).map<Widget>(UserText.new).toNullable(),
-                  onTap: () => EditVisitRoute(
-                    parkId: park.id.value,
-                    visitId: visit.id.value,
-                  ).push<void>(context),
-                ),
+        SectionHeading(l10n.visitsSection),
+        if (visits.isEmpty)
+          Padding(
+            padding: EdgeInsets.only(bottom: context.spacing.md),
+            child: Text(
+              l10n.visitsEmpty,
+              style: context.textTheme.bodyMedium?.copyWith(
+                color: context.colorScheme.onSurfaceVariant,
               ),
-          ],
-        ),
-        SizedBox(height: context.spacing.sm),
+            ),
+          )
+        else
+          GroupedSection(
+            children: [
+              for (final visit in visits)
+                Semantics(
+                  hint: l10n.visitOpenHint,
+                  child: GroupedRow(
+                    title: Text(visitDatesText(l10n, visit.dates)),
+                    subtitle: visitCompanionsText(
+                      l10n,
+                      visit,
+                    ).map<Widget>(UserText.new).toNullable(),
+                    onTap: () => EditVisitRoute(
+                      parkId: park.id.value,
+                      visitId: visit.id.value,
+                    ).push<void>(context),
+                  ),
+                ),
+            ],
+          ),
         AdaptiveButton(
           label: l10n.visitAddButton,
           onPressed: () =>

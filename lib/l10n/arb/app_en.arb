@@ -183,6 +183,35 @@
       }
     }
   },
+  "parkReadMore": "Read more",
+  "@parkReadMore": {
+    "description": "Button that shows the rest of a park description."
+  },
+  "parkReadLess": "Read less",
+  "@parkReadLess": {
+    "description": "Button that shortens a park description again."
+  },
+  "parkPhotoCredit": "Photo: {credit}",
+  "@parkPhotoCredit": {
+    "description": "Who took the picture of a park.",
+    "placeholders": {
+      "credit": {
+        "type": "String"
+      }
+    }
+  },
+  "parkFactOrder": "Park no.",
+  "@parkFactOrder": {
+    "description": "Label over a number: where the park comes in the order the user first visited their parks."
+  },
+  "parkFactVisits": "Visits",
+  "@parkFactVisits": {
+    "description": "Label over the number of visits to a park."
+  },
+  "parkFactDays": "Days",
+  "@parkFactDays": {
+    "description": "Label over the number of days spent in a park."
+  },
   "parkNotFound": "This park isn't in Wildlog.",
   "@parkNotFound": {
     "description": "Shown when a link opens a park that is not in the park list."
