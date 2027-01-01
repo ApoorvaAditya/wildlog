@@ -10,7 +10,6 @@ import 'package:wildlog/features/ranking/data/repositories/ranking_repository_im
 import 'package:wildlog/features/ranking/domain/entities/park_rankings.dart';
 import 'package:wildlog/features/ranking/domain/failures/ranking_failure.dart';
 import 'package:wildlog/features/ranking/domain/value_objects/country_code.dart';
-import 'package:wildlog/features/ranking/domain/value_objects/ranking_change.dart';
 
 import '../../parks/helpers.dart';
 import '../helpers.dart';
@@ -35,12 +34,13 @@ void main() {
     );
   });
 
-  Future<Either<RankingFailure, ParkRankings>> add(
-    String id, [
+  /// Drags the last of the parks [shown] on screen to the top.
+  Future<Either<RankingFailure, ParkRankings>> move(
+    List<String> shown, [
     CountryCode? country,
   ]) => repository.changeRanking(
     country ?? us,
-    RankingChange.added(parkIdOf(id)),
+    movedOf(shown.last, shown.first, shown),
   );
 
   Object? stored() => jsonDecode(storage.data[key]!);
@@ -54,19 +54,19 @@ void main() {
 
   test('stores each country with the time of its last change', () async {
     final canada = CountryCode.of(countryOf('CA', 'Canada'));
-    await add('zion').then((r) => expect(r.isRight(), isTrue));
+    await move(['yosemite', 'zion']).then((r) => expect(r.isRight(), isTrue));
     clock.advance(const Duration(hours: 1));
-    final result = await add('ca-banff', canada);
+    final result = await move(['ca-jasper', 'ca-banff'], canada);
 
     // The key and the shape are on disk: change them only with a migration.
     expect(stored(), {
       'rankings': {
         'US': {
-          'parkIds': ['zion'],
+          'parkIds': ['zion', 'yosemite'],
           'updatedAt': '2026-12-29T12:00:00.000Z',
         },
         'CA': {
-          'parkIds': ['ca-banff'],
+          'parkIds': ['ca-banff', 'ca-jasper'],
           'updatedAt': '2026-12-29T13:00:00.000Z',
         },
       },
@@ -76,19 +76,22 @@ void main() {
 
   test('stores the time in UTC', () async {
     clock.time = testNow.toLocal();
-    await add('zion').then((r) => expect(r.isRight(), isTrue));
+    await move(['yosemite', 'zion']).then((r) => expect(r.isRight(), isTrue));
 
     expect(storage.data[key], contains('2026-12-29T12:00:00.000Z'));
   });
 
-  test('a change that changes nothing is not an edit', () async {
-    await add('zion').then((r) => expect(r.isRight(), isTrue));
+  test('a move that changes nothing is not an edit', () async {
+    await move(['yosemite', 'zion']).then((r) => expect(r.isRight(), isTrue));
     final before = storage.data[key];
     clock.advance(const Duration(days: 1));
 
     expect(
-      (await add('zion')).map((r) => r.orderOf(us)),
-      right<RankingFailure, Object>(orderOf(['zion'])),
+      (await repository.changeRanking(
+        us,
+        movedOf('yosemite', null, ['zion', 'yosemite']),
+      )).map((r) => r.orderOf(us)),
+      right<RankingFailure, Object>(orderOf(['zion', 'yosemite'])),
     );
     expect(storage.data[key], before);
   });
@@ -103,11 +106,11 @@ void main() {
       },
     });
 
-    final result = await add('yosemite');
+    final result = await move(['zion', 'yosemite']);
 
     expect(
       result.map((r) => r.orderOf(us)),
-      right<RankingFailure, Object>(orderOf(['gone-park', 'zion', 'yosemite'])),
+      right<RankingFailure, Object>(orderOf(['gone-park', 'yosemite', 'zion'])),
     );
   });
 
@@ -147,22 +150,22 @@ void main() {
           await repository.getRankings(),
           const Left<RankingFailure, ParkRankings>(RankingFailure.corrupted()),
         );
-        expect((await add('zion')).isRight(), isTrue);
+        expect((await move(['yosemite', 'zion'])).isRight(), isTrue);
         expect(
           (await repository.getRankings()).map((r) => r.orderOf(us)),
-          right<RankingFailure, Object>(orderOf(['zion'])),
+          right<RankingFailure, Object>(orderOf(['zion', 'yosemite'])),
         );
       });
     }
   });
 
   test('a store that cannot be read is not overwritten', () async {
-    await add('zion').then((r) => expect(r.isRight(), isTrue));
+    await move(['yosemite', 'zion']).then((r) => expect(r.isRight(), isTrue));
     final before = storage.data[key];
     storage.readFailure = const Some(StorageFailure.unavailable());
 
     expect(
-      await add('yosemite'),
+      await move(['zion', 'yosemite']),
       const Left<RankingFailure, ParkRankings>(RankingFailure.storage()),
     );
     expect(storage.data[key], before);
@@ -172,7 +175,7 @@ void main() {
     storage.writeFailure = const Some(StorageFailure.unavailable());
 
     expect(
-      await add('zion'),
+      await move(['yosemite', 'zion']),
       const Left<RankingFailure, ParkRankings>(RankingFailure.storage()),
     );
     verify(() => logger.error(any(that: contains('save')))).called(1);

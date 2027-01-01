@@ -7,10 +7,8 @@ import 'package:wildlog/features/ranking/application/change_ranking.dart';
 import 'package:wildlog/features/ranking/application/get_rankings.dart';
 import 'package:wildlog/features/ranking/domain/entities/park_rankings.dart';
 import 'package:wildlog/features/ranking/domain/failures/ranking_failure.dart';
-import 'package:wildlog/features/ranking/domain/value_objects/ranking_change.dart';
 import 'package:wildlog/features/ranking/presentation/bloc/ranking_bloc.dart';
 
-import '../../../parks/helpers.dart';
 import '../../helpers.dart';
 
 class _MockGet extends Mock implements GetRankings;
@@ -21,19 +19,19 @@ void main() {
   late _MockGet getRankings;
   late _MockChange changeRanking;
 
-  final add = RankingChange.added(parkIdOf('yosemite'));
-  final addEvent = RankingEvent.changed(country: us, change: add);
-  final saved = rankingsOf(['zion', 'yosemite']);
+  final move = movedOf('yosemite', 'zion', ['zion', 'yosemite']);
+  final moveEvent = RankingEvent.changed(country: us, change: move);
+  final saved = rankingsOf(['yosemite', 'zion']);
   const storage = RankingFailure.storage();
   final before = RankingState.loaded(rankings: rankingsOf(['zion']));
   final pending = RankingState.loaded(
     rankings: rankingsOf(['zion']),
-    pending: Some((country: us, order: orderOf(['zion', 'yosemite']))),
+    pending: Some((country: us, order: orderOf(['yosemite', 'zion']))),
   );
 
   setUpAll(() {
     registerFallbackValue(const NoParams());
-    registerFallbackValue(ChangeRankingParams(country: us, change: add));
+    registerFallbackValue(ChangeRankingParams(country: us, change: move));
   });
 
   setUp(() {
@@ -87,7 +85,7 @@ void main() {
     setUp: () => changes(right(saved)),
     build: build,
     seed: () => before,
-    act: (bloc) => bloc.add(addEvent),
+    act: (bloc) => bloc.add(moveEvent),
     expect: () => [pending, RankingState.loaded(rankings: saved)],
   );
 
@@ -97,8 +95,8 @@ void main() {
     build: build,
     seed: () => before,
     act: (bloc) => bloc
-      ..add(addEvent)
-      ..add(addEvent),
+      ..add(moveEvent)
+      ..add(moveEvent),
     expect: () {
       final failed = RankingState.loaded(
         rankings: rankingsOf(['zion']),
@@ -116,7 +114,7 @@ void main() {
     act: (bloc) => bloc.add(
       RankingEvent.changed(
         country: us,
-        change: RankingChange.added(parkIdOf('zion')),
+        change: movedOf('zion', null, ['zion']),
       ),
     ),
     expect: () => const <RankingState>[],
@@ -132,7 +130,7 @@ void main() {
       'ignores changes while $state',
       build: build,
       seed: () => state,
-      act: (bloc) => bloc.add(addEvent),
+      act: (bloc) => bloc.add(moveEvent),
       expect: () => const <RankingState>[],
       verify: (_) => verifyNever(() => changeRanking(any())),
     );

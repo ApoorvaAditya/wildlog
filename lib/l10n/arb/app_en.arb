@@ -849,19 +849,15 @@
   },
   "rankingYourTitle": "Your ranking",
   "@rankingYourTitle": {
-    "description": "Heading above the parks the user ranked"
+    "description": "Heading above the parks the user has been to, in their order"
   },
   "rankingHelp": "Drag the handle to put your favorite first.",
   "@rankingHelp": {
     "description": "Says how to reorder the ranking"
   },
-  "rankingEmpty": "Nothing ranked yet. Add parks from the list below, then drag them into order.",
+  "rankingEmpty": "Parks you've been to show up here. Set a park's status or log a visit to add one.",
   "@rankingEmpty": {
-    "description": "Shown instead of the help while no park is ranked"
-  },
-  "rankingUnrankedTitle": "Not ranked yet",
-  "@rankingUnrankedTitle": {
-    "description": "Heading above the parks without a rank"
+    "description": "Shown instead of the help while the user has been to no park"
   },
   "rankingRankNumber": "{rank}",
   "@rankingRankNumber": {
@@ -883,21 +879,18 @@
       }
     }
   },
-  "rankingAddTooltip": "Add {park} to your ranking",
-  "@rankingAddTooltip": {
-    "description": "Button that ranks a park",
+  "rankingRowVisits": "{regions} · {visits, plural, =1{1 visit} other{{visits} visits}} · {days, plural, =1{1 day} other{{days} days}}",
+  "@rankingRowVisits": {
+    "description": "Second line of a park in the ranking: its states, the visits logged there and the days they add up to",
     "placeholders": {
-      "park": {
+      "regions": {
         "type": "String"
-      }
-    }
-  },
-  "rankingRemoveTooltip": "Remove {park} from your ranking",
-  "@rankingRemoveTooltip": {
-    "description": "Button that takes a park out of the ranking",
-    "placeholders": {
-      "park": {
-        "type": "String"
+      },
+      "visits": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
       }
     }
   },

@@ -9,14 +9,12 @@ part 'ranking_change.freezed.dart';
 /// screen, which would shift every number.
 @freezed
 sealed class RankingChange with _$RankingChange {
-  /// Puts [parkId] at the end of the ranking.
-  const factory added(ParkId parkId) = RankingParkAdded;
-
-  /// Takes [parkId] out of the ranking.
-  const factory removed(ParkId parkId) = RankingParkRemoved;
-
   /// Moves [parkId] right in front of [before], or to the end with `None`.
+  ///
+  /// [shown] is the order that was on screen. It can name parks the ranking
+  /// does not hold yet, so the change carries it for them to be saved too.
   const factory moved({
+    required List<ParkId> shown,
     required ParkId parkId,
     required Option<ParkId> before,
   }) = RankingParkMoved;
