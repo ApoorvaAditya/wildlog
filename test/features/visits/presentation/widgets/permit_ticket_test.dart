@@ -36,7 +36,7 @@ Widget _permit({List<String>? log, bool on = false, String name = 'Sam'}) =>
                 removeLabel: 'Remove $name',
                 onRemoved: () => log?.add('remove'),
               ),
-              PermitAddChip(
+              PermitAddButton(
                 label: 'Add person',
                 onPressed: () => log?.add('add'),
               ),
@@ -154,7 +154,91 @@ void main() {
     await tester.pumpApp(_permit());
     expect(find.byIcon(Icons.check), findsNothing);
     await tester.pumpApp(_permit(on: true));
+    await tester.pumpAndSettle();
     expect(find.byIcon(Icons.check), findsOneWidget);
+  });
+
+  for (final direction in TextDirection.values) {
+    testWidgets('the label makes room for the tick, ${direction.name}', (
+      tester,
+    ) async {
+      Future<void> pump({required bool on, bool still = false}) =>
+          tester.pumpApp(
+            Directionality(
+              textDirection: direction,
+              child: MediaQuery(
+                data: MediaQueryData(disableAnimations: still),
+                child: _permit(on: on),
+              ),
+            ),
+          );
+      final label = find.text('Magnet');
+      final tick = find.byIcon(Icons.check);
+      double middle() => tester.getCenter(find.byType(PermitSwitch)).dx;
+      // How far the label is from the middle, towards the reading end.
+      double shift() =>
+          (tester.getCenter(label).dx - middle()) *
+          (direction == TextDirection.ltr ? 1 : -1);
+
+      await pump(on: false);
+      expect(shift(), moreOrLessEquals(0, epsilon: 0.01));
+
+      await pump(on: true);
+      await tester.pump(PermitSwitch.tickDuration ~/ 4);
+      final early = shift();
+      expect(early, greaterThan(0));
+      final opacity = tester.widget<Opacity>(
+        find.ancestor(of: tick, matching: find.byType(Opacity)).first,
+      );
+      expect(opacity.opacity, inExclusiveRange(0, 1));
+
+      await tester.pumpAndSettle();
+      final end = shift();
+      expect(end, greaterThan(early));
+      // Tick and label are centred together.
+      final both = tester.getRect(tick).expandToInclude(tester.getRect(label));
+      expect(both.center.dx, moreOrLessEquals(middle(), epsilon: 0.01));
+      expect(
+        tester.getCenter(tick).dx < tester.getCenter(label).dx,
+        direction == TextDirection.ltr,
+      );
+
+      await pump(on: false);
+      await tester.pumpAndSettle();
+      expect(shift(), moreOrLessEquals(0, epsilon: 0.01));
+      expect(tick, findsNothing);
+
+      // With reduced motion it is there at once.
+      await pump(on: false, still: true);
+      await pump(on: true, still: true);
+      await tester.pump();
+      expect(shift(), moreOrLessEquals(end, epsilon: 0.01));
+    });
+  }
+
+  testWidgets('a day stays on one line in half a narrow phone', (tester) async {
+    await tester.pumpApp(
+      Scaffold(
+        body: Center(
+          child: SizedBox(
+            width: 100,
+            child: PermitDateField(
+              label: 'Arrive',
+              date: dayOf('2026-12-30'),
+              onPressed: () {},
+            ),
+          ),
+        ),
+      ),
+    );
+    final day = find.text('Dec 30, 2026');
+    final box = find.byType(PermitWell);
+    expect(tester.getSize(box).height, kMinInteractiveDimension);
+    expect(
+      tester.getRect(day).right,
+      lessThanOrEqualTo(tester.getRect(box).right),
+    );
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('the tear joins the stub to the body, its notches with it', (

@@ -134,6 +134,9 @@ abstract final class AppTheme {
         titleTextStyle: base.textTheme.titleLarge?.copyWith(
           fontFamily: slabFont,
           fontWeight: FontWeight.w700,
+          // The text theme has no sizes until a screen is built, so without
+          // one the title falls back to 14.
+          fontSize: 22,
           color: colorScheme.onSurface,
         ),
       ),

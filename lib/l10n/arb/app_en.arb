@@ -259,7 +259,7 @@
   "@visitAddButton": {
     "description": "Button that opens the form for a new visit."
   },
-  "visitNewTitle": "New visit",
+  "visitNewTitle": "Add visit",
   "@visitNewTitle": {
     "description": "Title of the form for a new visit."
   },
@@ -336,9 +336,9 @@
   "@visitActivityHint": {
     "description": "Hint of the field to add an activity."
   },
-  "visitActivityLinkHint": "AllTrails link (optional)",
+  "visitActivityLinkHint": "AllTrails link",
   "@visitActivityLinkHint": {
-    "description": "Hint of the optional AllTrails link of a new activity."
+    "description": "Hint of the AllTrails link of a new activity."
   },
   "visitActivityLinkInvalid": "That isn't an AllTrails link.",
   "@visitActivityLinkInvalid": {
