@@ -149,6 +149,14 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String get parkStatusNotVisited => pseudoLocalize(super.parkStatusNotVisited);
 
   @override
+  String get parkStatusMostlyCompleteShort =>
+      pseudoLocalize(super.parkStatusMostlyCompleteShort);
+
+  @override
+  String get parkStatusNeedToGoBackShort =>
+      pseudoLocalize(super.parkStatusNeedToGoBackShort);
+
+  @override
   String get parkStatusSection => pseudoLocalize(super.parkStatusSection);
 
   @override

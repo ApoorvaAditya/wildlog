@@ -142,7 +142,8 @@ ADR 20, the globe, is superseded). Key points:
   come from `AppSpacing`, whose comments say which gap goes where.
 - `EvenGrid` fills every row; `AppCard`, `SectionHeading`,
   `showAdaptiveSheet` and `showNotice` are the shared pieces (ADR 27).
-- The status cards on the map tab each open a list of their parks. That list
+- The map tab leads with a bar split by status; the four counts under it
+  each open a list of their parks. That list
   is how a screen reader reaches a park that has not been visited.
 - Calendar stays are bars with the park's name, up to three lanes a week.
 - Park pages have a bundled NPS photo and description (ADR 26), the stamp
@@ -179,7 +180,7 @@ ADR 20, the globe, is superseded). Key points:
 | # | Item | Status |
 |---|------|--------|
 | 1 | Percentage next to the number | Done in PR 15 |
-| 2 | Four status cards in one row, as a screenshot to judge | Branch `trial-four-cards`, waiting for a pick |
+| 2 | Four status cards in one row, as a screenshot to judge | Apoorva picked a bar split by status over four counts; done in PR 16 |
 | 3 | The title scrolls away | Done in PR 15 |
 | 4 | No zoom buttons | Done in PR 15 |
 | 5 | Finer outlines for American Samoa and the Virgin Islands | Done in PR 15 |
@@ -188,14 +189,18 @@ ADR 20, the globe, is superseded). Key points:
 | 9, 11 | Every visited park is in the ranking; no add, remove or "not ranked yet" | Done in PR 15 |
 | 10 | Park photo and description | Done in PR 15 |
 | 12 | What else to take from the old spreadsheet | Visit number, visits and days done in PR 15; ideas for the rest are with Apoorva |
-| 13 | Liquid glass bottom bar, as screenshots to choose from | Branch `trial-glass-bar`, waiting for a pick |
+| 13 | Liquid glass bottom bar, as screenshots to choose from | Apoorva kept the current bar; the trial is on branch `trial-glass-bar` |
 | 14 | Apple look instead of Material | Done in PR 15 |
 | 15 | The transitions each platform's users expect | Done in PR 15; replaces item 20 of the Dec 31 list |
 | 17 to 20 | Visit form: link label, title size, "Add visit", centred switches | Done in PR 15 |
 | 21, 23 | Calendar: names in bars that span the days, no legend | Done in PR 15 |
 | 22 | Contour lines stop at the page's edge | Done in PR 15 |
 | 24 | App icon P2 | Done in PR 15 |
-| 25 | Stamp status picker, smaller | Done in PR 15, waiting for a yes on the size |
+| 25 | Stamp status picker, smaller | Done in PR 15, size approved; the stamp lands with an animation since PR 16 |
+
+Later on Jan 1, done in PR 16: no "Drag the handle" line on the ranking, and
+park descriptions justified. Short calendar names for the long park names are
+proposed, waiting for a pick.
 
 ## Apoorva's feedback list (Dec 31)
 

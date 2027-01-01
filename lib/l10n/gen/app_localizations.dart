@@ -341,6 +341,18 @@ abstract class AppLocalizations {
   /// **'Not visited'**
   String get parkStatusNotVisited;
 
+  /// Mostly complete, shortened to fit a quarter of a phone's width on the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Mostly'**
+  String get parkStatusMostlyCompleteShort;
+
+  /// Need to go back, shortened to fit a quarter of a phone's width on the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get parkStatusNeedToGoBackShort;
+
   /// Header of the status choices on a park page.
   ///
   /// In en, this message translates to:
@@ -443,7 +455,7 @@ abstract class AppLocalizations {
   /// **'Opens the park'**
   String get parkOpenHint;
 
-  /// Screen reader hint of a status card on the home screen.
+  /// Screen reader hint of a status's count on the home screen.
   ///
   /// In en, this message translates to:
   /// **'Lists these parks'**
@@ -899,7 +911,7 @@ abstract class AppLocalizations {
   /// **'{share}'**
   String parksShare(double share);
 
-  /// Screen reader text for a status card, e.g. "Completed: 12, 18%".
+  /// Screen reader text for a status's count, e.g. "Completed: 12, 18%".
   ///
   /// In en, this message translates to:
   /// **'{status}: {count}, {share}'**

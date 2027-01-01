@@ -41,6 +41,8 @@
   "parkStatusMostlyComplete": "Casi completo",
   "parkStatusNeedToGoBack": "Hay que volver",
   "parkStatusNotVisited": "Sin visitar",
+  "parkStatusMostlyCompleteShort": "Casi",
+  "parkStatusNeedToGoBackShort": "Volver",
   "parkStatusSection": "Tu estado",
   "parkEstablished": "Creado en {year}",
   "parkBestMonths": "Mejores meses: {months}",

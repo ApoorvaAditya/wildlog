@@ -148,6 +148,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get parkStatusNotVisited => 'Not visited';
 
   @override
+  String get parkStatusMostlyCompleteShort => 'Mostly';
+
+  @override
+  String get parkStatusNeedToGoBackShort => 'Go back';
+
+  @override
   String get parkStatusSection => 'Your status';
 
   @override
