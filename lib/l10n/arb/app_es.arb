@@ -48,7 +48,7 @@
   "parkErrorCatalogCorrupted": "La lista de parques de Wildlog está dañada.",
   "parkErrorStorage": "No se pudieron leer ni guardar los estados de tus parques en este dispositivo.",
   "parkErrorCorruptedProgress": "No se pudieron leer tus estados guardados. Al elegir un estado se vuelven a guardar.",
-  "parkMapSemanticLabel": "Mapa de parques. Para abrir un parque, ve a la pestaña Clasificación.",
+  "parkMapSemanticLabel": "Mapa de parques. Para abrir un parque, usa las tarjetas de estado que hay encima del mapa.",
   "parkMapOffMap": "Fuera del mapa",
   "parkOpenHint": "Abre el parque",
   "parkListSubtitle": "{regions} · {status}",
@@ -171,11 +171,7 @@
   "parkMapRegionHawaii": "Hawái",
   "parkMapRegionAmericanSamoa": "Samoa Americana",
   "parkMapRegionVirginIslands": "Islas Vírgenes",
-  "parkMapRegionVisited": "{visited}/{total} {total, plural, =1{visitado} other{visitados}} · {share}",
+  "parkMapRegionVisited": "{visited}/{total} · {share}",
   "parkMapRegionLabel": "{region}: {visited} de {total} {total, plural, =1{parque visitado} other{parques visitados}}, {share}",
-  "parkMapOpenPark": "Abrir {park}",
-  "parkMapZoomIn": "Acercar",
-  "parkMapZoomOut": "Alejar",
-  "parkMapZoomInRegion": "Acercar {region}",
-  "parkMapZoomOutRegion": "Ver todo {region}"
+  "parkMapOpenPark": "Abrir {park}"
 }

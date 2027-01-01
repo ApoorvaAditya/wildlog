@@ -1,10 +1,7 @@
 import 'package:flutter/semantics.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wildlog/design_system/adaptive_buttons.dart';
-import 'package:wildlog/design_system/app_icon.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
-import 'package:wildlog/features/parks/presentation/map/map_camera.dart';
 import 'package:wildlog/features/parks/presentation/map/park_map_layout.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_map_painter.dart';
 import 'package:wildlog/features/parks/presentation/widgets/zoomable_park_map.dart';
@@ -42,28 +39,32 @@ class MapInsets extends StatelessWidget {
         >= 2 => 2,
         _ => 1,
       };
-      return Column(
-        spacing: context.spacing.sm,
-        children: [
-          for (var first = 0; first < insets.length; first += columns)
-            IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: context.spacing.sm,
-                children: [
-                  for (var i = first; i < first + columns; i++)
-                    Expanded(
-                      child: i < insets.length
-                          ? _InsetCard(
-                              inset: insets[i],
-                              onParkSelected: onParkSelected,
-                            )
-                          : const SizedBox.shrink(),
-                    ),
-                ],
+      // Every row as high as the highest, so that the cards are all alike,
+      // also when one name takes two lines.
+      return IntrinsicHeight(
+        child: Column(
+          spacing: context.spacing.sm,
+          children: [
+            for (var first = 0; first < insets.length; first += columns)
+              Expanded(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: context.spacing.sm,
+                  children: [
+                    for (var i = first; i < first + columns; i++)
+                      Expanded(
+                        child: i < insets.length
+                            ? _InsetCard(
+                                inset: insets[i],
+                                onParkSelected: onParkSelected,
+                              )
+                            : const SizedBox.shrink(),
+                      ),
+                  ],
+                ),
               ),
-            ),
-        ],
+          ],
+        ),
       );
     },
   );
@@ -111,7 +112,7 @@ class _InsetCard extends HookWidget {
       child: Material(
         color: context.colorScheme.surface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
           side: BorderSide(color: context.colorScheme.outlineVariant),
         ),
         clipBehavior: Clip.antiAlias,
@@ -119,36 +120,16 @@ class _InsetCard extends HookWidget {
           onTap: onlyPark,
           excludeFromSemantics: true,
           child: Padding(
-            padding: EdgeInsets.all(context.spacing.sm),
+            padding: EdgeInsets.all(context.spacing.md),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: context.spacing.xs,
               children: [
-                ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minHeight: select == null ? 0 : kMinInteractiveDimension,
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: ExcludeSemantics(
-                          child: Text(
-                            name,
-                            style: context.textTheme.titleMedium,
-                          ),
-                        ),
-                      ),
-                      if (canZoom)
-                        // Of a given size: a native button cannot say what
-                        // size it would like, which IntrinsicHeight asks.
-                        SizedBox.square(
-                          dimension: kMinInteractiveDimension,
-                          child: _InsetZoomButton(
-                            name: name,
-                            layout: layout,
-                            zoom: zoom,
-                          ),
-                        ),
-                    ],
+                ExcludeSemantics(
+                  child: Text(
+                    name,
+                    textAlign: TextAlign.center,
+                    style: context.textTheme.titleMedium,
                   ),
                 ),
                 const Spacer(),
@@ -169,10 +150,10 @@ class _InsetCard extends HookWidget {
                           ),
                   ),
                 ),
-                SizedBox(height: context.spacing.xs),
                 ExcludeSemantics(
                   child: Text(
                     l10n.parkMapRegionVisited(visited, total, share),
+                    textAlign: TextAlign.center,
                     style: context.textTheme.labelMedium?.copyWith(
                       color: context.colorScheme.onSurfaceVariant,
                     ),
@@ -182,34 +163,6 @@ class _InsetCard extends HookWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// Zooms in on the parks of an inset, and back out to all of it.
-class _InsetZoomButton extends HookWidget {
-  const new({required this.name, required this.layout, required this.zoom});
-
-  final String name;
-  final MapAreaLayout layout;
-  final MapZoom zoom;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final camera = zoom.camera;
-    final isZoomed = useListenableSelector(camera, () => camera.value.isZoomed);
-    return AdaptiveIconButton(
-      icon: isZoomed ? AppIcons.zoomOut : AppIcons.zoomIn,
-      label: isZoomed
-          ? l10n.parkMapZoomOutRegion(name)
-          : l10n.parkMapZoomInRegion(name),
-      emphasis: ButtonEmphasis.subtle,
-      onPressed: () => zoom.glideTo(
-        isZoomed
-            ? MapCamera.whole
-            : MapCamera.around(layout.placed.map((p) => p.position)),
       ),
     );
   }

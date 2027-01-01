@@ -84,18 +84,17 @@ own outlines, projection and window.
 
 The outlines are compiled into
 `lib/features/parks/presentation/map/us_state_outlines.g.dart`, so the map
-cannot fail to load. They come from us-atlas 3.0.1 (ISC license, derived
-from the Census Bureau's 2017 cartographic boundaries). Its
-`states-albers-10m.json` has the states already projected with d3's
-`geoAlbersUsa` into a 975 x 610 viewport, but not the territories. Those come
-from its `states-10m.json`, in degrees, and are projected by the tool. To
-regenerate:
+cannot fail to load. Both sources are the Census Bureau's cartographic
+boundaries, which are public domain:
 
-```bash
-npm pack us-atlas@3.0.1 && tar xzf us-atlas-3.0.1.tgz
-fvm dart run tool/generate_us_map.dart \
-  package/states-albers-10m.json package/states-10m.json
-```
+- The 48 states and DC come from us-atlas 3.0.1 (ISC license, 2017, 1:10m).
+  Its `states-albers-10m.json` has them already projected with d3's
+  `geoAlbersUsa` into a 975 x 610 viewport.
+- The insets come from `cb_2025_us_state_500k` (1:500k), cut and simplified
+  with mapshaper, and projected by the tool.
+
+The exact commands to download, convert and regenerate are at the top of
+`tool/generate_us_map.dart`.
 
 Pins are projected at runtime by `UsProjections`, which the tool uses too. A
 test checks that every park's pin lands in (or, for parks that are mostly

@@ -80,7 +80,7 @@ void main() {
     expect(find.byType(ParkMap), findsOneWidget);
     expect(find.byType(ParkList), findsNothing);
     expect(find.text('American Samoa'), findsOneWidget);
-    expect(find.text('0/1 visited · 0%'), findsOneWidget);
+    expect(find.text('0/1 · 0%'), findsOneWidget);
     expect(find.text('Not on the map'), findsNothing);
     expect(tab('Map'), findsOneWidget);
     expect(tab('Ranking'), findsOneWidget);

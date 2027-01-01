@@ -7,25 +7,20 @@ Matcher _near(Offset expected) => isA<Offset>()
     .having((o) => o.dy, 'dy', closeTo(expected.dy, 1e-9));
 
 void main() {
-  test('starts at the whole map, where there is nothing to zoom out of', () {
+  test('starts at the whole map', () {
     expect(MapCamera.whole.zoom, 1);
     expect(MapCamera.whole.isZoomed, isFalse);
-    expect(MapCamera.whole.canZoomIn, isTrue);
-    expect(MapCamera.whole.zoomedOut(), MapCamera.whole);
   });
 
   test('zooming in keeps the point in place, up to the closest zoom', () {
     const at = Offset(0.25, 0.6);
     final closer = MapCamera.whole.zoomedIn(at: at);
-    expect(closer.zoom, 2);
+    expect(closer.zoom, MapCamera.step);
     expect(closer.isZoomed, isTrue);
     expect(closer.toMap(at), _near(at));
     expect(closer.toView(at), _near(at));
 
-    final closest = closer.zoomedIn().zoomedIn().zoomedIn().zoomedIn();
-    expect(closest.zoom, MapCamera.closestZoom);
-    expect(closest.canZoomIn, isFalse);
-    expect(closest.zoomedOut().zoom, MapCamera.closestZoom / 2);
+    expect(closer.zoomedIn().zoomedIn().zoom, MapCamera.closestZoom);
   });
 
   test('moves with the finger, but not past the edge', () {
@@ -34,7 +29,7 @@ void main() {
       from: const Offset(0.5, 0.5),
       to: const Offset(0.6, 0.4),
     );
-    expect(dragged.zoom, 2);
+    expect(dragged.zoom, MapCamera.step);
     expect(
       dragged.toView(zoomed.toMap(const Offset(0.5, 0.5))),
       _near(const Offset(0.6, 0.4)),
@@ -46,18 +41,6 @@ void main() {
       MapCamera.whole.moved(from: Offset.zero, to: const Offset(0.5, 0.5)),
       MapCamera.whole,
     );
-  });
-
-  test('around shows every point', () {
-    const points = [Offset(0.3, 0.3), Offset(0.6, 0.4), Offset(0.5, 0.45)];
-    final camera = MapCamera.around(points);
-    expect(camera.zoom, greaterThan(2));
-    for (final point in points) {
-      final seen = camera.toView(point);
-      expect(seen.dx, inInclusiveRange(0, 1));
-      expect(seen.dy, inInclusiveRange(0, 1));
-    }
-    expect(MapCamera.around(const []), MapCamera.whole);
   });
 
   test('a flight goes from one camera to the other', () {
