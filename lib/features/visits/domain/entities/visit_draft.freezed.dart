@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$VisitDraft {
 
- Option<UniqueId> get id; ParkId get parkId; VisitDates get dates; Option<VisitNotes> get notes; Option<VisitRating> get rating; List<PersonName> get companions; List<Activity> get activities; List<PhotoRef> get photos; Option<PlaceName> get stayedAt; Souvenirs get souvenirs;
+ Option<UniqueId> get id; ParkId get parkId; VisitDates get dates; Option<VisitNotes> get notes; List<PersonName> get companions; List<Activity> get activities; List<PhotoRef> get photos; Option<PlaceName> get stayedAt; Souvenirs get souvenirs;
 /// Create a copy of VisitDraft
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $VisitDraftCopyWith<VisitDraft> get copyWith => _$VisitDraftCopyWithImpl<VisitDr
 @override
 bool operator ==(Object other) {
   final _this = this as VisitDraft;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is VisitDraft&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.parkId, _this.parkId) || other.parkId == _this.parkId)&&(identical(other.dates, _this.dates) || other.dates == _this.dates)&&(identical(other.notes, _this.notes) || other.notes == _this.notes)&&(identical(other.rating, _this.rating) || other.rating == _this.rating)&&const DeepCollectionEquality().equals(other.companions, _this.companions)&&const DeepCollectionEquality().equals(other.activities, _this.activities)&&const DeepCollectionEquality().equals(other.photos, _this.photos)&&(identical(other.stayedAt, _this.stayedAt) || other.stayedAt == _this.stayedAt)&&(identical(other.souvenirs, _this.souvenirs) || other.souvenirs == _this.souvenirs));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VisitDraft&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.parkId, _this.parkId) || other.parkId == _this.parkId)&&(identical(other.dates, _this.dates) || other.dates == _this.dates)&&(identical(other.notes, _this.notes) || other.notes == _this.notes)&&const DeepCollectionEquality().equals(other.companions, _this.companions)&&const DeepCollectionEquality().equals(other.activities, _this.activities)&&const DeepCollectionEquality().equals(other.photos, _this.photos)&&(identical(other.stayedAt, _this.stayedAt) || other.stayedAt == _this.stayedAt)&&(identical(other.souvenirs, _this.souvenirs) || other.souvenirs == _this.souvenirs));
 }
 
 
 @override
 int get hashCode {
   final _this = this as VisitDraft;
-  return Object.hash(runtimeType,_this.id,_this.parkId,_this.dates,_this.notes,_this.rating,const DeepCollectionEquality().hash(_this.companions),const DeepCollectionEquality().hash(_this.activities),const DeepCollectionEquality().hash(_this.photos),_this.stayedAt,_this.souvenirs);
+  return Object.hash(runtimeType,_this.id,_this.parkId,_this.dates,_this.notes,const DeepCollectionEquality().hash(_this.companions),const DeepCollectionEquality().hash(_this.activities),const DeepCollectionEquality().hash(_this.photos),_this.stayedAt,_this.souvenirs);
 }
 
 @override
 String toString() {
   final _this = this as VisitDraft;
-  return 'VisitDraft(id: ${_this.id}, parkId: ${_this.parkId}, dates: ${_this.dates}, notes: ${_this.notes}, rating: ${_this.rating}, companions: ${_this.companions}, activities: ${_this.activities}, photos: ${_this.photos}, stayedAt: ${_this.stayedAt}, souvenirs: ${_this.souvenirs})';
+  return 'VisitDraft(id: ${_this.id}, parkId: ${_this.parkId}, dates: ${_this.dates}, notes: ${_this.notes}, companions: ${_this.companions}, activities: ${_this.activities}, photos: ${_this.photos}, stayedAt: ${_this.stayedAt}, souvenirs: ${_this.souvenirs})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $VisitDraftCopyWith<$Res>  {
   factory $VisitDraftCopyWith(VisitDraft value, $Res Function(VisitDraft) _then) = _$VisitDraftCopyWithImpl;
 @useResult
 $Res call({
- Option<UniqueId> id, ParkId parkId, VisitDates dates, Option<VisitNotes> notes, Option<VisitRating> rating, List<PersonName> companions, List<Activity> activities, List<PhotoRef> photos, Option<PlaceName> stayedAt, Souvenirs souvenirs
+ Option<UniqueId> id, ParkId parkId, VisitDates dates, Option<VisitNotes> notes, List<PersonName> companions, List<Activity> activities, List<PhotoRef> photos, Option<PlaceName> stayedAt, Souvenirs souvenirs
 });
 
 
@@ -68,14 +68,13 @@ class _$VisitDraftCopyWithImpl<$Res>
 
 /// Create a copy of VisitDraft
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? parkId = null,Object? dates = null,Object? notes = null,Object? rating = null,Object? companions = null,Object? activities = null,Object? photos = null,Object? stayedAt = null,Object? souvenirs = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? parkId = null,Object? dates = null,Object? notes = null,Object? companions = null,Object? activities = null,Object? photos = null,Object? stayedAt = null,Object? souvenirs = null,}) {
   return _then(VisitDraft(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as Option<UniqueId>,parkId: null == parkId ? _self.parkId : parkId // ignore: cast_nullable_to_non_nullable
 as ParkId,dates: null == dates ? _self.dates : dates // ignore: cast_nullable_to_non_nullable
 as VisitDates,notes: null == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
-as Option<VisitNotes>,rating: null == rating ? _self.rating : rating // ignore: cast_nullable_to_non_nullable
-as Option<VisitRating>,companions: null == companions ? _self.companions : companions // ignore: cast_nullable_to_non_nullable
+as Option<VisitNotes>,companions: null == companions ? _self.companions : companions // ignore: cast_nullable_to_non_nullable
 as List<PersonName>,activities: null == activities ? _self.activities : activities // ignore: cast_nullable_to_non_nullable
 as List<Activity>,photos: null == photos ? _self.photos : photos // ignore: cast_nullable_to_non_nullable
 as List<PhotoRef>,stayedAt: null == stayedAt ? _self.stayedAt : stayedAt // ignore: cast_nullable_to_non_nullable
@@ -174,10 +173,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Option<UniqueId> id,  ParkId parkId,  VisitDates dates,  Option<VisitNotes> notes,  Option<VisitRating> rating,  List<PersonName> companions,  List<Activity> activities,  List<PhotoRef> photos,  Option<PlaceName> stayedAt,  Souvenirs souvenirs)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Option<UniqueId> id,  ParkId parkId,  VisitDates dates,  Option<VisitNotes> notes,  List<PersonName> companions,  List<Activity> activities,  List<PhotoRef> photos,  Option<PlaceName> stayedAt,  Souvenirs souvenirs)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _VisitDraft() when $default != null:
-return $default(_that.id,_that.parkId,_that.dates,_that.notes,_that.rating,_that.companions,_that.activities,_that.photos,_that.stayedAt,_that.souvenirs);case _:
+return $default(_that.id,_that.parkId,_that.dates,_that.notes,_that.companions,_that.activities,_that.photos,_that.stayedAt,_that.souvenirs);case _:
   return orElse();
 
 }
@@ -195,10 +194,10 @@ return $default(_that.id,_that.parkId,_that.dates,_that.notes,_that.rating,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Option<UniqueId> id,  ParkId parkId,  VisitDates dates,  Option<VisitNotes> notes,  Option<VisitRating> rating,  List<PersonName> companions,  List<Activity> activities,  List<PhotoRef> photos,  Option<PlaceName> stayedAt,  Souvenirs souvenirs)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Option<UniqueId> id,  ParkId parkId,  VisitDates dates,  Option<VisitNotes> notes,  List<PersonName> companions,  List<Activity> activities,  List<PhotoRef> photos,  Option<PlaceName> stayedAt,  Souvenirs souvenirs)  $default,) {final _that = this;
 switch (_that) {
 case _VisitDraft():
-return $default(_that.id,_that.parkId,_that.dates,_that.notes,_that.rating,_that.companions,_that.activities,_that.photos,_that.stayedAt,_that.souvenirs);case _:
+return $default(_that.id,_that.parkId,_that.dates,_that.notes,_that.companions,_that.activities,_that.photos,_that.stayedAt,_that.souvenirs);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -215,10 +214,10 @@ return $default(_that.id,_that.parkId,_that.dates,_that.notes,_that.rating,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Option<UniqueId> id,  ParkId parkId,  VisitDates dates,  Option<VisitNotes> notes,  Option<VisitRating> rating,  List<PersonName> companions,  List<Activity> activities,  List<PhotoRef> photos,  Option<PlaceName> stayedAt,  Souvenirs souvenirs)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Option<UniqueId> id,  ParkId parkId,  VisitDates dates,  Option<VisitNotes> notes,  List<PersonName> companions,  List<Activity> activities,  List<PhotoRef> photos,  Option<PlaceName> stayedAt,  Souvenirs souvenirs)?  $default,) {final _that = this;
 switch (_that) {
 case _VisitDraft() when $default != null:
-return $default(_that.id,_that.parkId,_that.dates,_that.notes,_that.rating,_that.companions,_that.activities,_that.photos,_that.stayedAt,_that.souvenirs);case _:
+return $default(_that.id,_that.parkId,_that.dates,_that.notes,_that.companions,_that.activities,_that.photos,_that.stayedAt,_that.souvenirs);case _:
   return null;
 
 }
@@ -230,14 +229,13 @@ return $default(_that.id,_that.parkId,_that.dates,_that.notes,_that.rating,_that
 
 
 class _VisitDraft extends VisitDraft {
-  const _VisitDraft({required this.id, required this.parkId, required this.dates, required this.notes, required this.rating, required  List<PersonName> companions, required  List<Activity> activities, required  List<PhotoRef> photos, required this.stayedAt, required this.souvenirs}): _companions = companions,_activities = activities,_photos = photos,super._();
+  const _VisitDraft({required this.id, required this.parkId, required this.dates, required this.notes, required  List<PersonName> companions, required  List<Activity> activities, required  List<PhotoRef> photos, required this.stayedAt, required this.souvenirs}): _companions = companions,_activities = activities,_photos = photos,super._();
   
 
 @override final  Option<UniqueId> id;
 @override final  ParkId parkId;
 @override final  VisitDates dates;
 @override final  Option<VisitNotes> notes;
-@override final  Option<VisitRating> rating;
  final  List<PersonName> _companions;
 @override List<PersonName> get companions {
   if (_companions is EqualUnmodifiableListView) return _companions;
@@ -272,18 +270,18 @@ _$VisitDraftCopyWith<_VisitDraft> get copyWith => __$VisitDraftCopyWithImpl<_Vis
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VisitDraft&&(identical(other.id, id) || other.id == id)&&(identical(other.parkId, parkId) || other.parkId == parkId)&&(identical(other.dates, dates) || other.dates == dates)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.rating, rating) || other.rating == rating)&&const DeepCollectionEquality().equals(other.companions, _companions)&&const DeepCollectionEquality().equals(other.activities, _activities)&&const DeepCollectionEquality().equals(other.photos, _photos)&&(identical(other.stayedAt, stayedAt) || other.stayedAt == stayedAt)&&(identical(other.souvenirs, souvenirs) || other.souvenirs == souvenirs));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VisitDraft&&(identical(other.id, id) || other.id == id)&&(identical(other.parkId, parkId) || other.parkId == parkId)&&(identical(other.dates, dates) || other.dates == dates)&&(identical(other.notes, notes) || other.notes == notes)&&const DeepCollectionEquality().equals(other.companions, _companions)&&const DeepCollectionEquality().equals(other.activities, _activities)&&const DeepCollectionEquality().equals(other.photos, _photos)&&(identical(other.stayedAt, stayedAt) || other.stayedAt == stayedAt)&&(identical(other.souvenirs, souvenirs) || other.souvenirs == souvenirs));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,parkId,dates,notes,rating,const DeepCollectionEquality().hash(_companions),const DeepCollectionEquality().hash(_activities),const DeepCollectionEquality().hash(_photos),stayedAt,souvenirs);
+    return Object.hash(runtimeType,id,parkId,dates,notes,const DeepCollectionEquality().hash(_companions),const DeepCollectionEquality().hash(_activities),const DeepCollectionEquality().hash(_photos),stayedAt,souvenirs);
 }
 
 @override
 String toString() {
-    return 'VisitDraft(id: $id, parkId: $parkId, dates: $dates, notes: $notes, rating: $rating, companions: $companions, activities: $activities, photos: $photos, stayedAt: $stayedAt, souvenirs: $souvenirs)';
+    return 'VisitDraft(id: $id, parkId: $parkId, dates: $dates, notes: $notes, companions: $companions, activities: $activities, photos: $photos, stayedAt: $stayedAt, souvenirs: $souvenirs)';
 }
 
 
@@ -294,7 +292,7 @@ abstract mixin class _$VisitDraftCopyWith<$Res> implements $VisitDraftCopyWith<$
   factory _$VisitDraftCopyWith(_VisitDraft value, $Res Function(_VisitDraft) _then) = __$VisitDraftCopyWithImpl;
 @override @useResult
 $Res call({
- Option<UniqueId> id, ParkId parkId, VisitDates dates, Option<VisitNotes> notes, Option<VisitRating> rating, List<PersonName> companions, List<Activity> activities, List<PhotoRef> photos, Option<PlaceName> stayedAt, Souvenirs souvenirs
+ Option<UniqueId> id, ParkId parkId, VisitDates dates, Option<VisitNotes> notes, List<PersonName> companions, List<Activity> activities, List<PhotoRef> photos, Option<PlaceName> stayedAt, Souvenirs souvenirs
 });
 
 
@@ -311,14 +309,13 @@ class __$VisitDraftCopyWithImpl<$Res>
 
 /// Create a copy of VisitDraft
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? parkId = null,Object? dates = null,Object? notes = null,Object? rating = null,Object? companions = null,Object? activities = null,Object? photos = null,Object? stayedAt = null,Object? souvenirs = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? parkId = null,Object? dates = null,Object? notes = null,Object? companions = null,Object? activities = null,Object? photos = null,Object? stayedAt = null,Object? souvenirs = null,}) {
   return _then(_VisitDraft(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as Option<UniqueId>,parkId: null == parkId ? _self.parkId : parkId // ignore: cast_nullable_to_non_nullable
 as ParkId,dates: null == dates ? _self.dates : dates // ignore: cast_nullable_to_non_nullable
 as VisitDates,notes: null == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
-as Option<VisitNotes>,rating: null == rating ? _self.rating : rating // ignore: cast_nullable_to_non_nullable
-as Option<VisitRating>,companions: null == companions ? _self._companions : companions // ignore: cast_nullable_to_non_nullable
+as Option<VisitNotes>,companions: null == companions ? _self._companions : companions // ignore: cast_nullable_to_non_nullable
 as List<PersonName>,activities: null == activities ? _self._activities : activities // ignore: cast_nullable_to_non_nullable
 as List<Activity>,photos: null == photos ? _self._photos : photos // ignore: cast_nullable_to_non_nullable
 as List<PhotoRef>,stayedAt: null == stayedAt ? _self.stayedAt : stayedAt // ignore: cast_nullable_to_non_nullable

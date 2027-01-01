@@ -9,7 +9,6 @@ import 'package:wildlog/features/visits/domain/value_objects/person_name.dart';
 import 'package:wildlog/features/visits/domain/value_objects/place_name.dart';
 import 'package:wildlog/features/visits/domain/value_objects/visit_dates.dart';
 import 'package:wildlog/features/visits/domain/value_objects/visit_notes.dart';
-import 'package:wildlog/features/visits/domain/value_objects/visit_rating.dart';
 
 part 'visit.freezed.dart';
 
@@ -24,7 +23,6 @@ abstract class Visit with _$Visit {
     required ParkId parkId,
     required VisitDates dates,
     required Option<VisitNotes> notes,
-    required Option<VisitRating> rating,
     required List<PersonName> companions,
     required List<Activity> activities,
     required List<PhotoRef> photos,

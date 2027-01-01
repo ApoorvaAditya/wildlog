@@ -15,7 +15,6 @@ import 'package:wildlog/features/visits/domain/value_objects/place_name.dart';
 import 'package:wildlog/features/visits/domain/value_objects/trail_stats.dart';
 import 'package:wildlog/features/visits/domain/value_objects/visit_dates.dart';
 import 'package:wildlog/features/visits/domain/value_objects/visit_notes.dart';
-import 'package:wildlog/features/visits/domain/value_objects/visit_rating.dart';
 
 part 'visit_model.freezed.dart';
 part 'visit_model.g.dart';
@@ -56,7 +55,6 @@ abstract class VisitModel with _$VisitModel {
     required bool magnet,
     required DateTime updatedAt,
     String? notes,
-    int? rating,
     String? stayedAt,
   }) = _VisitModel;
 
@@ -72,7 +70,6 @@ abstract class VisitModel with _$VisitModel {
     firstDay: visit.dates.first.iso,
     lastDay: visit.dates.last.iso,
     notes: visit.notes.map((n) => n.value).toNullable(),
-    rating: visit.rating.map((r) => r.value).toNullable(),
     companions: [for (final c in visit.companions) c.value],
     activities: [for (final a in visit.activities) ActivityModel.fromDomain(a)],
     photos: [for (final p in visit.photos) PhotoRefModel.fromDomain(p)],
@@ -96,7 +93,6 @@ abstract class VisitModel with _$VisitModel {
       parkId: $(ParkId.create(parkId).toOption()),
       dates: dates,
       notes: $(_optional(notes, (n) => VisitNotes.create(n).toOption())),
-      rating: $(_optional(rating, (r) => VisitRating.create(r).toOption())),
       companions: $(
         _all(companions.map((c) => PersonName.create(c).toOption())),
       ),

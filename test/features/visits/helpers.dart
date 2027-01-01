@@ -14,7 +14,6 @@ import 'package:wildlog/features/visits/domain/value_objects/place_name.dart';
 import 'package:wildlog/features/visits/domain/value_objects/trail_stats.dart';
 import 'package:wildlog/features/visits/domain/value_objects/visit_dates.dart';
 import 'package:wildlog/features/visits/domain/value_objects/visit_notes.dart';
-import 'package:wildlog/features/visits/domain/value_objects/visit_rating.dart';
 
 import '../parks/helpers.dart';
 
@@ -52,7 +51,6 @@ Visit visitOf({
   parkId: parkIdOf(park),
   dates: datesOf(first, last),
   notes: const None(),
-  rating: const None(),
   companions: [
     for (final name in companions)
       PersonName.create(name).getOrElse((f) => fail('$f')),
@@ -70,7 +68,6 @@ Visit fullVisit() => Visit(
   parkId: parkIdOf('zion'),
   dates: datesOf('2026-04-10', '2026-04-12'),
   notes: Some(VisitNotes.create('Windy').getOrElse((f) => fail('$f'))),
-  rating: Some(VisitRating.create(4).getOrElse((f) => fail('$f'))),
   companions: [PersonName.create('Sam').getOrElse((f) => fail('$f'))],
   activities: [
     Activity(

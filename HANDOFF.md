@@ -16,7 +16,7 @@ and web (desktop builds exist because the template has them).
   `docs/park-data.md`).
 - Four statuses the user sets: completed, mostly complete, need to go back,
   not visited.
-- Visit log per park: dates, notes, rating, companions, activities (any,
+- Visit log per park: dates, notes, companions, activities (any,
   any time, each can hold an AllTrails link), photos (camera roll refs or a
   Google Photos album link), where they stayed, passport stamp, magnet.
 - AllTrails GPX import, stats only.

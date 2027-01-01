@@ -53,8 +53,8 @@ abstract final class AppTheme {
   /// The theme inside the visit permit: dark ink on light paper, whatever
   /// the theme around it ([outer]) is. The paper is bone on the dark ground,
   /// and whiter than the bone ground in daylight, so that it still reads as a
-  /// ticket. `primaryContainer` is full blaze, for the rating peaks and the
-  /// switches that are on; `primary` stays the deeper shade that text needs.
+  /// ticket. `primaryContainer` is full blaze, for the switches that are on;
+  /// `primary` stays the deeper shade that text needs.
   static ThemeData ticket(ThemeData outer, {required bool highContrast}) {
     final base = _build(Brightness.light, highContrast: highContrast);
     final scheme = base.colorScheme.copyWith(

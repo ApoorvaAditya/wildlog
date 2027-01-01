@@ -263,9 +263,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
       pseudoLocalize(super.visitDates(first, last));
 
   @override
-  String get visitDatesInvalid => pseudoLocalize(super.visitDatesInvalid);
-
-  @override
   String get visitWithLabel => pseudoLocalize(super.visitWithLabel);
 
   @override
@@ -297,13 +294,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
 
   @override
   String get visitAddActivity => pseudoLocalize(super.visitAddActivity);
-
-  @override
-  String get visitRatingLabel => pseudoLocalize(super.visitRatingLabel);
-
-  @override
-  String visitRatingOption(int rating) =>
-      pseudoLocalize(super.visitRatingOption(rating));
 
   @override
   String get visitNotesLabel => pseudoLocalize(super.visitNotesLabel);

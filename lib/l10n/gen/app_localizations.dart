@@ -545,12 +545,6 @@ abstract class AppLocalizations {
   /// **'{first} to {last}'**
   String visitDates(DateTime first, DateTime last);
 
-  /// Error: leave is before arrive.
-  ///
-  /// In en, this message translates to:
-  /// **'The last day can\'t be before the first.'**
-  String get visitDatesInvalid;
-
   /// Label of the people the user went with.
   ///
   /// In en, this message translates to:
@@ -610,18 +604,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add activity'**
   String get visitAddActivity;
-
-  /// Label of the rating of a visit.
-  ///
-  /// In en, this message translates to:
-  /// **'Rating'**
-  String get visitRatingLabel;
-
-  /// Screen reader label of a rating choice.
-  ///
-  /// In en, this message translates to:
-  /// **'{rating} of 5'**
-  String visitRatingOption(int rating);
 
   /// Label of the notes of a visit.
   ///

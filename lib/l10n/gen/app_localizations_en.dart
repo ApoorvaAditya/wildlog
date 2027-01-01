@@ -290,9 +290,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get visitDatesInvalid => 'The last day can\'t be before the first.';
-
-  @override
   String get visitWithLabel => 'With';
 
   @override
@@ -323,18 +320,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get visitAddActivity => 'Add activity';
-
-  @override
-  String get visitRatingLabel => 'Rating';
-
-  @override
-  String visitRatingOption(int rating) {
-    final intl.NumberFormat ratingNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String ratingString = ratingNumberFormat.format(rating);
-
-    return '$ratingString of 5';
-  }
 
   @override
   String get visitNotesLabel => 'Notes';

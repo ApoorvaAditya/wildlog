@@ -352,10 +352,6 @@
       }
     }
   },
-  "visitDatesInvalid": "The last day can't be before the first.",
-  "@visitDatesInvalid": {
-    "description": "Error: leave is before arrive."
-  },
   "visitWithLabel": "With",
   "@visitWithLabel": {
     "description": "Label of the people the user went with."
@@ -400,20 +396,6 @@
   "visitAddActivity": "Add activity",
   "@visitAddActivity": {
     "description": "Button that adds the typed activity."
-  },
-  "visitRatingLabel": "Rating",
-  "@visitRatingLabel": {
-    "description": "Label of the rating of a visit."
-  },
-  "visitRatingOption": "{rating} of 5",
-  "@visitRatingOption": {
-    "description": "Screen reader label of a rating choice.",
-    "placeholders": {
-      "rating": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
   },
   "visitNotesLabel": "Notes",
   "@visitNotesLabel": {
