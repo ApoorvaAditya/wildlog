@@ -67,7 +67,7 @@ and web (desktop builds exist because the template has them).
 
 ## Architecture (short)
 
-Read `README.md`, `docs/architecture.md` and `docs/adr/` (ADRs 1 to 28;
+Read `README.md`, `docs/architecture.md` and `docs/adr/` (ADRs 1 to 30;
 ADR 20, the globe, is superseded). Key points:
 
 - Pub workspace, DDD layers per feature under `lib/features/<feature>/`
@@ -110,6 +110,7 @@ ADR 20, the globe, is superseded). Key points:
 | 15 | The Jan 1 feedback list (see below) |
 | 16 | Status bar on home, milestone pictures, stamp animation, year switch |
 | 17 | The second Jan 1 feedback list (see below) |
+| 18 | Passport stats, photo-stamp years, visits trail with "Next time", plain strip above the park photo |
 
 ## The shell (PR 13)
 
@@ -211,23 +212,20 @@ Short calendar names were declined: leave the calendar's names as they are.
 | 1 | Calendar: no months before the year's first visit | Done; a year without visits keeps all twelve |
 | 2 | No "Not visited" once a visit is logged | Done |
 | 3 | A visit sets the status | Done: a park not visited yet becomes "Need to go back" (`VisitedStatusListener`); a chosen status is never changed |
-| 4 | Lists of national forests and monuments | Two designs (F1, F2) with Apoorva |
+| 4 | Lists of national forests and monuments | F1 and F2 (plain lists) turned down: forests and monuments are to be first-class like parks, with parks still the first thing seen. New options with Apoorva |
 | 5 | 16 milestones | Done: lower 48, Alaska and islands, counted from parks visited (`ParkArea`) |
-| 6 | Visits on the park page | Four designs (V1 to V4) with Apoorva |
+| 6 | Visits on the park page | Picked V2, the trail; done in PR 18 with a "Next time" text per park (ADR 30) |
 | 7 | Better limits on the days of a visit | Done: arrive by today, leave up to 60 days later, and Leave moves with Arrive |
-| 8, 9 | New look for Your stats and the years | Four designs each (S1 to S4, Y1 to Y4) with Apoorva |
+| 8, 9 | New look for Your stats and the years | Picked S2 and Y2, done in PR 18 (ADR 29) |
 | 10 | One-time import of the spreadsheet | Done outside the app, straight into the visits store on the phone; nothing of it is in this public repo |
 | 11 | Rating | Removed; the ranking says it per park. Old stored visits with a rating still load |
 | 12 | Less space between the description and "Read more" | Done |
 | 13 | Photo credit by the photo | Done: on its faded foot, across from the park's name |
-| 14 | The photo's subject hidden by the top bar | Done: the whole photo is below the status bar |
+| 14 | The photo's subject hidden by the top bar | Done: the whole photo is below the status bar, on the plain ground since PR 18 (no drawn-out sky), and it fades into the bar as it scrolls away |
 | 15 | Rank on the park page, "Visitation no." instead of "Park no." | Done |
 
-The spreadsheet also has a note per park on what is left to do there. The app
-has no place for it yet; design V2 shows one ("Next time").
-
-The designs are on the branches `trial-options-stats` and
-`trial-options-visits`, kept off main until Apoorva picks.
+The new designs for forests and monuments are on the local branch
+`trial-lands`, kept off main until Apoorva picks.
 
 ## Apoorva's feedback list (Dec 31)
 
@@ -289,5 +287,5 @@ Notes on items (from the project's coordinator):
 
 ## Next step
 
-Build what Apoorva picks from the designs of the second list (items 4, 6, 8
-and 9), then drop the trial branches.
+Build forests and monuments the way Apoorva picks (item 4 of the second list),
+then drop the trial branch.

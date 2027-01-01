@@ -451,6 +451,42 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String get statsNoVisits => pseudoLocalize(super.statsNoVisits);
 
   @override
+  String get statsPassportTitle => pseudoLocalize(super.statsPassportTitle);
+
+  @override
+  String statsPassportSince(int year) =>
+      pseudoLocalize(super.statsPassportSince(year));
+
+  @override
+  String statsPassportDays(int count) =>
+      pseudoLocalize(super.statsPassportDays(count));
+
+  @override
+  String statsPassportStamps(int count) =>
+      pseudoLocalize(super.statsPassportStamps(count));
+
+  @override
+  String statsPassportDaysSince(int count, int year) =>
+      pseudoLocalize(super.statsPassportDaysSince(count, year));
+
+  @override
+  String statsYearMore(int count) => pseudoLocalize(super.statsYearMore(count));
+
+  @override
+  String get statsYearSeeAll => pseudoLocalize(super.statsYearSeeAll);
+
+  @override
+  String statsYearSeeAllLabel(int count, int year) =>
+      pseudoLocalize(super.statsYearSeeAllLabel(count, year));
+
+  @override
+  String get statsYearHide => pseudoLocalize(super.statsYearHide);
+
+  @override
+  String statsPhotoCredits(String credits) =>
+      pseudoLocalize(super.statsPhotoCredits(credits));
+
+  @override
   String get statsShareMap => pseudoLocalize(super.statsShareMap);
 
   @override
@@ -626,4 +662,55 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   @override
   String parkMapOpenPark(String park) =>
       pseudoLocalize(super.parkMapOpenPark(park));
+
+  @override
+  String get planNextTime => pseudoLocalize(super.planNextTime);
+
+  @override
+  String get planToSee => pseudoLocalize(super.planToSee);
+
+  @override
+  String get planNextTimePrompt => pseudoLocalize(super.planNextTimePrompt);
+
+  @override
+  String get planToSeePrompt => pseudoLocalize(super.planToSeePrompt);
+
+  @override
+  String get planEditHint => pseudoLocalize(super.planEditHint);
+
+  @override
+  String get planErrorStorage => pseudoLocalize(super.planErrorStorage);
+
+  @override
+  String get planErrorCorrupted => pseudoLocalize(super.planErrorCorrupted);
+
+  @override
+  String trailDay(DateTime date) => pseudoLocalize(super.trailDay(date));
+
+  @override
+  String trailRange(DateTime first, DateTime last) =>
+      pseudoLocalize(super.trailRange(first, last));
+
+  @override
+  String trailSameMonth(
+    DateTime first,
+    DateTime lastDay,
+    DateTime firstDay,
+    DateTime last,
+  ) => pseudoLocalize(super.trailSameMonth(first, lastDay, firstDay, last));
+
+  @override
+  String trailYears(String first, String last) =>
+      pseudoLocalize(super.trailYears(first, last));
+
+  @override
+  String trailDayCount(int count) => pseudoLocalize(super.trailDayCount(count));
+
+  @override
+  String trailYearAndDays(String years, String days) =>
+      pseudoLocalize(super.trailYearAndDays(years, days));
+
+  @override
+  String trailStayedAt(String place) =>
+      pseudoLocalize(super.trailStayedAt(place));
 }

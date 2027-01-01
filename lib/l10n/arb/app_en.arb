@@ -685,6 +685,90 @@
   "@statsNoVisits": {
     "description": "Shown in place of the years when there are no visits."
   },
+  "statsPassportTitle": "National parks",
+  "@statsPassportTitle": {
+    "description": "Lettering around the top of the round postmark in the stats. Drawn in capitals."
+  },
+  "statsPassportSince": "Since {year}",
+  "@statsPassportSince": {
+    "description": "Lettering around the bottom of the postmark: the year of the first visit. Drawn in capitals.",
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "statsPassportDays": "{count, plural, =1{day} other{days}}",
+  "@statsPassportDays": {
+    "description": "Short word under the number of days, inside the postmark.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsPassportStamps": "{count, plural, =1{stamp} other{stamps}}",
+  "@statsPassportStamps": {
+    "description": "Short word under the number of passport stamps, inside its ink stamp.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsPassportDaysSince": "{count, plural, =1{1 day} other{{count} days}} in national parks since {year}",
+  "@statsPassportDaysSince": {
+    "description": "What screen readers say for the postmark.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "statsYearMore": "+{count}",
+  "@statsYearMore": {
+    "description": "On the tile after a year's photo stamps: how many more new parks there are.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsYearSeeAll": "See all",
+  "@statsYearSeeAll": {
+    "description": "On the tile that opens all of a year's new parks."
+  },
+  "statsYearSeeAllLabel": "See all {count} new parks of {year}",
+  "@statsYearSeeAllLabel": {
+    "description": "What screen readers say for the tile that opens a year.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "statsYearHide": "Hide the new parks",
+  "@statsYearHide": {
+    "description": "Folds the opened year again."
+  },
+  "statsPhotoCredits": "Photos: {credits}",
+  "@statsPhotoCredits": {
+    "description": "Who took the pictures on a year's photo stamps.",
+    "placeholders": {
+      "credits": {
+        "type": "String"
+      }
+    }
+  },
   "statsShareMap": "Share map",
   "@statsShareMap": {
     "description": "Button that shares the map as a picture."
@@ -1061,6 +1145,122 @@
     "description": "Screen reader action on a small map: opens one of its parks.",
     "placeholders": {
       "park": {
+        "type": "String"
+      }
+    }
+  },
+  "planNextTime": "Next time",
+  "@planNextTime": {
+    "description": "Label of what the user still wants to do at a park they visited."
+  },
+  "planToSee": "To see",
+  "@planToSee": {
+    "description": "Label of what the user wants to see at a park not visited yet."
+  },
+  "planNextTimePrompt": "Add what to do next time",
+  "@planNextTimePrompt": {
+    "description": "Shown while a visited park has no plan."
+  },
+  "planToSeePrompt": "Add what you want to see",
+  "@planToSeePrompt": {
+    "description": "Shown while a park not visited yet has no plan."
+  },
+  "planEditHint": "Edits your plan",
+  "@planEditHint": {
+    "description": "Screen reader hint on the plan of a park."
+  },
+  "planErrorStorage": "Your plans couldn't be read or saved on this device.",
+  "@planErrorStorage": {
+    "description": "Error: local storage failed."
+  },
+  "planErrorCorrupted": "Your saved plans couldn't be read.",
+  "@planErrorCorrupted": {
+    "description": "Error: stored plans are unreadable."
+  },
+  "trailDay": "{date}",
+  "@trailDay": {
+    "description": "The day of a one-day visit, without the year.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMd"
+      }
+    }
+  },
+  "trailRange": "{first} – {last}",
+  "@trailRange": {
+    "description": "The days of a visit that spans two months, without years.",
+    "placeholders": {
+      "first": {
+        "type": "DateTime",
+        "format": "MMMd"
+      },
+      "last": {
+        "type": "DateTime",
+        "format": "MMMd"
+      }
+    }
+  },
+  "trailSameMonth": "{first} – {lastDay}",
+  "@trailSameMonth": {
+    "description": "The days of a visit within one month. Use the pair that reads right: month first or month last.",
+    "placeholders": {
+      "first": {
+        "type": "DateTime",
+        "format": "MMMd"
+      },
+      "lastDay": {
+        "type": "DateTime",
+        "format": "d"
+      },
+      "firstDay": {
+        "type": "DateTime",
+        "format": "d"
+      },
+      "last": {
+        "type": "DateTime",
+        "format": "MMMd"
+      }
+    }
+  },
+  "trailYears": "{first}–{last}",
+  "@trailYears": {
+    "description": "The years of a visit over New Year.",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "trailDayCount": "{count, plural, =1{1 day} other{{count} days}}",
+  "@trailDayCount": {
+    "description": "How long a visit was.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trailYearAndDays": "{years}  •  {days}",
+  "@trailYearAndDays": {
+    "description": "The year of a visit and how long it was.",
+    "placeholders": {
+      "years": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "trailStayedAt": "Stayed at {place}",
+  "@trailStayedAt": {
+    "description": "Where the user stayed on a visit.",
+    "placeholders": {
+      "place": {
         "type": "String"
       }
     }

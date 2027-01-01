@@ -125,10 +125,31 @@ abstract final class AppIcons {
     sfSymbol: 'exclamationmark.circle',
   );
 
+  /// Opens something. Points the way the text runs.
+  static const AppIcon chevron = AppIcon._(
+    material: Icons.chevron_right,
+    cupertino: CupertinoIcons.chevron_forward,
+    sfSymbol: 'chevron.forward',
+  );
+
+  /// Something done on a visit.
+  static const AppIcon activity = AppIcon._(
+    material: Icons.hiking,
+    cupertino: Icons.hiking,
+    sfSymbol: 'figure.hiking',
+  );
+
   /// Choose from a list.
   static const AppIcon choose = AppIcon._(
     material: Icons.unfold_more,
     cupertino: CupertinoIcons.chevron_up_chevron_down,
     sfSymbol: 'chevron.up.chevron.down',
+  );
+
+  /// Fold what was opened.
+  static const AppIcon fold = AppIcon._(
+    material: Icons.expand_less,
+    cupertino: CupertinoIcons.chevron_up,
+    sfSymbol: 'chevron.up',
   );
 }
