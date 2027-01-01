@@ -1,5 +1,6 @@
 import 'package:app_core/app_core.dart';
 import 'package:bloc_test/bloc_test.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoAlertDialog;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
@@ -103,6 +104,30 @@ void main() {
       await tester.tap(find.text('Clear offline data'));
       verifyNever(() => bloc.add(any()));
       expect(find.text('Clear offline data'), findsOneWidget);
+    });
+
+    testWidgets('screen readers hear a button that is off while clearing', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await pump(tester, const OfflineDataState.clearing());
+      expect(
+        tester.getSemantics(find.text('Clear offline data')),
+        isSemantics(isButton: true, hasEnabledState: true, isEnabled: false),
+      );
+      semantics.dispose();
+    });
+
+    testWidgets('tells the user in an alert on iOS', (tester) async {
+      await pump(
+        tester,
+        const OfflineDataState.idle(),
+        stream: Stream.value(const OfflineDataState.cleared()),
+        theme: ThemeData(platform: TargetPlatform.iOS),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(CupertinoAlertDialog), findsOneWidget);
+      expect(find.text('Offline data cleared.'), findsOneWidget);
     });
 
     testWidgets('tells the user when it worked', (tester) async {

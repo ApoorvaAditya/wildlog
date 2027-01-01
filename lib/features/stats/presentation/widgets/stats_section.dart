@@ -9,6 +9,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/design_system/adaptive_buttons.dart';
+import 'package:wildlog/design_system/notice.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_name_text.dart';
 import 'package:wildlog/features/parks/presentation/widgets/parks_status_views.dart';
@@ -302,9 +303,7 @@ class _ShareMap extends HookWidget {
       if (!context.mounted) return;
       busy.value = false;
       if (!shared) {
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(SnackBar(content: Text(l10n.statsShareUnavailable)));
+        showNotice(context, l10n.statsShareUnavailable);
       }
     }
 

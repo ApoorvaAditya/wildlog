@@ -10,6 +10,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:wildlog/app/app_router.dart';
 import 'package:wildlog/app/not_found_page.dart';
 import 'package:wildlog/design_system/field_tab_bar.dart';
+import 'package:wildlog/design_system/grouped_list.dart';
 import 'package:wildlog/di/injection.dart';
 import 'package:wildlog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
@@ -192,7 +193,7 @@ void main() {
         await tester.tap(
           find.descendant(
             of: find.byType(ParkPicker),
-            matching: find.widgetWithText(ListTile, 'Zion'),
+            matching: find.widgetWithText(GroupedRow, 'Zion'),
           ),
         );
         await tester.pumpAndSettle();

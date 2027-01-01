@@ -5,6 +5,7 @@ import 'package:flutter/gestures.dart' show PointerDeviceKind;
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/design_system/adaptive_buttons.dart';
+import 'package:wildlog/design_system/adaptive_sheet.dart';
 import 'package:wildlog/design_system/ui_style.dart';
 import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/theme_context.dart';
@@ -28,13 +29,11 @@ Future<CalendarDate?> pickDate(
       ? last
       : initial;
   return switch (UiStyle.of(context)) {
-    UiStyle.apple => showModalBottomSheet<CalendarDate>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: true,
-      builder: (_) =>
-          _Wheels(title: title, initial: start, first: first, last: last),
+    UiStyle.apple => showAdaptiveSheet<CalendarDate>(
+      context,
+      title: title,
+      scrollable: false,
+      builder: (_) => _Wheels(initial: start, first: first, last: last),
     ),
     UiStyle.material => showDatePicker(
       context: context,
@@ -47,17 +46,11 @@ Future<CalendarDate?> pickDate(
 
 /// The wheels come from `cupertino_ui`, not from UIKit (ADR 0016).
 class _Wheels extends HookWidget {
-  const new({
-    required this.title,
-    required this.initial,
-    required this.first,
-    required this.last,
-  });
+  const new({required this.initial, required this.first, required this.last});
 
   /// As high as Apple's.
   static const double _height = 216;
 
-  final String title;
   final CalendarDate initial;
   final CalendarDate first;
   final CalendarDate last;
@@ -65,18 +58,10 @@ class _Wheels extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final picked = useRef(initial);
-    final spacing = context.spacing;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: spacing.md),
-          child: Semantics(
-            header: true,
-            child: Text(title, style: context.textTheme.titleLarge),
-          ),
-        ),
         // Lower on a phone on its side, so that the button stays in sight.
         Flexible(
           child: ConstrainedBox(
@@ -99,7 +84,7 @@ class _Wheels extends HookWidget {
         ),
         SafeArea(
           top: false,
-          minimum: EdgeInsets.all(spacing.md),
+          minimum: EdgeInsets.symmetric(vertical: context.spacing.md),
           child: AdaptiveButton(
             label: context.l10n.doneButtonLabel,
             onPressed: () => Navigator.pop(context, picked.value),

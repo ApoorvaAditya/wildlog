@@ -5,6 +5,7 @@ import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:wildlog/design_system/adaptive_buttons.dart';
+import 'package:wildlog/design_system/grouped_list.dart';
 import 'package:wildlog/features/calendar/presentation/widgets/month_card.dart';
 import 'package:wildlog/features/calendar/presentation/widgets/park_swatch.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
@@ -206,7 +207,7 @@ void main() {
 
     await tester.tap(day);
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(ListTile, 'Yosemite'));
+    await tester.tap(find.widgetWithText(GroupedRow, 'Yosemite'));
     await tester.pumpAndSettle();
     expect(visited, ['/parks/yosemite']);
     semantics.dispose();
@@ -404,7 +405,7 @@ void main() {
 
       expect(tester.takeException(), isNull);
       await tester.scrollUntilVisible(
-        find.widgetWithText(ListTile, 'Park f'),
+        find.widgetWithText(GroupedRow, 'Park f'),
         100,
         scrollable: find.byType(Scrollable).last,
       );
