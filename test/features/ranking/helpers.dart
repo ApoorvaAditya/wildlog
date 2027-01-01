@@ -4,6 +4,7 @@ import 'package:wildlog/features/ranking/domain/entities/park_ranking.dart';
 import 'package:wildlog/features/ranking/domain/entities/park_rankings.dart';
 import 'package:wildlog/features/ranking/domain/failures/ranking_failure.dart';
 import 'package:wildlog/features/ranking/domain/value_objects/country_code.dart';
+import 'package:wildlog/features/ranking/domain/value_objects/ranking_change.dart';
 import 'package:wildlog/features/ranking/domain/value_objects/ranking_order.dart';
 import 'package:wildlog/features/ranking/presentation/bloc/ranking_bloc.dart';
 
@@ -32,6 +33,15 @@ final CountryCode us = CountryCode.of(unitedStates);
 
 /// The order of the parks with [ids].
 RankingOrder orderOf(List<String> ids) => RankingOrder.of(ids.map(parkIdOf));
+
+/// Moving the park [id] in front of [before] (or to the end) while the parks
+/// [shown] are on screen.
+RankingChange movedOf(String id, String? before, List<String> shown) =>
+    RankingChange.moved(
+      shown: [...shown.map(parkIdOf)],
+      parkId: parkIdOf(id),
+      before: Option.fromNullable(before).map(parkIdOf),
+    );
 
 /// Rankings in which the US parks with [ids] are ranked, in that order.
 ParkRankings rankingsOf(List<String> ids) => ParkRankings(

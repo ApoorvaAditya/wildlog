@@ -28,6 +28,7 @@ Short records of the decisions this template is built on: what the situation was
 | 22 | [A ranking is one ordered list per country](0022-a-ranking-is-one-ordered-list-per-country.md) |
 | 23 | [Flat maps have insets and zoom](0023-flat-maps-have-insets-and-zoom.md) |
 | 24 | [Controls on the permit are drawn by Flutter](0024-controls-on-the-permit-are-drawn-by-flutter.md) |
+| 25 | [The ranking shows every visited park](0025-the-ranking-shows-every-visited-park.md) |
 
 ## Adding one
 

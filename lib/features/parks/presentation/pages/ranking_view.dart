@@ -7,8 +7,8 @@ import 'package:wildlog/features/parks/presentation/widgets/parks_status_views.d
 import 'package:wildlog/features/ranking/presentation/widgets/ranking_list.dart';
 import 'package:wildlog/features/ranking/presentation/widgets/ranking_save_failure_listener.dart';
 
-/// The ranking tab: the country's parks in the user's order. Expects a
-/// [ParksBloc] and a `RankingBloc` above it.
+/// The ranking tab: the parks the user has been to, in their order. Expects a
+/// [ParksBloc], a `VisitsBloc` and a `RankingBloc` above it.
 class RankingView extends StatelessWidget {
   /// Creates the screen.
   const new({super.key});

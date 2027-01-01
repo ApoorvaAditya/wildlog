@@ -1,6 +1,7 @@
 # 22. A ranking is one ordered list per country
 
-Status: accepted.
+Status: accepted. Which parks it shows is now decided by
+[ADR 25](0025-the-ranking-shows-every-visited-park.md).
 
 ## Context
 
@@ -21,9 +22,6 @@ keeps the latest edit.
   `park_rankings` store (ADR 6), in the `user` scope:
   `{"rankings": {"US": {"parkIds": ["zion"], "updatedAt": "..."}}}`, with the
   time in UTC. A change of shape appends a migration to the namespace.
-- Only the parks the user adds are ranked. The others are listed below the
-  ranking in name order. (In the tracker, one drag ranked every park on
-  screen.)
 - Ids of parks that the catalog no longer has stay stored and take no place
   on screen. Moves are therefore said as "in front of this park", never as a
   position number.
@@ -37,6 +35,4 @@ keeps the latest edit.
   Reordering on two offline devices keeps one of the two orders, and the other
   device's edit is lost. Merging ranks park by park would instead give shared
   ranks and gaps.
-- Removing every park leaves an empty list with its time, so that the removal
-  can win over an older ranking elsewhere.
 - A park that comes back to the catalog gets its place back.

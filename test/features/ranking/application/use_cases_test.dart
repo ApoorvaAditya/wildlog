@@ -7,9 +7,7 @@ import 'package:wildlog/features/ranking/application/get_rankings.dart';
 import 'package:wildlog/features/ranking/domain/entities/park_rankings.dart';
 import 'package:wildlog/features/ranking/domain/failures/ranking_failure.dart';
 import 'package:wildlog/features/ranking/domain/repositories/i_ranking_repository.dart';
-import 'package:wildlog/features/ranking/domain/value_objects/ranking_change.dart';
 
-import '../../parks/helpers.dart';
 import '../helpers.dart';
 
 class _MockRepository extends Mock implements IRankingRepository;
@@ -27,7 +25,7 @@ void main() {
   });
 
   test('ChangeRanking passes the country and the change on', () async {
-    final change = RankingChange.added(parkIdOf('zion'));
+    final change = movedOf('zion', null, ['zion', 'yosemite']);
     when(() => repository.changeRanking(us, change))
         .thenAnswer((_) async => rankings);
 

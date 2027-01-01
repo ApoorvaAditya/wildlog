@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$RankingChange {
 
- ParkId get parkId;
+ List<ParkId> get shown; ParkId get parkId; Option<ParkId> get before;
 /// Create a copy of RankingChange
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $RankingChangeCopyWith<RankingChange> get copyWith => _$RankingChangeCopyWithImp
 @override
 bool operator ==(Object other) {
   final _this = this as RankingChange;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RankingChange&&(identical(other.parkId, _this.parkId) || other.parkId == _this.parkId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RankingChange&&const DeepCollectionEquality().equals(other.shown, _this.shown)&&(identical(other.parkId, _this.parkId) || other.parkId == _this.parkId)&&(identical(other.before, _this.before) || other.before == _this.before));
 }
 
 
 @override
 int get hashCode {
   final _this = this as RankingChange;
-  return Object.hash(runtimeType,_this.parkId);
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.shown),_this.parkId,_this.before);
 }
 
 @override
 String toString() {
   final _this = this as RankingChange;
-  return 'RankingChange(parkId: ${_this.parkId})';
+  return 'RankingChange(shown: ${_this.shown}, parkId: ${_this.parkId}, before: ${_this.before})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $RankingChangeCopyWith<$Res>  {
   factory $RankingChangeCopyWith(RankingChange value, $Res Function(RankingChange) _then) = _$RankingChangeCopyWithImpl;
 @useResult
 $Res call({
- ParkId parkId
+ List<ParkId> shown, ParkId parkId, Option<ParkId> before
 });
 
 
@@ -68,10 +68,12 @@ class _$RankingChangeCopyWithImpl<$Res>
 
 /// Create a copy of RankingChange
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? parkId = null,}) {
-  return _then(_self.copyWith(
-parkId: null == parkId ? _self.parkId : parkId // ignore: cast_nullable_to_non_nullable
-as ParkId,
+@pragma('vm:prefer-inline') @override $Res call({Object? shown = null,Object? parkId = null,Object? before = null,}) {
+  return _then(RankingChange.moved(
+shown: null == shown ? _self.shown : shown // ignore: cast_nullable_to_non_nullable
+as List<ParkId>,parkId: null == parkId ? _self.parkId : parkId // ignore: cast_nullable_to_non_nullable
+as ParkId,before: null == before ? _self.before : before // ignore: cast_nullable_to_non_nullable
+as Option<ParkId>,
   ));
 }
 
@@ -92,12 +94,10 @@ extension RankingChangePatterns on RankingChange {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( RankingParkAdded value)?  added,TResult Function( RankingParkRemoved value)?  removed,TResult Function( RankingParkMoved value)?  moved,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( RankingParkMoved value)?  moved,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case RankingParkAdded() when added != null:
-return added(_that);case RankingParkRemoved() when removed != null:
-return removed(_that);case RankingParkMoved() when moved != null:
+case RankingParkMoved() when moved != null:
 return moved(_that);case _:
   return orElse();
 
@@ -116,12 +116,10 @@ return moved(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( RankingParkAdded value)  added,required TResult Function( RankingParkRemoved value)  removed,required TResult Function( RankingParkMoved value)  moved,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( RankingParkMoved value)  moved,}){
 final _that = this;
 switch (_that) {
-case RankingParkAdded():
-return added(_that);case RankingParkRemoved():
-return removed(_that);case RankingParkMoved():
+case RankingParkMoved():
 return moved(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
@@ -136,12 +134,10 @@ return moved(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( RankingParkAdded value)?  added,TResult? Function( RankingParkRemoved value)?  removed,TResult? Function( RankingParkMoved value)?  moved,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( RankingParkMoved value)?  moved,}){
 final _that = this;
 switch (_that) {
-case RankingParkAdded() when added != null:
-return added(_that);case RankingParkRemoved() when removed != null:
-return removed(_that);case RankingParkMoved() when moved != null:
+case RankingParkMoved() when moved != null:
 return moved(_that);case _:
   return null;
 
@@ -159,12 +155,10 @@ return moved(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( ParkId parkId)?  added,TResult Function( ParkId parkId)?  removed,TResult Function( ParkId parkId,  Option<ParkId> before)?  moved,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( List<ParkId> shown,  ParkId parkId,  Option<ParkId> before)?  moved,required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case RankingParkAdded() when added != null:
-return added(_that.parkId);case RankingParkRemoved() when removed != null:
-return removed(_that.parkId);case RankingParkMoved() when moved != null:
-return moved(_that.parkId,_that.before);case _:
+case RankingParkMoved() when moved != null:
+return moved(_that.shown,_that.parkId,_that.before);case _:
   return orElse();
 
 }
@@ -182,12 +176,10 @@ return moved(_that.parkId,_that.before);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( ParkId parkId)  added,required TResult Function( ParkId parkId)  removed,required TResult Function( ParkId parkId,  Option<ParkId> before)  moved,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( List<ParkId> shown,  ParkId parkId,  Option<ParkId> before)  moved,}) {final _that = this;
 switch (_that) {
-case RankingParkAdded():
-return added(_that.parkId);case RankingParkRemoved():
-return removed(_that.parkId);case RankingParkMoved():
-return moved(_that.parkId,_that.before);}
+case RankingParkMoved():
+return moved(_that.shown,_that.parkId,_that.before);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -201,12 +193,10 @@ return moved(_that.parkId,_that.before);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( ParkId parkId)?  added,TResult? Function( ParkId parkId)?  removed,TResult? Function( ParkId parkId,  Option<ParkId> before)?  moved,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( List<ParkId> shown,  ParkId parkId,  Option<ParkId> before)?  moved,}) {final _that = this;
 switch (_that) {
-case RankingParkAdded() when added != null:
-return added(_that.parkId);case RankingParkRemoved() when removed != null:
-return removed(_that.parkId);case RankingParkMoved() when moved != null:
-return moved(_that.parkId,_that.before);case _:
+case RankingParkMoved() when moved != null:
+return moved(_that.shown,_that.parkId,_that.before);case _:
   return null;
 
 }
@@ -217,148 +207,19 @@ return moved(_that.parkId,_that.before);case _:
 /// @nodoc
 
 
-class RankingParkAdded implements RankingChange {
-  const RankingParkAdded(this.parkId);
-  
-
-@override final  ParkId parkId;
-
-/// Create a copy of RankingChange
-/// with the given fields replaced by the non-null parameter values.
-@override @JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$RankingParkAddedCopyWith<RankingParkAdded> get copyWith => _$RankingParkAddedCopyWithImpl<RankingParkAdded>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is RankingParkAdded&&(identical(other.parkId, parkId) || other.parkId == parkId));
-}
-
-
-@override
-int get hashCode {
-    return Object.hash(runtimeType,parkId);
-}
-
-@override
-String toString() {
-    return 'RankingChange.added(parkId: $parkId)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $RankingParkAddedCopyWith<$Res> implements $RankingChangeCopyWith<$Res> {
-  factory $RankingParkAddedCopyWith(RankingParkAdded value, $Res Function(RankingParkAdded) _then) = _$RankingParkAddedCopyWithImpl;
-@override @useResult
-$Res call({
- ParkId parkId
-});
-
-
-
-
-}
-/// @nodoc
-class _$RankingParkAddedCopyWithImpl<$Res>
-    implements $RankingParkAddedCopyWith<$Res> {
-  _$RankingParkAddedCopyWithImpl(this._self, this._then);
-
-  final RankingParkAdded _self;
-  final $Res Function(RankingParkAdded) _then;
-
-/// Create a copy of RankingChange
-/// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? parkId = null,}) {
-  return _then(RankingParkAdded(
-null == parkId ? _self.parkId : parkId // ignore: cast_nullable_to_non_nullable
-as ParkId,
-  ));
-}
-
-
-}
-
-/// @nodoc
-
-
-class RankingParkRemoved implements RankingChange {
-  const RankingParkRemoved(this.parkId);
-  
-
-@override final  ParkId parkId;
-
-/// Create a copy of RankingChange
-/// with the given fields replaced by the non-null parameter values.
-@override @JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$RankingParkRemovedCopyWith<RankingParkRemoved> get copyWith => _$RankingParkRemovedCopyWithImpl<RankingParkRemoved>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is RankingParkRemoved&&(identical(other.parkId, parkId) || other.parkId == parkId));
-}
-
-
-@override
-int get hashCode {
-    return Object.hash(runtimeType,parkId);
-}
-
-@override
-String toString() {
-    return 'RankingChange.removed(parkId: $parkId)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $RankingParkRemovedCopyWith<$Res> implements $RankingChangeCopyWith<$Res> {
-  factory $RankingParkRemovedCopyWith(RankingParkRemoved value, $Res Function(RankingParkRemoved) _then) = _$RankingParkRemovedCopyWithImpl;
-@override @useResult
-$Res call({
- ParkId parkId
-});
-
-
-
-
-}
-/// @nodoc
-class _$RankingParkRemovedCopyWithImpl<$Res>
-    implements $RankingParkRemovedCopyWith<$Res> {
-  _$RankingParkRemovedCopyWithImpl(this._self, this._then);
-
-  final RankingParkRemoved _self;
-  final $Res Function(RankingParkRemoved) _then;
-
-/// Create a copy of RankingChange
-/// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? parkId = null,}) {
-  return _then(RankingParkRemoved(
-null == parkId ? _self.parkId : parkId // ignore: cast_nullable_to_non_nullable
-as ParkId,
-  ));
-}
-
-
-}
-
-/// @nodoc
-
-
 class RankingParkMoved implements RankingChange {
-  const RankingParkMoved({required this.parkId, required this.before});
+  const RankingParkMoved({required  List<ParkId> shown, required this.parkId, required this.before}): _shown = shown;
   
 
+ final  List<ParkId> _shown;
+@override List<ParkId> get shown {
+  if (_shown is EqualUnmodifiableListView) return _shown;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_shown);
+}
+
 @override final  ParkId parkId;
- final  Option<ParkId> before;
+@override final  Option<ParkId> before;
 
 /// Create a copy of RankingChange
 /// with the given fields replaced by the non-null parameter values.
@@ -370,18 +231,18 @@ $RankingParkMovedCopyWith<RankingParkMoved> get copyWith => _$RankingParkMovedCo
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is RankingParkMoved&&(identical(other.parkId, parkId) || other.parkId == parkId)&&(identical(other.before, before) || other.before == before));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is RankingParkMoved&&const DeepCollectionEquality().equals(other.shown, _shown)&&(identical(other.parkId, parkId) || other.parkId == parkId)&&(identical(other.before, before) || other.before == before));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,parkId,before);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_shown),parkId,before);
 }
 
 @override
 String toString() {
-    return 'RankingChange.moved(parkId: $parkId, before: $before)';
+    return 'RankingChange.moved(shown: $shown, parkId: $parkId, before: $before)';
 }
 
 
@@ -392,7 +253,7 @@ abstract mixin class $RankingParkMovedCopyWith<$Res> implements $RankingChangeCo
   factory $RankingParkMovedCopyWith(RankingParkMoved value, $Res Function(RankingParkMoved) _then) = _$RankingParkMovedCopyWithImpl;
 @override @useResult
 $Res call({
- ParkId parkId, Option<ParkId> before
+ List<ParkId> shown, ParkId parkId, Option<ParkId> before
 });
 
 
@@ -409,9 +270,10 @@ class _$RankingParkMovedCopyWithImpl<$Res>
 
 /// Create a copy of RankingChange
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? parkId = null,Object? before = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? shown = null,Object? parkId = null,Object? before = null,}) {
   return _then(RankingParkMoved(
-parkId: null == parkId ? _self.parkId : parkId // ignore: cast_nullable_to_non_nullable
+shown: null == shown ? _self._shown : shown // ignore: cast_nullable_to_non_nullable
+as List<ParkId>,parkId: null == parkId ? _self.parkId : parkId // ignore: cast_nullable_to_non_nullable
 as ParkId,before: null == before ? _self.before : before // ignore: cast_nullable_to_non_nullable
 as Option<ParkId>,
   ));

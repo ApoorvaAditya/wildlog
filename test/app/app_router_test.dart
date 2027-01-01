@@ -32,6 +32,7 @@ import 'package:wildlog/theme/app_theme.dart';
 import '../features/parks/helpers.dart';
 import '../features/parks/presentation/pages/parks_test_app.dart';
 import '../features/ranking/helpers.dart';
+import '../features/visits/helpers.dart';
 import '../helpers/fake_share.dart';
 
 class _MockParksBloc extends MockBloc<ParksEvent, ParksState>
@@ -206,6 +207,10 @@ void main() {
 
     testWidgets('a park opened from the ranking goes back to the ranking '
         'after its visit form', (tester) async {
+      await getIt.unregister<VisitsBloc>();
+      getIt.registerFactory<VisitsBloc>(
+        () => visitsBlocWith(VisitsState.loaded(visits: [visitOf()])),
+      );
       await pumpRouter(tester, initialLocation: const RankingRoute().location);
       await tester.pumpAndSettle();
       await tester.tap(

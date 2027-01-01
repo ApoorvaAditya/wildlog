@@ -4,7 +4,8 @@ import 'package:wildlog/features/ranking/domain/value_objects/ranking_change.dar
 
 part 'ranking_order.freezed.dart';
 
-/// The parks the user ranked, best first. A park appears at most once.
+/// The parks in the order the user put them, best first. A park appears at
+/// most once.
 @Freezed(copyWith: false)
 abstract class RankingOrder with _$RankingOrder {
   const new _();
@@ -20,24 +21,41 @@ abstract class RankingOrder with _$RankingOrder {
   /// Nothing ranked.
   static const RankingOrder empty = RankingOrder._internal([]);
 
-  /// This order after [change]. A change that does not apply (adding a ranked
-  /// park, moving or removing one that is not ranked) changes nothing.
+  /// The parks of [visited] as they are shown: those with a place here, in
+  /// that order, then the others in the order [visited] gives them. Parks
+  /// that are not in [visited] are left out, and keep their place here.
+  List<ParkId> arrange(Iterable<ParkId> visited) {
+    final left = {...visited};
+    return [
+      for (final id in parkIds)
+        if (left.remove(id)) id,
+      ...left,
+    ];
+  }
+
+  /// This order after [change]. A move that leaves the screen as it was
+  /// changes nothing.
   RankingOrder apply(RankingChange change) => switch (change) {
-    RankingParkAdded(:final parkId) => RankingOrder.of([...parkIds, parkId]),
-    RankingParkRemoved(:final parkId) => RankingOrder.of(
-      parkIds.where((id) => id != parkId),
-    ),
-    RankingParkMoved(:final parkId, :final before) => _move(
+    RankingParkMoved(:final shown, :final parkId, :final before) => _move(
+      RankingOrder.of(shown),
       parkId,
       before.toNullable(),
     ),
   };
 
-  RankingOrder _move(ParkId parkId, ParkId? before) {
-    if (!parkIds.contains(parkId) || parkId == before) return this;
-    final rest = [...parkIds]..remove(parkId);
+  RankingOrder _move(RankingOrder shown, ParkId parkId, ParkId? before) {
+    if (!shown.parkIds.contains(parkId) || parkId == before) return this;
+    final rest = [...shown.parkIds]..remove(parkId);
     final at = before == null ? -1 : rest.indexOf(before);
     rest.insert(at < 0 ? rest.length : at, parkId);
-    return RankingOrder.of(rest);
+    if (RankingOrder.of(rest) == shown) return this;
+    // The parks on screen take, in their new order, the places they hold
+    // together, so a park that is hidden stays exactly where it was.
+    final onScreen = rest.toSet();
+    final next = rest.iterator;
+    return RankingOrder.of([
+      for (final id in <ParkId>{...parkIds, ...shown.parkIds})
+        if (onScreen.contains(id)) (next..moveNext()).current else id,
+    ]);
   }
 }
