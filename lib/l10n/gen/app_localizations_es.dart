@@ -179,10 +179,90 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get parkMapSemanticLabel =>
-      'Mapa de parques. Usa la lista para abrir uno.';
+      'Mapa de parques. Para abrir un parque, ve a la pestaña Clasificación.';
 
   @override
   String get parkMapOffMap => 'Fuera del mapa';
+
+  @override
+  String get parkMapRegionAlaska => 'Alaska';
+
+  @override
+  String get parkMapRegionHawaii => 'Hawái';
+
+  @override
+  String get parkMapRegionAmericanSamoa => 'Samoa Americana';
+
+  @override
+  String get parkMapRegionVirginIslands => 'Islas Vírgenes';
+
+  @override
+  String parkMapRegionVisited(int visited, int total, double share) {
+    final intl.NumberFormat visitedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String visitedString = visitedNumberFormat.format(visited);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+    final intl.NumberFormat shareNumberFormat =
+        intl.NumberFormat.percentPattern(localeName);
+    final String shareString = shareNumberFormat.format(share);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'visitados',
+      one: 'visitado',
+    );
+    return '$visitedString/$totalString $_temp0 · $shareString';
+  }
+
+  @override
+  String parkMapRegionSemanticLabel(
+    String region,
+    int visited,
+    int total,
+    double share,
+  ) {
+    final intl.NumberFormat visitedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String visitedString = visitedNumberFormat.format(visited);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+    final intl.NumberFormat shareNumberFormat =
+        intl.NumberFormat.percentPattern(localeName);
+    final String shareString = shareNumberFormat.format(share);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'parques visitados',
+      one: 'parque visitado',
+    );
+    return '$region: $visitedString de $totalString $_temp0, $shareString';
+  }
+
+  @override
+  String parkMapOpenPark(String park) {
+    return 'Abrir $park';
+  }
+
+  @override
+  String get parkMapZoomIn => 'Acercar';
+
+  @override
+  String get parkMapZoomOut => 'Alejar';
+
+  @override
+  String parkMapZoomInRegion(String region) {
+    return 'Acercar $region';
+  }
+
+  @override
+  String parkMapZoomOutRegion(String region) {
+    return 'Ver todo $region';
+  }
 
   @override
   String get parkOpenHint => 'Abre el parque';

@@ -1,18 +1,27 @@
 // Generates `lib/features/parks/presentation/map/us_state_outlines.g.dart`:
-// the outline of every US state (and DC) as `const` lists of points, already
-// projected with d3's `geoAlbersUsa` (scale 1300, translate [487.5, 305]) to
-// fit a 975 x 610 viewport, with Alaska and Hawaii in insets.
+// the outlines of the US as `const` lists of points, already projected.
 //
-// The source is `states-albers-10m.json` from the us-atlas package (ISC
-// license, derived from the Census Bureau's 2017 cartographic boundaries):
+// The source is the us-atlas package (ISC license, derived from the Census
+// Bureau's 2017 cartographic boundaries):
 //   npm pack us-atlas@3.0.1 && tar xzf us-atlas-3.0.1.tgz
-//   fvm dart run tool/generate_us_map.dart package/states-albers-10m.json
+//   fvm dart run tool/generate_us_map.dart \
+//     package/states-albers-10m.json package/states-10m.json
+//
+// - `states-albers-10m.json` has the 50 states and DC, drawn with d3's
+//   `geoAlbersUsa` (scale 1300, translate [487.5, 305]) in 975 x 610. Alaska
+//   and Hawaii are in its bottom left corner; the app shows them as insets.
+// - It leaves out the territories. American Samoa and the Virgin Islands come
+//   from `states-10m.json`, which is in degrees, and are projected here with
+//   the app's own `UsProjections`.
 //
 // Compiling the outlines in means the map cannot fail to load. Park pins are
-// projected at runtime by `AlbersUsaProjection`, which uses the same
-// parameters, and a test checks that each park lands inside its state.
+// projected at runtime by `UsProjections`, and a test checks that each park
+// lands inside its state.
 import 'dart:convert';
 import 'dart:io';
+
+import 'package:wildlog/features/parks/presentation/map/conic_projection.dart';
+import 'package:wildlog/features/parks/presentation/map/us_projections.dart';
 
 const String _output =
     'lib/features/parks/presentation/map/us_state_outlines.g.dart';
@@ -70,30 +79,56 @@ const Map<String, String> _regionOfFips = {
   '54': 'US-WV',
   '55': 'US-WI',
   '56': 'US-WY',
+  '60': 'US-AS',
+  '78': 'US-VI',
+};
+
+/// The rings of each region, each a flat `x0, y0, x1, y1, ...` list.
+typedef Outlines = Map<String, List<List<double>>>;
+
+/// The regions that are maps of their own, and the name of their constant.
+const Map<String, String> _insets = {
+  'US-AK': 'usAlaskaOutlines',
+  'US-HI': 'usHawaiiOutlines',
+  'US-AS': 'usAmericanSamoaOutlines',
+  'US-VI': 'usVirginIslandsOutlines',
 };
 
 void main(List<String> args) {
-  if (args.length != 1) {
+  if (args.length != 2) {
     stderr.writeln(
-      'usage: fvm dart run tool/generate_us_map.dart <states-albers-10m.json>',
+      'usage: fvm dart run tool/generate_us_map.dart '
+      '<states-albers-10m.json> <states-10m.json>',
     );
     exitCode = 64;
     return;
   }
-  final topology = jsonDecode(File(args.single).readAsStringSync());
-  if (topology is! Map<String, Object?>) {
+  final [albers, degrees] = [
+    for (final path in args) jsonDecode(File(path).readAsStringSync()),
+  ];
+  if (albers is! Map<String, Object?> || degrees is! Map<String, Object?>) {
     stderr.writeln('generate_us_map: not a TopoJSON object');
     exitCode = 65;
     return;
   }
-  final outlines = decodeStates(topology);
+  final outlines = {
+    ...decodeStates(albers),
+    ...decodeStates(degrees, {
+      'US-AS': UsProjections.americanSamoa,
+      'US-VI': UsProjections.virginIslands,
+    }),
+  };
   File(_output).writeAsStringSync(render(outlines));
-  stdout.writeln('wrote $_output (${outlines.length} states)');
+  stdout.writeln('wrote $_output (${outlines.length} regions)');
 }
 
 /// Decodes the `states` object of a quantized [topology] into rings of
-/// `x, y` pairs, keyed by ISO 3166-2 code.
-Map<String, List<List<double>>> decodeStates(Map<String, Object?> topology) {
+/// `x, y` pairs, keyed by ISO 3166-2 code. With [projections], the topology
+/// is in degrees and only their regions are decoded, each projected.
+Outlines decodeStates(
+  Map<String, Object?> topology, [
+  Map<String, ConicProjection>? projections,
+]) {
   final transform = topology['transform'];
   final arcsJson = topology['arcs'];
   final objects = topology['objects'];
@@ -122,14 +157,19 @@ Map<String, List<List<double>>> decodeStates(Map<String, Object?> topology) {
       }(),
   ];
 
-  List<double> ring(List<Object?> indexes) {
+  List<double> ring(List<Object?> indexes, ConicProjection? projection) {
     final points = <(double, double)>[];
     for (final index in indexes.map(_int)) {
       final arc = index >= 0 ? arcs[index] : arcs[~index].reversed.toList();
       points.addAll(points.isEmpty ? arc : arc.skip(1));
     }
     return [
-      for (final (x, y) in points) ...[_round(x), _round(y)],
+      for (final (x, y)
+          in projection == null
+              ? points
+              : points.map(
+                  (p) => projection.place(longitude: p.$1, latitude: p.$2),
+                )) ...[_round(x), _round(y)],
     ];
   }
 
@@ -144,6 +184,7 @@ Map<String, List<List<double>>> decodeStates(Map<String, Object?> topology) {
     final region = _regionOfFips[geometry['id']];
     final arcsOf = geometry['arcs'];
     if (region == null || arcsOf is! List<Object?>) continue;
+    if (projections != null && !projections.containsKey(region)) continue;
     final polygons = switch (geometry['type']) {
       'Polygon' => [arcsOf],
       'MultiPolygon' => arcsOf.whereType<List<Object?>>().toList(),
@@ -151,36 +192,43 @@ Map<String, List<List<double>>> decodeStates(Map<String, Object?> topology) {
     };
     out[region] = [
       for (final polygon in polygons)
-        for (final r in polygon.whereType<List<Object?>>()) ring(r),
+        for (final r in polygon.whereType<List<Object?>>())
+          ring(r, projections?[region]),
     ];
   }
   return out;
 }
 
 /// The Dart source of the generated file.
-String render(Map<String, List<List<double>>> outlines) {
+String render(Outlines outlines) {
   final out = StringBuffer()
     ..writeln('// GENERATED by tool/generate_us_map.dart: do not edit.')
-    ..writeln('// Source: us-atlas 3.0.1 states-albers-10m.json (ISC license,')
-    ..writeln(
-      "// derived from the Census Bureau's 2017 cartographic boundaries).",
-    )
+    ..writeln('// Source: us-atlas 3.0.1 states-albers-10m.json and, for the')
+    ..writeln('// territories, states-10m.json (ISC license, derived from the')
+    ..writeln("// Census Bureau's 2017 cartographic boundaries).")
     ..writeln('// coverage:ignore-file')
     ..writeln('// ignore_for_file: type=lint')
     ..writeln()
-    ..writeln('/// Width of the viewport the outlines are projected into.')
-    ..writeln('const double usMapWidth = 975;')
-    ..writeln()
-    ..writeln('/// Height of the viewport the outlines are projected into.')
-    ..writeln('const double usMapHeight = 610;')
-    ..writeln()
     ..writeln(
-      "/// Each state's rings as flat `x0, y0, x1, y1, ...` lists, in the",
+      "/// Each state's rings as flat `x0, y0, x1, y1, ...` lists, drawn",
     )
-    ..writeln('/// 975 x 610 Albers USA viewport. Keyed by ISO 3166-2 code.')
-    ..writeln('const Map<String, List<List<double>>> usStateOutlines = {');
-  final regions = outlines.keys.toList()..sort();
-  for (final region in regions) {
+    ..writeln('/// with `UsProjections.lower48`. Keyed by ISO 3166-2 code.');
+  _renderMap(out, 'usStateOutlines', {
+    for (final MapEntry(:key, :value) in outlines.entries)
+      if (!_insets.containsKey(key)) key: value,
+  });
+  for (final MapEntry(key: region, value: name) in _insets.entries) {
+    out
+      ..writeln()
+      ..writeln("/// The rings of $region, like the states'.");
+    _renderMap(out, name, {region: outlines[region] ?? const []});
+  }
+  return out.toString();
+}
+
+void _renderMap(StringBuffer out, String name, Outlines outlines) {
+  out.writeln('const Map<String, List<List<double>>> $name = {');
+  for (final region in outlines.keys.toList()..sort()) {
     out.writeln("  '$region': [");
     for (final ring in outlines[region] ?? const <List<double>>[]) {
       out.writeln('    [${ring.map(_format).join(',')}],');
@@ -188,7 +236,6 @@ String render(Map<String, List<List<double>>> outlines) {
     out.writeln('  ],');
   }
   out.writeln('};');
-  return out.toString();
 }
 
 (double, double) _pair(Object? value) => switch (value) {
