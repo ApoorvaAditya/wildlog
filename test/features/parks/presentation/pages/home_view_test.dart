@@ -95,31 +95,48 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('the bar is split by the statuses that have parks', (
-    tester,
-  ) async {
-    await pumpParksPage(tester, home(), bloc: parksBlocWith(loaded));
-    final parts = find.descendant(
-      of: find.descendant(
-        of: find.byType(ParkCounts),
-        matching: find.byType(ClipRRect),
-      ),
-      matching: find.byType(ColoredBox),
-    );
-    expect(parts, findsNWidgets(3));
-    final widths = [
-      for (var i = 0; i < 3; i++) tester.getSize(parts.at(i)).width,
-    ];
-    expect(widths.toSet(), hasLength(1));
-    expect(
-      tester.getRect(parts.first).left,
-      tester.getRect(find.byType(ParkCounts)).left,
-    );
-    expect(
-      tester.getRect(parts.last).right,
-      moreOrLessEquals(tester.getRect(find.byType(ParkCounts)).right),
-    );
-  });
+  for (final (name, statuses, shares) in [
+    (
+      'three statuses, a park each',
+      {'zion': ParkStatus.completed, 'yosemite': ParkStatus.needToGoBack},
+      [1, 1, 1],
+    ),
+    (
+      'two parks of three mostly complete',
+      {
+        'zion': ParkStatus.mostlyComplete,
+        'yosemite': ParkStatus.mostlyComplete,
+      },
+      [2, 1],
+    ),
+  ]) {
+    testWidgets('the bar is split by status: $name', (tester) async {
+      await pumpParksPage(
+        tester,
+        home(),
+        bloc: parksBlocWith(loadedOf(statuses)),
+      );
+      final counts = find.byType(ParkCounts);
+      final parts = find.descendant(
+        of: counts,
+        matching: find.byType(Container),
+      );
+      final widths = [for (final part in parts.evaluate()) part.size!.width];
+      expect(widths, hasLength(shares.length));
+      for (final (i, share) in shares.indexed) {
+        expect(
+          widths[i] / widths.last,
+          moreOrLessEquals(share / shares.last, epsilon: 0.01),
+        );
+      }
+      // It fills the width.
+      expect(tester.getRect(parts.first).left, tester.getRect(counts).left);
+      expect(
+        tester.getRect(parts.last).right,
+        moreOrLessEquals(tester.getRect(counts).right),
+      );
+    });
+  }
 
   for (final (scale, rows) in [(1.0, 1), (2.0, 2)]) {
     testWidgets('the counts take $rows row(s) at $scale x text', (

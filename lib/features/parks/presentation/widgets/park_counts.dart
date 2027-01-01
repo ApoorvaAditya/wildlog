@@ -127,32 +127,41 @@ class _StatusBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = context.colorScheme;
+    final shown = [
+      for (final status in ParkStatus.values)
+        if (counts[status] case final int count when count > 0) (status, count),
+    ];
+    const end = Radius.circular(_height / 2);
+    const joint = Radius.circular(2);
     return ExcludeSemantics(
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(_height / 2),
-        child: Row(
-          spacing: _gap,
-          children: [
-            for (final status in ParkStatus.values)
-              if (counts[status] case final int count when count > 0)
-                Expanded(
-                  flex: count,
-                  child: SizedBox(
-                    height: _height,
-                    child: ColoredBox(
-                      color: switch (status) {
-                        ParkStatus.completed ||
-                        ParkStatus.needToGoBack => status.color(scheme),
-                        // The same colour as completed, but less of it.
-                        ParkStatus.mostlyComplete =>
-                          status.color(scheme).withValues(alpha: 0.6),
-                        ParkStatus.notVisited => scheme.surfaceContainerHigh,
-                      },
-                    ),
+      child: Row(
+        spacing: _gap,
+        children: [
+          for (final (index, (status, count)) in shown.indexed)
+            Expanded(
+              flex: count,
+              child: Container(
+                height: _height,
+                decoration: BoxDecoration(
+                  color: switch (status) {
+                    ParkStatus.completed ||
+                    ParkStatus.needToGoBack => status.color(scheme),
+                    // The same colour as completed, but less of it.
+                    ParkStatus.mostlyComplete =>
+                      status.color(scheme).withValues(alpha: 0.6),
+                    ParkStatus.notVisited => scheme.surfaceContainerHigh,
+                  },
+                  border: status == ParkStatus.notVisited
+                      ? Border.all(color: scheme.outlineVariant)
+                      : null,
+                  borderRadius: BorderRadiusDirectional.horizontal(
+                    start: index == 0 ? end : joint,
+                    end: index == shown.length - 1 ? end : joint,
                   ),
                 ),
-          ],
-        ),
+              ),
+            ),
+        ],
       ),
     );
   }
