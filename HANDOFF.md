@@ -1,4 +1,4 @@
-# Wildlog handoff (Dec 31, 2026)
+# Wildlog handoff (Jan 1, 2027)
 
 This file lets a fresh Claude Code session take over Wildlog cold.
 
@@ -64,7 +64,7 @@ and web (desktop builds exist because the template has them).
 
 ## Architecture (short)
 
-Read `README.md`, `docs/architecture.md` and `docs/adr/` (ADRs 1 to 21;
+Read `README.md`, `docs/architecture.md` and `docs/adr/` (ADRs 1 to 24;
 ADR 20, the globe, is superseded). Key points:
 
 - Pub workspace, DDD layers per feature under `lib/features/<feature>/`
@@ -103,6 +103,7 @@ ADR 20, the globe, is superseded). Key points:
 | 12 | Globe removed, Ocmulgee Mounds added (65 parks), parks visited leads, four status cards, theme switch removed |
 | 1 to 4 | Dependabot: Gradle 9.9.4, Android plugin 9.5.3, Kotlin 2.5.0, GitHub Actions |
 | 13 | The shell: contour backdrop, tab bar, header, add button with park picker, stats under the map (see below) |
+| 14 | Inset maps and zoom, the ranking, the calendar, the ticket visit form, "National Park" lettering (see below) |
 
 ## The shell (PR 13)
 
@@ -110,16 +111,33 @@ ADR 20, the globe, is superseded). Key points:
   Scaffolds and app bars are transparent over it. It and the app bar theme
   set the status bar icons (`AppTheme.overlayStyle`).
 - `FieldTabBar` is the rounded bar with the add button. `MainScaffold` puts
-  it under a header (country, app name, settings) for each `MainTab`: Map
-  and Ranking for now. Calendar is still to add.
+  it under a header (country, app name, settings) for each `MainTab`: Map,
+  Ranking and Calendar.
 - The add button opens `ParkPicker`, then the new-visit form.
 - `HomeView` is counts, map (or list) and `StatsSection`; there is no stats
   screen or map/list switch any more.
-- `RankingView` is just the park list for now.
 - Park pages and visit forms are opened with `push`, so that back returns
   to the tab they were opened from.
 
+## Map, ranking, calendar, permit (PR 14)
+
+- Insets (Alaska, Hawaii, American Samoa, Virgin Islands) are data on
+  `CountryMap`; `tool/generate_us_map.dart` makes the outlines (ADR 23).
+  `ZoomableParkMap` zooms 1x to 8x by pinch, double tap or buttons.
+- `lib/features/ranking` stores one ordered list per country (ADR 22).
+- `lib/features/calendar` is worked out from the visits and stores nothing.
+  A park's colour comes from its id (`lib/theme/park_colors.dart`).
+- The visit form is a permit with its own theme, `AppTheme.ticket`; its
+  controls are drawn by Flutter (ADR 24).
+- `ParkSignName` sets the official designation in Yellowtail (Apache 2.0).
+  Parks that are not plainly "National Park" say so in `us.json`.
+
 ## Known issues
+
+- The calendar always opens at January, far from today late in the year.
+- There are 16 calendar colours for 65 parks, so some parks share one.
+- Reordering the ranking without a screen reader needs a drag.
+- Leaving the Map tab resets its zoom.
 
 - Looked at on an iOS 26 simulator, light and dark, on Dec 31. Not yet run
   on a real device or on Android.
@@ -140,17 +158,17 @@ this handoff:
 |---|------|--------|
 | 1 | Remove the globe view | Done in PR 12 |
 | 2 | Contour lines as the background of the whole app, not just the map | Done in PR 13 |
-| 3 | Bottom bar to switch pages: map, ranking, calendar, following the old HTML views somewhat; keep our design, but separate squares for Alaska, Hawaii, American Samoa and the Virgin Islands | Partly: bar with Map and Ranking in PR 13; Calendar, real ranking and the inset squares not started |
-| 4 | Maps should zoom, some parks are hard to tap | Not started |
-| 5 | "National Park" under the park name in the national parks' curvy font, overlapping the name a little | Not started |
+| 3 | Bottom bar to switch pages: map, ranking, calendar, following the old HTML views somewhat; keep our design, but separate squares for Alaska, Hawaii, American Samoa and the Virgin Islands | Done in PR 13 and PR 14 |
+| 4 | Maps should zoom, some parks are hard to tap | Done in PR 14 |
+| 5 | "National Park" under the park name in the national parks' curvy font, overlapping the name a little | Done in PR 14 |
 | 6 | Percentage alongside fractions such as 2/64 | Done in PR 12 |
 | 7 | Top left: country name with a dropdown icon to pick the country, plus the app name Wildlog | Done in PR 13 |
 | 8 | Stats on the map page, under the region maps | Done in PR 13 (under the main map; the region squares don't exist yet) |
 | 9 | Settings button top right stays, but its icon is too big for the button | Done in PR 13 |
-| 10 | Plus button right of the bottom bar adds visits; the visit form should follow the design page more closely, e.g. the white ticket background | Partly: button and park picker in PR 13; ticket form not started |
+| 10 | Plus button right of the bottom bar adds visits; the visit form should follow the design page more closely, e.g. the white ticket background | Done in PR 13 and PR 14 |
 | 11 | Many buttons don't use the app's font; make it consistent | Done in PR 13 |
 | 12 | Remove the option to change themes for now | Done in PR 12 |
-| 13 | Doesn't like the "Your status" picker; wants options | Not started (options only, see notes) |
+| 13 | Doesn't like the "Your status" picker; wants options | Three options drawn, waiting for Apoorva to pick: A status row with a sheet (recommended), B trail, C stamp album |
 | 14 | A park with a visit can't be set to Not visited | Done in PR 12 |
 | 15 | Visits UI on the park page will be reworked with Apoorva later | Leave as is |
 | 16 | Main number at the top is parks visited, not completed | Done in PR 12 |
@@ -170,7 +188,7 @@ Notes on items (from the project's coordinator):
   bars per park visit on each day (up to 5, then +N), stable colour per
   park, a legend, tapping a day with one park opens it. Ranking needs a
   new local storage namespace (ADR 6).
-- **5**: the curvy font is Yellowtail (OFL). Bundle the font file in
+- **5**: the curvy font is Yellowtail (Apache 2.0). Bundle the font file in
   `assets/fonts` with its licence, like the other fonts; it is an asset,
   not a package.
 - **9**: the icon is too big for the button; make it fit.
@@ -195,7 +213,5 @@ Notes on items (from the project's coordinator):
 
 ## Next step
 
-In order: map inset squares and zoom (3, 4); Ranking with drag to reorder
-(3); Calendar (3); Yellowtail "National Park", ticket visit form,
-expand-from-tap transitions (5, 10, 20); status picker options for Apoorva
-to choose from (13).
+In order: expand-from-tap transitions (20); the status picker once Apoorva
+has picked an option (13).

@@ -26,6 +26,8 @@ Short records of the decisions this template is built on: what the situation was
 | 20 | [A globe from Visado](0020-a-globe-from-visado.md) (superseded) |
 | 21 | [Stats are worked out, never stored](0021-stats-are-worked-out.md) |
 | 22 | [A ranking is one ordered list per country](0022-a-ranking-is-one-ordered-list-per-country.md) |
+| 23 | [Flat maps have insets and zoom](0023-flat-maps-have-insets-and-zoom.md) |
+| 24 | [Controls on the permit are drawn by Flutter](0024-controls-on-the-permit-are-drawn-by-flutter.md) |
 
 ## Adding one
 

@@ -585,4 +585,48 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   @override
   String ticketDateButton(String label, String date) =>
       pseudoLocalize(super.ticketDateButton(label, date));
+
+  @override
+  String get parkMapRegionAlaska => pseudoLocalize(super.parkMapRegionAlaska);
+
+  @override
+  String get parkMapRegionHawaii => pseudoLocalize(super.parkMapRegionHawaii);
+
+  @override
+  String get parkMapRegionAmericanSamoa =>
+      pseudoLocalize(super.parkMapRegionAmericanSamoa);
+
+  @override
+  String get parkMapRegionVirginIslands =>
+      pseudoLocalize(super.parkMapRegionVirginIslands);
+
+  @override
+  String parkMapRegionVisited(int visited, int total, double share) =>
+      pseudoLocalize(super.parkMapRegionVisited(visited, total, share));
+
+  @override
+  String parkMapRegionLabel(
+    String region,
+    int visited,
+    int total,
+    double share,
+  ) => pseudoLocalize(super.parkMapRegionLabel(region, visited, total, share));
+
+  @override
+  String parkMapOpenPark(String park) =>
+      pseudoLocalize(super.parkMapOpenPark(park));
+
+  @override
+  String get parkMapZoomIn => pseudoLocalize(super.parkMapZoomIn);
+
+  @override
+  String get parkMapZoomOut => pseudoLocalize(super.parkMapZoomOut);
+
+  @override
+  String parkMapZoomInRegion(String region) =>
+      pseudoLocalize(super.parkMapZoomInRegion(region));
+
+  @override
+  String parkMapZoomOutRegion(String region) =>
+      pseudoLocalize(super.parkMapZoomOutRegion(region));
 }

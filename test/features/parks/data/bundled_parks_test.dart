@@ -53,11 +53,16 @@ void main() {
   test('a country with a flat map has an outline for every park region', () {
     for (final catalog in catalogs) {
       if (CountryMap.of(catalog.country) case Some(value: final map)) {
+        final areas = [map.main, for (final inset in map.insets) inset.area];
         for (final park in catalog.parks.items) {
+          expect(
+            areas.any((area) => area.project(park.location).isSome()),
+            isTrue,
+            reason: '${park.id} is on no map',
+          );
           for (final region in park.regions.items) {
             expect(
-              map.outlines.containsKey(region.value) ||
-                  map.project(park.location).isNone(),
+              areas.any((area) => area.outlines.containsKey(region.value)),
               isTrue,
               reason: '${park.id} ${region.value}',
             );

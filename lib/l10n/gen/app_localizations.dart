@@ -383,13 +383,13 @@ abstract class AppLocalizations {
   /// **'Your saved statuses couldn\'t be read. Setting a status saves them again.'**
   String get parkErrorCorruptedProgress;
 
-  /// Screen reader text for the map, which is not navigable by screen readers.
+  /// Screen reader text for the map, whose pins screen readers can't reach. Ranking is the tab named by tabRanking.
   ///
   /// In en, this message translates to:
-  /// **'Map of parks. Use the list to open one.'**
+  /// **'Map of parks. To open a park, go to the Ranking tab.'**
   String get parkMapSemanticLabel;
 
-  /// Header of the parks in territories the map does not show.
+  /// Header of the parks that no map shows.
   ///
   /// In en, this message translates to:
   /// **'Not on the map'**
@@ -1096,6 +1096,77 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{label}, {date}'**
   String ticketDateButton(String label, String date);
+
+  /// Name of the small map of Alaska.
+  ///
+  /// In en, this message translates to:
+  /// **'Alaska'**
+  String get parkMapRegionAlaska;
+
+  /// Name of the small map of Hawaii.
+  ///
+  /// In en, this message translates to:
+  /// **'Hawaii'**
+  String get parkMapRegionHawaii;
+
+  /// Name of the small map of American Samoa.
+  ///
+  /// In en, this message translates to:
+  /// **'American Samoa'**
+  String get parkMapRegionAmericanSamoa;
+
+  /// Name of the small map of the US Virgin Islands.
+  ///
+  /// In en, this message translates to:
+  /// **'Virgin Islands'**
+  String get parkMapRegionVirginIslands;
+
+  /// Under a small map, e.g. of Alaska: the parks visited there of all parks there, and their share.
+  ///
+  /// In en, this message translates to:
+  /// **'{visited}/{total} visited · {share}'**
+  String parkMapRegionVisited(int visited, int total, double share);
+
+  /// Screen reader text for a small map, e.g. "Alaska: 2 of 8 parks visited, 25%".
+  ///
+  /// In en, this message translates to:
+  /// **'{region}: {visited} of {total} {total, plural, =1{park} other{parks}} visited, {share}'**
+  String parkMapRegionLabel(
+    String region,
+    int visited,
+    int total,
+    double share,
+  );
+
+  /// Screen reader action on a small map: opens one of its parks.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {park}'**
+  String parkMapOpenPark(String park);
+
+  /// Button that shows the map from closer.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get parkMapZoomIn;
+
+  /// Button that shows the map from further away.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get parkMapZoomOut;
+
+  /// Button that shows a small map, e.g. of Alaska, from closer.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in on {region}'**
+  String parkMapZoomInRegion(String region);
+
+  /// Button that shows the whole of a small map, e.g. of Alaska, again.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all of {region}'**
+  String parkMapZoomOutRegion(String region);
 }
 
 class _AppLocalizationsDelegate

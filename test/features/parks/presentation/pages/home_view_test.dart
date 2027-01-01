@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,6 +17,7 @@ import 'package:wildlog/features/parks/presentation/pages/home_view.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_list.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_map.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_picker.dart';
+import 'package:wildlog/features/parks/presentation/widgets/zoomable_park_map.dart';
 import 'package:wildlog/features/stats/presentation/widgets/stats_section.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/theme/app_theme.dart';
@@ -77,7 +79,9 @@ void main() {
     expect(find.bySemanticsLabel('Not visited: 1, 33%'), findsOneWidget);
     expect(find.byType(ParkMap), findsOneWidget);
     expect(find.byType(ParkList), findsNothing);
-    expect(find.text('Not on the map'), findsOneWidget);
+    expect(find.text('American Samoa'), findsOneWidget);
+    expect(find.text('0/1 visited · 0%'), findsOneWidget);
+    expect(find.text('Not on the map'), findsNothing);
     expect(tab('Map'), findsOneWidget);
     expect(tab('Ranking'), findsOneWidget);
     semantics.dispose();
@@ -109,32 +113,29 @@ void main() {
       bloc: parksBlocWith(loaded),
       visited: visited,
     );
-    final map = find
-        .descendant(
-          of: find.byType(ParkMap),
-          matching: find.byType(CustomPaint),
-        )
-        .first;
+    final map = find.byType(ZoomableParkMap);
     await tester.ensureVisible(map);
     await tester.pumpAndSettle();
     final box = tester.renderObject<RenderBox>(map);
     final zion = ParkMapLayout.of(
       overviewOf(),
       const UsMap(),
-    ).placed.firstWhere((p) => p.park.id.value == 'zion').position;
-    final scale = box.size.width / 975;
+    ).main.placed.firstWhere((p) => p.park.id.value == 'zion').position;
 
     // Off every pin: nothing opens.
+    // The map waits for a second tap, which would zoom.
     await tester.tapAt(box.localToGlobal(const Offset(5, 5)));
-    await tester.pumpAndSettle();
+    await tester.pumpAndSettle(kDoubleTapTimeout);
     expect(visited, isEmpty);
 
-    await tester.tapAt(box.localToGlobal(zion * scale));
-    await tester.pumpAndSettle();
+    await tester.tapAt(
+      box.localToGlobal(zion.scale(box.size.width, box.size.height)),
+    );
+    await tester.pumpAndSettle(kDoubleTapTimeout);
     expect(visited, ['/parks/zion']);
   });
 
-  testWidgets('a park off the map opens from its chip', (tester) async {
+  testWidgets('an inset with one park opens it', (tester) async {
     final visited = <String>[];
     await pumpParksPage(
       tester,
@@ -142,13 +143,13 @@ void main() {
       bloc: parksBlocWith(loaded),
       visited: visited,
     );
-    final chip = find.descendant(
+    final card = find.descendant(
       of: find.byType(ParkMap),
       matching: find.text('American Samoa'),
     );
-    await tester.ensureVisible(chip);
+    await tester.ensureVisible(card);
     await tester.pumpAndSettle();
-    await tester.tap(chip);
+    await tester.tap(card);
     await tester.pumpAndSettle();
     expect(visited, ['/parks/american-samoa']);
   });
