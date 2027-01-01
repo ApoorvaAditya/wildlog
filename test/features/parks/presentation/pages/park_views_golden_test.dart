@@ -8,6 +8,7 @@ import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/theme/app_theme.dart';
 
+import '../../../../helpers/fake_share.dart';
 import '../../../../helpers/golden.dart';
 import '../../../visits/helpers.dart';
 import '../../helpers.dart';
@@ -54,20 +55,26 @@ Future<void> main() async {
       children: [
         GoldenTestScenario(
           name: 'map / light',
-          child: _screen(const HomeView()),
+          child: _screen(HomeView(share: FakeShareService())),
         ),
         GoldenTestScenario(
           name: 'map / dark',
-          child: _screen(const HomeView(), theme: AppTheme.dark()),
+          child: _screen(
+            HomeView(share: FakeShareService()),
+            theme: AppTheme.dark(),
+          ),
         ),
         GoldenTestScenario.withTextScaleFactor(
           name: 'map / 2x text',
           textScaler: const TextScaler.linear(2),
-          child: _screen(const HomeView()),
+          child: _screen(HomeView(share: FakeShareService())),
         ),
         GoldenTestScenario(
           name: 'map / right to left',
-          child: _screen(const HomeView(), textDirection: TextDirection.rtl),
+          child: _screen(
+            HomeView(share: FakeShareService()),
+            textDirection: TextDirection.rtl,
+          ),
         ),
       ],
     ),

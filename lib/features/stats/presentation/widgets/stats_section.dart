@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:app_responsive/app_responsive.dart';
 import 'package:app_share/app_share.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,7 +10,6 @@ import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/design_system/adaptive_buttons.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
-import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_name_text.dart';
 import 'package:wildlog/features/parks/presentation/widgets/parks_status_views.dart';
 import 'package:wildlog/features/stats/domain/entities/park_stats.dart';
@@ -26,36 +24,35 @@ import 'package:wildlog/features/visits/presentation/l10n/visit_failure_message.
 import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/theme_context.dart';
 
-/// The user's stats for the country on the home screen: totals, milestones,
-/// each year and a picture of their map to share. Expects a [ParksBloc] and
-/// a [VisitsBloc] above it.
-class StatsView extends StatelessWidget {
-  /// Creates the screen, sharing the map through [share].
-  const new({required this.share, super.key});
+/// The user's stats for [overview]'s country: totals, a picture of their
+/// map to share, milestones and each year. Laid out in a column, for a
+/// screen that scrolls. Expects a [VisitsBloc] above it.
+class StatsSection extends StatelessWidget {
+  /// Creates the section, sharing the map through [share].
+  const new({required this.overview, required this.share, super.key});
+
+  /// The parks and statuses the stats are about.
+  final ParkOverview overview;
 
   /// Opens the share sheet.
   final ShareService share;
 
   @override
-  Widget build(BuildContext context) {
-    final parks = context.watch<ParksBloc>().state;
-    final visits = context.watch<VisitsBloc>().state;
-    return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.statsTitle)),
-      body: switch ((parks, visits)) {
-        (ParksError(:final failure), _) => ParksErrorView(failure: failure),
-        (_, VisitsError(:final failure)) => _VisitsError(
-          message: failure.message(context.l10n),
-        ),
-        (ParksLoaded(:final overview), VisitsLoaded(:final visits)) => _Stats(
+  Widget build(BuildContext context) =>
+      switch (context.watch<VisitsBloc>().state) {
+        VisitsLoaded(:final visits) => _Stats(
           overview: overview,
           visits: visits,
           share: share,
         ),
-        _ => const ParksLoadingView(),
-      },
-    );
-  }
+        VisitsError(:final failure) => _VisitsError(
+          message: failure.message(context.l10n),
+        ),
+        VisitsInitial() || VisitsLoading() => Padding(
+          padding: EdgeInsets.all(context.spacing.lg),
+          child: const ParksLoadingView(),
+        ),
+      };
 }
 
 class _VisitsError extends StatelessWidget {
@@ -64,16 +61,14 @@ class _VisitsError extends StatelessWidget {
   final String message;
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: Padding(
-      padding: EdgeInsets.all(context.spacing.md),
-      child: Semantics(
-        liveRegion: true,
-        child: Text(
-          message,
-          textAlign: TextAlign.center,
-          style: context.textTheme.bodyLarge,
-        ),
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.all(context.spacing.md),
+    child: Semantics(
+      liveRegion: true,
+      child: Text(
+        message,
+        textAlign: TextAlign.center,
+        style: context.textTheme.bodyLarge,
       ),
     ),
   );
@@ -101,45 +96,34 @@ class _Stats extends HookWidget {
       Localizations.localeOf(context),
       overview.catalog.country.code,
     );
-    return SafeArea(
-      child: ConstrainedContent(
-        child: ListView(
-          padding: EdgeInsets.all(context.spacing.md),
-          children: [
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: context.spacing.md),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _Heading(l10n.statsTotalsSection),
+          _Totals(totals: stats.totals, units: units),
+          _Heading(l10n.statsMilestonesSection),
+          Wrap(
+            spacing: context.spacing.md,
+            runSpacing: context.spacing.md,
+            children: [
+              for (final milestone in stats.milestones)
+                MilestoneBadge(milestone: milestone),
+            ],
+          ),
+          _Heading(l10n.statsYearsSection),
+          if (stats.years.isEmpty)
             Text(
-              l10n.statsParksVisited(stats.parksVisited, stats.parksTotal),
-              style: context.textTheme.headlineMedium,
-            ),
-            Text(
-              l10n.statsParksCompleted(stats.parksCompleted),
+              l10n.statsNoVisits,
               style: context.textTheme.bodyLarge?.copyWith(
                 color: context.colorScheme.onSurfaceVariant,
               ),
             ),
-            _Heading(l10n.statsTotalsSection),
-            _Totals(totals: stats.totals, units: units),
-            _Heading(l10n.statsMapSection),
-            _ShareMap(overview: overview, share: share),
-            _Heading(l10n.statsMilestonesSection),
-            Wrap(
-              spacing: context.spacing.md,
-              runSpacing: context.spacing.md,
-              children: [
-                for (final milestone in stats.milestones)
-                  MilestoneBadge(milestone: milestone),
-              ],
-            ),
-            _Heading(l10n.statsYearsSection),
-            if (stats.years.isEmpty)
-              Text(
-                l10n.statsNoVisits,
-                style: context.textTheme.bodyLarge?.copyWith(
-                  color: context.colorScheme.onSurfaceVariant,
-                ),
-              ),
-            for (final year in stats.years) _Year(year: year),
-          ],
-        ),
+          for (final year in stats.years) _Year(year: year),
+          _Heading(l10n.statsMapSection),
+          _ShareMap(overview: overview, share: share),
+        ],
       ),
     );
   }

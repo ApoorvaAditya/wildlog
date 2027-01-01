@@ -1,14 +1,20 @@
 import 'package:cupertino_native_better/cupertino_native_better.dart'
-    show CNButton, CNSegmentedControl;
+    show CNButton;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/app/app.dart';
 import 'package:wildlog/bootstrap.dart';
+import 'package:wildlog/design_system/field_tab_bar.dart';
+import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
+import 'package:wildlog/features/parks/presentation/widgets/park_list.dart';
+import 'package:wildlog/features/parks/presentation/widgets/park_map.dart';
+import 'package:wildlog/features/parks/presentation/widgets/park_picker.dart';
+import 'package:wildlog/features/visits/presentation/pages/visit_form_view.dart';
 
 /// Registers the end-to-end flow: start the real app (real DI, real storage),
-/// change the language in settings, set a park's status, restore
-/// the settings.
+/// change the language in settings, set a park's status from the ranking,
+/// log a visit with the add button, delete it and restore the settings.
 ///
 /// Shared by the device run (`integration_test/app_test.dart`) and the
 /// headless run (`test/e2e/app_flow_headless_test.dart`). The binding must
@@ -19,7 +25,7 @@ import 'package:wildlog/bootstrap.dart';
 /// The flow is independent of the device language and of values left over
 /// from earlier runs.
 void defineAppFlowTest({VoidCallback? beforeStart}) {
-  testWidgets('settings apply app-wide and a park status is saved', (
+  testWidgets('settings apply, a park status is saved and a visit is logged', (
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
@@ -51,13 +57,10 @@ void defineAppFlowTest({VoidCallback? beforeStart}) {
     // Waits for the route transition to finish.
     await tester.pumpAndSettle();
 
-    // Open Zion from the list and mark it: the list shows the new status.
-    await tester.pumpUntilFound(find.text('List'));
-    await tester.selectSegment('List');
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Zion'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Zion'));
+    // Open Zion from the ranking and mark it: the row shows the new status.
+    await tester.pumpUntilFound(tabLabelled('Ranking'));
+    await tester.openZionFromRanking();
+    await tester.ensureVisible(find.text('Need to go back'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Need to go back'));
     await tester.pumpAndSettle();
@@ -65,6 +68,64 @@ void defineAppFlowTest({VoidCallback? beforeStart}) {
     await tester.pumpAndSettle();
     await tester.pumpUntilFound(find.text('UT · Need to go back'));
     expect(find.text('UT · Need to go back'), findsOneWidget);
+
+    // Log a visit to Zion with the add button on the map tab.
+    await tester.tap(tabLabelled('Map'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ParkMap), findsOneWidget);
+    await tester.pressButton('Log a visit');
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.descendant(
+        of: find.byType(ParkPicker),
+        matching: find.byType(TextField),
+      ),
+      'Zion',
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(
+        of: find.byType(ParkPicker),
+        matching: find.widgetWithText(ListTile, 'Zion'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    // A name of its own, so that this visit can be told from any other.
+    final name = 'E2E ${DateTime.now().millisecondsSinceEpoch}';
+    final companion = find.widgetWithText(TextField, 'Add a name');
+    await tester.ensureVisible(companion);
+    await tester.pumpAndSettle();
+    await tester.enterText(companion, name);
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    await tester.pressFormButton('Save');
+    await tester.pumpUntil(() => find.byType(VisitFormView).evaluate().isEmpty);
+    await tester.pumpAndSettle();
+
+    // The park page lists it; delete it to leave the device as it was.
+    await tester.openZionFromRanking();
+    final visit = find.textContaining(name);
+    await tester.scrollUntilVisible(
+      visit,
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(ParkView),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(visit);
+    await tester.pumpAndSettle();
+    await tester.pressFormButton('Delete visit');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete visit').last);
+    await tester.pumpUntil(() => find.byType(VisitFormView).evaluate().isEmpty);
+    await tester.pumpAndSettle();
+    expect(visit, findsNothing);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
 
     // Leave the device as we found it: follow the system again.
     await tester.pressButton('Open settings');
@@ -87,6 +148,11 @@ Finder buttonLabelled(String label) => find.byWidgetPredicate(
   description: 'button "$label"',
 );
 
+/// The tab labelled [label] on the bar at the foot of the main screens.
+/// Flutter draws the bar on every platform, so it can be tapped.
+Finder tabLabelled(String label) =>
+    find.descendant(of: find.byType(FieldTabBar), matching: find.text(label));
+
 extension on WidgetTester {
   /// Presses the adaptive button labelled [label].
   ///
@@ -105,29 +171,47 @@ extension on WidgetTester {
     }
   }
 
-  /// Selects the segment labelled [label]: a native segmented control
-  /// on Apple platforms (invoked directly, like [pressButton]), Material
-  /// `SegmentedButton` text elsewhere.
-  Future<void> selectSegment(String label) async {
-    final native = find
-        .byType(CNSegmentedControl)
-        .evaluate()
-        .map((e) => e.widget)
-        .whereType<CNSegmentedControl>();
-    if (native.isNotEmpty) {
-      final control = native.first;
-      control.onValueChanged(control.labels.indexOf(label));
+  /// Presses the button with the text [label] on the visit form, scrolling
+  /// down to it first: a native `CNButton` on Apple platforms, a Material
+  /// button elsewhere.
+  Future<void> pressFormButton(String label) async {
+    final finder = find.byWidgetPredicate(
+      (widget) =>
+          (widget is CNButton && widget.semanticLabel == label) ||
+          (widget is Text && widget.data == label),
+    );
+    await scrollUntilVisible(
+      finder,
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(VisitFormView),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await pumpAndSettle();
+    final button = widget(finder);
+    if (button is CNButton) {
+      button.onPressed?.call();
       await pump();
     } else {
-      // Scoped: option labels like "System default" also appear in the
-      // language list.
-      await tap(
-        find.descendant(
-          of: find.byWidgetPredicate((widget) => widget is SegmentedButton),
-          matching: find.text(label),
-        ),
-      );
+      await tap(finder);
     }
+  }
+
+  /// Opens Zion's page from the ranking tab.
+  Future<void> openZionFromRanking() async {
+    await tap(tabLabelled('Ranking'));
+    await pumpAndSettle();
+    final row = find.descendant(
+      of: find.byType(ParkList),
+      matching: find.text('Zion'),
+    );
+    await ensureVisible(row);
+    await pumpAndSettle();
+    await tap(row);
+    await pumpAndSettle();
   }
 
   /// Pumps frames until [condition] holds, failing after [timeout].

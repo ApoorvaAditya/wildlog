@@ -132,16 +132,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
       pseudoLocalize(super.offlineDataClearFailed);
 
   @override
-  String get homeViewSemanticLabel =>
-      pseudoLocalize(super.homeViewSemanticLabel);
-
-  @override
-  String get homeViewMap => pseudoLocalize(super.homeViewMap);
-
-  @override
-  String get homeViewList => pseudoLocalize(super.homeViewList);
-
-  @override
   String get parkStatusCompleted => pseudoLocalize(super.parkStatusCompleted);
 
   @override
@@ -329,20 +319,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String get homeCountryLabel => pseudoLocalize(super.homeCountryLabel);
 
   @override
-  String get statsOpenTooltip => pseudoLocalize(super.statsOpenTooltip);
-
-  @override
-  String get statsTitle => pseudoLocalize(super.statsTitle);
-
-  @override
-  String statsParksVisited(int visited, int total) =>
-      pseudoLocalize(super.statsParksVisited(visited, total));
-
-  @override
-  String statsParksCompleted(int count) =>
-      pseudoLocalize(super.statsParksCompleted(count));
-
-  @override
   String get statsTotalsSection => pseudoLocalize(super.statsTotalsSection);
 
   @override
@@ -481,4 +457,22 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   @override
   String get parkStatusVisitedHint =>
       pseudoLocalize(super.parkStatusVisitedHint);
+
+  @override
+  String get tabMap => pseudoLocalize(super.tabMap);
+
+  @override
+  String get tabRanking => pseudoLocalize(super.tabRanking);
+
+  @override
+  String get parkPickerTitle => pseudoLocalize(super.parkPickerTitle);
+
+  @override
+  String get parkPickerSearch => pseudoLocalize(super.parkPickerSearch);
+
+  @override
+  String get parkPickerEmpty => pseudoLocalize(super.parkPickerEmpty);
+
+  @override
+  String get statsSection => pseudoLocalize(super.statsSection);
 }

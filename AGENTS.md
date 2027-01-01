@@ -499,8 +499,8 @@ views cannot embed in a browser).
   start internal timers, so pump ~1 second after building them.
 - In the e2e flow the native views are not reachable by Flutter's
   synthetic taps or semantics finder: call the `CNButton` /
-  `CNSegmentedControl` callbacks directly (see `pressButton` /
-  `selectSegment` in `test/e2e/app_flow.dart`).
+  `CNSegmentedControl` callbacks directly (see `pressButton` in
+  `test/e2e/app_flow.dart`).
 - The app bar and navigation are still Flutter-drawn. A native glass nav/tab
   bar (`CNTabBar` etc.) can be added the same way when the app needs one.
 

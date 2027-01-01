@@ -5,7 +5,7 @@ import 'package:wildlog/di/injection.dart';
 import 'package:wildlog/features/parks/presentation/pages/home_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/parks_shell.dart';
-import 'package:wildlog/features/stats/presentation/pages/stats_view.dart';
+import 'package:wildlog/features/parks/presentation/pages/ranking_view.dart';
 import 'package:wildlog/features/visits/presentation/pages/visit_form_page.dart';
 
 part 'parks_routes.g.dart';
@@ -18,7 +18,6 @@ part 'parks_routes.g.dart';
     TypedGoRoute<HomeRoute>(
       path: '/',
       routes: [
-        TypedGoRoute<StatsRoute>(path: 'stats'),
         TypedGoRoute<ParkRoute>(
           path: 'parks/:parkId',
           routes: [
@@ -28,6 +27,7 @@ part 'parks_routes.g.dart';
         ),
       ],
     ),
+    TypedGoRoute<RankingRoute>(path: '/ranking'),
   ],
 )
 class ParksShellRoute extends ShellRouteData {
@@ -39,13 +39,29 @@ class ParksShellRoute extends ShellRouteData {
       ParksShell(child: navigator);
 }
 
-/// The home screen: the map of parks with the user's counts.
+/// The home screen, the first tab: the map of parks with the user's counts
+/// and stats.
 class HomeRoute extends GoRouteData with $HomeRoute {
   /// Creates the route.
   const new();
 
+  // Switching tabs swaps the screen in place.
   @override
-  Widget build(BuildContext context, GoRouterState state) => const HomeView();
+  Page<void> buildPage(BuildContext context, GoRouterState state) =>
+      NoTransitionPage(
+        key: state.pageKey,
+        child: HomeView(share: getIt<ShareService>()),
+      );
+}
+
+/// The second tab: the parks in the user's order.
+class RankingRoute extends GoRouteData with $RankingRoute {
+  /// Creates the route.
+  const new();
+
+  @override
+  Page<void> buildPage(BuildContext context, GoRouterState state) =>
+      NoTransitionPage(key: state.pageKey, child: const RankingView());
 }
 
 /// One park's page.
@@ -88,14 +104,4 @@ class EditVisitRoute extends GoRouteData with $EditVisitRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       VisitFormPage(parkId: parkId, visitId: visitId);
-}
-
-/// The user's stats: totals, milestones and each year.
-class StatsRoute extends GoRouteData with $StatsRoute {
-  /// Creates the route.
-  const new();
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) =>
-      StatsView(share: getIt<ShareService>());
 }

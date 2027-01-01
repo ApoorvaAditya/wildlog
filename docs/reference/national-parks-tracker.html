@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>US National Parks Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green-dark: #1b4332; --green-mid: #2d6a4f; --green-light: #d8f3dc;
+  --amber: #b5651d; --amber-light: #fde8d0; --purple: #7b2d8b; --purple-light: #f0d9f7;
+  --blue: #1565a0; --blue-light: #dbeafe;
+  --bg: #f7f6f2; --surface: #ffffff; --surface-2: #f0ede6;
+  --text: #1a1a18; --text-muted: #6b7280;
+  --border: rgba(0,0,0,0.10); --border-strong: rgba(0,0,0,0.18);
+  --radius: 8px; --radius-lg: 12px; --radius-xl: 16px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-lg: 0 4px 16px rgba(0,0,0,0.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121410; --surface: #1d1f1b; --surface-2: #252720;
+    --text: #f0ede6; --text-muted: #8a9080;
+    --border: rgba(255,255,255,0.10); --border-strong: rgba(255,255,255,0.18);
+    --green-light: #1b3326; --amber-light: #2e1c0a; --purple-light: #2a0e30;
+    --blue-light: #172554;
+  }
+}
+html { font-size: 16px; }
+body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.5; }
+.page { max-width: 1140px; margin: 0 auto; padding: 0 1.25rem 3rem; }
+
+/* Header */
+.site-header { background: var(--green-dark); color: #fff; padding: 1.5rem 1.25rem 1.25rem; }
+.site-header-inner { max-width: 1140px; margin: 0 auto; display: flex; align-items: center; gap: 1rem; }
+.header-icon { width: 48px; height: 48px; background: rgba(255,255,255,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 24px; }
+.site-header h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.6rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.3px; }
+.site-header p { font-size: 0.8rem; opacity: 0.75; margin-top: 2px; }
+
+/* Counters */
+.counters { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin: 1.25rem 0 0.75rem; }
+.counter-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 0.875rem 1rem; text-align: center; box-shadow: var(--shadow); }
+.counter-card .num { font-size: 1.6rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.counter-card .lbl { font-size: 0.68rem; color: var(--text-muted); margin-top: 4px; line-height: 1.3; }
+.counter-card.total .num { color: var(--green-mid); }
+.counter-card.conus .num { color: var(--blue); }
+.counter-card.completed-card .num { color: #2d6a4f; }
+.counter-card.remain .num { color: var(--text-muted); }
+.progress-wrap { background: var(--surface-2); border-radius: 4px; height: 8px; overflow: hidden; display: flex; margin-bottom: 1.25rem; }
+.pb-seg { height: 100%; transition: width 0.4s ease; }
+
+/* Tabs */
+.tab-bar { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 1.25rem; }
+.tab-btn { font-size: 0.875rem; font-family: inherit; padding: 0.6rem 1.1rem; background: none; border: none; border-bottom: 2.5px solid transparent; cursor: pointer; color: var(--text-muted); display: flex; align-items: center; gap: 6px; margin-bottom: -1px; font-weight: 400; transition: color 0.15s; }
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--green-mid); border-bottom-color: var(--green-mid); font-weight: 500; }
+
+/* Controls */
+.controls { display: flex; gap: 8px; margin-bottom: 1rem; flex-wrap: wrap; align-items: center; }
+.controls input, .controls select { font-family: inherit; font-size: 0.875rem; padding: 0.5rem 0.75rem; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); color: var(--text); outline: none; }
+.controls input { flex: 1; min-width: 150px; }
+.controls input:focus, .controls select:focus { border-color: var(--green-mid); box-shadow: 0 0 0 3px rgba(45,106,79,0.15); }
+
+/* Legend */
+.legend-wrap { margin-bottom: 1rem; }
+.legend-toggle { background: none; border: none; font-family: inherit; font-size: 0.78rem; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 0; margin-bottom: 6px; }
+.legend-toggle:hover { color: var(--text); }
+.legend-toggle svg { transition: transform 0.2s; }
+.legend-toggle.collapsed svg { transform: rotate(-90deg); }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.78rem; color: var(--text-muted); overflow: hidden; transition: max-height 0.25s ease, opacity 0.2s; max-height: 60px; opacity: 1; }
+.legend.hidden { max-height: 0; opacity: 0; pointer-events: none; }
+.legend-item { display: flex; align-items: center; gap: 5px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* Map */
+.map-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; position: relative; margin-bottom: 1.25rem; box-shadow: var(--shadow); }
+#npmap { display: block; width: 100%; }
+.map-overlay-legend { position: absolute; bottom: 10px; left: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 10px; font-size: 0.7rem; opacity: 0.95; box-shadow: var(--shadow); }
+.map-overlay-legend strong { display: block; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 5px; font-weight: 500; }
+.mol-row { display: flex; align-items: center; gap: 5px; margin-bottom: 3px; color: var(--text-muted); }
+.mol-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* Tooltip */
+.map-tooltip { position: fixed; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 10px; font-size: 0.78rem; pointer-events: none; box-shadow: var(--shadow-lg); z-index: 999; display: none; max-width: 200px; line-height: 1.4; }
+.map-tooltip .tt-name { font-weight: 500; }
+.map-tooltip .tt-status { margin-top: 2px; }
+
+/* Region inset blocks */
+.region-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 1.25rem; }
+.region-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 10px 12px; box-shadow: var(--shadow); }
+.region-card-title { font-size: 0.72rem; font-weight: 500; color: var(--text-muted); margin-bottom: 6px; }
+.region-card-count { font-size: 0.65rem; color: var(--text-muted); margin-top: 5px; }
+.region-svg-wrap { width: 100%; overflow: hidden; }
+
+/* Parks grid */
+.parks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 8px; }
+.park-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 0.875rem 1rem; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; box-shadow: var(--shadow); }
+.park-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-lg); }
+.pk-name { font-size: 0.875rem; font-weight: 500; line-height: 1.3; margin-bottom: 2px; }
+.pk-meta { font-size: 0.72rem; color: var(--text-muted); margin-top: 1px; }
+.pk-badge { display: inline-block; font-size: 0.68rem; font-weight: 500; padding: 2px 8px; border-radius: 20px; margin-top: 5px; }
+
+/* Empty */
+.empty { text-align: center; padding: 3rem 1rem; color: var(--text-muted); font-size: 0.9rem; }
+
+/* Table view */
+.table-wrap { overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow); background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: 0.8rem; min-width: 900px; }
+thead { background: var(--surface-2); }
+th { padding: 0.65rem 0.875rem; text-align: left; font-size: 0.7rem; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1px solid var(--border); white-space: nowrap; cursor: pointer; user-select: none; }
+th:hover { color: var(--text); }
+th.no-sort { cursor: default; }
+th .sort-icon { display: inline-block; margin-left: 4px; opacity: 0.4; font-size: 0.65rem; }
+th.sort-asc .sort-icon, th.sort-desc .sort-icon { opacity: 1; color: var(--green-mid); }
+td { padding: 0.6rem 0.875rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+tr.data-row:hover td { background: var(--surface-2); }
+tr.data-row { cursor: grab; }
+tr.data-row.drag-over td { background: rgba(45,106,79,0.08); border-top: 2px solid var(--green-mid); }
+tr.data-row.dragging { opacity: 0.4; }
+.td-drag { color: var(--text-muted); font-size: 1rem; cursor: grab; padding-right: 4px; user-select: none; }
+.td-name { font-weight: 500; }
+.td-badge { display: inline-block; font-size: 0.65rem; font-weight: 500; padding: 1px 7px; border-radius: 10px; white-space: nowrap; }
+.td-num { text-align: center; color: var(--text-muted); }
+.td-date-list { font-size: 0.72rem; color: var(--text-muted); }
+.td-date-pill { display: inline-block; background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; margin: 1px 2px 1px 0; font-size: 0.65rem; white-space: nowrap; }
+
+/* Calendar view */
+.cal-wrap { overflow-x: auto; }
+.cal-year-section { margin-bottom: 2rem; }
+.cal-year-title { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px; }
+.cal-months-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+@media (max-width:900px) { .cal-months-grid { grid-template-columns: repeat(2,1fr); } }
+@media (max-width:500px) { .cal-months-grid { grid-template-columns: 1fr; } }
+.cal-month { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 10px 10px 8px; box-shadow: var(--shadow); }
+.cal-month-title { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+.cal-dow-row { display: grid; grid-template-columns: repeat(7,1fr); gap: 1px; margin-bottom: 2px; }
+.cal-dow { font-size: 0.58rem; text-align: center; color: var(--text-muted); font-weight: 500; padding-bottom: 2px; }
+.cal-days-grid { display: grid; grid-template-columns: repeat(7,1fr); grid-auto-rows: 32px; gap: 2px; }
+.cal-day { height: 32px; border-radius: 3px; overflow: hidden; display: flex; flex-direction: column; align-items: stretch; padding-top: 2px; }
+.cal-day-num { font-size: 0.6rem; color: var(--text-muted); line-height: 1; z-index: 1; width: 100%; text-align: center; flex-shrink: 0; }
+.cal-day.today .cal-day-num { font-weight: 700; color: var(--green-mid); }
+.cal-day.empty { background: none; }
+.cal-visit-bar { display: block; width: calc(100% - 2px); border-radius: 2px; height: 5px; margin: 2px 1px 0; flex-shrink: 0; }
+.cal-visit-dot { display: block; width: 5px; height: 5px; border-radius: 50%; margin: 1px auto 0; flex-shrink: 0; }
+.cal-day-tooltip { display: none; position: fixed; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 10px; font-size: 0.75rem; box-shadow: var(--shadow-lg); z-index: 1000; max-width: 220px; line-height: 1.5; pointer-events: none; }
+.cal-day-tooltip .ctt-park { font-weight: 500; display: flex; align-items: center; gap: 5px; margin-bottom: 2px; }
+.cal-day-tooltip .ctt-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.cal-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 1rem; }
+.cal-legend-item { display: flex; align-items: center; gap: 4px; }
+.cal-legend-swatch { width: 20px; height: 7px; border-radius: 2px; }
+
+/* Modal */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 1rem; }
+.modal { background: var(--surface); border-radius: var(--radius-xl); border: 1px solid var(--border); padding: 1.5rem; width: 500px; max-width: 100%; max-height: 88vh; overflow-y: auto; box-shadow: var(--shadow-lg); position: relative; }
+.modal-header { margin-bottom: 1.25rem; padding-right: 2rem; }
+.modal-header h2 { font-size: 1.1rem; font-weight: 600; }
+.modal-header .subtitle { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; }
+.modal-close { position: absolute; top: 1rem; right: 1rem; background: var(--surface-2); border: none; border-radius: 50%; width: 28px; height: 28px; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; color: var(--text-muted); }
+.modal-close:hover { color: var(--text); }
+.field-label { display: block; font-size: 0.75rem; font-weight: 500; color: var(--text-muted); margin-bottom: 5px; margin-top: 14px; }
+.modal input[type="text"], .modal input[type="number"], .modal input[type="date"], .modal textarea, .modal select {
+  width: 100%; font-family: inherit; font-size: 0.875rem; padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-strong); border-radius: var(--radius);
+  background: var(--surface); color: var(--text); outline: none;
+}
+.modal input:focus, .modal textarea:focus, .modal select:focus { border-color: var(--green-mid); box-shadow: 0 0 0 3px rgba(45,106,79,0.15); }
+.modal textarea { resize: vertical; min-height: 64px; font-family: inherit; line-height: 1.5; }
+.modal-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.status-btn { padding: 0.55rem 0.5rem; border-radius: var(--radius); border: 1.5px solid var(--border-strong); cursor: pointer; font-size: 0.75rem; font-weight: 500; font-family: inherit; text-align: center; background: var(--surface-2); color: var(--text-muted); transition: all 0.15s; line-height: 1.2; }
+.status-btn:hover { border-color: var(--border-strong); color: var(--text); }
+.status-btn.active { color: #fff !important; }
+.status-btn[data-s="completed"].active { background: #2d6a4f; border-color: #2d6a4f; }
+.status-btn[data-s="mostly-complete"].active { background: #b5651d; border-color: #b5651d; }
+.status-btn[data-s="need-to-go-back"].active { background: #7b2d8b; border-color: #7b2d8b; }
+.status-btn[data-s="not-visited"].active { background: #64748b; border-color: #64748b; }
+/* Visit date entries */
+.visit-entries { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.visit-entry { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; align-items: center; background: var(--surface-2); border-radius: var(--radius); padding: 6px 8px; border: 1px solid var(--border); }
+.visit-entry input { font-size: 0.8rem; padding: 3px 6px; }
+.btn-add-visit { font-family: inherit; font-size: 0.75rem; padding: 5px 10px; border: 1px dashed var(--border-strong); border-radius: var(--radius); background: none; color: var(--text-muted); cursor: pointer; margin-top: 4px; width: 100%; }
+.btn-add-visit:hover { background: var(--surface-2); color: var(--text); }
+.btn-rm-visit { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1rem; padding: 0 2px; line-height: 1; }
+.btn-rm-visit:hover { color: #e53e3e; }
+.modal-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.btn-save { font-family: inherit; padding: 0.5rem 1.25rem; background: var(--green-mid); color: #fff; border: none; border-radius: var(--radius); cursor: pointer; font-size: 0.875rem; font-weight: 500; }
+.btn-save:hover { background: var(--green-dark); }
+.btn-cancel { font-family: inherit; padding: 0.5rem 1rem; background: none; color: var(--text-muted); border: 1px solid var(--border-strong); border-radius: var(--radius); cursor: pointer; font-size: 0.875rem; }
+.btn-cancel:hover { color: var(--text); }
+
+/* Account / sync */
+.account-area { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.acct-btn { font-family: inherit; font-size: 0.8rem; font-weight: 500; padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.12); color: #fff; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.acct-btn:hover { background: rgba(255,255,255,0.22); }
+.acct-btn:disabled { opacity: 0.6; cursor: default; }
+.acct-btn.google { background: #fff; color: #1f1f1f; border-color: #fff; }
+.acct-btn.google:hover { background: #f1f1f1; }
+.acct-user { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.acct-avatar { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; background: rgba(255,255,255,0.2); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 600; }
+.acct-meta { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.acct-name { font-size: 0.78rem; font-weight: 500; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sync-status { font-size: 0.68rem; opacity: 0.8; }
+.sync-status.err { color: #ffb4a8; opacity: 1; }
+.local-chip { font-size: 0.7rem; padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(255,255,255,0.12); border: 1px dashed rgba(255,255,255,0.35); opacity: 0.85; }
+
+/* Responsive */
+@media (max-width: 700px) {
+  .site-header-inner { flex-wrap: wrap; }
+  .account-area { margin-left: 0; width: 100%; justify-content: flex-start; }
+  .counters { grid-template-columns: 1fr 1fr; }
+  .counter-card .num { font-size: 1.3rem; }
+  .parks-grid { grid-template-columns: 1fr 1fr; }
+  .region-grid { grid-template-columns: 1fr 1fr; }
+  .modal-two-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 380px) {
+  .parks-grid { grid-template-columns: 1fr; }
+  .counters { grid-template-columns: 1fr 1fr; }
+  .region-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="site-header" role="banner">
+  <div class="site-header-inner">
+    <div class="header-icon" aria-hidden="true">🏔️</div>
+    <div>
+      <h1>US National Parks Tracker</h1>
+      <p id="header-subtitle">Track your journey through all national parks</p>
+    </div>
+    <div class="account-area" id="account-area"></div>
+  </div>
+</header>
+<main class="page" role="main">
+  <div id="counters"></div>
+  <div id="tab-bar"></div>
+  <div id="view-content"></div>
+</main>
+<div id="modal-root"></div>
+<div class="map-tooltip" id="map-tooltip"></div>
+<div class="cal-day-tooltip" id="cal-tooltip"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+
+// ── Cloud sync config ────────────────────────────────────────────────────────
+// Paste your Supabase project values here (Supabase → Settings → API).
+// The anon key is safe to publish: Row Level Security limits each user to their own row.
+// Leave both empty to run in local-only mode (data stays in this browser).
+const SUPABASE_URL = "";       // e.g. "https://abcdefghijkl.supabase.co"
+const SUPABASE_ANON_KEY = "";  // the long "anon public" key
+
+// ── Park data ────────────────────────────────────────────────────────────────
+const PARKS = [
+  {id:"acadia",            name:"Acadia",                       state:"ME",       best:"May–Oct",         lat:44.35,  lng:-68.21,   conus:true},
+  {id:"american-samoa",    name:"American Samoa",               state:"AS",       best:"May–Oct",         lat:-14.26, lng:-170.68,  conus:false},
+  {id:"arches",            name:"Arches",                       state:"UT",       best:"Mar–May, Sep–Oct",lat:38.68,  lng:-109.57,  conus:true},
+  {id:"badlands",          name:"Badlands",                     state:"SD",       best:"Jun–Sep",         lat:43.86,  lng:-102.34,  conus:true},
+  {id:"big-bend",          name:"Big Bend",                     state:"TX",       best:"Nov–Apr",         lat:29.13,  lng:-103.24,  conus:true},
+  {id:"biscayne",          name:"Biscayne",                     state:"FL",       best:"Dec–Apr",         lat:25.48,  lng:-80.44,   conus:true},
+  {id:"black-canyon",      name:"Black Canyon of the Gunnison", state:"CO",       best:"Jun–Sep",         lat:38.57,  lng:-107.72,  conus:true},
+  {id:"bryce-canyon",      name:"Bryce Canyon",                 state:"UT",       best:"May–Sep",         lat:37.59,  lng:-112.18,  conus:true},
+  {id:"canyonlands",       name:"Canyonlands",                  state:"UT",       best:"Mar–May, Sep–Oct",lat:38.32,  lng:-109.87,  conus:true},
+  {id:"capitol-reef",      name:"Capitol Reef",                 state:"UT",       best:"Mar–Jun, Sep–Nov",lat:38.09,  lng:-111.17,  conus:true},
+  {id:"carlsbad",          name:"Carlsbad Caverns",             state:"NM",       best:"Apr–Oct",         lat:32.14,  lng:-104.56,  conus:true},
+  {id:"channel-islands",   name:"Channel Islands",              state:"CA",       best:"Apr–Nov",         lat:34.01,  lng:-119.42,  conus:true},
+  {id:"chiricahua",        name:"Chiricahua",                   state:"AZ",       best:"Mar–May, Sep–Nov",lat:32.01,  lng:-109.35,  conus:true},
+  {id:"congaree",          name:"Congaree",                     state:"SC",       best:"Mar–May, Sep–Nov",lat:33.79,  lng:-80.78,   conus:true},
+  {id:"crater-lake",       name:"Crater Lake",                  state:"OR",       best:"Jun–Sep",         lat:42.94,  lng:-122.10,  conus:true},
+  {id:"cuyahoga",          name:"Cuyahoga Valley",              state:"OH",       best:"May–Oct",         lat:41.24,  lng:-81.55,   conus:true},
+  {id:"death-valley",      name:"Death Valley",                 state:"CA/NV",    best:"Nov–Apr",         lat:36.24,  lng:-116.82,  conus:true},
+  {id:"denali",            name:"Denali",                       state:"AK",       best:"Jun–Aug",         lat:63.33,  lng:-150.50,  conus:false},
+  {id:"dry-tortugas",      name:"Dry Tortugas",                 state:"FL",       best:"Jan–Jun",         lat:24.63,  lng:-82.87,   conus:true},
+  {id:"everglades",        name:"Everglades",                   state:"FL",       best:"Nov–Apr",         lat:25.39,  lng:-80.93,   conus:true},
+  {id:"gates-arctic",      name:"Gates of the Arctic",          state:"AK",       best:"Jun–Aug",         lat:67.78,  lng:-153.30,  conus:false},
+  {id:"gateway-arch",      name:"Gateway Arch",                 state:"MO",       best:"Apr–Sep",         lat:38.62,  lng:-90.18,   conus:true},
+  {id:"glacier",           name:"Glacier",                      state:"MT",       best:"Jul–Sep",         lat:48.69,  lng:-113.72,  conus:true},
+  {id:"glacier-bay",       name:"Glacier Bay",                  state:"AK",       best:"Jun–Aug",         lat:58.66,  lng:-136.90,  conus:false},
+  {id:"grand-canyon",      name:"Grand Canyon",                 state:"AZ",       best:"Mar–May, Sep–Nov",lat:36.10,  lng:-112.11,  conus:true},
+  {id:"grand-teton",       name:"Grand Teton",                  state:"WY",       best:"Jun–Sep",         lat:43.79,  lng:-110.68,  conus:true},
+  {id:"great-basin",       name:"Great Basin",                  state:"NV",       best:"May–Oct",         lat:38.98,  lng:-114.30,  conus:true},
+  {id:"great-sand-dunes",  name:"Great Sand Dunes",             state:"CO",       best:"May–Oct",         lat:37.73,  lng:-105.51,  conus:true},
+  {id:"great-smoky",       name:"Great Smoky Mountains",        state:"TN/NC",    best:"Apr–Oct",         lat:35.61,  lng:-83.53,   conus:true},
+  {id:"guadalupe",         name:"Guadalupe Mountains",          state:"TX",       best:"Mar–Apr, Oct–Nov",lat:31.92,  lng:-104.87,  conus:true},
+  {id:"haleakala",         name:"Haleakalā",                    state:"HI",       best:"Apr–Jun",         lat:20.72,  lng:-156.15,  conus:false},
+  {id:"hawaii-volcanoes",  name:"Hawaiʻi Volcanoes",            state:"HI",       best:"Year-round",      lat:19.43,  lng:-155.26,  conus:false},
+  {id:"hot-springs",       name:"Hot Springs",                  state:"AR",       best:"Apr–Jun, Sep–Oct",lat:34.52,  lng:-93.05,   conus:true},
+  {id:"indiana-dunes",     name:"Indiana Dunes",                state:"IN",       best:"Apr–Sep",         lat:41.65,  lng:-87.05,   conus:true},
+  {id:"isle-royale",       name:"Isle Royale",                  state:"MI",       best:"Jun–Sep",         lat:48.00,  lng:-88.55,   conus:true},
+  {id:"joshua-tree",       name:"Joshua Tree",                  state:"CA",       best:"Oct–May",         lat:33.88,  lng:-115.90,  conus:true},
+  {id:"katmai",            name:"Katmai",                       state:"AK",       best:"Jul–Sep",         lat:58.50,  lng:-154.00,  conus:false},
+  {id:"kenai-fjords",      name:"Kenai Fjords",                 state:"AK",       best:"May–Sep",         lat:59.92,  lng:-149.65,  conus:false},
+  {id:"kobuk-valley",      name:"Kobuk Valley",                 state:"AK",       best:"Jun–Aug",         lat:67.34,  lng:-159.12,  conus:false},
+  {id:"lake-clark",        name:"Lake Clark",                   state:"AK",       best:"Jun–Sep",         lat:60.97,  lng:-153.42,  conus:false},
+  {id:"lassen",            name:"Lassen Volcanic",              state:"CA",       best:"Jun–Oct",         lat:40.49,  lng:-121.51,  conus:true},
+  {id:"mammoth-cave",      name:"Mammoth Cave",                 state:"KY",       best:"Apr–Oct",         lat:37.19,  lng:-86.10,   conus:true},
+  {id:"mesa-verde",        name:"Mesa Verde",                   state:"CO",       best:"May–Oct",         lat:37.18,  lng:-108.49,  conus:true},
+  {id:"mount-rainier",     name:"Mount Rainier",                state:"WA",       best:"Jul–Sep",         lat:46.88,  lng:-121.73,  conus:true},
+  {id:"new-river-gorge",   name:"New River Gorge",              state:"WV",       best:"May–Oct",         lat:38.07,  lng:-81.08,   conus:true},
+  {id:"north-cascades",    name:"North Cascades",               state:"WA",       best:"Jul–Sep",         lat:48.70,  lng:-121.20,  conus:true},
+  {id:"olympic",           name:"Olympic",                      state:"WA",       best:"Jun–Sep",         lat:47.97,  lng:-123.50,  conus:true},
+  {id:"petrified-forest",  name:"Petrified Forest",             state:"AZ",       best:"Apr–Oct",         lat:34.98,  lng:-109.78,  conus:true},
+  {id:"pinnacles",         name:"Pinnacles",                    state:"CA",       best:"Mar–May, Sep–Nov",lat:36.49,  lng:-121.20,  conus:true},
+  {id:"redwood",           name:"Redwood",                      state:"CA",       best:"Jun–Sep",         lat:41.30,  lng:-124.00,  conus:true},
+  {id:"rocky-mountain",    name:"Rocky Mountain",               state:"CO",       best:"Jun–Sep",         lat:40.40,  lng:-105.58,  conus:true},
+  {id:"saguaro",           name:"Saguaro",                      state:"AZ",       best:"Nov–Apr",         lat:32.25,  lng:-110.50,  conus:true},
+  {id:"sequoia",           name:"Sequoia",                      state:"CA",       best:"Jun–Sep",         lat:36.43,  lng:-118.68,  conus:true},
+  {id:"kings-canyon",      name:"Kings Canyon",                 state:"CA",       best:"Jun–Sep",         lat:36.89,  lng:-118.55,  conus:true},
+  {id:"shenandoah",        name:"Shenandoah",                   state:"VA",       best:"May–Oct",         lat:38.53,  lng:-78.35,   conus:true},
+  {id:"theodore-roosevelt",name:"Theodore Roosevelt",           state:"ND",       best:"Jun–Sep",         lat:46.97,  lng:-103.54,  conus:true},
+  {id:"virgin-islands",    name:"Virgin Islands",               state:"VI",       best:"Dec–Apr",         lat:18.34,  lng:-64.73,   conus:false},
+  {id:"voyageurs",         name:"Voyageurs",                    state:"MN",       best:"Jul–Sep",         lat:48.49,  lng:-92.84,   conus:true},
+  {id:"white-sands",       name:"White Sands",                  state:"NM",       best:"Mar–Oct",         lat:32.78,  lng:-106.17,  conus:true},
+  {id:"wind-cave",         name:"Wind Cave",                    state:"SD",       best:"May–Sep",         lat:43.56,  lng:-103.48,  conus:true},
+  {id:"wrangell-st-elias", name:"Wrangell-St. Elias",          state:"AK",       best:"Jun–Aug",         lat:61.71,  lng:-142.99,  conus:false},
+  {id:"yellowstone",       name:"Yellowstone",                  state:"WY/MT/ID", best:"Apr–Jun, Sep–Oct",lat:44.60,  lng:-110.50,  conus:true},
+  {id:"yosemite",          name:"Yosemite",                     state:"CA",       best:"May–Sep",         lat:37.87,  lng:-119.54,  conus:true},
+  {id:"zion",              name:"Zion",                         state:"UT",       best:"Mar–May, Sep–Nov",lat:37.30,  lng:-113.05,  conus:true},
+];
+
+const STATUS = {
+  "completed":      {label:"Completed",        color:"#2d6a4f", bg:"#d8f3dc", text:"#1b4332"},
+  "mostly-complete":{label:"Mostly complete",  color:"#b5651d", bg:"#fde8d0", text:"#7d3d0e"},
+  "need-to-go-back":{label:"Need to go back",  color:"#7b2d8b", bg:"#f0d9f7", text:"#4a1760"},
+  "not-visited":    {label:"Not visited",       color:"#94a3b8", bg:"#f1f5f9", text:"#475569"},
+};
+
+// Assign a stable color per park for calendar
+const PARK_COLORS = [
+  "#2d6a4f","#b5651d","#7b2d8b","#1565a0","#c0392b","#16a085","#8e44ad","#2980b9",
+  "#27ae60","#d35400","#2c3e50","#e74c3c","#3498db","#1abc9c","#9b59b6","#f39c12",
+  "#e67e22","#2ecc71","#e91e63","#00bcd4","#ff5722","#607d8b","#4caf50","#ff9800",
+  "#795548","#009688","#673ab7","#3f51b5","#f44336","#8bc34a","#ff5252","#40c4ff",
+  "#69f0ae","#ffd740","#ff6d00","#dd2c00","#aa00ff","#2962ff","#00bfa5","#1b5e20",
+  "#33691e","#827717","#e65100","#bf360c","#4e342e","#37474f","#263238","#0d47a1",
+  "#880e4f","#4a148c","#1a237e","#006064","#00695c","#558b2f","#f57f17","#e65100",
+  "#311b92","#01579b","#006064","#1b5e20","#33691e","#827717","#f57f17",
+];
+
+const REGION_INFO = {
+  AK: {
+    label: "Alaska",
+    parks: ["denali","gates-arctic","glacier-bay","katmai","kenai-fjords","kobuk-valley","lake-clark","wrangell-st-elias"],
+    // d3-geo projection params: [projectionFn, scale, translate]
+    projType: "alaska",
+  },
+  HI: {
+    label: "Hawaii",
+    parks: ["haleakala","hawaii-volcanoes"],
+    projType: "hawaii",
+  },
+  VI: {
+    label: "Virgin Islands",
+    parks: ["virgin-islands"],
+    projType: "simple",
+    center: [-64.73, 18.34],
+    scale: 20000,
+  },
+  AS: {
+    label: "American Samoa",
+    parks: ["american-samoa"],
+    projType: "simple",
+    center: [-170.68, -14.26],
+    scale: 15000,
+  },
+};
+
+const STATE_NAME_TO_ABBR = {
+  "Alabama":"AL","Alaska":"AK","Arizona":"AZ","Arkansas":"AR","California":"CA",
+  "Colorado":"CO","Connecticut":"CT","Delaware":"DE","Florida":"FL","Georgia":"GA",
+  "Hawaii":"HI","Idaho":"ID","Illinois":"IL","Indiana":"IN","Iowa":"IA",
+  "Kansas":"KS","Kentucky":"KY","Louisiana":"LA","Maine":"ME","Maryland":"MD",
+  "Massachusetts":"MA","Michigan":"MI","Minnesota":"MN","Mississippi":"MS","Missouri":"MO",
+  "Montana":"MT","Nebraska":"NE","Nevada":"NV","New Hampshire":"NH","New Jersey":"NJ",
+  "New Mexico":"NM","New York":"NY","North Carolina":"NC","North Dakota":"ND","Ohio":"OH",
+  "Oklahoma":"OK","Oregon":"OR","Pennsylvania":"PA","Rhode Island":"RI","South Carolina":"SC",
+  "South Dakota":"SD","Tennessee":"TN","Texas":"TX","Utah":"UT","Vermont":"VT",
+  "Virginia":"VA","Washington":"WA","West Virginia":"WV","Wisconsin":"WI","Wyoming":"WY",
+  "District of Columbia":"DC"
+};
+
+const STORAGE_KEY = "np-tracker-v6";
+
+// ── App state ────────────────────────────────────────────────────────────────
+let parkData = loadData();       // {parkId: {status, rank, visits:[{start,end}], numVisits, daysSpent, notes, review}}
+let activeView = "map";          // map | list | table | calendar
+let search = "";
+let filterStatus = "all";
+let sortCol = "rank";
+let sortDir = "asc";             // asc | desc | none
+let dragSrcId = null;            // for drag-to-reorder rank
+let modalPark = null;
+let modalDraft = null;
+let topoCache = null;
+let legendVisible = false;
+let calYear = new Date().getFullYear();
+let parkColorMap = {};
+
+// Assign stable colors
+PARKS.forEach((p, i) => { parkColorMap[p.id] = PARK_COLORS[i % PARK_COLORS.length]; });
+
+// ── Data helpers ─────────────────────────────────────────────────────────────
+function emptyParkRecord() {
+  // updatedAt (ms since epoch) is what lets two devices merge edits park-by-park
+  return { status:"not-visited", rank:"", visits:[], numVisits:0, daysSpent:0, notes:"", review:"", updatedAt:0 };
+}
+
+function freshData() {
+  const d = {};
+  PARKS.forEach(p => { d[p.id] = emptyParkRecord(); });
+  return d;
+}
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const d = JSON.parse(raw);
+      PARKS.forEach(p => { if (!d[p.id]) d[p.id] = emptyParkRecord(); });
+      return d;
+    }
+  } catch(e) {}
+  const d = {};
+  PARKS.forEach(p => { d[p.id] = emptyParkRecord(); });
+  return d;
+}
+
+function saveLocal() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(parkData)); } catch(e) {}
+}
+
+// Save to this device immediately, and to the cloud (if signed in) shortly after.
+function saveData() {
+  saveLocal();
+  scheduleCloudSync();
+}
+
+// ── Cloud sync (Supabase + Google sign-in) ───────────────────────────────────
+// Model: one row per user holding all park records. Every record carries an
+// updatedAt timestamp; on each sync we pull the cloud copy, keep whichever side
+// edited each park most recently, then push the merged result. Local storage
+// stays as an offline cache.
+const OWNER_KEY = STORAGE_KEY + "-owner";
+const CLOUD_KEYS_SET = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
+const sb = (CLOUD_KEYS_SET && window.supabase) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+let cloudUser = null;
+let syncState = "idle";        // idle | pending | syncing | synced | error | offline
+let syncTimer = null;
+let syncChain = Promise.resolve();
+let manualSignOut = false;
+
+const SYNC_LABELS = {
+  idle: "", pending: "Saving…", syncing: "Syncing…", synced: "Synced ✓",
+  error: "Sync failed – will retry", offline: "Offline – will sync later",
+};
+const GOOGLE_G = '<svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function recTime(r) { return (r && Number(r.updatedAt)) || 0; }
+
+function isMeaningful(r) {
+  return !!r && (r.status !== "not-visited" || r.rank || (r.visits && r.visits.length) ||
+                 r.numVisits || r.daysSpent || r.notes || r.review);
+}
+
+// Data saved before accounts existed has no timestamps. Stamp it as "very old but
+// real" (1) so it beats an empty cloud record yet loses to any genuine later edit.
+function stampLegacy(d) {
+  PARKS.forEach(p => {
+    const r = d[p.id];
+    if (r && !recTime(r) && isMeaningful(r)) r.updatedAt = 1;
+  });
+}
+
+// Per park, keep the most recently edited side (ties go to the cloud copy).
+function mergeData(local, cloud) {
+  const merged = {};
+  let localWon = false, cloudWon = false;
+  PARKS.forEach(p => {
+    const l = local ? local[p.id] : null;
+    const c = cloud ? cloud[p.id] : null;
+    const lt = recTime(l), ct = recTime(c);
+    if (c && ct >= lt) {
+      merged[p.id] = { ...emptyParkRecord(), ...c };
+      if (ct > lt) cloudWon = true;
+    } else {
+      merged[p.id] = { ...emptyParkRecord(), ...(l || {}) };
+      localWon = true;
+    }
+  });
+  return { merged, localWon, cloudWon };
+}
+
+function setSync(state) {
+  syncState = state;
+  const el = document.getElementById("sync-status");
+  if (!el) return;
+  el.textContent = SYNC_LABELS[state] || "";
+  el.className = "sync-status" + ((state === "error" || state === "offline") ? " err" : "");
+}
+
+// Run cloud operations one at a time so a pull can never interleave with a push.
+function runSync(task) {
+  const p = syncChain.then(task);
+  syncChain = p.catch(() => {});
+  return p;
+}
+
+// Pull → merge → (push if we have newer edits). Resolves true on success.
+function syncNow() {
+  if (!sb || !cloudUser) return Promise.resolve(false);
+  clearTimeout(syncTimer); syncTimer = null;
+  return runSync(async () => {
+    setSync("syncing");
+    try {
+      const { data: row, error } = await sb.from("park_data").select("data").eq("id", cloudUser.id).maybeSingle();
+      if (error) throw error;
+      const cloud = row ? row.data : null;
+      stampLegacy(parkData);
+      const { merged, localWon, cloudWon } = mergeData(parkData, cloud);
+      parkData = merged;
+      saveLocal();
+      if (cloudWon) renderAll();
+      if (localWon || !cloud) {
+        const { error: upErr } = await sb.from("park_data").upsert({
+          id: cloudUser.id, data: parkData, updated_at: new Date().toISOString(),
+        });
+        if (upErr) throw upErr;
+      }
+      setSync("synced");
+      return true;
+    } catch (e) {
+      console.error("Cloud sync failed:", e);
+      setSync(navigator.onLine ? "error" : "offline");
+      return false;
+    }
+  });
+}
+
+function scheduleCloudSync() {
+  if (!sb || !cloudUser) return;
+  setSync("pending");
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(syncNow, 800);
+}
+
+async function signInWithGoogle() {
+  if (!sb) return;
+  const btn = document.getElementById("btn-google");
+  if (btn) btn.disabled = true;
+  const { error } = await sb.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: window.location.origin + window.location.pathname },
+  });
+  if (error) {
+    if (btn) btn.disabled = false;
+    alert("Google sign-in failed: " + error.message);
+  }
+}
+
+async function signOutUser() {
+  if (!sb || !cloudUser) return;
+  const ok = await syncNow();
+  if (!ok && !confirm("Your latest changes haven't synced yet and would be lost on this device. Sign out anyway?")) return;
+  manualSignOut = true;
+  const { error } = await sb.auth.signOut();
+  if (error) { manualSignOut = false; alert("Sign-out failed: " + error.message); }
+}
+window.signInWithGoogle = signInWithGoogle;
+window.signOutUser = signOutUser;
+
+function onSignedIn(user) {
+  let owner = null;
+  try { owner = localStorage.getItem(OWNER_KEY); } catch(e) {}
+  if (owner && owner !== user.id) {
+    // The cached data on this device belongs to a different account – never mix it in.
+    parkData = freshData();
+    saveLocal();
+  }
+  try { localStorage.setItem(OWNER_KEY, user.id); } catch(e) {}
+  syncNow().then(() => renderAll());
+}
+
+function onSignedOut() {
+  clearTimeout(syncTimer); syncTimer = null;
+  cloudUser = null;
+  if (manualSignOut) {
+    // Deliberate sign-out: don't leave this account's data behind on the device.
+    manualSignOut = false;
+    parkData = freshData();
+    try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(OWNER_KEY); } catch(e) {}
+    renderAll();
+  }
+  setSync("idle");
+  renderAccount();
+}
+
+function handleAuthEvent(event, session) {
+  const user = session ? session.user : null;
+  if (user) {
+    const isNewUser = !cloudUser || cloudUser.id !== user.id;
+    cloudUser = user;
+    renderAccount();
+    if (location.hash.includes("access_token") || /[?&]code=/.test(location.search)) {
+      history.replaceState(null, "", location.pathname);   // tidy the OAuth redirect params
+    }
+    if (isNewUser) onSignedIn(user);
+  } else if (event === "SIGNED_OUT") {
+    onSignedOut();
+  } else {
+    cloudUser = null;
+    renderAccount();
+  }
+}
+
+function renderAccount() {
+  const el = document.getElementById("account-area");
+  if (!el) return;
+  if (!sb) {
+    const unavailable = CLOUD_KEYS_SET;
+    const tip = unavailable
+      ? "Cloud sync couldn't load (are you offline?). Your data is saved on this device."
+      : "Add your Supabase URL and anon key at the top of the script to enable Google sign-in and cross-device sync.";
+    el.innerHTML = `<span class="local-chip" title="${esc(tip)}">${unavailable ? "Sync unavailable" : "Local only"}</span>`;
+    return;
+  }
+  if (!cloudUser) {
+    el.innerHTML = `<button class="acct-btn google" id="btn-google" onclick="signInWithGoogle()">${GOOGLE_G} Sign in with Google</button>`;
+    return;
+  }
+  const meta = cloudUser.user_metadata || {};
+  const name = meta.full_name || meta.name || cloudUser.email || "Signed in";
+  const avatar = meta.avatar_url || meta.picture;
+  const initial = (String(name).trim()[0] || "?").toUpperCase();
+  el.innerHTML = `
+    <div class="acct-user">
+      ${avatar
+        ? `<img class="acct-avatar" src="${esc(avatar)}" alt="" referrerpolicy="no-referrer">`
+        : `<div class="acct-avatar">${esc(initial)}</div>`}
+      <div class="acct-meta">
+        <span class="acct-name" title="${esc(cloudUser.email || "")}">${esc(name)}</span>
+        <span class="sync-status" id="sync-status"></span>
+      </div>
+    </div>
+    <button class="acct-btn" onclick="signOutUser()">Sign out</button>`;
+  setSync(syncState);
+}
+
+function initAuth() {
+  renderAccount();
+  if (!sb) return;
+  sb.auth.onAuthStateChange((event, session) => {
+    // Defer: supabase-js shouldn't be called from inside its own auth callback.
+    setTimeout(() => handleAuthEvent(event, session), 0);
+  });
+  // Pick up edits made on your other devices whenever you come back to this tab.
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") syncNow();
+  });
+  window.addEventListener("online", () => syncNow());
+}
+
+function getParkOrder(id) {
+  // "order of visitation" = rank of first visit date across all parks
+  const rec = parkData[id];
+  if (!rec || !rec.visits || rec.visits.length === 0) return null;
+  const firstVisit = rec.visits.map(v => v.start).filter(Boolean).sort()[0];
+  return firstVisit || null;
+}
+
+function computeVisitOrder() {
+  // Returns map of parkId -> visit order rank (1-based) by first visit date
+  const entries = PARKS
+    .map(p => ({ id: p.id, first: getParkOrder(p.id) }))
+    .filter(e => e.first)
+    .sort((a,b) => a.first.localeCompare(b.first));
+  const orderMap = {};
+  entries.forEach((e, i) => { orderMap[e.id] = i + 1; });
+  return orderMap;
+}
+
+// ── Stats ────────────────────────────────────────────────────────────────────
+function getStats() {
+  let completed = 0, mostly = 0, back = 0, notvisited = 0;
+  let conusVisited = 0, conusTotal = 0;
+  PARKS.forEach(p => {
+    const s = parkData[p.id]?.status || "not-visited";
+    if (s === "completed") completed++;
+    else if (s === "mostly-complete") mostly++;
+    else if (s === "need-to-go-back") back++;
+    else notvisited++;
+    if (p.conus) { conusTotal++; if (s !== "not-visited") conusVisited++; }
+  });
+  const visited = completed + mostly + back;
+  return { completed, mostly, back, notvisited, visited, conusVisited, conusTotal, total: PARKS.length };
+}
+
+function stateStatus(abbr) {
+  const sp = PARKS.filter(p => p.state.split("/").includes(abbr) || p.state === abbr);
+  if (!sp.length) return "noparks";
+  const statuses = sp.map(p => parkData[p.id]?.status || "not-visited");
+  if (statuses.every(s => s !== "not-visited")) return "completed";
+  if (statuses.some(s => s !== "not-visited")) return "partial";
+  return "none";
+}
+
+// ── Counters ─────────────────────────────────────────────────────────────────
+function renderCounters() {
+  const s = getStats();
+  const pct = (n, d) => d ? ((n/d)*100).toFixed(2)+"%" : "0.00%";
+  const pctBar = n => s.total ? ((n/s.total)*100).toFixed(2) : "0";
+  document.getElementById("counters").innerHTML = `
+    <div class="counters">
+      <div class="counter-card total">
+        <div class="num">${s.visited}/${s.total}</div>
+        <div class="lbl">${pct(s.visited, s.total)} of all ${s.total} visited</div>
+      </div>
+      <div class="counter-card conus">
+        <div class="num">${s.conusVisited}/${s.conusTotal}</div>
+        <div class="lbl">${pct(s.conusVisited, s.conusTotal)} of continental US</div>
+      </div>
+      <div class="counter-card completed-card">
+        <div class="num">${s.completed}/${s.total}</div>
+        <div class="lbl">${pct(s.completed, s.total)} fully completed</div>
+      </div>
+      <div class="counter-card remain">
+        <div class="num">${s.notvisited}</div>
+        <div class="lbl">${pct(s.notvisited, s.total)} not yet visited</div>
+      </div>
+    </div>
+    <div class="progress-wrap" title="${pctBar(s.visited)}% visited">
+      <div class="pb-seg" style="width:${pctBar(s.completed)}%;background:#2d6a4f"></div>
+      <div class="pb-seg" style="width:${pctBar(s.mostly)}%;background:#b5651d"></div>
+      <div class="pb-seg" style="width:${pctBar(s.back)}%;background:#7b2d8b"></div>
+    </div>
+  `;
+}
+
+// ── Tab bar ───────────────────────────────────────────────────────────────────
+function renderTabBar() {
+  const tabs = [
+    {id:"map",      icon:'<polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/>',      label:"Map"},
+    {id:"list",     icon:'<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3" cy="6" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="3" cy="18" r="1"/>',  label:"Cards"},
+    {id:"table",    icon:'<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="12" y1="3" x2="12" y2="21"/>',   label:"Table"},
+    {id:"calendar", icon:'<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',label:"Calendar"},
+  ];
+  document.getElementById("tab-bar").innerHTML = `
+    <div class="tab-bar" role="tablist" aria-label="View switcher">
+      ${tabs.map(t => `
+        <button class="tab-btn${activeView===t.id?" active":""}" role="tab" aria-selected="${activeView===t.id}" onclick="setView('${t.id}')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${t.icon}</svg>
+          ${t.label}
+        </button>
+      `).join("")}
+    </div>
+  `;
+}
+
+// ── View router ───────────────────────────────────────────────────────────────
+function renderContent() {
+  const el = document.getElementById("view-content");
+  if (activeView === "map")      { el.innerHTML = renderMapHTML(); drawMap(); drawRegionMaps(); }
+  else if (activeView === "list"){ el.innerHTML = renderListHTML(); }
+  else if (activeView === "table"){ el.innerHTML = renderTableHTML(); }
+  else if (activeView === "calendar"){ el.innerHTML = renderCalendarHTML(); bindCalendarEvents(); }
+}
+
+// ── Shared legend HTML ────────────────────────────────────────────────────────
+function legendHTML(id) {
+  const items = Object.entries(STATUS).map(([k,v]) =>
+    `<span class="legend-item"><span class="dot" style="background:${v.color}"></span>${v.label}</span>`
+  ).join("");
+  const chevron = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`;
+  return `
+    <div class="legend-wrap">
+      <button class="legend-toggle${legendVisible?"":" collapsed"}" onclick="toggleLegend()" aria-expanded="${legendVisible}">
+        ${chevron} Park status legend
+      </button>
+      <div class="legend${legendVisible?"":" hidden"}" id="${id}">${items}</div>
+    </div>`;
+}
+
+// ── Map view ──────────────────────────────────────────────────────────────────
+function renderMapHTML() {
+  return `
+    ${legendHTML("park-legend")}
+    <div class="map-wrap">
+      <svg id="npmap" viewBox="0 0 960 600" role="img" aria-label="US national parks map"></svg>
+      <div class="map-overlay-legend">
+        <strong>State progress</strong>
+        <div class="mol-row"><span class="mol-dot" style="background:#2d6a4f"></span>All parks visited</div>
+        <div class="mol-row"><span class="mol-dot" style="background:#e8a838"></span>Some parks visited</div>
+        <div class="mol-row"><span class="mol-dot" style="background:#c8d6c0"></span>Not yet visited</div>
+        <div class="mol-row"><span class="mol-dot" style="background:#d4d4d4"></span>No national parks</div>
+      </div>
+    </div>
+    <div class="region-grid" id="region-grid">
+      ${["AK","HI","VI","AS"].map(r => {
+        const info = REGION_INFO[r];
+        const visitedCount = info.parks.filter(id => (parkData[id]?.status||"not-visited") !== "not-visited").length;
+        const allVisited = visitedCount === info.parks.length;
+        const someVisited = visitedCount > 0;
+        const topColor = allVisited ? "#2d6a4f" : someVisited ? "#e8a838" : "#c8d6c0";
+        return `<div class="region-card" style="border-top: 3px solid ${topColor}">
+          <div class="region-card-title">${info.label}</div>
+          <div class="region-svg-wrap"><svg id="region-svg-${r}" viewBox="0 0 200 160" width="100%" style="display:block"></svg></div>
+          <div class="region-card-count">${visitedCount}/${info.parks.length} visited</div>
+        </div>`;
+      }).join("")}
+    </div>`;
+}
+
+function drawMap() {
+  const svgEl = document.getElementById("npmap");
+  if (!svgEl) return;
+  const svg = d3.select(svgEl);
+  svg.selectAll("*").remove();
+  const isDark = window.matchMedia("(prefers-color-scheme:dark)").matches;
+  const strokeColor = isDark ? "rgba(255,255,255,0.12)" : "#fff";
+
+  const doDraw = (us) => {
+    const proj = d3.geoAlbersUsa().scale(1000).translate([480,300]);
+    const path = d3.geoPath(proj);
+
+    svg.selectAll("path.state")
+      .data(topojson.feature(us, us.objects.states).features.filter(d =>
+        d.properties.name !== "Alaska" && d.properties.name !== "Hawaii"
+      ))
+      .join("path").attr("class","state").attr("d",path)
+      .attr("stroke", strokeColor).attr("stroke-width", 0.7)
+      .attr("fill", d => {
+        const abbr = STATE_NAME_TO_ABBR[d.properties.name];
+        if (!abbr) return "#d4d4d4";
+        const st = stateStatus(abbr);
+        return {completed:"#2d6a4f",partial:"#e8a838",none:"#c8d6c0",noparks:"#d4d4d4"}[st] || "#d4d4d4";
+      });
+
+    // Only draw CONUS parks (exclude AK/HI/AS/VI which have separate region maps)
+    const tooltip = document.getElementById("map-tooltip");
+    PARKS.filter(p => p.conus).forEach(p => {
+      const coords = proj([p.lng, p.lat]);
+      if (!coords) return;
+      const s = parkData[p.id]?.status || "not-visited";
+      const col = STATUS[s]?.color || "#94a3b8";
+      const g = svg.append("g").attr("cursor","pointer");
+      g.append("circle").attr("cx",coords[0]).attr("cy",coords[1]).attr("r",5.5)
+        .attr("fill",col).attr("stroke","#fff").attr("stroke-width",1.5);
+      g.on("mouseenter", ev => {
+        if (!tooltip) return;
+        const sc = STATUS[s];
+        const visits = parkData[p.id]?.visits || [];
+        const dateStr = visits.length ? visits.map(v=>v.start+(v.end&&v.end!==v.start?" – "+v.end:"")).join(", ") : "";
+        tooltip.innerHTML = `<div class="tt-name">${p.name}</div><div class="tt-status" style="color:${sc.color}">${sc.label}</div>${dateStr?`<div style="font-size:0.7rem;color:var(--text-muted);margin-top:2px">${dateStr}</div>`:""}`;
+        tooltip.style.display = "block";
+        tooltip.style.left = (ev.clientX+14)+"px"; tooltip.style.top = (ev.clientY+14)+"px";
+      })
+      .on("mousemove", ev => { tooltip.style.left=(ev.clientX+14)+"px"; tooltip.style.top=(ev.clientY+14)+"px"; })
+      .on("mouseleave", () => { tooltip.style.display="none"; })
+      .on("click", () => openModal(p.id));
+    });
+  };
+
+  if (topoCache) { doDraw(topoCache); }
+  else {
+    d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json")
+      .then(us => { topoCache = us; doDraw(us); })
+      .catch(() => { svg.append("text").attr("x",480).attr("y",300).attr("text-anchor","middle").attr("fill","currentColor").attr("font-size",13).text("Map unavailable — use Cards or Table view."); });
+  }
+}
+
+// ── Region mini-maps ─────────────────────────────────────────────────────────
+function drawRegionMaps() {
+  drawAKMap();
+  drawHIMap();
+  drawVIMap();
+  drawASMap();
+}
+
+function parkDotsOnSvg(svgSel, parkIds, proj, tooltip) {
+  parkIds.forEach(id => {
+    const p = PARKS.find(x => x.id === id);
+    if (!p) return;
+    const coords = proj([p.lng, p.lat]);
+    if (!coords) return;
+    const s = parkData[id]?.status || "not-visited";
+    const col = STATUS[s]?.color || "#94a3b8";
+    const g = svgSel.append("g").attr("cursor","pointer");
+    g.append("circle").attr("cx",coords[0]).attr("cy",coords[1]).attr("r",6)
+      .attr("fill",col).attr("stroke","#fff").attr("stroke-width",1.5);
+    g.on("mouseenter", ev => {
+      if (!tooltip) return;
+      const sc = STATUS[s];
+      const visits = parkData[id]?.visits || [];
+      const dateStr = visits.length ? visits.map(v=>v.start+(v.end&&v.end!==v.start?" – "+v.end:"")).join(", ") : "";
+      tooltip.innerHTML = `<div class="tt-name">${p.name}</div><div class="tt-status" style="color:${sc.color}">${sc.label}</div>${dateStr?`<div style="font-size:0.7rem;color:var(--text-muted);margin-top:2px">${dateStr}</div>`:""}`;
+      tooltip.style.display="block"; tooltip.style.left=(ev.clientX+14)+"px"; tooltip.style.top=(ev.clientY+14)+"px";
+    })
+    .on("mousemove", ev => { tooltip.style.left=(ev.clientX+14)+"px"; tooltip.style.top=(ev.clientY+14)+"px"; })
+    .on("mouseleave", () => { tooltip.style.display="none"; })
+    .on("click", () => openModal(id));
+  });
+}
+
+function addClip(svg, id, W, H) {
+  svg.append("defs").append("clipPath").attr("id", id)
+    .append("rect").attr("width", W).attr("height", H);
+  return svg.append("g").attr("clip-path", `url(#${id})`);
+}
+
+function drawAKMap() {
+  const el = document.getElementById("region-svg-AK");
+  if (!el) return;
+  const W = 200, H = 160;
+  const svg = d3.select(el); svg.selectAll("*").remove();
+  const tooltip = document.getElementById("map-tooltip");
+  const isDark = window.matchMedia("(prefers-color-scheme:dark)").matches;
+  const stroke = isDark ? "rgba(255,255,255,0.15)" : "#fff";
+  const g = addClip(svg, "ak-clip", W, H);
+
+  const doDraw = (us) => {
+    const akFeatures = topojson.feature(us, us.objects.states).features
+      .filter(d => d.properties.name === "Alaska");
+    // geoConicEqualArea with Alaska-appropriate parallels, use fitExtent
+    const proj = d3.geoConicEqualArea().rotate([154, 0]).center([0, 62]).parallels([55, 65]);
+    const fc = {type:"FeatureCollection", features: akFeatures};
+    proj.fitExtent([[8, 8], [W-8, H-8]], fc);
+    const path = d3.geoPath(proj);
+    g.selectAll("path.ak-state").data(akFeatures).join("path")
+      .attr("class","ak-state").attr("d", path)
+      .attr("fill","#c8d6c0").attr("stroke", stroke).attr("stroke-width", 0.5);
+    parkDotsOnSvg(g, REGION_INFO.AK.parks, proj, tooltip);
+  };
+  if (topoCache) doDraw(topoCache);
+  else d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json")
+    .then(us => { topoCache = us; doDraw(us); }).catch(() => {});
+}
+
+function drawHIMap() {
+  const el = document.getElementById("region-svg-HI");
+  if (!el) return;
+  const W = 200, H = 160;
+  const svg = d3.select(el); svg.selectAll("*").remove();
+  const tooltip = document.getElementById("map-tooltip");
+  const isDark = window.matchMedia("(prefers-color-scheme:dark)").matches;
+  const stroke = isDark ? "rgba(255,255,255,0.15)" : "#fff";
+  const g = addClip(svg, "hi-clip", W, H);
+
+  const doDraw = (us) => {
+    const hiFeatures = topojson.feature(us, us.objects.states).features
+      .filter(d => d.properties.name === "Hawaii");
+    // Use explicit center/scale/translate to avoid fitExtent y-overflow bug with Mercator
+    // Computed to fit main island chain (Big Island to Kauai): ~-160.3 to -154.8, lat 18.9-22.2
+    // scale=1600 centers the chain in 200x160px card
+    const proj = d3.geoMercator()
+      .center([-157.5, 20.5])
+      .scale(1600)
+      .translate([100, 88]);
+    const path = d3.geoPath(proj);
+    g.selectAll("path.hi-state").data(hiFeatures).join("path")
+      .attr("class","hi-state").attr("d", path)
+      .attr("fill","#c8d6c0").attr("stroke", stroke).attr("stroke-width", 0.7);
+    parkDotsOnSvg(g, REGION_INFO.HI.parks, proj, tooltip);
+  };
+  if (topoCache) doDraw(topoCache);
+  else d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json")
+    .then(us => { topoCache = us; doDraw(us); }).catch(() => {});
+}
+
+// ── Inlined 10m island geometry (from Natural Earth / world-atlas 10m) ────────
+// Extracted from world-atlas@2 countries-10m.json, coordinates rounded to 4dp
+// USVI id=850 (3 polygons: St Croix, St John, St Thomas)
+// AS id=016 (5 polygons: Tutuila, Ta'u, Swains, Ofu-Olosega, Rose Atoll)
+const ISLAND_GEO = {"usvi":{"type":"MultiPolygon","coordinates":[[[[-64.5576,17.7509],[-64.5864,17.7492],[-64.608,17.7424],[-64.6476,17.7239],[-64.6692,17.7171],[-64.878,17.6884],[-64.896,17.6833],[-64.8888,17.7002],[-64.8852,17.7137],[-64.8888,17.7559],[-64.8852,17.7678],[-64.878,17.7762],[-64.8384,17.7644],[-64.8168,17.7745],[-64.7952,17.788],[-64.77,17.7931],[-64.77,17.7897],[-64.7304,17.7661],[-64.7088,17.7576],[-64.698,17.7526],[-64.6908,17.7441],[-64.6656,17.7627],[-64.6296,17.7711],[-64.59,17.7678],[-64.5576,17.7576],[-64.5576,17.7509]]],[[[-64.7016,18.3436],[-64.7088,18.3402],[-64.698,18.3267],[-64.7052,18.303],[-64.7376,18.3199],[-64.788,18.3149],[-64.8024,18.3284],[-64.788,18.3503],[-64.77,18.3571],[-64.752,18.3621],[-64.7556,18.3689],[-64.7484,18.374],[-64.7124,18.3655],[-64.698,18.3621],[-64.6836,18.3554],[-64.6656,18.3469],[-64.662,18.3368],[-64.6728,18.3351],[-64.7016,18.3436]]],[[[-64.8708,18.3149],[-64.878,18.3047],[-64.9104,18.3166],[-64.9212,18.3233],[-64.932,18.3402],[-64.9356,18.3301],[-64.9428,18.3368],[-64.9644,18.3334],[-64.9824,18.3351],[-64.9932,18.3486],[-65.0257,18.3385],[-65.0401,18.3537],[-65.0113,18.3689],[-64.986,18.3757],[-64.95,18.374],[-64.9356,18.3638],[-64.9248,18.3655],[-64.9428,18.3773],[-64.95,18.3858],[-64.9284,18.3807],[-64.8924,18.3605],[-64.8564,18.3402],[-64.8384,18.3182],[-64.8528,18.3166],[-64.86,18.3182],[-64.8708,18.3149]]]]},"as":{"type":"MultiPolygon","coordinates":[[[[-170.5895,-14.2645],[-170.5751,-14.2527],[-170.5679,-14.2578],[-170.5679,-14.2713],[-170.5859,-14.2781],[-170.6435,-14.2814],[-170.6579,-14.2848],[-170.6831,-14.3034],[-170.7227,-14.354],[-170.7479,-14.3743],[-170.7551,-14.3675],[-170.7947,-14.3405],[-170.8235,-14.327],[-170.8307,-14.3203],[-170.7875,-14.2949],[-170.7731,-14.2916],[-170.7371,-14.2916],[-170.7227,-14.2899],[-170.6975,-14.2612],[-170.6615,-14.2527],[-170.6183,-14.2544],[-170.5895,-14.2645]]],[[[-169.4627,-14.224],[-169.4447,-14.2308],[-169.4411,-14.246],[-169.4483,-14.2561],[-169.4591,-14.251],[-169.4663,-14.2595],[-169.4771,-14.2629],[-169.4843,-14.2612],[-169.4951,-14.2578],[-169.4987,-14.2662],[-169.5059,-14.2713],[-169.5131,-14.2713],[-169.5239,-14.2713],[-169.5239,-14.2595],[-169.5275,-14.2493],[-169.5347,-14.2409],[-169.5419,-14.2375],[-169.5275,-14.2257],[-169.5059,-14.2223],[-169.4627,-14.224]]],[[[-169.6751,-14.175],[-169.6679,-14.1683],[-169.6571,-14.1683],[-169.6463,-14.1717],[-169.6355,-14.1767],[-169.6607,-14.1886],[-169.6715,-14.1886],[-169.6751,-14.175]]]]}};
+
+function drawVIMap() {
+  const el = document.getElementById("region-svg-VI");
+  if (!el) return;
+  const W = 200, H = 160;
+  const svg = d3.select(el); svg.selectAll("*").remove();
+  const tooltip = document.getElementById("map-tooltip");
+  const isDark = window.matchMedia("(prefers-color-scheme:dark)").matches;
+  const stroke = isDark ? "rgba(255,255,255,0.2)" : "#fff";
+  const g = addClip(svg, "vi-clip", W, H);
+
+  // USVI extent: lon -65.040 to -64.558, lat 17.683 to 18.386
+  // Three islands: St Croix (south), St John (NE), St Thomas (NW)
+  // Fit all three: lon width=0.482deg, lat height=0.703deg
+  // scale=10000 → lon px≈84, lat px≈123 — fits in 160×160 with padding
+  // center at midpoint of full extent: lon=-64.799, lat=18.035
+  const proj = d3.geoMercator()
+    .center([-64.80, 18.035])
+    .scale(10000)
+    .translate([100, 80]);
+  const path = d3.geoPath(proj);
+
+  const feature = {type:"Feature", geometry: ISLAND_GEO.usvi};
+  g.selectAll("path.vi-land").data([feature]).join("path")
+    .attr("class","vi-land").attr("d", path)
+    .attr("fill","#c8d6c0").attr("stroke", stroke).attr("stroke-width", 0.8);
+  parkDotsOnSvg(g, ["virgin-islands"], proj, tooltip);
+}
+
+function drawASMap() {
+  const el = document.getElementById("region-svg-AS");
+  if (!el) return;
+  const W = 200, H = 160;
+  const svg = d3.select(el); svg.selectAll("*").remove();
+  const tooltip = document.getElementById("map-tooltip");
+  const isDark = window.matchMedia("(prefers-color-scheme:dark)").matches;
+  const stroke = isDark ? "rgba(255,255,255,0.2)" : "#fff";
+  const g = addClip(svg, "as-clip", W, H);
+
+  // Show Tutuila (main, lon -170.831 to -170.568) + Manu'a islands (-169.68 to -169.44)
+  // Skip tiny Rose Atoll at -168.17 and Swains at -171.09 — they're just 5-6 point blips
+  // Fit: lon -170.831 to -169.441 = 1.39deg, lat -14.374 to -14.168 = 0.206deg
+  // scale=7500 → lon px≈182, lat px≈27 — good width fit, vertically compact
+  // center at midpoint: lon=-170.136, lat=-14.27
+  const proj = d3.geoMercator()
+    .center([-170.14, -14.27])
+    .scale(7500)
+    .translate([100, 80]);
+  const path = d3.geoPath(proj);
+
+  // Filter to just the meaningful polygons (exclude tiny Rose/Swains atolls)
+  const asCoords = ISLAND_GEO.as.coordinates.filter(poly => {
+    const lngs = poly[0].map(c=>c[0]);
+    return Math.min(...lngs) > -171.0; // exclude Swains at -171.08
+  });
+  const feature = {type:"Feature", geometry: {type:"MultiPolygon", coordinates: asCoords}};
+  g.selectAll("path.as-land").data([feature]).join("path")
+    .attr("class","as-land").attr("d", path)
+    .attr("fill","#c8d6c0").attr("stroke", stroke).attr("stroke-width", 0.8);
+  parkDotsOnSvg(g, ["american-samoa"], proj, tooltip);
+}
+
+// Schematic fallbacks (kept for reference but no longer used since geometry is inlined)
+function drawVISchematic(g, proj, stroke) {
+  [{lng:-64.94,lat:18.34,rLng:0.065,rLat:0.027},{lng:-64.73,lat:18.34,rLng:0.055,rLat:0.033},{lng:-64.73,lat:17.75,rLng:0.185,rLat:0.043}]
+  .forEach(isl => {
+    const c = proj([isl.lng,isl.lat]);
+    const rx = Math.abs(proj([isl.lng+isl.rLng,isl.lat])[0]-c[0]);
+    const ry = Math.abs(proj([isl.lng,isl.lat+isl.rLat])[1]-c[1]);
+    if(c) g.append("ellipse").attr("cx",c[0]).attr("cy",c[1]).attr("rx",rx).attr("ry",ry).attr("fill","#c8d6c0").attr("stroke",stroke).attr("stroke-width",0.7);
+  });
+}
+function drawASSchematic(g, proj, stroke) {
+  [{lng:-170.70,lat:-14.28,rLng:0.20,rLat:0.045},{lng:-169.67,lat:-14.18,rLng:0.035,rLat:0.025},{lng:-169.47,lat:-14.23,rLng:0.045,rLat:0.030}]
+  .forEach(isl => {
+    const c = proj([isl.lng,isl.lat]);
+    const rx = Math.abs(proj([isl.lng+isl.rLng,isl.lat])[0]-c[0]);
+    const ry = Math.abs(proj([isl.lng,isl.lat+isl.rLat])[1]-c[1]);
+    if(c) g.append("ellipse").attr("cx",c[0]).attr("cy",c[1]).attr("rx",rx).attr("ry",ry).attr("fill","#c8d6c0").attr("stroke",stroke).attr("stroke-width",0.7);
+  });
+}
+
+// ── List / Cards view ─────────────────────────────────────────────────────────
+function renderListHTML() {
+  const q = search.toLowerCase();
+  const filtered = PARKS.filter(p => {
+    const s = parkData[p.id]?.status || "not-visited";
+    return (filterStatus==="all" || s===filterStatus) &&
+           (!q || p.name.toLowerCase().includes(q) || p.state.toLowerCase().includes(q));
+  });
+  const cards = filtered.map(p => {
+    const pd = parkData[p.id] || emptyParkRecord();
+    const sc = STATUS[pd.status] || STATUS["not-visited"];
+    const firstVisit = pd.visits?.length ? pd.visits.map(v=>v.start).filter(Boolean).sort()[0] : null;
+    return `
+      <div class="park-card" onclick="openModal('${p.id}')" role="button" tabindex="0"
+           onkeydown="if(event.key==='Enter'||event.key===' ')openModal('${p.id}')"
+           aria-label="Edit ${p.name}">
+        <div class="pk-name">${p.name}</div>
+        <div class="pk-meta">${p.state}</div>
+        <div class="pk-meta">☀️ ${p.best}</div>
+        <span class="pk-badge" style="background:${sc.bg};color:${sc.text}">${sc.label}</span>
+        ${firstVisit ? `<div class="pk-meta" style="margin-top:4px">📅 ${firstVisit}</div>` : ""}
+        ${pd.numVisits ? `<div class="pk-meta">🔁 ${pd.numVisits} visit${pd.numVisits>1?"s":""}</div>` : ""}
+      </div>`;
+  }).join("");
+  return `
+    <div class="controls">
+      <input type="text" placeholder="Search parks or states…" value="${search.replace(/"/g,'&quot;')}" oninput="setSearch(this.value)" aria-label="Search parks">
+      <select onchange="setFilter(this.value)" aria-label="Filter by status">
+        <option value="all"${filterStatus==="all"?" selected":""}>All statuses</option>
+        ${Object.entries(STATUS).map(([k,v])=>`<option value="${k}"${filterStatus===k?" selected":""}>${v.label}</option>`).join("")}
+      </select>
+    </div>
+    ${legendHTML("park-legend-list")}
+    ${cards ? `<div class="parks-grid">${cards}</div>` : `<div class="empty">No parks match your search.</div>`}`;
+}
+
+// ── Table view ────────────────────────────────────────────────────────────────
+const TABLE_COLS = [
+  {key:"drag",         label:"",                sortable:false, noSort:true},
+  {key:"name",         label:"Park",            sortable:true},
+  {key:"state",        label:"State",           sortable:true},
+  {key:"status",       label:"Status",          sortable:true},
+  {key:"rank",         label:"Rank",            sortable:true},
+  {key:"visitOrder",   label:"Visit Order",     sortable:true},
+  {key:"numVisits",    label:"# Visits",        sortable:true},
+  {key:"daysSpent",    label:"Days",            sortable:true},
+  {key:"visitDates",   label:"Visit Dates",     sortable:false},
+  {key:"notes",        label:"Notes",           sortable:false},
+  {key:"review",       label:"Review",          sortable:false},
+];
+
+function renderTableHTML() {
+  const orderMap = computeVisitOrder();
+  const q = search.toLowerCase();
+
+  let rows = PARKS.filter(p =>
+    (filterStatus==="all" || (parkData[p.id]?.status||"not-visited")===filterStatus) &&
+    (!q || p.name.toLowerCase().includes(q) || p.state.toLowerCase().includes(q))
+  ).map(p => {
+    const pd = parkData[p.id] || emptyParkRecord();
+    return {
+      id: p.id,
+      name: p.name,
+      state: p.state,
+      status: pd.status || "not-visited",
+      rank: pd.rank ? Number(pd.rank) : Infinity,
+      visitOrder: orderMap[p.id] || Infinity,
+      numVisits: pd.numVisits || 0,
+      daysSpent: pd.daysSpent || 0,
+      visits: pd.visits || [],
+      notes: pd.notes || "",
+      review: pd.review || "",
+    };
+  });
+
+  if (sortCol !== "none" && sortDir !== "none") {
+    rows.sort((a,b) => {
+      let av = a[sortCol], bv = b[sortCol];
+      if (typeof av === "string") av = av.toLowerCase();
+      if (typeof bv === "string") bv = bv.toLowerCase();
+      if (av === Infinity && bv !== Infinity) return 1;
+      if (bv === Infinity && av !== Infinity) return -1;
+      if (av < bv) return sortDir==="asc" ? -1 : 1;
+      if (av > bv) return sortDir==="asc" ? 1 : -1;
+      return 0;
+    });
+  }
+
+  const arrow = (col) => {
+    if (sortCol !== col) return `<span class="sort-icon">⇅</span>`;
+    if (sortDir === "asc") return `<span class="sort-icon">↑</span>`;
+    if (sortDir === "desc") return `<span class="sort-icon">↓</span>`;
+    return `<span class="sort-icon">⇅</span>`;
+  };
+  const thClass = (col) => sortCol===col ? "sort-"+sortDir : "";
+
+  const isDragSort = sortCol === "rank" && sortDir === "asc";
+
+  const thead = TABLE_COLS.map(c => {
+    if (c.key === "drag") return `<th class="no-sort" style="width:28px"></th>`;
+    return `<th class="${thClass(c.key)}${c.noSort?' no-sort':''}" ${c.sortable?`onclick="sortTable('${c.key}')"`:""}>${c.label}${c.sortable?arrow(c.key):""}</th>`;
+  }).join("");
+
+  const tbody = rows.map(r => {
+    const sc = STATUS[r.status] || STATUS["not-visited"];
+    const datePills = r.visits.length
+      ? r.visits.map(v => `<span class="td-date-pill">${v.start}${v.end&&v.end!==v.start?" – "+v.end:""}</span>`).join("")
+      : '<span style="color:var(--text-muted);font-size:0.7rem">—</span>';
+    const dragAttrs = isDragSort
+      ? `draggable="true" ondragstart="tableDragStart(event,'${r.id}')" ondragover="tableDragOver(event)" ondragleave="tableDragLeave(event)" ondrop="tableDrop(event,'${r.id}')" ondragend="tableDragEnd(event)"`
+      : "";
+    return `
+      <tr class="data-row" ${dragAttrs} data-park-id="${r.id}">
+        <td class="td-drag" onclick="openModal('${r.id}')">${isDragSort?"⠿":"·"}</td>
+        <td class="td-name" onclick="openModal('${r.id}')">${r.name}</td>
+        <td onclick="openModal('${r.id}')">${r.state}</td>
+        <td onclick="openModal('${r.id}')"><span class="td-badge" style="background:${sc.bg};color:${sc.text}">${sc.label}</span></td>
+        <td class="td-num" onclick="openModal('${r.id}')">${r.rank===Infinity?"—":r.rank}</td>
+        <td class="td-num" onclick="openModal('${r.id}')">${r.visitOrder===Infinity?"—":r.visitOrder}</td>
+        <td class="td-num" onclick="openModal('${r.id}')">${r.numVisits||"—"}</td>
+        <td class="td-num" onclick="openModal('${r.id}')">${r.daysSpent||"—"}</td>
+        <td class="td-date-list" onclick="openModal('${r.id}')">${datePills}</td>
+        <td style="font-size:0.72rem;max-width:140px;color:var(--text-muted)" onclick="openModal('${r.id}')">${r.notes ? r.notes.slice(0,60)+(r.notes.length>60?"…":"") : "—"}</td>
+        <td style="font-size:0.72rem;max-width:140px;color:var(--text-muted)" onclick="openModal('${r.id}')">${r.review ? r.review.slice(0,60)+(r.review.length>60?"…":"") : "—"}</td>
+      </tr>`;
+  }).join("");
+
+  const dragHint = isDragSort
+    ? `<span style="font-size:0.72rem;color:var(--text-muted);margin-left:8px">⠿ Drag rows to reorder rank</span>`
+    : `<span style="font-size:0.72rem;color:var(--text-muted);margin-left:8px">Sort by Rank ↑ to enable drag-to-reorder</span>`;
+
+  return `
+    <div class="controls">
+      <input type="text" placeholder="Search parks or states…" value="${search.replace(/"/g,'&quot;')}" oninput="setSearch(this.value)" aria-label="Search parks">
+      <select onchange="setFilter(this.value)" aria-label="Filter by status">
+        <option value="all"${filterStatus==="all"?" selected":""}>All statuses</option>
+        ${Object.entries(STATUS).map(([k,v])=>`<option value="${k}"${filterStatus===k?" selected":""}>${v.label}</option>`).join("")}
+      </select>
+      ${dragHint}
+    </div>
+    <div class="table-wrap">
+      <table role="grid" aria-label="National parks data table" id="parks-table">
+        <thead><tr>${thead}</tr></thead>
+        <tbody id="parks-tbody">${tbody||`<tr><td colspan="11" style="text-align:center;padding:2rem;color:var(--text-muted)">No parks match your search.</td></tr>`}</tbody>
+      </table>
+    </div>`;
+}
+
+// ── Calendar view ─────────────────────────────────────────────────────────────
+// Build a map of "YYYY-MM-DD" -> [{parkId, color, status}]
+function buildDayMap() {
+  const map = {};
+  PARKS.forEach(p => {
+    const pd = parkData[p.id];
+    if (!pd || !pd.visits) return;
+    pd.visits.forEach(v => {
+      if (!v.start) return;
+      const start = new Date(v.start + "T12:00:00");
+      const end   = v.end ? new Date(v.end + "T12:00:00") : start;
+      if (isNaN(start)) return;
+      const cur = new Date(start);
+      while (cur <= end) {
+        const key = cur.toISOString().slice(0,10);
+        if (!map[key]) map[key] = [];
+        map[key].push({ parkId: p.id, name: p.name, color: parkColorMap[p.id], status: pd.status });
+        cur.setDate(cur.getDate()+1);
+      }
+    });
+  });
+  return map;
+}
+
+function renderCalendarHTML() {
+  const years = [2025,2026,2027];
+  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const fullMonths = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const dayMap = buildDayMap();
+  const todayStr = new Date().toISOString().slice(0,10);
+
+  // Unique parks that appear in dayMap for legend
+  const activeParkIds = [...new Set(Object.values(dayMap).flat().map(e=>e.parkId))];
+  const calLegend = activeParkIds.length
+    ? `<div class="cal-legend">${activeParkIds.map(id=>{
+        const p = PARKS.find(x=>x.id===id);
+        return `<span class="cal-legend-item"><span class="cal-legend-swatch" style="background:${parkColorMap[id]}"></span>${p?.name||id}</span>`;
+      }).join("")}</div>`
+    : `<div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:1rem">No visits logged yet. Add visit dates in a park's edit modal.</div>`;
+
+  const yearBtns = years.map(y =>
+    `<button onclick="setCalYear(${y})" style="font-family:inherit;font-size:0.8rem;padding:4px 12px;border-radius:20px;cursor:pointer;border:1px solid var(--border-strong);background:${y===calYear?"var(--green-mid)":"var(--surface)"};color:${y===calYear?"#fff":"var(--text-muted)"};font-weight:${y===calYear?600:400}">${y}</button>`
+  ).join("");
+
+  const monthsHTML = fullMonths.map((mName, mIdx) => {
+    const firstDay = new Date(calYear, mIdx, 1);
+    const daysInMonth = new Date(calYear, mIdx+1, 0).getDate();
+    const startDow = firstDay.getDay(); // 0=Sun
+
+    let cells = [];
+    // blank cells
+    for (let i=0;i<startDow;i++) cells.push(`<div class="cal-day empty"></div>`);
+    for (let d=1;d<=daysInMonth;d++) {
+      const dateStr = `${calYear}-${String(mIdx+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+      const entries = dayMap[dateStr] || [];
+      const isToday = dateStr === todayStr;
+      const bars = entries.slice(0,5).map(e =>
+        `<span class="cal-visit-bar" style="background:${e.color}" data-id="${e.parkId}" data-date="${dateStr}"></span>`
+      ).join("");
+      const more = entries.length > 5 ? `<span style="font-size:0.5rem;color:var(--text-muted)">+${entries.length-5}</span>` : "";
+      cells.push(`<div class="cal-day${isToday?" today":""}" data-date="${dateStr}" data-has="${entries.length>0?1:0}">
+        <div class="cal-day-num">${d}</div>
+        ${bars}${more}
+      </div>`);
+    }
+
+    return `
+      <div class="cal-month">
+        <div class="cal-month-title">${mName} ${calYear}</div>
+        <div class="cal-dow-row">${["Su","Mo","Tu","We","Th","Fr","Sa"].map(d=>`<div class="cal-dow">${d}</div>`).join("")}</div>
+        <div class="cal-days-grid">${cells.join("")}</div>
+      </div>`;
+  }).join("");
+
+  return `
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem;align-items:center">
+      <span style="font-size:0.8rem;color:var(--text-muted);margin-right:4px">Year:</span>
+      ${yearBtns}
+    </div>
+    ${calLegend}
+    <div class="cal-wrap">
+      <div class="cal-months-grid">${monthsHTML}</div>
+    </div>`;
+}
+
+function bindCalendarEvents() {
+  const tooltip = document.getElementById("cal-tooltip");
+  document.querySelectorAll(".cal-day[data-has='1']").forEach(el => {
+    el.addEventListener("mouseenter", ev => {
+      const dateStr = el.dataset.date;
+      const dayMap = buildDayMap();
+      const entries = dayMap[dateStr] || [];
+      if (!entries.length || !tooltip) return;
+      const d = new Date(dateStr+"T12:00:00");
+      const label = d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"});
+      tooltip.innerHTML = `<div style="font-size:0.7rem;color:var(--text-muted);margin-bottom:5px">${label}</div>` +
+        entries.map(e=>`<div class="ctt-park"><span class="ctt-dot" style="background:${e.color}"></span>${e.name}</div>`).join("");
+      tooltip.style.display = "block";
+      tooltip.style.left = (ev.clientX+14)+"px"; tooltip.style.top = (ev.clientY+14)+"px";
+    });
+    el.addEventListener("mousemove", ev => { if(tooltip){tooltip.style.left=(ev.clientX+14)+"px";tooltip.style.top=(ev.clientY+14)+"px";} });
+    el.addEventListener("mouseleave", () => { if(tooltip) tooltip.style.display="none"; });
+    el.addEventListener("click", () => {
+      const dateStr = el.dataset.date;
+      const entries = (buildDayMap()[dateStr] || []);
+      if (entries.length === 1) openModal(entries[0].parkId);
+    });
+  });
+}
+
+// ── Modal ─────────────────────────────────────────────────────────────────────
+function openModal(id) {
+  modalPark = PARKS.find(p => p.id === id);
+  if (!modalPark) return;
+  const pd = parkData[id] || emptyParkRecord();
+  modalDraft = JSON.parse(JSON.stringify(pd));
+  if (!modalDraft.visits) modalDraft.visits = [];
+  renderModal();
+}
+
+function renderModal() {
+  const root = document.getElementById("modal-root");
+  if (!modalPark || !modalDraft) { root.innerHTML = ""; return; }
+  const p = modalPark;
+
+  const visitRows = (modalDraft.visits || []).map((v, i) => `
+    <div class="visit-entry" id="ve-${i}">
+      <div>
+        <div style="font-size:0.65rem;color:var(--text-muted);margin-bottom:2px">Start date</div>
+        <input type="date" value="${v.start||""}" oninput="setVisitField(${i},'start',this.value)" style="width:100%">
+      </div>
+      <div>
+        <div style="font-size:0.65rem;color:var(--text-muted);margin-bottom:2px">End date</div>
+        <input type="date" value="${v.end||""}" oninput="setVisitField(${i},'end',this.value)" style="width:100%">
+      </div>
+      <button class="btn-rm-visit" onclick="removeVisit(${i})" aria-label="Remove visit">✕</button>
+    </div>`).join("");
+
+  root.innerHTML = `
+    <div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+        <div class="modal-header">
+          <h2 id="modal-title">${p.name}</h2>
+          <div class="subtitle">${p.state} · Best: ${p.best}</div>
+        </div>
+
+        <label class="field-label">Visit status</label>
+        <div class="status-grid">
+          ${Object.entries(STATUS).map(([k,v]) =>
+            `<button class="status-btn${modalDraft.status===k?" active":""}" data-s="${k}" onclick="setDraftStatus('${k}')">${v.label}</button>`
+          ).join("")}
+        </div>
+
+        <div class="modal-two-col" style="margin-top:14px">
+          <div>
+            <label class="field-label" for="m-rank" style="margin-top:0">Personal Rank</label>
+            <input type="number" id="m-rank" min="1" max="${PARKS.length}" placeholder="1–${PARKS.length}" value="${modalDraft.rank||""}" oninput="modalDraft.rank=this.value">
+          </div>
+          <div>
+            <label class="field-label" for="m-numvisits" style="margin-top:0"># of Visits</label>
+            <input type="number" id="m-numvisits" min="0" placeholder="0" value="${modalDraft.numVisits||""}" oninput="modalDraft.numVisits=parseInt(this.value)||0">
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label" for="m-days">Days Spent</label>
+          <input type="number" id="m-days" min="0" placeholder="0" value="${modalDraft.daysSpent||""}" oninput="modalDraft.daysSpent=parseInt(this.value)||0">
+        </div>
+
+        <label class="field-label">Visit Date Ranges</label>
+        <div class="visit-entries" id="visit-entries-wrap">${visitRows}</div>
+        <button class="btn-add-visit" onclick="addVisit()">+ Add visit date range</button>
+
+        <label class="field-label" for="m-notes">Notes</label>
+        <textarea id="m-notes" placeholder="Trails hiked, highlights, what to do next time…" oninput="modalDraft.notes=this.value">${modalDraft.notes||""}</textarea>
+
+        <label class="field-label" for="m-review">Review</label>
+        <textarea id="m-review" placeholder="Overall thoughts, rating, memorable moments…" oninput="modalDraft.review=this.value">${modalDraft.review||""}</textarea>
+
+        <div class="modal-footer">
+          <div style="font-size:0.72rem;color:var(--text-muted)"></div>
+          <div style="display:flex;gap:8px">
+            <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+            <button class="btn-save" onclick="saveModal()">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function closeModal() {
+  modalPark = null; modalDraft = null;
+  document.getElementById("modal-root").innerHTML = "";
+}
+
+function saveModal() {
+  if (!modalPark || !modalDraft) return;
+  // Collect live textarea values
+  const notes = document.getElementById("m-notes")?.value ?? modalDraft.notes ?? "";
+  const review = document.getElementById("m-review")?.value ?? modalDraft.review ?? "";
+  modalDraft.notes = notes;
+  modalDraft.review = review;
+  // Clean visits
+  modalDraft.visits = (modalDraft.visits || []).filter(v => v.start);
+  parkData[modalPark.id] = {...modalDraft, updatedAt: Date.now()};
+  saveData();
+  closeModal();
+  renderAll();
+}
+
+// ── Event handlers ────────────────────────────────────────────────────────────
+window.setView = v => { activeView = v; renderAll(); };
+window.setSearch = v => { search = v; renderAll(); };
+window.setFilter = v => { filterStatus = v; renderAll(); };
+window.toggleLegend = () => { legendVisible = !legendVisible; renderAll(); };
+window.setCalYear = y => { calYear = y; renderAll(); };
+window.openModal = openModal;
+window.closeModal = closeModal;
+window.saveModal = saveModal;
+
+window.sortTable = col => {
+  if (sortCol === col) {
+    if (sortDir === "asc") sortDir = "desc";
+    else if (sortDir === "desc") sortDir = "none";
+    else { sortDir = "asc"; }
+  } else {
+    sortCol = col; sortDir = "asc";
+  }
+  renderAll();
+};
+
+// ── Drag-to-reorder rank ──────────────────────────────────────────────────────
+window.tableDragStart = (ev, id) => {
+  dragSrcId = id;
+  ev.currentTarget.classList.add("dragging");
+  ev.dataTransfer.effectAllowed = "move";
+  ev.dataTransfer.setData("text/plain", id);
+};
+window.tableDragOver = (ev) => {
+  ev.preventDefault();
+  ev.dataTransfer.dropEffect = "move";
+  ev.currentTarget.classList.add("drag-over");
+};
+window.tableDragLeave = (ev) => {
+  ev.currentTarget.classList.remove("drag-over");
+};
+window.tableDragEnd = (ev) => {
+  document.querySelectorAll("tr.data-row").forEach(r => {
+    r.classList.remove("dragging","drag-over");
+  });
+};
+window.tableDrop = (ev, targetId) => {
+  ev.preventDefault();
+  ev.currentTarget.classList.remove("drag-over");
+  if (!dragSrcId || dragSrcId === targetId) return;
+
+  // Get current visible order from DOM
+  const tbody = document.getElementById("parks-tbody");
+  if (!tbody) return;
+  const rows = [...tbody.querySelectorAll("tr.data-row")];
+  const orderedIds = rows.map(r => r.dataset.parkId);
+
+  const srcIdx = orderedIds.indexOf(dragSrcId);
+  const tgtIdx = orderedIds.indexOf(targetId);
+  if (srcIdx < 0 || tgtIdx < 0) return;
+
+  // Move src to target position
+  orderedIds.splice(srcIdx, 1);
+  orderedIds.splice(tgtIdx, 0, dragSrcId);
+
+  // Assign sequential rank values based on new order
+  // Parks that already had ranks: preserve relative ordering and compress
+  // Parks without ranks: assign rank = position + 1 for all, updating all
+  orderedIds.forEach((id, i) => {
+    if (!parkData[id]) parkData[id] = emptyParkRecord();
+    if (Number(parkData[id].rank) !== i + 1) {
+      parkData[id].rank = i + 1;
+      parkData[id].updatedAt = Date.now();   // only parks whose rank actually changed
+    }
+  });
+  // Parks not in the current visible list keep their rank unchanged
+  saveData();
+  renderAll();
+};
+
+window.setDraftStatus = s => {
+  if (!modalDraft) return;
+  modalDraft.status = s;
+  document.querySelectorAll(".status-btn").forEach(b => b.classList.toggle("active", b.dataset.s===s));
+};
+
+window.addVisit = () => {
+  if (!modalDraft) return;
+  modalDraft.visits.push({start:"",end:""});
+  // Re-render only the visit entries section
+  const wrap = document.getElementById("visit-entries-wrap");
+  if (wrap) {
+    const rows = (modalDraft.visits||[]).map((v,i) => `
+      <div class="visit-entry" id="ve-${i}">
+        <div>
+          <div style="font-size:0.65rem;color:var(--text-muted);margin-bottom:2px">Start date</div>
+          <input type="date" value="${v.start||""}" oninput="setVisitField(${i},'start',this.value)" style="width:100%">
+        </div>
+        <div>
+          <div style="font-size:0.65rem;color:var(--text-muted);margin-bottom:2px">End date</div>
+          <input type="date" value="${v.end||""}" oninput="setVisitField(${i},'end',this.value)" style="width:100%">
+        </div>
+        <button class="btn-rm-visit" onclick="removeVisit(${i})" aria-label="Remove visit">✕</button>
+      </div>`).join("");
+    wrap.innerHTML = rows;
+  }
+};
+
+window.setVisitField = (i, field, val) => {
+  if (!modalDraft || !modalDraft.visits[i]) return;
+  modalDraft.visits[i][field] = val;
+};
+
+window.removeVisit = i => {
+  if (!modalDraft) return;
+  modalDraft.visits.splice(i,1);
+  const wrap = document.getElementById("visit-entries-wrap");
+  if (wrap) {
+    const rows = (modalDraft.visits||[]).map((v,idx) => `
+      <div class="visit-entry" id="ve-${idx}">
+        <div>
+          <div style="font-size:0.65rem;color:var(--text-muted);margin-bottom:2px">Start date</div>
+          <input type="date" value="${v.start||""}" oninput="setVisitField(${idx},'start',this.value)" style="width:100%">
+        </div>
+        <div>
+          <div style="font-size:0.65rem;color:var(--text-muted);margin-bottom:2px">End date</div>
+          <input type="date" value="${v.end||""}" oninput="setVisitField(${idx},'end',this.value)" style="width:100%">
+        </div>
+        <button class="btn-rm-visit" onclick="removeVisit(${idx})" aria-label="Remove visit">✕</button>
+      </div>`).join("");
+    wrap.innerHTML = rows;
+  }
+};
+
+window.handleOverlayClick = e => { if (e.target.id==="modal-overlay") closeModal(); };
+document.addEventListener("keydown", e => { if (e.key==="Escape" && modalPark) closeModal(); });
+
+// ── Main render ───────────────────────────────────────────────────────────────
+function renderAll() {
+  const sub = document.getElementById("header-subtitle");
+  if (sub) sub.textContent = `Track your journey through all ${PARKS.length} national parks`;
+  renderCounters();
+  renderTabBar();
+  renderContent();
+}
+
+renderAll();
+initAuth();
+</script>
+</body>
+</html>

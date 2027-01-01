@@ -9,22 +9,26 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:wildlog/app/app_router.dart';
 import 'package:wildlog/app/not_found_page.dart';
+import 'package:wildlog/design_system/field_tab_bar.dart';
 import 'package:wildlog/di/injection.dart';
 import 'package:wildlog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
 import 'package:wildlog/features/parks/presentation/pages/home_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
+import 'package:wildlog/features/parks/presentation/pages/ranking_view.dart';
 import 'package:wildlog/features/parks/presentation/routes/parks_routes.dart';
+import 'package:wildlog/features/parks/presentation/widgets/park_list.dart';
+import 'package:wildlog/features/parks/presentation/widgets/park_picker.dart';
 import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
 import 'package:wildlog/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:wildlog/features/settings/presentation/pages/settings_page.dart';
-import 'package:wildlog/features/stats/presentation/pages/stats_view.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/features/visits/presentation/pages/visit_form_page.dart';
 import 'package:wildlog/infrastructure/session/no_session_status.dart';
 import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/app_theme.dart';
 
+import '../features/parks/helpers.dart';
 import '../features/parks/presentation/pages/parks_test_app.dart';
 import '../helpers/fake_share.dart';
 
@@ -138,12 +142,95 @@ void main() {
     expect(find.byType(SettingsPage), findsOneWidget);
   });
 
-  testWidgets('the stats button opens StatsView', (tester) async {
-    await pumpRouter(tester);
-    await tester.tap(find.byTooltip('Stats'));
-    await tester.pump();
-    await tester.pump(const Duration(seconds: 1));
-    expect(find.byType(StatsView), findsOneWidget);
+  group('with the parks loaded', () {
+    final addButton = find.byWidgetPredicate(
+      (widget) => widget is Tooltip && widget.message == 'Log a visit',
+    );
+
+    /// The text [label] on the tab bar.
+    Finder tab(String label) => find.descendant(
+      of: find.byType(FieldTabBar),
+      matching: find.text(label),
+    );
+
+    setUp(() async {
+      await getIt.unregister<ParksBloc>();
+      getIt
+        ..registerFactory<ParksBloc>(() => parksBlocWith(loadedOf()))
+        ..registerSingleton<Clock>(FakeClock(DateTime.utc(2026, 12, 30)))
+        ..registerSingleton<IdGenerator>(SequentialIdGenerator());
+    });
+
+    testWidgets('the tabs switch to the ranking and back', (tester) async {
+      await pumpRouter(tester);
+      await tester.tap(tab('Ranking'));
+      await tester.pumpAndSettle();
+      expect(find.byType(RankingView), findsOneWidget);
+      expect(find.byType(HomeView), findsNothing);
+
+      await tester.tap(tab('Map'));
+      await tester.pumpAndSettle();
+      expect(find.byType(HomeView), findsOneWidget);
+      expect(find.byType(RankingView), findsNothing);
+    });
+
+    for (final (name, location) in [
+      ('map', const HomeRoute().location),
+      ('ranking', const RankingRoute().location),
+    ]) {
+      testWidgets('the add button on the $name tab opens the picker and then '
+          'the new visit form', (tester) async {
+        await pumpRouter(tester, initialLocation: location);
+        await tester.pumpAndSettle();
+        await tester.tap(addButton);
+        await tester.pumpAndSettle();
+        expect(find.byType(ParkPicker), findsOneWidget);
+
+        await tester.tap(
+          find.descendant(
+            of: find.byType(ParkPicker),
+            matching: find.widgetWithText(ListTile, 'Zion'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byType(ParkPicker), findsNothing);
+        expect(
+          tester.widget<VisitFormPage>(find.byType(VisitFormPage)).parkId,
+          'zion',
+        );
+      });
+    }
+
+    testWidgets('a park opened from the ranking goes back to the ranking '
+        'after its visit form', (tester) async {
+      await pumpRouter(tester, initialLocation: const RankingRoute().location);
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(of: find.byType(ParkList), matching: find.text('Zion')),
+      );
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('Log a visit'),
+        200,
+        scrollable: find
+            .descendant(
+              of: find.byType(ParkView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Log a visit'));
+      await tester.pumpAndSettle();
+      expect(find.byType(VisitFormPage), findsOneWidget);
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.byType(ParkView), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.byType(RankingView), findsOneWidget);
+    });
   });
 
   group('auth gate', () {

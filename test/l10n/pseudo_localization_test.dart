@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/app/not_found_page.dart';
+import 'package:wildlog/design_system/contour_backdrop.dart';
 import 'package:wildlog/design_system/user_text.dart';
 import 'package:wildlog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
 import 'package:wildlog/features/parks/domain/failures/park_failure.dart';
@@ -12,10 +13,12 @@ import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
 import 'package:wildlog/features/parks/presentation/pages/home_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
+import 'package:wildlog/features/parks/presentation/pages/ranking_view.dart';
+import 'package:wildlog/features/parks/presentation/widgets/park_picker.dart';
 import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
 import 'package:wildlog/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:wildlog/features/settings/presentation/pages/settings_page.dart';
-import 'package:wildlog/features/stats/presentation/pages/stats_view.dart';
+import 'package:wildlog/features/stats/presentation/widgets/stats_section.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/features/visits/presentation/pages/visit_form_view.dart';
 import 'package:wildlog/l10n/l10n.dart';
@@ -125,13 +128,32 @@ void main() {
 
         final loaded = loadedOf({'zion': ParkStatus.needToGoBack});
         for (final entry in {
-          'home': (loaded, const HomeView()),
+          'home': (loaded, HomeView(share: FakeShareService())),
           'home error': (
             const ParksState.error(ParkFailure.catalogUnavailable()),
-            const HomeView(),
+            HomeView(share: FakeShareService()),
           ),
           'park': (loaded, const ParkView(parkId: 'zion')),
-          'stats': (loaded, StatsView(share: FakeShareService())),
+          'ranking': (loaded, const RankingView()),
+          'park picker': (
+            loaded,
+            Scaffold(body: ParkPicker(catalog: catalogOf())),
+          ),
+          'stats': (
+            loaded,
+            ContourBackdrop(
+              child: Scaffold(
+                body: SingleChildScrollView(
+                  child: StatsSection(
+                    overview: overviewOf(const {
+                      'zion': ParkStatus.needToGoBack,
+                    }),
+                    share: FakeShareService(),
+                  ),
+                ),
+              ),
+            ),
+          ),
           'park not found': (loaded, const ParkView(parkId: 'acadia')),
           'new visit': (
             loaded,

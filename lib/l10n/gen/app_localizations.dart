@@ -311,24 +311,6 @@ abstract class AppLocalizations {
   /// **'Couldn\'t clear all offline data. Please try again.'**
   String get offlineDataClearFailed;
 
-  /// Label of the control that switches the home screen between the map and the list.
-  ///
-  /// In en, this message translates to:
-  /// **'Show parks as'**
-  String get homeViewSemanticLabel;
-
-  /// Home screen option that shows parks on a map.
-  ///
-  /// In en, this message translates to:
-  /// **'Map'**
-  String get homeViewMap;
-
-  /// Home screen option that shows parks as a list.
-  ///
-  /// In en, this message translates to:
-  /// **'List'**
-  String get homeViewList;
-
   /// Park status: the user has seen what they wanted to see.
   ///
   /// In en, this message translates to:
@@ -671,31 +653,7 @@ abstract class AppLocalizations {
   /// **'Country'**
   String get homeCountryLabel;
 
-  /// Button on the home screen that opens the stats.
-  ///
-  /// In en, this message translates to:
-  /// **'Stats'**
-  String get statsOpenTooltip;
-
-  /// Title of the stats screen.
-  ///
-  /// In en, this message translates to:
-  /// **'Stats'**
-  String get statsTitle;
-
-  /// Headline of the stats screen.
-  ///
-  /// In en, this message translates to:
-  /// **'{visited} of {total} parks visited'**
-  String statsParksVisited(int visited, int total);
-
-  /// Under the stats headline: parks the user marked completed.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 completed} other{{count} completed}}'**
-  String statsParksCompleted(int count);
-
-  /// Header of the totals on the stats screen.
+  /// Header of the totals in the stats.
   ///
   /// In en, this message translates to:
   /// **'Totals'**
@@ -773,7 +731,7 @@ abstract class AppLocalizations {
   /// **'meters climbed'**
   String get statsMetersLabel;
 
-  /// Header of the milestones on the stats screen.
+  /// Header of the milestones in the stats.
   ///
   /// In en, this message translates to:
   /// **'Milestones'**
@@ -827,13 +785,13 @@ abstract class AppLocalizations {
   /// **'Earned'**
   String get statsMilestoneEarned;
 
-  /// Header of the years on the stats screen.
+  /// Header of the years in the stats.
   ///
   /// In en, this message translates to:
   /// **'Year by year'**
   String get statsYearsSection;
 
-  /// A year on the stats screen.
+  /// A year in the stats.
   ///
   /// In en, this message translates to:
   /// **'{year}'**
@@ -863,7 +821,7 @@ abstract class AppLocalizations {
   /// **'Log a visit and its year shows here.'**
   String get statsNoVisits;
 
-  /// Header of the map the user can share, on the stats screen.
+  /// Header of the map the user can share, in the stats.
   ///
   /// In en, this message translates to:
   /// **'Your map'**
@@ -922,6 +880,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You\'ve logged a visit here, so it can\'t be marked not visited.'**
   String get parkStatusVisitedHint;
+
+  /// Tab of the bottom bar: the map, counts and stats.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get tabMap;
+
+  /// Tab of the bottom bar: the parks in the user's order.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranking'**
+  String get tabRanking;
+
+  /// Heading of the sheet that asks which park a new visit is to.
+  ///
+  /// In en, this message translates to:
+  /// **'Which park did you visit?'**
+  String get parkPickerTitle;
+
+  /// Label of the search field in the park picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Search parks'**
+  String get parkPickerSearch;
+
+  /// Shown in the park picker when the search matches nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No park has that name.'**
+  String get parkPickerEmpty;
+
+  /// Heading of the stats on the map screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your stats'**
+  String get statsSection;
 }
 
 class _AppLocalizationsDelegate

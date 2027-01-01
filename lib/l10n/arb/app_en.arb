@@ -144,18 +144,6 @@
   "@offlineDataClearFailed": {
     "description": "Shown when some saved copies could not be deleted."
   },
-  "homeViewSemanticLabel": "Show parks as",
-  "@homeViewSemanticLabel": {
-    "description": "Label of the control that switches the home screen between the map and the list."
-  },
-  "homeViewMap": "Map",
-  "@homeViewMap": {
-    "description": "Home screen option that shows parks on a map."
-  },
-  "homeViewList": "List",
-  "@homeViewList": {
-    "description": "Home screen option that shows parks as a list."
-  },
   "parkStatusCompleted": "Completed",
   "@parkStatusCompleted": {
     "description": "Park status: the user has seen what they wanted to see."
@@ -447,41 +435,9 @@
   "@homeCountryLabel": {
     "description": "Screen reader label of the choice of country on the home screen."
   },
-  "statsOpenTooltip": "Stats",
-  "@statsOpenTooltip": {
-    "description": "Button on the home screen that opens the stats."
-  },
-  "statsTitle": "Stats",
-  "@statsTitle": {
-    "description": "Title of the stats screen."
-  },
-  "statsParksVisited": "{visited} of {total} parks visited",
-  "@statsParksVisited": {
-    "description": "Headline of the stats screen.",
-    "placeholders": {
-      "visited": {
-        "type": "int",
-        "format": "decimalPattern"
-      },
-      "total": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "statsParksCompleted": "{count, plural, =1{1 completed} other{{count} completed}}",
-  "@statsParksCompleted": {
-    "description": "Under the stats headline: parks the user marked completed.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
   "statsTotalsSection": "Totals",
   "@statsTotalsSection": {
-    "description": "Header of the totals on the stats screen."
+    "description": "Header of the totals in the stats."
   },
   "statsNumber": "{count}",
   "@statsNumber": {
@@ -584,7 +540,7 @@
   },
   "statsMilestonesSection": "Milestones",
   "@statsMilestonesSection": {
-    "description": "Header of the milestones on the stats screen."
+    "description": "Header of the milestones in the stats."
   },
   "statsMilestoneParks": "{count, plural, =1{First park} other{{count} parks}}",
   "@statsMilestoneParks": {
@@ -662,11 +618,11 @@
   },
   "statsYearsSection": "Year by year",
   "@statsYearsSection": {
-    "description": "Header of the years on the stats screen."
+    "description": "Header of the years in the stats."
   },
   "statsYearHeading": "{year}",
   "@statsYearHeading": {
-    "description": "A year on the stats screen.",
+    "description": "A year in the stats.",
     "placeholders": {
       "year": {
         "type": "int"
@@ -709,7 +665,7 @@
   },
   "statsMapSection": "Your map",
   "@statsMapSection": {
-    "description": "Header of the map the user can share, on the stats screen."
+    "description": "Header of the map the user can share, in the stats."
   },
   "statsShareMap": "Share map",
   "@statsShareMap": {
@@ -805,5 +761,29 @@
   "parkStatusVisitedHint": "You've logged a visit here, so it can't be marked not visited.",
   "@parkStatusVisitedHint": {
     "description": "Under the status choices of a park that has a visit: why Not visited can't be picked."
+  },
+  "tabMap": "Map",
+  "@tabMap": {
+    "description": "Tab of the bottom bar: the map, counts and stats."
+  },
+  "tabRanking": "Ranking",
+  "@tabRanking": {
+    "description": "Tab of the bottom bar: the parks in the user's order."
+  },
+  "parkPickerTitle": "Which park did you visit?",
+  "@parkPickerTitle": {
+    "description": "Heading of the sheet that asks which park a new visit is to."
+  },
+  "parkPickerSearch": "Search parks",
+  "@parkPickerSearch": {
+    "description": "Label of the search field in the park picker."
+  },
+  "parkPickerEmpty": "No park has that name.",
+  "@parkPickerEmpty": {
+    "description": "Shown in the park picker when the search matches nothing."
+  },
+  "statsSection": "Your stats",
+  "@statsSection": {
+    "description": "Heading of the stats on the map screen."
   }
 }
