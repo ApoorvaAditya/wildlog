@@ -785,5 +785,57 @@
   "statsSection": "Your stats",
   "@statsSection": {
     "description": "Heading of the stats on the map screen."
+  },
+  "parkDesignationNationalPark": "National Park",
+  "@parkDesignationNationalPark": {
+    "description": "Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language."
+  },
+  "parkDesignationNationalParkName": "{name} National Park",
+  "@parkDesignationNationalParkName": {
+    "description": "A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "parkDesignationPreserve": "National Park & Preserve",
+  "@parkDesignationPreserve": {
+    "description": "Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language."
+  },
+  "parkDesignationPreserveName": "{name} National Park & Preserve",
+  "@parkDesignationPreserveName": {
+    "description": "A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "parkDesignationOf": "National Park of",
+  "@parkDesignationOf": {
+    "description": "Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language."
+  },
+  "parkDesignationOfName": "National Park of {name}",
+  "@parkDesignationOfName": {
+    "description": "A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "parkDesignationStateParks": "National and State Parks",
+  "@parkDesignationStateParks": {
+    "description": "Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language."
+  },
+  "parkDesignationStateParksName": "{name} National and State Parks",
+  "@parkDesignationStateParksName": {
+    "description": "A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

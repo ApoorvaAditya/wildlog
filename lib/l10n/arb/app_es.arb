@@ -136,5 +136,13 @@
   "parkPickerTitle": "¿Qué parque visitaste?",
   "parkPickerSearch": "Buscar parques",
   "parkPickerEmpty": "Ningún parque tiene ese nombre.",
-  "statsSection": "Tus estadísticas"
+  "statsSection": "Tus estadísticas",
+  "parkDesignationNationalPark": "National Park",
+  "parkDesignationNationalParkName": "{name} National Park",
+  "parkDesignationPreserve": "National Park & Preserve",
+  "parkDesignationPreserveName": "{name} National Park & Preserve",
+  "parkDesignationOf": "National Park of",
+  "parkDesignationOfName": "National Park of {name}",
+  "parkDesignationStateParks": "National and State Parks",
+  "parkDesignationStateParksName": "{name} National and State Parks"
 }

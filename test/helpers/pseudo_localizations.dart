@@ -475,4 +475,35 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
 
   @override
   String get statsSection => pseudoLocalize(super.statsSection);
+
+  @override
+  String get parkDesignationNationalPark =>
+      pseudoLocalize(super.parkDesignationNationalPark);
+
+  @override
+  String parkDesignationNationalParkName(String name) =>
+      pseudoLocalize(super.parkDesignationNationalParkName(name));
+
+  @override
+  String get parkDesignationPreserve =>
+      pseudoLocalize(super.parkDesignationPreserve);
+
+  @override
+  String parkDesignationPreserveName(String name) =>
+      pseudoLocalize(super.parkDesignationPreserveName(name));
+
+  @override
+  String get parkDesignationOf => pseudoLocalize(super.parkDesignationOf);
+
+  @override
+  String parkDesignationOfName(String name) =>
+      pseudoLocalize(super.parkDesignationOfName(name));
+
+  @override
+  String get parkDesignationStateParks =>
+      pseudoLocalize(super.parkDesignationStateParks);
+
+  @override
+  String parkDesignationStateParksName(String name) =>
+      pseudoLocalize(super.parkDesignationStateParksName(name));
 }

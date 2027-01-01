@@ -6,6 +6,7 @@ import 'package:wildlog/features/parks/data/models/park_model.dart';
 import 'package:wildlog/features/parks/data/models/park_progress_model.dart';
 import 'package:wildlog/features/parks/domain/entities/park_progress.dart';
 import 'package:wildlog/features/parks/domain/value_objects/month.dart';
+import 'package:wildlog/features/parks/domain/value_objects/park_designation.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
 
 import '../helpers.dart';
@@ -28,6 +29,41 @@ Map<String, dynamic> _parkJson({
 };
 
 void main() {
+  group('designation', () {
+    ParkModel model([String? designation]) => ParkModel.fromJson({
+      'id': 'zion',
+      'name': 'Zion',
+      'regions': ['US-UT'],
+      'sources': {'nps': 'zion'},
+      'location': {'lat': 37.3, 'lng': -113.05},
+      'established': 1919,
+      'bestMonths': [4],
+      'designation': ?designation,
+    });
+
+    test('a park that names none is a National Park', () {
+      expect(
+        model().toDomain(unitedStates).map((p) => p.designation),
+        const Some(ParkDesignation.nationalPark),
+      );
+    });
+
+    test('every designation is read by its wire name', () {
+      for (final designation in ParkDesignation.values) {
+        expect(
+          model(designation.wireName)
+              .toDomain(unitedStates)
+              .map((p) => p.designation),
+          Some(designation),
+        );
+      }
+    });
+
+    test('an unknown designation makes the park invalid', () {
+      expect(model('stateForest').toDomain(unitedStates), const None());
+    });
+  });
+
   group('ParkModel', () {
     test('decodes a valid park', () {
       final park = ParkModel.fromJson(_parkJson()).toDomain(unitedStates);

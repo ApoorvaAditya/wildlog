@@ -710,4 +710,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statsSection => 'Your stats';
+
+  @override
+  String get parkDesignationNationalPark => 'National Park';
+
+  @override
+  String parkDesignationNationalParkName(String name) {
+    return '$name National Park';
+  }
+
+  @override
+  String get parkDesignationPreserve => 'National Park & Preserve';
+
+  @override
+  String parkDesignationPreserveName(String name) {
+    return '$name National Park & Preserve';
+  }
+
+  @override
+  String get parkDesignationOf => 'National Park of';
+
+  @override
+  String parkDesignationOfName(String name) {
+    return 'National Park of $name';
+  }
+
+  @override
+  String get parkDesignationStateParks => 'National and State Parks';
+
+  @override
+  String parkDesignationStateParksName(String name) {
+    return '$name National and State Parks';
+  }
 }

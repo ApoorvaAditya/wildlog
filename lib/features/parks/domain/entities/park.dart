@@ -5,6 +5,7 @@ import 'package:wildlog/features/parks/domain/value_objects/country.dart';
 import 'package:wildlog/features/parks/domain/value_objects/established_year.dart';
 import 'package:wildlog/features/parks/domain/value_objects/geo_point.dart';
 import 'package:wildlog/features/parks/domain/value_objects/month.dart';
+import 'package:wildlog/features/parks/domain/value_objects/park_designation.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_id.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_name.dart';
 import 'package:wildlog/features/parks/domain/value_objects/region_code.dart';
@@ -26,6 +27,7 @@ abstract class Park with _$Park {
     required List<SourceId> sourceIds,
     required EstablishedYear established,
     required Set<Month> bestMonths,
+    @Default(ParkDesignation.nationalPark) ParkDesignation designation,
   }) = _Park;
 
   const new _();

@@ -916,6 +916,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your stats'**
   String get statsSection;
+
+  /// Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'National Park'**
+  String get parkDesignationNationalPark;
+
+  /// A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} National Park'**
+  String parkDesignationNationalParkName(String name);
+
+  /// Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'National Park & Preserve'**
+  String get parkDesignationPreserve;
+
+  /// A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} National Park & Preserve'**
+  String parkDesignationPreserveName(String name);
+
+  /// Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'National Park of'**
+  String get parkDesignationOf;
+
+  /// A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.
+  ///
+  /// In en, this message translates to:
+  /// **'National Park of {name}'**
+  String parkDesignationOfName(String name);
+
+  /// Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'National and State Parks'**
+  String get parkDesignationStateParks;
+
+  /// A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} National and State Parks'**
+  String parkDesignationStateParksName(String name);
 }
 
 class _AppLocalizationsDelegate

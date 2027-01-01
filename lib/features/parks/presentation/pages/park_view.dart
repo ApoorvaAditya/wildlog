@@ -15,6 +15,7 @@ import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
 import 'package:wildlog/features/parks/presentation/l10n/park_presentation.dart';
 import 'package:wildlog/features/parks/presentation/routes/parks_routes.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_name_text.dart';
+import 'package:wildlog/features/parks/presentation/widgets/park_sign_name.dart';
 import 'package:wildlog/features/parks/presentation/widgets/parks_status_views.dart';
 import 'package:wildlog/features/parks/presentation/widgets/status_mark.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
@@ -114,15 +115,7 @@ class _Park extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Semantics(
-                  header: true,
-                  child: DefaultTextStyle.merge(
-                    style: context.textTheme.displaySmall,
-                    child: ParkNameText(park),
-                  ),
-                ),
-              ),
+              Expanded(child: ParkSignName(park)),
               SizedBox(width: context.spacing.sm),
               StatusMark(status: current, size: 30),
             ],

@@ -31,6 +31,9 @@ abstract final class AppTheme {
   /// Font for numbers that line up: dates, miles, coordinates.
   static const String monoFont = 'OverpassMono';
 
+  /// The script of old park signs, for the lettering under a park's name.
+  static const String scriptFont = 'Yellowtail';
+
   /// Daylight theme.
   static ThemeData light() => _build(Brightness.light);
 
