@@ -194,6 +194,9 @@ class _Year extends StatelessWidget {
   /// Narrowest a number's cell gets, so the three fit on a phone's card.
   static const double _figureWidth = 72;
 
+  /// Narrowest a park's name gets, so two fit on a phone's card.
+  static const double _parkWidth = 128;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -233,8 +236,8 @@ class _Year extends StatelessWidget {
             const Divider(height: 1),
             DefaultTextStyle.merge(
               textAlign: TextAlign.center,
-              child: Column(
-                spacing: context.spacing.xs,
+              child: EvenGrid(
+                minCellWidth: _parkWidth,
                 children: [
                   for (final park in year.newParks) ParkNameText(park),
                 ],

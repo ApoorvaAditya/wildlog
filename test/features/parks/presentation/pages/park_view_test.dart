@@ -343,19 +343,20 @@ void main() {
       expect(visited, ['/parks/zion/visits/${idOf(2).value}']);
     });
 
-    testWidgets('a failed save shows a snack bar', (tester) async {
+    testWidgets('a failed save is told', (tester) async {
       await pumpParksPage(
         tester,
         const ParkView(parkId: 'zion'),
         bloc: parksBlocWith(loaded),
         visits: visitsBlocWith(
           const VisitsState.loaded(visits: []),
-          stream: Stream.value(
-            const VisitsState.loaded(
+          stream: Stream.fromIterable(const [
+            VisitsState.loading(),
+            VisitsState.loaded(
               visits: [],
               failure: Some(VisitFailure.corruptedData()),
             ),
-          ),
+          ]),
         ),
       );
       await tester.pump();
