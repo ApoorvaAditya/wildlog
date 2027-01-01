@@ -96,6 +96,30 @@ void main() {
 
   final stamps = find.byType(ParkPhotoStamp);
 
+  testWidgets('an opened year stays open when it is scrolled away', (
+    tester,
+  ) async {
+    await tester.pumpApp(
+      Scaffold(
+        body: ListView(
+          children: [
+            YearStampsCard(year: _year(_parks(6)), onParkSelected: (_) {}),
+            const SizedBox(height: 5000),
+          ],
+        ),
+      ),
+    );
+    await tester.tap(find.text('See all'));
+    await tester.pumpAndSettle();
+    expect(stamps, findsNWidgets(6));
+    await tester.drag(find.byType(ListView), const Offset(0, -4000));
+    await tester.pumpAndSettle();
+    expect(stamps, findsNothing);
+    await tester.drag(find.byType(ListView), const Offset(0, 4000));
+    await tester.pumpAndSettle();
+    expect(stamps, findsNWidgets(6));
+  });
+
   testWidgets('a year without new parks shows its counts only', (tester) async {
     await pump(tester, []);
     expect(find.text('2025'), findsOneWidget);
