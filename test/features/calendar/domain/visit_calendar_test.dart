@@ -109,6 +109,27 @@ void main() {
     );
   });
 
+  test('lists whole stays that touch the year, by park then day', () {
+    final calendar = _calendar([
+      visitOf(first: '2027-03-01'),
+      visitOf(id: 2, park: 'yosemite', first: '2027-05-01'),
+      visitOf(id: 3, first: '2026-12-30', last: '2027-01-02'),
+      visitOf(id: 4, first: '2025-07-01'),
+    ]);
+
+    expect(
+      [
+        for (final stay in calendar.stays)
+          '${stay.park.id.value} ${stay.first.iso} ${stay.last.iso}',
+      ],
+      [
+        'yosemite 2027-05-01 2027-05-01',
+        'zion 2026-12-30 2027-01-02',
+        'zion 2027-03-01 2027-03-01',
+      ],
+    );
+  });
+
   test('leaves out parks of other countries, and their years', () {
     final calendar = _calendar([visitOf(park: 'banff', first: '2019-06-01')]);
 

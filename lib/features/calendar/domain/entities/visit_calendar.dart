@@ -1,6 +1,7 @@
 import 'package:app_core/app_core.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:wildlog/features/calendar/domain/entities/stay.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/entities/park_catalog.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_id.dart';
@@ -17,6 +18,7 @@ abstract class VisitCalendar with _$VisitCalendar {
     required int year,
     required List<int> years,
     required List<Park> parks,
+    required List<Stay> stays,
     required Map<CalendarDate, List<Park>> days,
   }) = _VisitCalendar;
 
@@ -28,7 +30,9 @@ abstract class VisitCalendar with _$VisitCalendar {
   /// first. [year] is [chosen] when it is one of them, otherwise the year of
   /// [today]. [days] holds each day of [year] that was spent in a park, with
   /// every park once, in catalog order; [parks] are all of those parks.
-  /// Visits to parks outside [catalog] are left out.
+  /// [stays] are the unbroken runs of days in one park that touch [year],
+  /// whole, so they may begin before it or end after it; in catalog order,
+  /// then oldest first. Visits to parks outside [catalog] are left out.
   // ignore: prefer_constructors_over_static_methods (worked out from visits; a public constructor would let any days in)
   static VisitCalendar of({
     required ParkCatalog catalog,
@@ -69,6 +73,14 @@ abstract class VisitCalendar with _$VisitCalendar {
       }
     }
     final shown = {for (final parks in ids.values) ...parks};
+    final stays = [
+      for (final park in catalog.parks.items)
+        if (shown.contains(park.id))
+          for (final stay in _stays(park, here))
+            if (!stay.first.isAfter(newYearsEve) &&
+                !stay.last.isBefore(newYear))
+              stay,
+    ];
     return VisitCalendar._internal(
       year: year,
       years: years,
@@ -76,6 +88,7 @@ abstract class VisitCalendar with _$VisitCalendar {
         for (final park in catalog.parks.items)
           if (shown.contains(park.id)) park,
       ],
+      stays: stays,
       days: {
         for (final MapEntry(key: day, value: parkIds) in ids.entries)
           day: [
@@ -84,6 +97,30 @@ abstract class VisitCalendar with _$VisitCalendar {
           ],
       },
     );
+  }
+
+  /// The visits to [park], merged where they overlap or follow on.
+  static List<Stay> _stays(Park park, List<Visit> visits) {
+    final dates = [
+      for (final visit in visits)
+        if (visit.parkId == park.id) visit.dates,
+    ]..sort((a, b) => a.first.compareTo(b.first));
+    final stays = <Stay>[];
+    for (final VisitDates(:first, :last) in dates) {
+      if (stays.isNotEmpty && !first.isAfter(stays.last.last.addDays(1))) {
+        final open = stays.removeLast();
+        stays.add(
+          Stay.of(
+            park: park,
+            first: open.first,
+            last: last.isAfter(open.last) ? last : open.last,
+          ),
+        );
+      } else {
+        stays.add(Stay.of(park: park, first: first, last: last));
+      }
+    }
+    return stays;
   }
 
   /// The parks visited on [day]; empty when there were none.
