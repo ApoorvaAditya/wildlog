@@ -212,17 +212,21 @@
       }
     }
   },
-  "parkFactOrder": "Park no.",
+  "parkFactRank": "Rank",
+  "@parkFactRank": {
+    "description": "Label under a number: the park's place in the user's ranking."
+  },
+  "parkFactOrder": "Visitation no.",
   "@parkFactOrder": {
-    "description": "Label over a number: where the park comes in the order the user first visited their parks."
+    "description": "Label under a number: where the park comes in the order the user first visited their parks."
   },
   "parkFactVisits": "Visits",
   "@parkFactVisits": {
-    "description": "Label over the number of visits to a park."
+    "description": "Label under the number of visits to a park."
   },
   "parkFactDays": "Days",
   "@parkFactDays": {
-    "description": "Label over the number of days spent in a park."
+    "description": "Label under the number of days spent in a park."
   },
   "parkNotFound": "This park isn't in Wildlog.",
   "@parkNotFound": {
@@ -771,10 +775,6 @@
         "format": "percentPattern"
       }
     }
-  },
-  "parkStatusVisitedHint": "You've logged a visit here, so it can't be marked not visited.",
-  "@parkStatusVisitedHint": {
-    "description": "Under the status choices of a park that has a visit: why Not visited can't be picked."
   },
   "tabMap": "Map",
   "@tabMap": {

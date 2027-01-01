@@ -12,8 +12,10 @@ import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
 import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
 import 'package:wildlog/features/settings/domain/value_objects/theme_preference.dart';
 import 'package:wildlog/features/settings/presentation/bloc/settings_bloc.dart';
+import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/infrastructure/session/no_session_status.dart';
 
+import '../features/parks/presentation/pages/parks_test_app.dart';
 import '../features/settings/helpers.dart';
 import '../helpers/fake_share.dart';
 
@@ -52,6 +54,9 @@ void main() {
     settingsBloc = _MockSettingsBloc();
     getIt
       ..registerFactory<ParksBloc>(() => parksBloc)
+      ..registerFactory<VisitsBloc>(
+        () => visitsBlocWith(const VisitsState.loading()),
+      )
       ..registerFactory<SettingsBloc>(() => settingsBloc)
       ..registerSingleton<SessionStatus>(const NoSessionStatus())
       ..registerSingleton<AuthRoutePolicy>(AuthRoutePolicy.open)

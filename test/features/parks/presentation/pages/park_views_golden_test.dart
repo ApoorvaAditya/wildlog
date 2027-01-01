@@ -5,11 +5,13 @@ import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
 import 'package:wildlog/features/parks/presentation/pages/home_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
+import 'package:wildlog/features/ranking/presentation/bloc/ranking_bloc.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/theme/app_theme.dart';
 
 import '../../../../helpers/fake_share.dart';
 import '../../../../helpers/golden.dart';
+import '../../../ranking/helpers.dart';
 import '../../../visits/helpers.dart';
 import '../../helpers.dart';
 import 'parks_test_app.dart';
@@ -38,6 +40,9 @@ Widget _screen(
             ],
           ),
         ),
+      ),
+      BlocProvider<RankingBloc>.value(
+        value: rankingBlocWith(rankedOf(['yosemite', 'zion'])),
       ),
     ],
     child: page,

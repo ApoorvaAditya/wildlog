@@ -389,19 +389,25 @@ abstract class AppLocalizations {
   /// **'Photo: {credit}'**
   String parkPhotoCredit(String credit);
 
-  /// Label over a number: where the park comes in the order the user first visited their parks.
+  /// Label under a number: the park's place in the user's ranking.
   ///
   /// In en, this message translates to:
-  /// **'Park no.'**
+  /// **'Rank'**
+  String get parkFactRank;
+
+  /// Label under a number: where the park comes in the order the user first visited their parks.
+  ///
+  /// In en, this message translates to:
+  /// **'Visitation no.'**
   String get parkFactOrder;
 
-  /// Label over the number of visits to a park.
+  /// Label under the number of visits to a park.
   ///
   /// In en, this message translates to:
   /// **'Visits'**
   String get parkFactVisits;
 
-  /// Label over the number of days spent in a park.
+  /// Label under the number of days spent in a park.
   ///
   /// In en, this message translates to:
   /// **'Days'**
@@ -916,12 +922,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{status}: {count}, {share}'**
   String parkStatusCountShare(String status, int count, double share);
-
-  /// Under the status choices of a park that has a visit: why Not visited can't be picked.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'ve logged a visit here, so it can\'t be marked not visited.'**
-  String get parkStatusVisitedHint;
 
   /// Tab of the bottom bar: the map, counts and stats.
   ///

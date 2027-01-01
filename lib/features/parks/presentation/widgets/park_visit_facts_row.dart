@@ -1,17 +1,21 @@
+import 'package:fpdart/fpdart.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/features/stats/domain/entities/park_visit_facts.dart';
 import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/theme_context.dart';
 
-/// The three facts about the user's visits to a park, as even cells side by
-/// side, or one under the other at large text.
+/// The user's numbers for a park: its place in their ranking and what their
+/// visits say. Even cells side by side, or one under the other at large text.
 class ParkVisitFactsRow extends StatelessWidget {
-  /// Shows [facts].
-  const new(this.facts, {super.key});
+  /// Shows [rank] and [facts], leaving out the ones there are none of.
+  const new({required this.rank, required this.facts, super.key});
 
-  /// What to show.
-  final ParkVisitFacts facts;
+  /// The park's place in the ranking, from 1.
+  final Option<int> rank;
+
+  /// What the visits say.
+  final Option<ParkVisitFacts> facts;
 
   /// From this share of the normal text size, the cells are one column.
   static const double _columnScale = 1.3;
@@ -23,10 +27,13 @@ class ParkVisitFactsRow extends StatelessWidget {
       Localizations.localeOf(context).toLanguageTag(),
     );
     final cells = [
-      (l10n.parkFactOrder, number.format(facts.order)),
-      (l10n.parkFactVisits, number.format(facts.visits)),
-      (l10n.parkFactDays, number.format(facts.days)),
-    ].map((fact) => _Cell(label: fact.$1, value: fact.$2)).toList();
+      if (rank case Some(value: final rank)) (l10n.parkFactRank, rank),
+      if (facts case Some(value: final facts)) ...[
+        (l10n.parkFactOrder, facts.order),
+        (l10n.parkFactVisits, facts.visits),
+        (l10n.parkFactDays, facts.days),
+      ],
+    ].map((f) => _Cell(label: f.$1, value: number.format(f.$2))).toList();
     if (MediaQuery.textScalerOf(context).scale(10) > 10 * _columnScale) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -58,11 +65,15 @@ class _Cell extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
       ),
       child: Padding(
-        padding: EdgeInsets.all(context.spacing.md),
+        padding: EdgeInsets.symmetric(
+          horizontal: context.spacing.xs,
+          vertical: context.spacing.sm,
+        ),
+        // From the top, so that the numbers are in one line when a label
+        // takes two.
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          spacing: context.spacing.xs,
           children: [
+            Text(value, style: context.textTheme.headlineMedium),
             Text(
               label,
               textAlign: TextAlign.center,
@@ -70,7 +81,6 @@ class _Cell extends StatelessWidget {
                 color: context.colorScheme.onSurfaceVariant,
               ),
             ),
-            Text(value, style: context.textTheme.headlineMedium),
           ],
         ),
       ),

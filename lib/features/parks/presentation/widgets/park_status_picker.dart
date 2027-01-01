@@ -15,11 +15,11 @@ import 'package:wildlog/theme/theme_context.dart';
 
 /// The user's status for a park, as a stamp album: a place for each of the
 /// three ways of having been there, with the stamp in the chosen one, and
-/// "Not visited" as a line below. A new choice is stamped down. Screen
-/// readers get four radio buttons.
+/// "Not visited" as a line below until a visit is logged. A new choice is
+/// stamped down. Screen readers get radio buttons.
 class ParkStatusPicker extends StatelessWidget {
   /// Shows [status] and reports another choice to [onChanged]. With
-  /// [hasVisits], "Not visited" cannot be chosen.
+  /// [hasVisits], "Not visited" is not offered.
   const new({
     required this.status,
     required this.hasVisits,
@@ -74,11 +74,11 @@ class ParkStatusPicker extends StatelessWidget {
                 children: [for (final place in places) Expanded(child: place)],
               ),
             ),
-          _NotVisited(
-            isChosen: status == ParkStatus.notVisited,
-            isLocked: hasVisits,
-            onTap: () => onChanged(ParkStatus.notVisited),
-          ),
+          if (!hasVisits)
+            _NotVisited(
+              isChosen: status == ParkStatus.notVisited,
+              onTap: () => onChanged(ParkStatus.notVisited),
+            ),
         ],
       ),
     );
@@ -342,33 +342,25 @@ class _Face extends StatelessWidget {
 }
 
 class _NotVisited extends StatelessWidget {
-  const new({
-    required this.isChosen,
-    required this.isLocked,
-    required this.onTap,
-  });
+  const new({required this.isChosen, required this.onTap});
 
   final bool isChosen;
-  final bool isLocked;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final quiet = context.colorScheme.onSurfaceVariant;
     final radius = BorderRadius.circular(_radius);
     return MergeSemantics(
       child: Semantics(
         inMutuallyExclusiveGroup: true,
         checked: isChosen,
-        enabled: !isLocked,
         child: Material(
           color: isChosen
               ? context.colorScheme.surfaceContainerHigh
               : context.colorScheme.surface.withValues(alpha: 0),
           borderRadius: radius,
           child: InkWell(
-            onTap: isLocked ? null : onTap,
+            onTap: onTap,
             splashFactory: NoSplash.splashFactory,
             overlayColor: _overlay(context),
             borderRadius: radius,
@@ -384,29 +376,12 @@ class _NotVisited extends StatelessWidget {
                   children: [
                     const StatusMark(status: ParkStatus.notVisited, size: 18),
                     Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        spacing: context.spacing.xs,
-                        children: [
-                          Text(
-                            ParkStatus.notVisited.label(l10n),
-                            style: context.textTheme.bodyLarge,
-                          ),
-                          if (isLocked)
-                            Text(
-                              l10n.parkStatusVisitedHint,
-                              style: context.textTheme.bodySmall?.copyWith(
-                                color: quiet,
-                              ),
-                            ),
-                        ],
+                      child: Text(
+                        ParkStatus.notVisited.label(context.l10n),
+                        style: context.textTheme.bodyLarge,
                       ),
                     ),
-                    if (isLocked)
-                      Icon(AppIcons.lock.of(context), size: 20, color: quiet)
-                    else if (isChosen)
-                      Icon(AppIcons.check.of(context), size: 20),
+                    if (isChosen) Icon(AppIcons.check.of(context), size: 20),
                   ],
                 ),
               ),

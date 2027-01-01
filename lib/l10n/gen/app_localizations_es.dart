@@ -179,7 +179,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get parkFactOrder => 'Parque n.º';
+  String get parkFactRank => 'Puesto';
+
+  @override
+  String get parkFactOrder => 'Visita n.º';
 
   @override
   String get parkFactVisits => 'Visitas';
@@ -677,10 +680,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
     return '$status: $countString, $shareString';
   }
-
-  @override
-  String get parkStatusVisitedHint =>
-      'Registraste una visita aquí, así que no se puede marcar como no visitado.';
 
   @override
   String get tabMap => 'Mapa';

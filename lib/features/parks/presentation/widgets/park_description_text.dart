@@ -74,10 +74,12 @@ class ParkDescriptionText extends HookWidget {
                         minHeight: 48,
                         minWidth: 48,
                       ),
+                      // At the top of the target, close to the words it is
+                      // about.
                       child: Align(
                         widthFactor: 1,
                         heightFactor: 1,
-                        alignment: AlignmentDirectional.centerStart,
+                        alignment: AlignmentDirectional.topStart,
                         child: Text(
                           isOpen.value ? l10n.parkReadLess : l10n.parkReadMore,
                           style: context.textTheme.titleSmall?.copyWith(

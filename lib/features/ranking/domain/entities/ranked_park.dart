@@ -1,4 +1,5 @@
 import 'package:app_core/app_core.dart';
+import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
@@ -60,6 +61,22 @@ abstract class RankedPark with _$RankedPark {
             ),
           ),
     ];
+  }
+
+  /// The place, from 1, of the park with id [parkId] in [listOf], or `None`
+  /// when it is not in it.
+  static Option<int> rankOf(
+    ParkId parkId, {
+    required ParkOverview overview,
+    required List<Visit> visits,
+    required RankingOrder order,
+  }) {
+    final at = listOf(
+      overview: overview,
+      visits: visits,
+      order: order,
+    ).indexWhere((entry) => entry.park.id == parkId);
+    return at < 0 ? const None() : Some(at + 1);
   }
 
   static CalendarDate? _firstDay(List<Visit> visits) => visits.fold(

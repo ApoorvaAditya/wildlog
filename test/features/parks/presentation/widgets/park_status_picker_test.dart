@@ -182,13 +182,9 @@ void main() {
     }
   });
 
-  testWidgets('is four radio buttons; a visit locks the last', (tester) async {
+  testWidgets('is radio buttons; a visit takes the last away', (tester) async {
     final semantics = tester.ensureSemantics();
-    final chosen = await pump(
-      tester,
-      status: ParkStatus.mostlyComplete,
-      hasVisits: true,
-    );
+    await pump(tester, status: ParkStatus.mostlyComplete);
     for (final label in _places) {
       expect(
         tester.getSemantics(find.text(label)),
@@ -204,12 +200,13 @@ void main() {
       tester.getSemantics(find.text('Not visited')),
       isSemantics(
         isInMutuallyExclusiveGroup: true,
-        isEnabled: false,
         isChecked: false,
+        hasTapAction: true,
       ),
     );
-    await tester.tap(find.text('Not visited'));
-    expect(chosen, isEmpty);
+    await pump(tester, status: ParkStatus.mostlyComplete, hasVisits: true);
+    expect(find.text('Not visited'), findsNothing);
+    expect(find.text('Mostly complete'), findsOneWidget);
     semantics.dispose();
   });
 

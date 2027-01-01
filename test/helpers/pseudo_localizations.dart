@@ -178,6 +178,9 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
       pseudoLocalize(super.parkPhotoCredit(credit));
 
   @override
+  String get parkFactRank => pseudoLocalize(super.parkFactRank);
+
+  @override
   String get parkFactOrder => pseudoLocalize(super.parkFactOrder);
 
   @override
@@ -474,10 +477,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   @override
   String parkStatusCountShare(String status, int count, double share) =>
       pseudoLocalize(super.parkStatusCountShare(status, count, share));
-
-  @override
-  String get parkStatusVisitedHint =>
-      pseudoLocalize(super.parkStatusVisitedHint);
 
   @override
   String get tabMap => pseudoLocalize(super.tabMap);
