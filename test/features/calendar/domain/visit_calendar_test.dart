@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:wildlog/features/calendar/domain/entities/visit_calendar.dart';
+import 'package:wildlog/features/parks/domain/value_objects/month.dart';
 import 'package:wildlog/features/visits/domain/entities/visit.dart';
 
 import '../../parks/helpers.dart';
@@ -128,6 +129,40 @@ void main() {
         'zion 2027-03-01 2027-03-01',
       ],
     );
+  });
+
+  test('starts the months at the first visit, through December', () {
+    final calendar = _calendar([
+      visitOf(first: '2027-05-10', last: '2027-05-12'),
+      visitOf(id: 2, first: '2027-09-01'),
+    ]);
+
+    expect(calendar.months, Month.values.sublist(4));
+  });
+
+  test('a stay carried over from December shows all twelve months', () {
+    final calendar = _calendar([
+      visitOf(first: '2026-12-30', last: '2027-01-02'),
+    ]);
+
+    expect(calendar.months, Month.values);
+  });
+
+  test('without visits all twelve months show', () {
+    expect(_calendar(const []).months, Month.values);
+  });
+
+  test('each year starts at its own first visit', () {
+    final visits = [
+      visitOf(first: '2026-05-03'),
+      visitOf(id: 2, first: '2027-03-09'),
+    ];
+
+    expect(
+      _calendar(visits, chosen: const Some(2026)).months,
+      Month.values.sublist(4),
+    );
+    expect(_calendar(visits).months, Month.values.sublist(2));
   });
 
   test('leaves out parks of other countries, and their years', () {

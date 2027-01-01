@@ -12,13 +12,12 @@ import 'package:wildlog/features/calendar/presentation/widgets/day_parks_sheet.d
 import 'package:wildlog/features/calendar/presentation/widgets/month_card.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/entities/park_catalog.dart';
-import 'package:wildlog/features/parks/domain/value_objects/month.dart';
 import 'package:wildlog/features/visits/domain/entities/visit.dart';
 import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/theme_context.dart';
 
-/// A year of visits, as a sliver: the years to choose from and the twelve
-/// months, side by side where there is room.
+/// A year of visits, as a sliver: the years to choose from and the months
+/// from the first visit on, side by side where there is room.
 class YearCalendar extends HookWidget {
   /// Shows the [visits] to the parks of [catalog].
   const new({
@@ -77,6 +76,7 @@ class YearCalendar extends HookWidget {
       calendar: calendar,
       onYearSelected: (year) => chosen.value = Some(year),
     );
+    final months = calendar.months;
     final gap = context.spacing.sm;
 
     return SliverLayoutBuilder(
@@ -89,7 +89,7 @@ class YearCalendar extends HookWidget {
           ),
         );
         return SliverList.builder(
-          itemCount: 1 + (Month.values.length / columns).ceil(),
+          itemCount: 1 + (months.length / columns).ceil(),
           itemBuilder: (context, index) {
             if (index == 0) return header;
             final first = (index - 1) * columns;
@@ -101,10 +101,10 @@ class YearCalendar extends HookWidget {
                 children: [
                   for (var i = first; i < first + columns; i++)
                     Expanded(
-                      child: i < Month.values.length
+                      child: i < months.length
                           ? MonthCard(
                               calendar: calendar,
-                              month: Month.values[i],
+                              month: months[i],
                               today: today,
                               onDaySelected: (day, parks) =>
                                   unawaited(_select(context, day, parks)),
