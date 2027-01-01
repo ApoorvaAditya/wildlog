@@ -22,7 +22,7 @@ Future<Option<Option<VisitNotes>>> editPlan(
   final edited = await showAdaptiveSheet<Option<VisitNotes>>(
     context,
     title: title,
-    builder: (_) => PlanEditor(hint: hint, current: current),
+    builder: (_) => PlanEditor(label: title, hint: hint, current: current),
   );
   return Option.fromNullable(edited);
 }
@@ -30,7 +30,15 @@ Future<Option<Option<VisitNotes>>> editPlan(
 /// What the sheet of [editPlan] holds: the text, Save and Cancel.
 class PlanEditor extends HookWidget {
   /// Creates the editor.
-  const new({required this.hint, required this.current, super.key});
+  const new({
+    required this.label,
+    required this.hint,
+    required this.current,
+    super.key,
+  });
+
+  /// What the field is for, said by a screen reader also when it has text.
+  final String label;
 
   /// What the empty field says.
   final String hint;
@@ -55,20 +63,25 @@ class PlanEditor extends HookWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: context.spacing.sm,
         children: [
-          TextField(
-            controller: controller,
-            autofocus: true,
-            minLines: 3,
-            maxLines: 8,
-            maxLength: VisitNotes.maxLength,
-            textCapitalization: TextCapitalization.sentences,
-            decoration: InputDecoration(
-              hintText: hint,
-              hintMaxLines: 3,
-              counterText: '',
-              errorText: parsed.isNone() ? l10n.visitTextInvalid : null,
-              errorMaxLines: 3,
-              border: const OutlineInputBorder(),
+          MergeSemantics(
+            child: Semantics(
+              label: label,
+              child: TextField(
+                controller: controller,
+                autofocus: true,
+                minLines: 3,
+                maxLines: 8,
+                maxLength: VisitNotes.maxLength,
+                textCapitalization: TextCapitalization.sentences,
+                decoration: InputDecoration(
+                  hintText: hint,
+                  hintMaxLines: 3,
+                  counterText: '',
+                  errorText: parsed.isNone() ? l10n.visitTextInvalid : null,
+                  errorMaxLines: 3,
+                  border: const OutlineInputBorder(),
+                ),
+              ),
             ),
           ),
           AdaptiveButton(

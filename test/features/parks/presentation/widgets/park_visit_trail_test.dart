@@ -1,14 +1,17 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:wildlog/design_system/contour_backdrop.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_visit_trail.dart';
 import 'package:wildlog/features/plans/domain/failures/plan_failure.dart';
 import 'package:wildlog/features/plans/presentation/bloc/park_plans_bloc.dart';
+import 'package:wildlog/features/visits/domain/failures/visit_failure.dart';
 import 'package:wildlog/features/visits/domain/value_objects/visit_notes.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
+import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/app_theme.dart';
 
 import '../../../plans/helpers.dart';
@@ -102,6 +105,17 @@ void main() {
     expect(find.text('May 30 – Jun 2'), findsOneWidget);
   });
 
+  testWidgets('writes Spanish days with the month after them', (tester) async {
+    final l10n = await AppLocalizations.delegate.load(const Locale('es'));
+    await initializeDateFormatting('es');
+    final may27 = DateTime(2026, 5, 27);
+    final may31 = DateTime(2026, 5, 31);
+    final jun2 = DateTime(2026, 6, 2);
+    expect(l10n.trailDay(may27), '27 may');
+    expect(l10n.trailSameMonth(may27, may31, may27, may31), '27 – 31 may');
+    expect(l10n.trailRange(may27, jun2), '27 may – 2 jun');
+  });
+
   testWidgets('says whole dates to a screen reader, and opens the visit', (
     tester,
   ) async {
@@ -139,8 +153,14 @@ void main() {
   testWidgets('before the visits are loaded, does not claim none', (
     tester,
   ) async {
-    await pump(tester, visits: const VisitsState.loading());
-    expect(find.text('NEXT TIME'), findsOneWidget);
+    for (final state in const [
+      VisitsState.loading(),
+      VisitsState.error(VisitFailure.storage()),
+    ]) {
+      await pump(tester, visits: state);
+      expect(find.text('NEXT TIME'), findsOneWidget);
+      expect(find.text('No visits logged yet.'), findsNothing);
+    }
   });
 
   testWidgets('offers no plan until the plans are loaded', (tester) async {
@@ -236,6 +256,49 @@ void main() {
       await tester.pumpAndSettle();
       verify(() => plans.add(changedTo(const None()))).called(1);
     });
+
+    testWidgets('the field keeps its name when it has text', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await open(tester, {'zion': 'The Narrows'});
+      expect(
+        tester.getSemantics(find.byType(TextField)),
+        isSemantics(isTextField: true, label: 'To see', value: 'The Narrows'),
+      );
+      semantics.dispose();
+    });
+
+    for (final direction in TextDirection.values) {
+      testWidgets('Save can be reached at twice the text size with the '
+          'keyboard open (${direction.name})', (tester) async {
+        tester.view
+          ..physicalSize = const Size(320, 640)
+          ..devicePixelRatio = 1
+          ..viewInsets = const FakeViewPadding(bottom: 300);
+        tester.platformDispatcher.textScaleFactorTestValue = 2;
+        addTearDown(tester.view.reset);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        final plans = plansBlocWith(plannedOf({'zion': 'The Narrows ' * 20}));
+        await pumpParksPage(
+          tester,
+          Directionality(
+            textDirection: direction,
+            child: Scaffold(
+              body: ListView(children: [ParkVisitTrail(park: park)]),
+            ),
+          ),
+          bloc: parksBlocWith(loadedOf()),
+          plans: plans,
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('TO SEE'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        await tester.ensureVisible(find.text('Save'));
+        await tester.pumpAndSettle();
+        expect(find.text('Save').hitTestable(), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+    }
 
     testWidgets('Cancel changes nothing', (tester) async {
       final plans = await open(tester);

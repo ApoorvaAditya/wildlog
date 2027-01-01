@@ -4,6 +4,7 @@ import 'package:app_core/testing.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fpdart/fpdart.dart' show None;
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/app/not_found_page.dart';
 import 'package:wildlog/design_system/contour_backdrop.dart';
@@ -18,6 +19,7 @@ import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/ranking_view.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_picker.dart';
 import 'package:wildlog/features/plans/presentation/bloc/park_plans_bloc.dart';
+import 'package:wildlog/features/plans/presentation/widgets/plan_editor.dart';
 import 'package:wildlog/features/ranking/domain/failures/ranking_failure.dart';
 import 'package:wildlog/features/ranking/presentation/bloc/ranking_bloc.dart';
 import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
@@ -174,6 +176,20 @@ void main() {
                 const RankingState.error(RankingFailure.storage()),
               ),
               child: const RankingView(),
+            ),
+          ),
+          'plan editor': (
+            loaded,
+            // Its label and hint are the caller's, so they are the app's own
+            // pseudo strings.
+            Scaffold(
+              body: SingleChildScrollView(
+                child: PlanEditor(
+                  label: pseudoLocalize('Next time'),
+                  hint: pseudoLocalize('Add what to do next time'),
+                  current: const None(),
+                ),
+              ),
             ),
           ),
           'park picker': (

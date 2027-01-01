@@ -33,7 +33,10 @@ class ParkVisitTrail extends StatelessWidget {
     final state = context.watch<VisitsBloc>().state;
     final visits = state.visitsTo(park.id);
     // Only a loaded, empty list means that the user has never been.
-    final isNew = state is VisitsLoaded && visits.isEmpty;
+    final isNew = switch (state) {
+      VisitsLoaded() => visits.isEmpty,
+      VisitsInitial() || VisitsLoading() || VisitsError() => false,
+    };
     return PlanSaveFailureListener(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -55,7 +58,7 @@ class ParkVisitTrail extends StatelessWidget {
               ],
             ),
           ),
-          if (visits.isEmpty)
+          if (isNew)
             Padding(
               padding: EdgeInsets.only(top: context.spacing.sm),
               child: Text(
