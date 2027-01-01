@@ -62,6 +62,13 @@ abstract final class AppIcons {
     sfSymbol: 'minus.magnifyingglass',
   );
 
+  /// Send something to someone.
+  static const AppIcon share = AppIcon._(
+    material: Icons.share_outlined,
+    cupertino: CupertinoIcons.share,
+    sfSymbol: 'square.and.arrow.up',
+  );
+
   /// Settings.
   static const AppIcon settings = AppIcon._(
     material: Icons.settings_outlined,

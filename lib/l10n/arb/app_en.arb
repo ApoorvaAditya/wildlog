@@ -215,6 +215,14 @@
   "@parkOpenHint": {
     "description": "Screen reader hint on a park row."
   },
+  "parkStatusCardHint": "Lists these parks",
+  "@parkStatusCardHint": {
+    "description": "Screen reader hint of a status card on the home screen."
+  },
+  "parkStatusListEmpty": "No parks have this status.",
+  "@parkStatusListEmpty": {
+    "description": "In the list of parks with a status, when there are none."
+  },
   "parkListSubtitle": "{regions} · {status}",
   "@parkListSubtitle": {
     "description": "Second line of a park in the list: its state codes and the user's status.",
@@ -435,10 +443,6 @@
   "@homeCountryLabel": {
     "description": "Screen reader label of the choice of country on the home screen."
   },
-  "statsTotalsSection": "Totals",
-  "@statsTotalsSection": {
-    "description": "Header of the totals in the stats."
-  },
   "statsNumber": "{count}",
   "@statsNumber": {
     "description": "A big number in the totals.",
@@ -629,43 +633,18 @@
       }
     }
   },
-  "statsYearNewParks": "{count, plural, =0{No new parks} =1{1 new park} other{{count} new parks}}",
-  "@statsYearNewParks": {
-    "description": "How many parks the user visited for the first time in a year.",
+  "statsYearNewParksLabel": "{count, plural, =1{new park} other{new parks}}",
+  "@statsYearNewParksLabel": {
+    "description": "Below the number of parks first visited in that year.",
     "placeholders": {
       "count": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "statsYearVisits": "{count, plural, =1{1 visit} other{{count} visits}}",
-  "@statsYearVisits": {
-    "description": "How many visits a year had.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "statsYearNights": "{count, plural, =0{No nights} =1{1 night} other{{count} nights}}",
-  "@statsYearNights": {
-    "description": "How many nights a year's visits had.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "format": "decimalPattern"
+        "type": "int"
       }
     }
   },
   "statsNoVisits": "Log a visit and its year shows here.",
   "@statsNoVisits": {
     "description": "Shown in place of the years when there are no visits."
-  },
-  "statsMapSection": "Your map",
-  "@statsMapSection": {
-    "description": "Header of the map the user can share, in the stats."
   },
   "statsShareMap": "Share map",
   "@statsShareMap": {
@@ -703,15 +682,9 @@
       }
     }
   },
-  "parksVisitedCaption": "parks visited · {share}",
+  "parksVisitedCaption": "parks visited",
   "@parksVisitedCaption": {
-    "description": "Under the big count: the share of all parks visited, e.g. \"parks visited · 18%\".",
-    "placeholders": {
-      "share": {
-        "type": "double",
-        "format": "percentPattern"
-      }
-    }
+    "description": "Under the big count of parks visited."
   },
   "parksVisitedSemanticLabel": "{visited} of {total} parks visited, {share}",
   "@parksVisitedSemanticLabel": {

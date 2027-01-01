@@ -4,7 +4,7 @@ import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/theme_context.dart';
 
 /// One milestone as a round patch: in colour once earned, faint with what
-/// is left before.
+/// is left before. Centred in the width it is given.
 class MilestoneBadge extends StatelessWidget {
   /// Creates the badge of [milestone].
   const new({required this.milestone, super.key});
@@ -49,42 +49,39 @@ class MilestoneBadge extends StatelessWidget {
       container: true,
       label: '${nameOf(l10n, milestone)}, $status',
       excludeSemantics: true,
-      child: SizedBox(
-        width: side,
-        child: Column(
-          children: [
-            Container(
-              width: side,
-              height: side,
-              alignment: Alignment.center,
-              padding: EdgeInsets.all(context.spacing.sm),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: earned
-                    ? colors.primaryContainer
-                    : colors.surfaceContainerHighest,
-                border: Border.all(color: ink, width: earned ? 3 : 1),
-              ),
-              child: Text(
-                nameOf(l10n, milestone),
-                textAlign: TextAlign.center,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                style: context.textTheme.labelLarge?.copyWith(
-                  color: earned
-                      ? colors.onPrimaryContainer
-                      : colors.onSurfaceVariant,
-                ),
-              ),
+      child: Column(
+        children: [
+          Container(
+            width: side,
+            height: side,
+            alignment: Alignment.center,
+            padding: EdgeInsets.all(context.spacing.sm),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: earned
+                  ? colors.primaryContainer
+                  : colors.surfaceContainerHighest,
+              border: Border.all(color: ink, width: earned ? 3 : 1),
             ),
-            SizedBox(height: context.spacing.xs),
-            Text(
-              status,
+            child: Text(
+              nameOf(l10n, milestone),
               textAlign: TextAlign.center,
-              style: context.textTheme.bodySmall?.copyWith(color: ink),
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: context.textTheme.labelLarge?.copyWith(
+                color: earned
+                    ? colors.onPrimaryContainer
+                    : colors.onSurfaceVariant,
+              ),
             ),
-          ],
-        ),
+          ),
+          SizedBox(height: context.spacing.xs),
+          Text(
+            status,
+            textAlign: TextAlign.center,
+            style: context.textTheme.bodySmall?.copyWith(color: ink),
+          ),
+        ],
       ),
     );
   }
