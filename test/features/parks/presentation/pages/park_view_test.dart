@@ -213,8 +213,24 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    Color? barColor(WidgetTester tester) =>
-        tester.widget<AppBar>(find.byType(AppBar)).backgroundColor;
+    double barOpacity(WidgetTester tester) => tester
+        .widget<ColoredBox>(
+          find.descendant(
+            of: find.byType(AppBar),
+            matching: find.byType(ColoredBox),
+          ),
+        )
+        .color
+        .a;
+
+    double photoOpacity(WidgetTester tester) => tester
+        .widget<Opacity>(
+          find.ancestor(
+            of: find.byType(ParkPhotoHeader),
+            matching: find.byType(Opacity),
+          ),
+        )
+        .opacity;
 
     for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
       testWidgets('shows them, credit and all (${platform.name})', (
@@ -236,7 +252,8 @@ void main() {
         expect(find.textContaining('Red cliffs'), findsOneWidget);
         expect(find.text('Photo: NPS / Jane Doe'), findsOneWidget);
         expect(find.byType(BackButton), findsOneWidget);
-        expect(barColor(tester), isNull);
+        expect(barOpacity(tester), 0);
+        expect(photoOpacity(tester), 1);
         // The whole picture is below the status bar; the credit is on it.
         final picture = tester.getRect(
           find.bySemanticsLabel('Cliffs at sunset'),
@@ -253,10 +270,20 @@ void main() {
           isTrue,
         );
 
-        // Once the picture has gone, the bar covers what scrolls under it.
-        await tester.drag(find.byType(ListView), const Offset(0, -500));
-        await tester.pumpAndSettle();
-        expect(barColor(tester), AppTheme.dark().colorScheme.surface);
+        // The picture gives way to the bar bit by bit.
+        final position = tester
+            .state<ScrollableState>(find.byType(Scrollable).first)
+            .position;
+        final end = picture.height - kToolbarHeight;
+        position.jumpTo(end - 56);
+        await tester.pump();
+        expect(barOpacity(tester), closeTo(0.5, 0.01));
+        expect(photoOpacity(tester), closeTo(0.5, 0.01));
+
+        // Once it has gone, the bar covers what scrolls under it.
+        position.jumpTo(end);
+        await tester.pump();
+        expect(barOpacity(tester), 1);
         semantics.dispose();
       });
     }

@@ -1,3 +1,5 @@
+import 'dart:ui' show clampDouble;
+
 import 'package:app_responsive/app_responsive.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -62,28 +64,51 @@ class ParkView extends StatelessWidget {
   );
 }
 
-/// The frame of the page. With [hasPhoto] the content starts at the very top
-/// of the screen, under a bar that is clear until the page is scrolled.
-class _Frame extends HookWidget {
-  const new({required this.child, this.hasPhoto = false});
+/// The frame of the page. With a picture the content starts right below the
+/// status bar, which would hide what the picture is about, and under an app
+/// bar that is clear until the picture is scrolled away.
+class _Frame extends StatelessWidget {
+  const new({required this.child, this.photoGone = const None()});
 
   final Widget child;
-  final bool hasPhoto;
+
+  /// For a page with a picture: how far the picture has given way to the bar,
+  /// from 0 to 1. Kept up to date here.
+  final Option<ValueNotifier<double>> photoGone;
+
+  /// How far the page scrolls while the picture gives way.
+  static const double _fadeLength = 112;
+
+  /// How far the picture has gone when the page is scrolled by [pixels]: all
+  /// the way when what is below it reaches the bar.
+  static double _goneAt(double pixels, double width) {
+    final end = ParkPhotoHeader.heightFor(width) - kToolbarHeight;
+    return clampDouble(1 - (end - pixels) / _fadeLength, 0, 1);
+  }
 
   @override
   Widget build(BuildContext context) {
-    final isUnder = useState(false);
     final ground = context.colorScheme.surface;
     final canGoBack = ModalRoute.canPopOf(context) ?? false;
     return ContourBackdrop(
       child: Scaffold(
-        extendBodyBehindAppBar: hasPhoto,
+        extendBodyBehindAppBar: photoGone.isSome(),
         appBar: AppBar(
           scrolledUnderElevation: 0,
           // Text must not run under a clear bar.
-          backgroundColor: hasPhoto && isUnder.value ? ground : null,
+          flexibleSpace: photoGone
+              .map(
+                (gone) => ValueListenableBuilder(
+                  valueListenable: gone,
+                  builder: (context, gone, _) => ColoredBox(
+                    color: ground.withValues(alpha: gone),
+                    child: const SizedBox.expand(),
+                  ),
+                ),
+              )
+              .toNullable(),
           // A disc of the ground keeps the arrow legible on any picture.
-          leading: hasPhoto && canGoBack
+          leading: photoGone.isSome() && canGoBack
               ? Center(
                   child: DecoratedBox(
                     decoration: BoxDecoration(
@@ -97,21 +122,25 @@ class _Frame extends HookWidget {
         ),
         body: ParksSaveFailureListener(
           child: VisitsFailureListener(
-            child: hasPhoto
-                ? NotificationListener<ScrollNotification>(
-                    onNotification: (scroll) {
-                      // The picture starts below the status bar.
-                      isUnder.value =
-                          scroll.metrics.pixels >
-                          ParkPhotoHeader.heightFor(
-                                MediaQuery.sizeOf(context).width,
-                              ) -
-                              kToolbarHeight;
-                      return false;
-                    },
+            child: switch (photoGone) {
+              Some(value: final gone) =>
+                NotificationListener<ScrollNotification>(
+                  onNotification: (scroll) {
+                    gone.value = _goneAt(
+                      scroll.metrics.pixels,
+                      MediaQuery.sizeOf(context).width,
+                    );
+                    return false;
+                  },
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      top: MediaQuery.paddingOf(context).top,
+                    ),
                     child: child,
-                  )
-                : SafeArea(child: child),
+                  ),
+                ),
+              None() => SafeArea(child: child),
+            },
           ),
         ),
       ),
@@ -167,14 +196,14 @@ class _Park extends HookWidget {
         ),
       _ => const None(),
     };
-    final topInset = MediaQuery.paddingOf(context).top;
+    final photoGone = useValueNotifier<double>(0);
     // A picture that cannot be shown leaves the page as if there were none.
     final isMissing = useState(false);
     final photo = isMissing.value ? const None() : park.photo;
     final quiet = context.colorScheme.onSurfaceVariant;
 
     return _Frame(
-      hasPhoto: photo.isSome(),
+      photoGone: photo.map((_) => photoGone),
       child: Builder(
         builder: (context) => ListView(
           padding: EdgeInsets.only(
@@ -182,11 +211,15 @@ class _Park extends HookWidget {
           ),
           children: [
             if (photo case Some(value: final photo))
-              ParkPhotoHeader(
-                parkId: park.id,
-                photo: photo,
-                topInset: topInset,
-                onMissing: () => isMissing.value = true,
+              ValueListenableBuilder(
+                valueListenable: photoGone,
+                builder: (context, gone, header) =>
+                    Opacity(opacity: 1 - gone, child: header),
+                child: ParkPhotoHeader(
+                  parkId: park.id,
+                  photo: photo,
+                  onMissing: () => isMissing.value = true,
+                ),
               ),
             SafeArea(
               top: false,
