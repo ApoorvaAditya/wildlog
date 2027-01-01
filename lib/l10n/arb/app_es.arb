@@ -39,7 +39,6 @@
   "homeViewSemanticLabel": "Mostrar parques como",
   "homeViewMap": "Mapa",
   "homeViewList": "Lista",
-  "parkStatusCount": "{status}: {count}",
   "parkStatusCompleted": "Completado",
   "parkStatusMostlyComplete": "Casi completo",
   "parkStatusNeedToGoBack": "Hay que volver",
@@ -58,8 +57,6 @@
   "parkListSubtitle": "{regions} · {status}",
   "parksCountNumber": "{count}",
   "parksCompletedOfTotal": "/ {total}",
-  "parksCompletedCaption": "parques completados",
-  "parksCompletedSemanticLabel": "{completed} de {total} parques completados",
   "visitsSection": "Tus visitas",
   "visitsEmpty": "Aún no hay visitas.",
   "visitAddButton": "Anotar una visita",
@@ -99,9 +96,6 @@
   "visitOpenHint": "Abre la visita",
   "visitWithNames": "Con {names}",
   "homeCountryLabel": "País",
-  "homeViewGlobe": "Globo",
-  "parkGlobeSemanticLabel": "Globo de parques. Usa la lista para abrir uno.",
-  "parkGlobeUnavailable": "El globo no se puede mostrar en este dispositivo. El mapa y la lista siguen funcionando.",
   "statsOpenTooltip": "Estadísticas",
   "statsTitle": "Estadísticas",
   "statsParksVisited": "{visited} de {total} parques visitados",
@@ -138,5 +132,10 @@
   "statsShareMap": "Compartir mapa",
   "statsShareText": "{visited} de {total} parques, registrados con Wildlog",
   "statsShareUnavailable": "No se puede compartir aquí.",
-  "statsPosterParksVisited": "{visited} de {total} parques"
+  "statsPosterParksVisited": "{visited} de {total} parques",
+  "parksVisitedCaption": "parques visitados · {share}",
+  "parksVisitedSemanticLabel": "{visited} de {total} parques visitados, {share}",
+  "parksShare": "{share}",
+  "parkStatusCountShare": "{status}: {count}, {share}",
+  "parkStatusVisitedHint": "Registraste una visita aquí, así que no se puede marcar como no visitado."
 }

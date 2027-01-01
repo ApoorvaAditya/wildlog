@@ -329,12 +329,6 @@ abstract class AppLocalizations {
   /// **'List'**
   String get homeViewList;
 
-  /// How many parks have a status, e.g. "Completed: 12".
-  ///
-  /// In en, this message translates to:
-  /// **'{status}: {count}'**
-  String parkStatusCount(String status, int count);
-
   /// Park status: the user has seen what they wanted to see.
   ///
   /// In en, this message translates to:
@@ -442,18 +436,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'/ {total}'**
   String parksCompletedOfTotal(int total);
-
-  /// Caption under the number of completed parks.
-  ///
-  /// In en, this message translates to:
-  /// **'parks completed'**
-  String get parksCompletedCaption;
-
-  /// Screen reader text for the number of completed parks.
-  ///
-  /// In en, this message translates to:
-  /// **'{completed} of {total} parks completed'**
-  String parksCompletedSemanticLabel(int completed, int total);
 
   /// Header of the visits on a park page.
   ///
@@ -689,24 +671,6 @@ abstract class AppLocalizations {
   /// **'Country'**
   String get homeCountryLabel;
 
-  /// Choice on the home screen that shows the parks on a globe.
-  ///
-  /// In en, this message translates to:
-  /// **'Globe'**
-  String get homeViewGlobe;
-
-  /// Screen reader label of the globe on the home screen.
-  ///
-  /// In en, this message translates to:
-  /// **'Globe of parks. Use the list to open one.'**
-  String get parkGlobeSemanticLabel;
-
-  /// Shown in place of the globe when the device cannot draw it.
-  ///
-  /// In en, this message translates to:
-  /// **'The globe can\'t be shown on this device. The map and the list still work.'**
-  String get parkGlobeUnavailable;
-
   /// Button on the home screen that opens the stats.
   ///
   /// In en, this message translates to:
@@ -928,6 +892,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{visited} of {total} parks'**
   String statsPosterParksVisited(int visited, int total);
+
+  /// Under the big count: the share of all parks visited, e.g. "parks visited · 18%".
+  ///
+  /// In en, this message translates to:
+  /// **'parks visited · {share}'**
+  String parksVisitedCaption(double share);
+
+  /// Screen reader text for the number of parks visited.
+  ///
+  /// In en, this message translates to:
+  /// **'{visited} of {total} parks visited, {share}'**
+  String parksVisitedSemanticLabel(int visited, int total, double share);
+
+  /// A status's share of all parks, as a percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'{share}'**
+  String parksShare(double share);
+
+  /// Screen reader text for a status card, e.g. "Completed: 12, 18%".
+  ///
+  /// In en, this message translates to:
+  /// **'{status}: {count}, {share}'**
+  String parkStatusCountShare(String status, int count, double share);
+
+  /// Under the status choices of a park that has a visit: why Not visited can't be picked.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve logged a visit here, so it can\'t be marked not visited.'**
+  String get parkStatusVisitedHint;
 }
 
 class _AppLocalizationsDelegate

@@ -7,7 +7,7 @@ import 'package:wildlog/app/app.dart';
 import 'package:wildlog/bootstrap.dart';
 
 /// Registers the end-to-end flow: start the real app (real DI, real storage),
-/// change theme and language in settings, set a park's status, restore
+/// change the language in settings, set a park's status, restore
 /// the settings.
 ///
 /// Shared by the device run (`integration_test/app_test.dart`) and the
@@ -38,17 +38,14 @@ void defineAppFlowTest({VoidCallback? beforeStart}) {
     // pumpAndSettle does not wait for.
     await tester.pumpUntilFound(buttonLabelled('Open settings'));
 
-    // Switch to English via its native name (works in any device language),
-    // and to dark mode.
+    // Switch to English via its native name (works in any device language).
     await tester.pressButton('Open settings');
     await tester.pumpAndSettle();
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
-    await tester.selectSegment('Dark');
-    await tester.pumpAndSettle();
     expect(
-      tester.widget<MaterialApp>(find.byType(MaterialApp)).themeMode,
-      ThemeMode.dark,
+      tester.widget<MaterialApp>(find.byType(MaterialApp)).locale,
+      const Locale('en'),
     );
     await tester.pageBack();
     // Waits for the route transition to finish.
@@ -72,10 +69,7 @@ void defineAppFlowTest({VoidCallback? beforeStart}) {
     // Leave the device as we found it: follow the system again.
     await tester.pressButton('Open settings');
     await tester.pumpAndSettle();
-    await tester.selectSegment('System default');
-    await tester.pumpAndSettle();
-    // The language option (the last "System default" on screen).
-    await tester.tap(find.text('System default').last);
+    await tester.tap(find.text('System default'));
     await tester.pumpAndSettle();
 
     semantics.dispose();
@@ -111,7 +105,7 @@ extension on WidgetTester {
     }
   }
 
-  /// Selects the theme segment labelled [label]: a native segmented control
+  /// Selects the segment labelled [label]: a native segmented control
   /// on Apple platforms (invoked directly, like [pressButton]), Material
   /// `SegmentedButton` text elsewhere.
   Future<void> selectSegment(String label) async {

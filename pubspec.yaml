@@ -31,7 +31,6 @@ workspace:
   - packages/app_supabase
   - packages/app_update
   - packages/app_url
-  - packages/world_globe
 
 environment:
   sdk: ^3.14.0
@@ -75,10 +74,6 @@ dependencies:
   package_info_plus: ^10.2.2
   retrofit: ^4.10.0
   sentry_flutter: ^10.10.0
-  web: ^1.1.2
-  webview_flutter: ^4.14.1
-  world_globe:
-    path: packages/world_globe
 dev_dependencies:
   alchemist: ^0.15.0
   bloc_lint: ^0.4.5
@@ -101,7 +96,6 @@ dev_dependencies:
   retrofit_generator: ^10.3.4
   sentry_dart_plugin: ^3.9.0
   very_good_analysis: ^11.1.0
-  webview_flutter_platform_interface: ^2.14.0
 
 flutter:
   uses-material-design: true
@@ -109,7 +103,6 @@ flutter:
   assets:
     # The park data file of each country (see docs/park-data.md).
     - assets/parks/
-    - assets/globe/
   # Bundled so the look works offline. SIL Open Font License; the license
   # texts are next to the files.
   fonts:

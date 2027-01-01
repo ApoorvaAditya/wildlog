@@ -97,6 +97,12 @@ class _Park extends StatelessWidget {
         .join(', ');
     final current = overview.statusOf(park);
     final bloc = context.read<ParksBloc>();
+    // A park with a visit has been visited, whatever its status says.
+    final hasVisits = context
+        .watch<VisitsBloc>()
+        .state
+        .visitsTo(park.id)
+        .isNotEmpty;
 
     return ConstrainedContent(
       child: ListView(
@@ -159,12 +165,26 @@ class _Park extends StatelessWidget {
                   showCheckmark: false,
                   label: Text(status.label(l10n)),
                   selected: status == current,
-                  onSelected: (_) => bloc.add(
-                    ParksEvent.statusChanged(parkId: park.id, status: status),
-                  ),
+                  onSelected: hasVisits && !status.isVisited
+                      ? null
+                      : (_) => bloc.add(
+                          ParksEvent.statusChanged(
+                            parkId: park.id,
+                            status: status,
+                          ),
+                        ),
                 ),
             ],
           ),
+          if (hasVisits) ...[
+            SizedBox(height: context.spacing.xs),
+            Text(
+              l10n.parkStatusVisitedHint,
+              style: context.textTheme.bodySmall?.copyWith(
+                color: context.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
           SizedBox(height: context.spacing.lg),
           _ParkVisits(park: park),
         ],

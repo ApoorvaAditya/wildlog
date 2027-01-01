@@ -1,6 +1,6 @@
 # 20. A globe from Visado
 
-Status: accepted. Extends [19](0019-countries-are-data.md).
+Status: superseded (Dec 31, 2026): the globe was removed at the user's request; the home screen is the flat map again, with insets for the parks off it. Extended [19](0019-countries-are-data.md).
 
 ## Context
 

@@ -142,15 +142,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeViewList => 'List';
 
   @override
-  String parkStatusCount(String status, int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
-    return '$status: $countString';
-  }
-
-  @override
   String get parkStatusCompleted => 'Completed';
 
   @override
@@ -227,21 +218,6 @@ class AppLocalizationsEn extends AppLocalizations {
     final String totalString = totalNumberFormat.format(total);
 
     return '/ $totalString';
-  }
-
-  @override
-  String get parksCompletedCaption => 'parks completed';
-
-  @override
-  String parksCompletedSemanticLabel(int completed, int total) {
-    final intl.NumberFormat completedNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String completedString = completedNumberFormat.format(completed);
-    final intl.NumberFormat totalNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String totalString = totalNumberFormat.format(total);
-
-    return '$completedString of $totalString parks completed';
   }
 
   @override
@@ -384,17 +360,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeCountryLabel => 'Country';
-
-  @override
-  String get homeViewGlobe => 'Globe';
-
-  @override
-  String get parkGlobeSemanticLabel =>
-      'Globe of parks. Use the list to open one.';
-
-  @override
-  String get parkGlobeUnavailable =>
-      'The globe can\'t be shown on this device. The map and the list still work.';
 
   @override
   String get statsOpenTooltip => 'Stats';
@@ -720,4 +685,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
     return '$visitedString of $totalString parks';
   }
+
+  @override
+  String parksVisitedCaption(double share) {
+    final intl.NumberFormat shareNumberFormat =
+        intl.NumberFormat.percentPattern(localeName);
+    final String shareString = shareNumberFormat.format(share);
+
+    return 'parks visited · $shareString';
+  }
+
+  @override
+  String parksVisitedSemanticLabel(int visited, int total, double share) {
+    final intl.NumberFormat visitedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String visitedString = visitedNumberFormat.format(visited);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+    final intl.NumberFormat shareNumberFormat =
+        intl.NumberFormat.percentPattern(localeName);
+    final String shareString = shareNumberFormat.format(share);
+
+    return '$visitedString of $totalString parks visited, $shareString';
+  }
+
+  @override
+  String parksShare(double share) {
+    final intl.NumberFormat shareNumberFormat =
+        intl.NumberFormat.percentPattern(localeName);
+    final String shareString = shareNumberFormat.format(share);
+
+    return '$shareString';
+  }
+
+  @override
+  String parkStatusCountShare(String status, int count, double share) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat shareNumberFormat =
+        intl.NumberFormat.percentPattern(localeName);
+    final String shareString = shareNumberFormat.format(share);
+
+    return '$status: $countString, $shareString';
+  }
+
+  @override
+  String get parkStatusVisitedHint =>
+      'You\'ve logged a visit here, so it can\'t be marked not visited.';
 }
