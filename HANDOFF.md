@@ -111,7 +111,7 @@ ADR 20, the globe, is superseded). Key points:
 | 16 | Status bar on home, milestone pictures, stamp animation, year switch |
 | 17 | The second Jan 1 feedback list (see below) |
 | 18 | Passport stats, photo-stamp years, visits trail with "Next time", plain strip above the park photo |
-| 19 | Photo behind the status bar again, its credit at the foot of the page, stats on a card in the theme's colours (not bone paper) |
+| 19 | Photo behind the status bar again, its credit at the foot of the page |
 
 ## The shell (PR 13)
 
