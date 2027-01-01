@@ -506,4 +506,11 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   @override
   String parkDesignationStateParksName(String name) =>
       pseudoLocalize(super.parkDesignationStateParksName(name));
+
+  @override
+  String get ticketParkLabel => pseudoLocalize(super.ticketParkLabel);
+
+  @override
+  String ticketDateButton(String label, String date) =>
+      pseudoLocalize(super.ticketDateButton(label, date));
 }

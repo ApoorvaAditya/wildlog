@@ -5,7 +5,9 @@ import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/theme_context.dart';
 
 /// A rating of one to five peaks. Tapping the chosen peak again clears it,
-/// because a visit need not have a rating.
+/// because a visit need not have a rating. The chosen peaks are filled with
+/// the theme's `primaryContainer` (blaze on the permit) and edged in
+/// `primary`; the others are only outlined, so colour is not the only sign.
 class PeakRating extends StatelessWidget {
   /// Creates the rating.
   const new({required this.rating, required this.onChanged, super.key});
@@ -37,15 +39,20 @@ class PeakRating extends StatelessWidget {
                     ? const None()
                     : VisitRating.create(value).toOption(),
               ),
-              child: Padding(
-                padding: EdgeInsets.all(context.spacing.xs),
-                child: CustomPaint(
-                  size: const Size(36, 28),
-                  painter: PeakPainter(
-                    color: value <= chosen
-                        ? scheme.primary
-                        : scheme.outlineVariant,
-                    filled: value <= chosen,
+              child: SizedBox.square(
+                dimension: kMinInteractiveDimension,
+                child: Center(
+                  child: CustomPaint(
+                    size: const Size(36, 28),
+                    painter: PeakPainter(
+                      color: value <= chosen
+                          ? scheme.primaryContainer
+                          : scheme.outline,
+                      filled: value <= chosen,
+                      edge: value <= chosen
+                          ? Some(scheme.primary)
+                          : const None(),
+                    ),
                   ),
                 ),
               ),
@@ -59,10 +66,18 @@ class PeakRating extends StatelessWidget {
 /// One mountain peak with a snow line, filled or outlined.
 class PeakPainter extends CustomPainter {
   /// Creates the painter.
-  const new({required this.color, required this.filled});
+  const new({
+    required this.color,
+    required this.filled,
+    this.edge = const None(),
+  });
 
   /// The peak's colour.
   final Color color;
+
+  /// A thin line round a filled peak, where its colour is pale against the
+  /// ground.
+  final Option<Color> edge;
 
   /// Whether the peak is solid; otherwise it is an outline.
   final bool filled;
@@ -82,9 +97,22 @@ class PeakPainter extends CustomPainter {
         ..strokeWidth = 2
         ..strokeJoin = StrokeJoin.round,
     );
+    edge.match(
+      () {},
+      (color) => canvas.drawPath(
+        peak,
+        Paint()
+          ..color = color
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1
+          ..strokeJoin = StrokeJoin.round,
+      ),
+    );
   }
 
   @override
   bool shouldRepaint(PeakPainter oldDelegate) =>
-      oldDelegate.color != color || oldDelegate.filled != filled;
+      oldDelegate.color != color ||
+      oldDelegate.filled != filled ||
+      oldDelegate.edge != edge;
 }

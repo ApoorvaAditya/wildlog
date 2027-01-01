@@ -837,5 +837,21 @@
         "type": "String"
       }
     }
+  },
+  "ticketParkLabel": "Park",
+  "@ticketParkLabel": {
+    "description": "Heading of the park's name on the visit permit."
+  },
+  "ticketDateButton": "{label}, {date}",
+  "@ticketDateButton": {
+    "description": "Screen reader label of a day on the visit permit, such as \"Arrive, Dec 30, 2026\".",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -742,4 +742,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String parkDesignationStateParksName(String name) {
     return '$name National and State Parks';
   }
+
+  @override
+  String get ticketParkLabel => 'Park';
+
+  @override
+  String ticketDateButton(String label, String date) {
+    return '$label, $date';
+  }
 }

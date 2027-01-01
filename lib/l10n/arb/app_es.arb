@@ -144,5 +144,7 @@
   "parkDesignationOf": "National Park of",
   "parkDesignationOfName": "National Park of {name}",
   "parkDesignationStateParks": "National and State Parks",
-  "parkDesignationStateParksName": "{name} National and State Parks"
+  "parkDesignationStateParksName": "{name} National and State Parks",
+  "ticketParkLabel": "Parque",
+  "ticketDateButton": "{label}, {date}"
 }

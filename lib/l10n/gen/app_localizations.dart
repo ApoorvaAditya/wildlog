@@ -964,6 +964,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} National and State Parks'**
   String parkDesignationStateParksName(String name);
+
+  /// Heading of the park's name on the visit permit.
+  ///
+  /// In en, this message translates to:
+  /// **'Park'**
+  String get ticketParkLabel;
+
+  /// Screen reader label of a day on the visit permit, such as "Arrive, Dec 30, 2026".
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {date}'**
+  String ticketDateButton(String label, String date);
 }
 
 class _AppLocalizationsDelegate

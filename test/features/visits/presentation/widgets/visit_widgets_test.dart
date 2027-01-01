@@ -6,7 +6,7 @@ import 'package:wildlog/features/visits/domain/value_objects/visit_rating.dart';
 import 'package:wildlog/features/visits/presentation/l10n/visit_failure_message.dart';
 import 'package:wildlog/features/visits/presentation/l10n/visit_presentation.dart';
 import 'package:wildlog/features/visits/presentation/widgets/peak_rating.dart';
-import 'package:wildlog/features/visits/presentation/widgets/permit_divider.dart';
+import 'package:wildlog/features/visits/presentation/widgets/permit_paper.dart';
 import 'package:wildlog/l10n/gen/app_localizations_en.dart';
 
 import '../../../../helpers/pump_app.dart';
@@ -41,21 +41,51 @@ void main() {
       peak.shouldRepaint(const PeakPainter(color: Colors.red, filled: false)),
       isTrue,
     );
-    const divider = PermitDividerPainter(line: Colors.red, notch: Colors.blue);
-    expect(divider.shouldRepaint(divider), isFalse);
+    const paper = PermitPaperPainter(
+      part: PermitPart.tear,
+      paper: Colors.white,
+      edge: None(),
+      perforation: Colors.black,
+    );
+    expect(paper.shouldRepaint(paper), isFalse);
+    for (final changed in const [
+      PermitPaperPainter(
+        part: PermitPart.body,
+        paper: Colors.white,
+        edge: None(),
+        perforation: Colors.black,
+      ),
+      PermitPaperPainter(
+        part: PermitPart.tear,
+        paper: Colors.red,
+        edge: None(),
+        perforation: Colors.black,
+      ),
+      PermitPaperPainter(
+        part: PermitPart.tear,
+        paper: Colors.white,
+        edge: Some(Colors.black),
+        perforation: Colors.black,
+      ),
+      PermitPaperPainter(
+        part: PermitPart.tear,
+        paper: Colors.white,
+        edge: None(),
+        perforation: Colors.red,
+      ),
+    ]) {
+      expect(paper.shouldRepaint(changed), isTrue);
+    }
     expect(
-      divider.shouldRepaint(
-        const PermitDividerPainter(line: Colors.red, notch: Colors.red),
+      peak.shouldRepaint(
+        const PeakPainter(
+          color: Colors.red,
+          filled: true,
+          edge: Some(Colors.black),
+        ),
       ),
       isTrue,
     );
-  });
-
-  testWidgets('PermitDivider is decoration only', (tester) async {
-    final semantics = tester.ensureSemantics();
-    await tester.pumpApp(const Scaffold(body: PermitDivider()));
-    expect(find.byType(PermitDivider), findsOneWidget);
-    semantics.dispose();
   });
 
   test('visit days read as one day or a range', () {
