@@ -96,35 +96,32 @@ class _Stats extends HookWidget {
       Localizations.localeOf(context),
       overview.catalog.country.code,
     );
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: context.spacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _Heading(l10n.statsTotalsSection),
-          _Totals(totals: stats.totals, units: units),
-          _Heading(l10n.statsMilestonesSection),
-          Wrap(
-            spacing: context.spacing.md,
-            runSpacing: context.spacing.md,
-            children: [
-              for (final milestone in stats.milestones)
-                MilestoneBadge(milestone: milestone),
-            ],
-          ),
-          _Heading(l10n.statsYearsSection),
-          if (stats.years.isEmpty)
-            Text(
-              l10n.statsNoVisits,
-              style: context.textTheme.bodyLarge?.copyWith(
-                color: context.colorScheme.onSurfaceVariant,
-              ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _Heading(l10n.statsTotalsSection),
+        _Totals(totals: stats.totals, units: units),
+        _Heading(l10n.statsMilestonesSection),
+        Wrap(
+          spacing: context.spacing.md,
+          runSpacing: context.spacing.md,
+          children: [
+            for (final milestone in stats.milestones)
+              MilestoneBadge(milestone: milestone),
+          ],
+        ),
+        _Heading(l10n.statsYearsSection),
+        if (stats.years.isEmpty)
+          Text(
+            l10n.statsNoVisits,
+            style: context.textTheme.bodyLarge?.copyWith(
+              color: context.colorScheme.onSurfaceVariant,
             ),
-          for (final year in stats.years) _Year(year: year),
-          _Heading(l10n.statsMapSection),
-          _ShareMap(overview: overview, share: share),
-        ],
-      ),
+          ),
+        for (final year in stats.years) _Year(year: year),
+        _Heading(l10n.statsMapSection),
+        _ShareMap(overview: overview, share: share),
+      ],
     );
   }
 }

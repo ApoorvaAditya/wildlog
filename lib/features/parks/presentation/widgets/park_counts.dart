@@ -28,69 +28,66 @@ class ParkCounts extends StatelessWidget {
     final total = overview.totalCount;
     final visited = overview.visitedCount;
     final share = visited / total;
-    return Padding(
-      padding: EdgeInsets.all(context.spacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Semantics(
-            container: true,
-            liveRegion: true,
-            label: l10n.parksVisitedSemanticLabel(visited, total, share),
-            excludeSemantics: true,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(
-                        text: l10n.parksCountNumber(visited),
-                        style: context.textTheme.displayLarge?.copyWith(
-                          color: context.colorScheme.primary,
-                        ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(
+          container: true,
+          liveRegion: true,
+          label: l10n.parksVisitedSemanticLabel(visited, total, share),
+          excludeSemantics: true,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: l10n.parksCountNumber(visited),
+                      style: context.textTheme.displayLarge?.copyWith(
+                        color: context.colorScheme.primary,
                       ),
-                      const TextSpan(text: ' '),
-                      TextSpan(
-                        text: l10n.parksCompletedOfTotal(total),
-                        style: context.textTheme.headlineMedium?.copyWith(
-                          color: context.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Text(
-                  l10n.parksVisitedCaption(share),
-                  style: context.textTheme.bodyMedium?.copyWith(
-                    color: context.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          for (final row in _rows) ...[
-            SizedBox(height: context.spacing.sm),
-            IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final (index, status) in row.indexed) ...[
-                    if (index > 0) SizedBox(width: context.spacing.sm),
-                    Expanded(
-                      child: _Counter(
-                        status: status,
-                        count: counts[status] ?? 0,
-                        total: total,
+                    ),
+                    const TextSpan(text: ' '),
+                    TextSpan(
+                      text: l10n.parksCompletedOfTotal(total),
+                      style: context.textTheme.headlineMedium?.copyWith(
+                        color: context.colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ],
-                ],
+                ),
               ),
+              Text(
+                l10n.parksVisitedCaption(share),
+                style: context.textTheme.bodyMedium?.copyWith(
+                  color: context.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
+        ),
+        for (final row in _rows) ...[
+          SizedBox(height: context.spacing.sm),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (index, status) in row.indexed) ...[
+                  if (index > 0) SizedBox(width: context.spacing.sm),
+                  Expanded(
+                    child: _Counter(
+                      status: status,
+                      count: counts[status] ?? 0,
+                      total: total,
+                    ),
+                  ),
+                ],
+              ],
             ),
-          ],
+          ),
         ],
-      ),
+      ],
     );
   }
 }

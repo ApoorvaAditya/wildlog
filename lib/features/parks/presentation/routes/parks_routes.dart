@@ -101,9 +101,15 @@ class NewVisitRoute extends GoRouteData with $NewVisitRoute {
   /// The park's id as it appears in the location. Validated by the page.
   final String parkId;
 
+  // Something new to fill in comes up over the screen and has a cross, as on
+  // iOS. Other pages come in the way the platform's own do.
   @override
-  Widget build(BuildContext context, GoRouterState state) =>
-      VisitFormPage(parkId: parkId);
+  Page<void> buildPage(BuildContext context, GoRouterState state) =>
+      MaterialPage(
+        key: state.pageKey,
+        fullscreenDialog: true,
+        child: VisitFormPage(parkId: parkId),
+      );
 }
 
 /// The form that changes a visit.

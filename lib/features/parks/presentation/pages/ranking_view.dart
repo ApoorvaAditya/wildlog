@@ -1,4 +1,3 @@
-import 'package:app_responsive/app_responsive.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
@@ -17,20 +16,26 @@ class RankingView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MainScaffold(
     tab: MainTab.ranking,
-    body: RankingSaveFailureListener(
-      child: BlocBuilder<ParksBloc, ParksState>(
-        builder: (context, state) => switch (state) {
-          ParksInitial() || ParksLoading() => const ParksLoadingView(),
-          ParksLoaded(:final overview) => ConstrainedContent(
-            child: RankingList(
+    slivers: [
+      RankingSaveFailureListener(
+        child: BlocBuilder<ParksBloc, ParksState>(
+          builder: (context, state) => switch (state) {
+            ParksInitial() || ParksLoading() => const SliverFillRemaining(
+              hasScrollBody: false,
+              child: ParksLoadingView(),
+            ),
+            ParksLoaded(:final overview) => RankingList(
               overview: overview,
               onParkSelected: (park) =>
                   ParkRoute(parkId: park.id.value).push<void>(context),
             ),
-          ),
-          ParksError(:final failure) => ParksErrorView(failure: failure),
-        },
+            ParksError(:final failure) => SliverFillRemaining(
+              hasScrollBody: false,
+              child: ParksErrorView(failure: failure),
+            ),
+          },
+        ),
       ),
-    ),
+    ],
   );
 }

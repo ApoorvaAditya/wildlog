@@ -34,12 +34,7 @@ class ParkMap extends StatelessWidget {
       _MainMap(layout: layout, onParkSelected: onParkSelected),
       if (layout.insets.isNotEmpty)
         Padding(
-          padding: EdgeInsets.fromLTRB(
-            context.spacing.md,
-            context.spacing.sm,
-            context.spacing.md,
-            0,
-          ),
+          padding: EdgeInsets.only(top: context.spacing.sm),
           child: MapInsets(
             insets: layout.insets,
             onParkSelected: onParkSelected,
@@ -47,33 +42,30 @@ class ParkMap extends StatelessWidget {
         ),
       if (layout.offMap.isNotEmpty) ...[
         SizedBox(height: context.spacing.sm),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: context.spacing.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Semantics(
-                header: true,
-                child: Text(
-                  context.l10n.parkMapOffMap,
-                  style: context.textTheme.titleSmall,
-                ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Semantics(
+              header: true,
+              child: Text(
+                context.l10n.parkMapOffMap,
+                style: context.textTheme.titleSmall,
               ),
-              SizedBox(height: context.spacing.xs),
-              Wrap(
-                spacing: context.spacing.sm,
-                runSpacing: context.spacing.xs,
-                children: [
-                  for (final (:park, :status) in layout.offMap)
-                    ActionChip(
-                      avatar: StatusMark(status: status),
-                      label: ParkNameText(park),
-                      onPressed: () => onParkSelected(park),
-                    ),
-                ],
-              ),
-            ],
-          ),
+            ),
+            SizedBox(height: context.spacing.xs),
+            Wrap(
+              spacing: context.spacing.sm,
+              runSpacing: context.spacing.xs,
+              children: [
+                for (final (:park, :status) in layout.offMap)
+                  ActionChip(
+                    avatar: StatusMark(status: status),
+                    label: ParkNameText(park),
+                    onPressed: () => onParkSelected(park),
+                  ),
+              ],
+            ),
+          ],
         ),
       ],
     ],

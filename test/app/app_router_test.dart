@@ -230,7 +230,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(VisitFormPage), findsOneWidget);
 
-      await tester.pageBack();
+      // A new visit comes up over the screen, so it has a cross.
+      await tester.tap(find.byType(CloseButton));
       await tester.pumpAndSettle();
       expect(find.byType(ParkView), findsOneWidget);
       await tester.pageBack();

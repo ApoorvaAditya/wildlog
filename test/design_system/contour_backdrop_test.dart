@@ -52,6 +52,16 @@ void main() {
       }
     });
 
+    test('stays on its sheet, so a page that slides in has an edge', () {
+      final canvas = _MockCanvas();
+      painter.paint(canvas, const Size(400, 800));
+
+      verifyInOrder([
+        () => canvas.clipRect(const Rect.fromLTWH(0, 0, 400, 800)),
+        () => canvas.drawPath(any(), any()),
+      ]);
+    });
+
     test('never moves: the same sheet is drawn the same way', () {
       expect(
         _drawn(painter, const Size(400, 800)),

@@ -1,7 +1,9 @@
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoTextThemeData, CupertinoThemeData;
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:wildlog/design_system/ui_style.dart';
 import 'package:wildlog/theme/app_spacing.dart';
 import 'package:wildlog/theme/field_colors.dart';
 
@@ -94,6 +96,11 @@ abstract final class AppTheme {
       colorScheme: colorScheme,
       visualDensity: VisualDensity.adaptivePlatformDensity,
       fontFamily: bodyFont,
+      // Nothing ripples on Apple platforms: what is pressed is highlighted.
+      splashFactory: switch (UiStyle.forPlatform(defaultTargetPlatform)) {
+        UiStyle.apple => NoSplash.splashFactory,
+        UiStyle.material => null,
+      },
       extensions: const [AppSpacing.regular],
     );
     return base.copyWith(

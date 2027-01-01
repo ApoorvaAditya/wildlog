@@ -49,10 +49,7 @@ class RankingRow extends StatelessWidget {
     final l10n = context.l10n;
     final colors = context.colorScheme;
     return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: context.spacing.md,
-        vertical: context.spacing.xs / 2,
-      ),
+      padding: EdgeInsets.only(bottom: context.spacing.sm),
       child: Material(
         color: colors.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(18),

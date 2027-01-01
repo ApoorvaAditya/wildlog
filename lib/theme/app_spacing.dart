@@ -4,7 +4,14 @@ import 'package:material_ui/material_ui.dart';
 
 /// Spacing scale exposed through the theme so widgets never hard-code gaps.
 ///
-/// Read it with `context.spacing` (see `theme_context.dart`).
+/// Read it with `context.spacing` (see `theme_context.dart`). Every screen
+/// uses the same gap for the same thing:
+///
+/// - [md] between the edge of the screen and its content, on both sides, and
+///   inside a card;
+/// - [sm] between cards, and between a heading and what it is about;
+/// - [lg] above the heading of a section, and at the foot of a screen;
+/// - [xs] between lines of text that belong together.
 @immutable
 final class AppSpacing extends ThemeExtension<AppSpacing> {
   /// Creates a spacing scale.

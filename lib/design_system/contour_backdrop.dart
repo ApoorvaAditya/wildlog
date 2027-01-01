@@ -37,6 +37,9 @@ class ContourPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    // The outer rings are wider than the sheet. Without this they show on the
+    // page beside this one while it slides in or out.
+    canvas.clipRect(Offset.zero & size);
     final ink = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1

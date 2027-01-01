@@ -1,9 +1,9 @@
-import 'package:app_responsive/app_responsive.dart';
 import 'package:app_share/app_share.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:wildlog/design_system/section_heading.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
@@ -33,13 +33,24 @@ class HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MainScaffold(
     tab: MainTab.map,
-    body: BlocBuilder<ParksBloc, ParksState>(
-      builder: (context, state) => switch (state) {
-        ParksInitial() || ParksLoading() => const ParksLoadingView(),
-        ParksLoaded(:final overview) => _Home(overview: overview, share: share),
-        ParksError(:final failure) => ParksErrorView(failure: failure),
-      },
-    ),
+    slivers: [
+      BlocBuilder<ParksBloc, ParksState>(
+        builder: (context, state) => switch (state) {
+          ParksInitial() || ParksLoading() => const SliverFillRemaining(
+            hasScrollBody: false,
+            child: ParksLoadingView(),
+          ),
+          ParksLoaded(:final overview) => _Home(
+            overview: overview,
+            share: share,
+          ),
+          ParksError(:final failure) => SliverFillRemaining(
+            hasScrollBody: false,
+            child: ParksErrorView(failure: failure),
+          ),
+        },
+      ),
+    ],
   );
 }
 
@@ -60,35 +71,22 @@ class _Home extends HookWidget {
     void open(Park park) =>
         ParkRoute(parkId: park.id.value).push<void>(context);
 
-    return ConstrainedContent(
-      child: ListView(
-        padding: EdgeInsets.only(bottom: context.spacing.lg),
-        children: [
-          ParkCounts(overview: overview),
-          switch (mapLayout) {
-            Some(value: final mapLayout) => Padding(
-              padding: EdgeInsets.symmetric(vertical: context.spacing.sm),
-              child: ParkMap(layout: mapLayout, onParkSelected: open),
-            ),
-            // A country without a flat map has the list in its place.
-            None() => ParkList(overview: overview, onParkSelected: open),
-          },
-          Padding(
-            padding: EdgeInsetsDirectional.only(
-              start: context.spacing.md,
-              top: context.spacing.lg,
-            ),
-            child: Semantics(
-              header: true,
-              child: Text(
-                context.l10n.statsSection,
-                style: context.textTheme.headlineSmall,
-              ),
-            ),
+    return SliverList.list(
+      children: [
+        SizedBox(height: context.spacing.md),
+        ParkCounts(overview: overview),
+        SizedBox(height: context.spacing.md),
+        switch (mapLayout) {
+          Some(value: final mapLayout) => ParkMap(
+            layout: mapLayout,
+            onParkSelected: open,
           ),
-          StatsSection(overview: overview, share: share),
-        ],
-      ),
+          // A country without a flat map has the list in its place.
+          None() => ParkList(overview: overview, onParkSelected: open),
+        },
+        SectionHeading(context.l10n.statsSection),
+        StatsSection(overview: overview, share: share),
+      ],
     );
   }
 }

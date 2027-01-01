@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/design_system/adaptive_buttons.dart';
 import 'package:wildlog/design_system/app_icon.dart';
 import 'package:wildlog/design_system/glyph_button.dart';
+import 'package:wildlog/design_system/section_heading.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/ranking/domain/value_objects/country_code.dart';
@@ -15,8 +16,8 @@ import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/theme_context.dart';
 
 /// The user's ranking of the parks of [overview], best first, then the parks
-/// not ranked yet. Expects a [RankingBloc] above it. Tapping a row calls
-/// [onParkSelected].
+/// not ranked yet, as a sliver. Expects a [RankingBloc] above it. Tapping a
+/// row calls [onParkSelected].
 ///
 /// While the ranking cannot be read every park is still listed, so that it
 /// can be opened: the map points screen readers here.
@@ -33,22 +34,27 @@ class RankingList extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BlocBuilder<RankingBloc, RankingState>(
     builder: (context, state) => switch (state) {
-      RankingInitial() || RankingLoading() => Center(
-        child: CircularProgressIndicator.adaptive(
-          semanticsLabel: context.l10n.loadingSemanticLabel,
-        ),
-      ),
-      RankingError(:final failure) => _scroll(context, [
-        _Notice(
-          message: failure.message(context.l10n),
-          action: AdaptiveButton(
-            label: context.l10n.retryButtonLabel,
-            onPressed: () =>
-                context.read<RankingBloc>().add(const RankingEvent.started()),
+      RankingInitial() || RankingLoading() => SliverFillRemaining(
+        hasScrollBody: false,
+        child: Center(
+          child: CircularProgressIndicator.adaptive(
+            semanticsLabel: context.l10n.loadingSemanticLabel,
           ),
         ),
-        _parks(overview.catalog.parks.items),
-      ]),
+      ),
+      RankingError(:final failure) => SliverMainAxisGroup(
+        slivers: [
+          _Notice(
+            message: failure.message(context.l10n),
+            action: AdaptiveButton(
+              label: context.l10n.retryButtonLabel,
+              onPressed: () =>
+                  context.read<RankingBloc>().add(const RankingEvent.started()),
+            ),
+          ),
+          _parks(overview.catalog.parks.items),
+        ],
+      ),
       final RankingLoaded loaded => _ranking(context, loaded),
     },
   );
@@ -70,91 +76,87 @@ class RankingList extends StatelessWidget {
       RankingEvent.changed(country: country, change: change),
     );
 
-    return _scroll(context, [
-      if (state.loadFailure case Some(value: final failure))
-        _Notice(message: failure.message(l10n)),
-      _Heading(
-        title: l10n.rankingYourTitle,
-        help: ranked.isEmpty ? l10n.rankingEmpty : l10n.rankingHelp,
-      ),
-      SliverReorderableList(
-        itemCount: ranked.length,
-        onReorderItem: (from, to) {
-          final moved = ranked[from].id;
-          final rest = [
-            for (final park in ranked)
-              if (park.id != moved) park.id,
-          ];
-          change(
-            RankingChange.moved(
-              parkId: moved,
-              before: Option.fromNullable(rest.elementAtOrNull(to)),
-            ),
-          );
-        },
-        proxyDecorator: (child, _, _) =>
-            Transform.scale(scale: 1.03, child: child),
-        itemBuilder: (context, index) {
-          final park = ranked[index];
-          return RankingRow(
-            key: ValueKey(park.id),
-            park: park,
-            status: overview.statusOf(park),
-            rank: index + 1,
-            onTap: () => onParkSelected(park),
-            actions: [
-              GlyphButton(
-                icon: AppIcons.remove,
-                label: l10n.rankingRemoveTooltip(park.name.value),
-                onPressed: () => change(RankingChange.removed(park.id)),
+    return SliverMainAxisGroup(
+      slivers: [
+        if (state.loadFailure case Some(value: final failure))
+          _Notice(message: failure.message(l10n)),
+        SliverToBoxAdapter(
+          child: SectionHeading(
+            l10n.rankingYourTitle,
+            help: ranked.isEmpty ? l10n.rankingEmpty : l10n.rankingHelp,
+          ),
+        ),
+        SliverReorderableList(
+          itemCount: ranked.length,
+          onReorderItem: (from, to) {
+            final moved = ranked[from].id;
+            final rest = [
+              for (final park in ranked)
+                if (park.id != moved) park.id,
+            ];
+            change(
+              RankingChange.moved(
+                parkId: moved,
+                before: Option.fromNullable(rest.elementAtOrNull(to)),
               ),
-              // Screen readers move the row with the list's own actions.
-              ExcludeSemantics(
-                child: ReorderableDragStartListener(
-                  index: index,
-                  child: MouseRegion(
-                    cursor: SystemMouseCursors.grab,
-                    // Opaque, so that the whole square can be grabbed.
-                    child: ColoredBox(
-                      color: context.colorScheme.surfaceContainerHigh,
-                      child: SizedBox.square(
-                        dimension: GlyphButton.size,
-                        child: Icon(
-                          AppIcons.dragHandle.of(context),
-                          color: context.colorScheme.onSurfaceVariant,
+            );
+          },
+          proxyDecorator: (child, _, _) =>
+              Transform.scale(scale: 1.03, child: child),
+          itemBuilder: (context, index) {
+            final park = ranked[index];
+            return RankingRow(
+              key: ValueKey(park.id),
+              park: park,
+              status: overview.statusOf(park),
+              rank: index + 1,
+              onTap: () => onParkSelected(park),
+              actions: [
+                GlyphButton(
+                  icon: AppIcons.remove,
+                  label: l10n.rankingRemoveTooltip(park.name.value),
+                  onPressed: () => change(RankingChange.removed(park.id)),
+                ),
+                // Screen readers move the row with the list's own actions.
+                ExcludeSemantics(
+                  child: ReorderableDragStartListener(
+                    index: index,
+                    child: MouseRegion(
+                      cursor: SystemMouseCursors.grab,
+                      // Opaque, so that the whole square can be grabbed.
+                      child: ColoredBox(
+                        color: context.colorScheme.surfaceContainerHigh,
+                        child: SizedBox.square(
+                          dimension: GlyphButton.size,
+                          child: Icon(
+                            AppIcons.dragHandle.of(context),
+                            color: context.colorScheme.onSurfaceVariant,
+                          ),
                         ),
                       ),
                     ),
                   ),
                 ),
+              ],
+            );
+          },
+        ),
+        if (unranked.isNotEmpty) ...[
+          SliverToBoxAdapter(child: SectionHeading(l10n.rankingUnrankedTitle)),
+          _parks(
+            unranked,
+            actionsOf: (park) => [
+              GlyphButton(
+                icon: AppIcons.add,
+                label: l10n.rankingAddTooltip(park.name.value),
+                onPressed: () => change(RankingChange.added(park.id)),
               ),
             ],
-          );
-        },
-      ),
-      if (unranked.isNotEmpty) ...[
-        _Heading(title: l10n.rankingUnrankedTitle),
-        _parks(
-          unranked,
-          actionsOf: (park) => [
-            GlyphButton(
-              icon: AppIcons.add,
-              label: l10n.rankingAddTooltip(park.name.value),
-              onPressed: () => change(RankingChange.added(park.id)),
-            ),
-          ],
-        ),
-      ],
-    ]);
-  }
-
-  Widget _scroll(BuildContext context, List<Widget> slivers) =>
-      CustomScrollView(
-        slivers: [
-          ...slivers,
-          SliverPadding(padding: EdgeInsets.only(bottom: context.spacing.lg)),
+          ),
         ],
-      );
+      ],
+    );
+  }
 
   /// Rows of parks without a rank.
   Widget _parks(
@@ -179,42 +181,6 @@ class RankingList extends StatelessWidget {
   );
 }
 
-class _Heading extends StatelessWidget {
-  const new({required this.title, this.help});
-
-  final String title;
-  final String? help;
-
-  @override
-  Widget build(BuildContext context) => SliverToBoxAdapter(
-    child: Padding(
-      padding: EdgeInsetsDirectional.fromSTEB(
-        context.spacing.md,
-        context.spacing.md,
-        context.spacing.md,
-        context.spacing.sm,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: context.spacing.xs,
-        children: [
-          Semantics(
-            header: true,
-            child: Text(title, style: context.textTheme.headlineSmall),
-          ),
-          if (help case final String help)
-            Text(
-              help,
-              style: context.textTheme.bodyMedium?.copyWith(
-                color: context.colorScheme.onSurfaceVariant,
-              ),
-            ),
-        ],
-      ),
-    ),
-  );
-}
-
 class _Notice extends StatelessWidget {
   const new({required this.message, this.action});
 
@@ -224,12 +190,7 @@ class _Notice extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SliverToBoxAdapter(
     child: Padding(
-      padding: EdgeInsets.fromLTRB(
-        context.spacing.md,
-        context.spacing.sm,
-        context.spacing.md,
-        0,
-      ),
+      padding: EdgeInsets.only(top: context.spacing.sm),
       child: Column(
         spacing: context.spacing.sm,
         children: [
