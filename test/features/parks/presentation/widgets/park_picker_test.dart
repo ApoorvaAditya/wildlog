@@ -108,6 +108,21 @@ void main() {
     expect(find.byType(GroupedRow), findsNWidgets(3));
   });
 
+  testWidgets('search ignores accents', (tester) async {
+    await _open(
+      tester,
+      catalog: catalogOf([
+        ...sampleParks,
+        parkOf(id: 'n', name: "Nááts'įhch'oh"),
+      ]),
+    );
+
+    await tester.enterText(find.byType(TextField), 'naats’ih');
+    await tester.pump();
+    expect(find.widgetWithText(GroupedRow, "Nááts'įhch'oh"), findsOneWidget);
+    expect(find.byType(GroupedRow), findsOneWidget);
+  });
+
   testWidgets('says when no park has the name', (tester) async {
     await _open(tester);
 

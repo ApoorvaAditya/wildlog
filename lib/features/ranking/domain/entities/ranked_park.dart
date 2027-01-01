@@ -46,7 +46,8 @@ abstract class RankedPark with _$RankedPark {
           final byDay = _compareDays(a.first, b.first);
           return byDay != 0
               ? byDay
-              : a.park.name.value.compareTo(b.park.name.value);
+              : SearchText.of(a.park.name.value)
+                    .compareTo(SearchText.of(b.park.name.value));
         });
     final parks = {for (final entry in visited) entry.park.id: entry.park};
     return [

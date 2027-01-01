@@ -31,6 +31,16 @@ void main() {
     expect(finds('ole', 'Création école'), isFalse);
   });
 
+  test('the names of Canadian parks are found as they are typed', () {
+    for (final (typed, name) in [
+      ("naats'ihch’oh", "Nááts'įhch'oh"),
+      ('thaidene nene', 'Thaidene Nëné'),
+      ('uapishku', 'Akami-Uapishkᵁ-KakKasuak-Mealy Mountains'),
+    ]) {
+      expect(finds(typed, name), isTrue, reason: typed);
+    }
+  });
+
   test('spaces around and between do not matter', () {
     expect(finds('  art   supplies ', 'Art supplies'), isTrue);
   });

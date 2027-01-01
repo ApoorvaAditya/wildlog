@@ -51,6 +51,8 @@ abstract class ParkCatalogModel with _$ParkCatalogModel {
   ];
 
   List<Park> _validParks(Country country) =>
-      [for (final model in parks) ?model.toDomain(country).toNullable()]
-        ..sort((a, b) => a.name.value.compareTo(b.name.value));
+      [for (final model in parks) ?model.toDomain(country).toNullable()]..sort(
+        (a, b) =>
+            SearchText.of(a.name.value).compareTo(SearchText.of(b.name.value)),
+      );
 }
