@@ -875,6 +875,66 @@ abstract class AppLocalizations {
   /// **'Log a visit and its year shows here.'**
   String get statsNoVisits;
 
+  /// Lettering around the top of the round postmark in the stats. Drawn in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'National parks'**
+  String get statsPassportTitle;
+
+  /// Lettering around the bottom of the postmark: the year of the first visit. Drawn in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {year}'**
+  String statsPassportSince(int year);
+
+  /// Short word under the number of days, inside the postmark.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{day} other{days}}'**
+  String statsPassportDays(int count);
+
+  /// Short word under the number of passport stamps, inside its ink stamp.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{stamp} other{stamps}}'**
+  String statsPassportStamps(int count);
+
+  /// What screen readers say for the postmark.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}} in national parks since {year}'**
+  String statsPassportDaysSince(int count, int year);
+
+  /// On the tile after a year's photo stamps: how many more new parks there are.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count}'**
+  String statsYearMore(int count);
+
+  /// On the tile that opens all of a year's new parks.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get statsYearSeeAll;
+
+  /// What screen readers say for the tile that opens a year.
+  ///
+  /// In en, this message translates to:
+  /// **'See all {count} new parks of {year}'**
+  String statsYearSeeAllLabel(int count, int year);
+
+  /// Folds the opened year again.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the new parks'**
+  String get statsYearHide;
+
+  /// Who took the pictures on a year's photo stamps.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos: {credits}'**
+  String statsPhotoCredits(String credits);
+
   /// Button that shares the map as a picture.
   ///
   /// In en, this message translates to:

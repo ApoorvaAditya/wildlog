@@ -35,6 +35,7 @@ Widget _section() => ContourBackdrop(
   child: Scaffold(
     body: SingleChildScrollView(
       child: StatsSection(
+        onParkSelected: (_) {},
         overview: overviewOf({
           'zion': ParkStatus.completed,
           'yosemite': ParkStatus.needToGoBack,

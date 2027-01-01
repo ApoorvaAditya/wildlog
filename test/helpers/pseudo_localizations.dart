@@ -451,6 +451,42 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String get statsNoVisits => pseudoLocalize(super.statsNoVisits);
 
   @override
+  String get statsPassportTitle => pseudoLocalize(super.statsPassportTitle);
+
+  @override
+  String statsPassportSince(int year) =>
+      pseudoLocalize(super.statsPassportSince(year));
+
+  @override
+  String statsPassportDays(int count) =>
+      pseudoLocalize(super.statsPassportDays(count));
+
+  @override
+  String statsPassportStamps(int count) =>
+      pseudoLocalize(super.statsPassportStamps(count));
+
+  @override
+  String statsPassportDaysSince(int count, int year) =>
+      pseudoLocalize(super.statsPassportDaysSince(count, year));
+
+  @override
+  String statsYearMore(int count) => pseudoLocalize(super.statsYearMore(count));
+
+  @override
+  String get statsYearSeeAll => pseudoLocalize(super.statsYearSeeAll);
+
+  @override
+  String statsYearSeeAllLabel(int count, int year) =>
+      pseudoLocalize(super.statsYearSeeAllLabel(count, year));
+
+  @override
+  String get statsYearHide => pseudoLocalize(super.statsYearHide);
+
+  @override
+  String statsPhotoCredits(String credits) =>
+      pseudoLocalize(super.statsPhotoCredits(credits));
+
+  @override
   String get statsShareMap => pseudoLocalize(super.statsShareMap);
 
   @override

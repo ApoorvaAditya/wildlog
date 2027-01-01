@@ -184,6 +184,7 @@ void main() {
               child: Scaffold(
                 body: SingleChildScrollView(
                   child: StatsSection(
+                    onParkSelected: (_) {},
                     overview: overviewOf(const {
                       'zion': ParkStatus.needToGoBack,
                     }),

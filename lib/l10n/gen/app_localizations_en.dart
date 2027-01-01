@@ -606,6 +606,80 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsNoVisits => 'Log a visit and its year shows here.';
 
   @override
+  String get statsPassportTitle => 'National parks';
+
+  @override
+  String statsPassportSince(int year) {
+    return 'Since $year';
+  }
+
+  @override
+  String statsPassportDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days',
+      one: 'day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsPassportStamps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'stamps',
+      one: 'stamp',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsPassportDaysSince(int count, int year) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString days',
+      one: '1 day',
+    );
+    return '$_temp0 in national parks since $year';
+  }
+
+  @override
+  String statsYearMore(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '+$countString';
+  }
+
+  @override
+  String get statsYearSeeAll => 'See all';
+
+  @override
+  String statsYearSeeAllLabel(int count, int year) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'See all $countString new parks of $year';
+  }
+
+  @override
+  String get statsYearHide => 'Hide the new parks';
+
+  @override
+  String statsPhotoCredits(String credits) {
+    return 'Photos: $credits';
+  }
+
+  @override
   String get statsShareMap => 'Share map';
 
   @override
