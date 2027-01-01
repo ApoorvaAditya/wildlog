@@ -24,7 +24,6 @@ _VisitModel _$VisitModelFromJson(Map<String, dynamic> json) => _VisitModel(
   magnet: json['magnet'] as bool,
   updatedAt: DateTime.parse(json['updatedAt'] as String),
   notes: json['notes'] as String?,
-  rating: (json['rating'] as num?)?.toInt(),
   stayedAt: json['stayedAt'] as String?,
 );
 
@@ -41,7 +40,6 @@ Map<String, dynamic> _$VisitModelToJson(_VisitModel instance) =>
       'magnet': instance.magnet,
       'updatedAt': instance.updatedAt.toIso8601String(),
       'notes': ?instance.notes,
-      'rating': ?instance.rating,
       'stayedAt': ?instance.stayedAt,
     };
 

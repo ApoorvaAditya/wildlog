@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$VisitModel {
 
- String get id; String get parkId; String get firstDay; String get lastDay; List<String> get companions; List<ActivityModel> get activities; List<PhotoRefModel> get photos; bool get passportStamp; bool get magnet; DateTime get updatedAt; String? get notes; int? get rating; String? get stayedAt;
+ String get id; String get parkId; String get firstDay; String get lastDay; List<String> get companions; List<ActivityModel> get activities; List<PhotoRefModel> get photos; bool get passportStamp; bool get magnet; DateTime get updatedAt; String? get notes; String? get stayedAt;
 /// Create a copy of VisitModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $VisitModelCopyWith<VisitModel> get copyWith => _$VisitModelCopyWithImpl<VisitMo
 @override
 bool operator ==(Object other) {
   final _this = this as VisitModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is VisitModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.parkId, _this.parkId) || other.parkId == _this.parkId)&&(identical(other.firstDay, _this.firstDay) || other.firstDay == _this.firstDay)&&(identical(other.lastDay, _this.lastDay) || other.lastDay == _this.lastDay)&&const DeepCollectionEquality().equals(other.companions, _this.companions)&&const DeepCollectionEquality().equals(other.activities, _this.activities)&&const DeepCollectionEquality().equals(other.photos, _this.photos)&&(identical(other.passportStamp, _this.passportStamp) || other.passportStamp == _this.passportStamp)&&(identical(other.magnet, _this.magnet) || other.magnet == _this.magnet)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.notes, _this.notes) || other.notes == _this.notes)&&(identical(other.rating, _this.rating) || other.rating == _this.rating)&&(identical(other.stayedAt, _this.stayedAt) || other.stayedAt == _this.stayedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VisitModel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.parkId, _this.parkId) || other.parkId == _this.parkId)&&(identical(other.firstDay, _this.firstDay) || other.firstDay == _this.firstDay)&&(identical(other.lastDay, _this.lastDay) || other.lastDay == _this.lastDay)&&const DeepCollectionEquality().equals(other.companions, _this.companions)&&const DeepCollectionEquality().equals(other.activities, _this.activities)&&const DeepCollectionEquality().equals(other.photos, _this.photos)&&(identical(other.passportStamp, _this.passportStamp) || other.passportStamp == _this.passportStamp)&&(identical(other.magnet, _this.magnet) || other.magnet == _this.magnet)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.notes, _this.notes) || other.notes == _this.notes)&&(identical(other.stayedAt, _this.stayedAt) || other.stayedAt == _this.stayedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as VisitModel;
-  return Object.hash(runtimeType,_this.id,_this.parkId,_this.firstDay,_this.lastDay,const DeepCollectionEquality().hash(_this.companions),const DeepCollectionEquality().hash(_this.activities),const DeepCollectionEquality().hash(_this.photos),_this.passportStamp,_this.magnet,_this.updatedAt,_this.notes,_this.rating,_this.stayedAt);
+  return Object.hash(runtimeType,_this.id,_this.parkId,_this.firstDay,_this.lastDay,const DeepCollectionEquality().hash(_this.companions),const DeepCollectionEquality().hash(_this.activities),const DeepCollectionEquality().hash(_this.photos),_this.passportStamp,_this.magnet,_this.updatedAt,_this.notes,_this.stayedAt);
 }
 
 @override
 String toString() {
   final _this = this as VisitModel;
-  return 'VisitModel(id: ${_this.id}, parkId: ${_this.parkId}, firstDay: ${_this.firstDay}, lastDay: ${_this.lastDay}, companions: ${_this.companions}, activities: ${_this.activities}, photos: ${_this.photos}, passportStamp: ${_this.passportStamp}, magnet: ${_this.magnet}, updatedAt: ${_this.updatedAt}, notes: ${_this.notes}, rating: ${_this.rating}, stayedAt: ${_this.stayedAt})';
+  return 'VisitModel(id: ${_this.id}, parkId: ${_this.parkId}, firstDay: ${_this.firstDay}, lastDay: ${_this.lastDay}, companions: ${_this.companions}, activities: ${_this.activities}, photos: ${_this.photos}, passportStamp: ${_this.passportStamp}, magnet: ${_this.magnet}, updatedAt: ${_this.updatedAt}, notes: ${_this.notes}, stayedAt: ${_this.stayedAt})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $VisitModelCopyWith<$Res>  {
   factory $VisitModelCopyWith(VisitModel value, $Res Function(VisitModel) _then) = _$VisitModelCopyWithImpl;
 @useResult
 $Res call({
- String id, String parkId, String firstDay, String lastDay, List<String> companions, List<ActivityModel> activities, List<PhotoRefModel> photos, bool passportStamp, bool magnet, DateTime updatedAt, String? notes, int? rating, String? stayedAt
+ String id, String parkId, String firstDay, String lastDay, List<String> companions, List<ActivityModel> activities, List<PhotoRefModel> photos, bool passportStamp, bool magnet, DateTime updatedAt, String? notes, String? stayedAt
 });
 
 
@@ -71,7 +71,7 @@ class _$VisitModelCopyWithImpl<$Res>
 
 /// Create a copy of VisitModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? parkId = null,Object? firstDay = null,Object? lastDay = null,Object? companions = null,Object? activities = null,Object? photos = null,Object? passportStamp = null,Object? magnet = null,Object? updatedAt = null,Object? notes = freezed,Object? rating = freezed,Object? stayedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? parkId = null,Object? firstDay = null,Object? lastDay = null,Object? companions = null,Object? activities = null,Object? photos = null,Object? passportStamp = null,Object? magnet = null,Object? updatedAt = null,Object? notes = freezed,Object? stayedAt = freezed,}) {
   return _then(VisitModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,parkId: null == parkId ? _self.parkId : parkId // ignore: cast_nullable_to_non_nullable
@@ -84,8 +84,7 @@ as List<PhotoRefModel>,passportStamp: null == passportStamp ? _self.passportStam
 as bool,magnet: null == magnet ? _self.magnet : magnet // ignore: cast_nullable_to_non_nullable
 as bool,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
-as String?,rating: freezed == rating ? _self.rating : rating // ignore: cast_nullable_to_non_nullable
-as int?,stayedAt: freezed == stayedAt ? _self.stayedAt : stayedAt // ignore: cast_nullable_to_non_nullable
+as String?,stayedAt: freezed == stayedAt ? _self.stayedAt : stayedAt // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -171,10 +170,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String parkId,  String firstDay,  String lastDay,  List<String> companions,  List<ActivityModel> activities,  List<PhotoRefModel> photos,  bool passportStamp,  bool magnet,  DateTime updatedAt,  String? notes,  int? rating,  String? stayedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String parkId,  String firstDay,  String lastDay,  List<String> companions,  List<ActivityModel> activities,  List<PhotoRefModel> photos,  bool passportStamp,  bool magnet,  DateTime updatedAt,  String? notes,  String? stayedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _VisitModel() when $default != null:
-return $default(_that.id,_that.parkId,_that.firstDay,_that.lastDay,_that.companions,_that.activities,_that.photos,_that.passportStamp,_that.magnet,_that.updatedAt,_that.notes,_that.rating,_that.stayedAt);case _:
+return $default(_that.id,_that.parkId,_that.firstDay,_that.lastDay,_that.companions,_that.activities,_that.photos,_that.passportStamp,_that.magnet,_that.updatedAt,_that.notes,_that.stayedAt);case _:
   return orElse();
 
 }
@@ -192,10 +191,10 @@ return $default(_that.id,_that.parkId,_that.firstDay,_that.lastDay,_that.compani
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String parkId,  String firstDay,  String lastDay,  List<String> companions,  List<ActivityModel> activities,  List<PhotoRefModel> photos,  bool passportStamp,  bool magnet,  DateTime updatedAt,  String? notes,  int? rating,  String? stayedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String parkId,  String firstDay,  String lastDay,  List<String> companions,  List<ActivityModel> activities,  List<PhotoRefModel> photos,  bool passportStamp,  bool magnet,  DateTime updatedAt,  String? notes,  String? stayedAt)  $default,) {final _that = this;
 switch (_that) {
 case _VisitModel():
-return $default(_that.id,_that.parkId,_that.firstDay,_that.lastDay,_that.companions,_that.activities,_that.photos,_that.passportStamp,_that.magnet,_that.updatedAt,_that.notes,_that.rating,_that.stayedAt);case _:
+return $default(_that.id,_that.parkId,_that.firstDay,_that.lastDay,_that.companions,_that.activities,_that.photos,_that.passportStamp,_that.magnet,_that.updatedAt,_that.notes,_that.stayedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -212,10 +211,10 @@ return $default(_that.id,_that.parkId,_that.firstDay,_that.lastDay,_that.compani
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String parkId,  String firstDay,  String lastDay,  List<String> companions,  List<ActivityModel> activities,  List<PhotoRefModel> photos,  bool passportStamp,  bool magnet,  DateTime updatedAt,  String? notes,  int? rating,  String? stayedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String parkId,  String firstDay,  String lastDay,  List<String> companions,  List<ActivityModel> activities,  List<PhotoRefModel> photos,  bool passportStamp,  bool magnet,  DateTime updatedAt,  String? notes,  String? stayedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _VisitModel() when $default != null:
-return $default(_that.id,_that.parkId,_that.firstDay,_that.lastDay,_that.companions,_that.activities,_that.photos,_that.passportStamp,_that.magnet,_that.updatedAt,_that.notes,_that.rating,_that.stayedAt);case _:
+return $default(_that.id,_that.parkId,_that.firstDay,_that.lastDay,_that.companions,_that.activities,_that.photos,_that.passportStamp,_that.magnet,_that.updatedAt,_that.notes,_that.stayedAt);case _:
   return null;
 
 }
@@ -227,7 +226,7 @@ return $default(_that.id,_that.parkId,_that.firstDay,_that.lastDay,_that.compani
 
 @JsonSerializable(explicitToJson: true, includeIfNull: false)
 class _VisitModel extends VisitModel {
-  const _VisitModel({required this.id, required this.parkId, required this.firstDay, required this.lastDay, required  List<String> companions, required  List<ActivityModel> activities, required  List<PhotoRefModel> photos, required this.passportStamp, required this.magnet, required this.updatedAt, this.notes, this.rating, this.stayedAt}): _companions = companions,_activities = activities,_photos = photos,super._();
+  const _VisitModel({required this.id, required this.parkId, required this.firstDay, required this.lastDay, required  List<String> companions, required  List<ActivityModel> activities, required  List<PhotoRefModel> photos, required this.passportStamp, required this.magnet, required this.updatedAt, this.notes, this.stayedAt}): _companions = companions,_activities = activities,_photos = photos,super._();
   factory _VisitModel.fromJson(Map<String, dynamic> json) => _$VisitModelFromJson(json);
 
 @override final  String id;
@@ -259,7 +258,6 @@ class _VisitModel extends VisitModel {
 @override final  bool magnet;
 @override final  DateTime updatedAt;
 @override final  String? notes;
-@override final  int? rating;
 @override final  String? stayedAt;
 
 /// Create a copy of VisitModel
@@ -275,18 +273,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VisitModel&&(identical(other.id, id) || other.id == id)&&(identical(other.parkId, parkId) || other.parkId == parkId)&&(identical(other.firstDay, firstDay) || other.firstDay == firstDay)&&(identical(other.lastDay, lastDay) || other.lastDay == lastDay)&&const DeepCollectionEquality().equals(other.companions, _companions)&&const DeepCollectionEquality().equals(other.activities, _activities)&&const DeepCollectionEquality().equals(other.photos, _photos)&&(identical(other.passportStamp, passportStamp) || other.passportStamp == passportStamp)&&(identical(other.magnet, magnet) || other.magnet == magnet)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.stayedAt, stayedAt) || other.stayedAt == stayedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VisitModel&&(identical(other.id, id) || other.id == id)&&(identical(other.parkId, parkId) || other.parkId == parkId)&&(identical(other.firstDay, firstDay) || other.firstDay == firstDay)&&(identical(other.lastDay, lastDay) || other.lastDay == lastDay)&&const DeepCollectionEquality().equals(other.companions, _companions)&&const DeepCollectionEquality().equals(other.activities, _activities)&&const DeepCollectionEquality().equals(other.photos, _photos)&&(identical(other.passportStamp, passportStamp) || other.passportStamp == passportStamp)&&(identical(other.magnet, magnet) || other.magnet == magnet)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.stayedAt, stayedAt) || other.stayedAt == stayedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,parkId,firstDay,lastDay,const DeepCollectionEquality().hash(_companions),const DeepCollectionEquality().hash(_activities),const DeepCollectionEquality().hash(_photos),passportStamp,magnet,updatedAt,notes,rating,stayedAt);
+    return Object.hash(runtimeType,id,parkId,firstDay,lastDay,const DeepCollectionEquality().hash(_companions),const DeepCollectionEquality().hash(_activities),const DeepCollectionEquality().hash(_photos),passportStamp,magnet,updatedAt,notes,stayedAt);
 }
 
 @override
 String toString() {
-    return 'VisitModel(id: $id, parkId: $parkId, firstDay: $firstDay, lastDay: $lastDay, companions: $companions, activities: $activities, photos: $photos, passportStamp: $passportStamp, magnet: $magnet, updatedAt: $updatedAt, notes: $notes, rating: $rating, stayedAt: $stayedAt)';
+    return 'VisitModel(id: $id, parkId: $parkId, firstDay: $firstDay, lastDay: $lastDay, companions: $companions, activities: $activities, photos: $photos, passportStamp: $passportStamp, magnet: $magnet, updatedAt: $updatedAt, notes: $notes, stayedAt: $stayedAt)';
 }
 
 
@@ -297,7 +295,7 @@ abstract mixin class _$VisitModelCopyWith<$Res> implements $VisitModelCopyWith<$
   factory _$VisitModelCopyWith(_VisitModel value, $Res Function(_VisitModel) _then) = __$VisitModelCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String parkId, String firstDay, String lastDay, List<String> companions, List<ActivityModel> activities, List<PhotoRefModel> photos, bool passportStamp, bool magnet, DateTime updatedAt, String? notes, int? rating, String? stayedAt
+ String id, String parkId, String firstDay, String lastDay, List<String> companions, List<ActivityModel> activities, List<PhotoRefModel> photos, bool passportStamp, bool magnet, DateTime updatedAt, String? notes, String? stayedAt
 });
 
 
@@ -314,7 +312,7 @@ class __$VisitModelCopyWithImpl<$Res>
 
 /// Create a copy of VisitModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? parkId = null,Object? firstDay = null,Object? lastDay = null,Object? companions = null,Object? activities = null,Object? photos = null,Object? passportStamp = null,Object? magnet = null,Object? updatedAt = null,Object? notes = freezed,Object? rating = freezed,Object? stayedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? parkId = null,Object? firstDay = null,Object? lastDay = null,Object? companions = null,Object? activities = null,Object? photos = null,Object? passportStamp = null,Object? magnet = null,Object? updatedAt = null,Object? notes = freezed,Object? stayedAt = freezed,}) {
   return _then(_VisitModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,parkId: null == parkId ? _self.parkId : parkId // ignore: cast_nullable_to_non_nullable
@@ -327,8 +325,7 @@ as List<PhotoRefModel>,passportStamp: null == passportStamp ? _self.passportStam
 as bool,magnet: null == magnet ? _self.magnet : magnet // ignore: cast_nullable_to_non_nullable
 as bool,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
-as String?,rating: freezed == rating ? _self.rating : rating // ignore: cast_nullable_to_non_nullable
-as int?,stayedAt: freezed == stayedAt ? _self.stayedAt : stayedAt // ignore: cast_nullable_to_non_nullable
+as String?,stayedAt: freezed == stayedAt ? _self.stayedAt : stayedAt // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

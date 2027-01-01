@@ -296,13 +296,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String get visitAddActivity => pseudoLocalize(super.visitAddActivity);
 
   @override
-  String get visitRatingLabel => pseudoLocalize(super.visitRatingLabel);
-
-  @override
-  String visitRatingOption(int rating) =>
-      pseudoLocalize(super.visitRatingOption(rating));
-
-  @override
   String get visitNotesLabel => pseudoLocalize(super.visitNotesLabel);
 
   @override

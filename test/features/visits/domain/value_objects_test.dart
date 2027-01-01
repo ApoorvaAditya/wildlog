@@ -10,7 +10,6 @@ import 'package:wildlog/features/visits/domain/value_objects/place_name.dart';
 import 'package:wildlog/features/visits/domain/value_objects/trail_stats.dart';
 import 'package:wildlog/features/visits/domain/value_objects/visit_dates.dart';
 import 'package:wildlog/features/visits/domain/value_objects/visit_notes.dart';
-import 'package:wildlog/features/visits/domain/value_objects/visit_rating.dart';
 
 CalendarDate _day(String iso) =>
     CalendarDate.parse(iso).getOrElse((f) => fail('$f'));
@@ -53,31 +52,6 @@ void main() {
   _checkText('PersonName', PersonName.create, (v) => v.value, 100);
   _checkText('PlaceName', PlaceName.create, (v) => v.value, 200);
   _checkText('ActivityName', ActivityName.create, (v) => v.value, 100);
-
-  group('VisitRating', () {
-    test('is 1 to 5 stars', () {
-      expect(
-        VisitRating.create(1).map((r) => r.value),
-        const Right<Never, int>(1),
-      );
-      expect(
-        VisitRating.create(5).map((r) => r.value),
-        const Right<Never, int>(5),
-      );
-      expect(
-        VisitRating.create(0),
-        const Left<ValueFailure<int>, VisitRating>(
-          ValueFailure.belowMinimum(failedValue: 0, min: 1),
-        ),
-      );
-      expect(
-        VisitRating.create(6),
-        const Left<ValueFailure<int>, VisitRating>(
-          ValueFailure.aboveMaximum(failedValue: 6, max: 5),
-        ),
-      );
-    });
-  });
 
   group('VisitDates', () {
     test('spans its days, both ends counted', () {

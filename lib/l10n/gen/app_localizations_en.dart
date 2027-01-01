@@ -322,18 +322,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get visitAddActivity => 'Add activity';
 
   @override
-  String get visitRatingLabel => 'Rating';
-
-  @override
-  String visitRatingOption(int rating) {
-    final intl.NumberFormat ratingNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String ratingString = ratingNumberFormat.format(rating);
-
-    return '$ratingString of 5';
-  }
-
-  @override
   String get visitNotesLabel => 'Notes';
 
   @override

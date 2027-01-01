@@ -28,10 +28,8 @@ import 'package:wildlog/features/visits/domain/value_objects/person_name.dart';
 import 'package:wildlog/features/visits/domain/value_objects/place_name.dart';
 import 'package:wildlog/features/visits/domain/value_objects/visit_dates.dart';
 import 'package:wildlog/features/visits/domain/value_objects/visit_notes.dart';
-import 'package:wildlog/features/visits/domain/value_objects/visit_rating.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/features/visits/presentation/l10n/visit_failure_message.dart';
-import 'package:wildlog/features/visits/presentation/widgets/peak_rating.dart';
 import 'package:wildlog/features/visits/presentation/widgets/permit_ticket.dart';
 import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/theme_context.dart';
@@ -164,7 +162,6 @@ class _VisitForm extends HookWidget {
     final start = visit.toNullable();
     final first = useState(start?.dates.first ?? today);
     final last = useState(start?.dates.last ?? today);
-    final rating = useState<Option<VisitRating>>(start?.rating ?? const None());
     final companions = useState<List<PersonName>>(start?.companions ?? []);
     final activities = useState<List<Activity>>(start?.activities ?? []);
     final stamp = useState(start?.souvenirs.passportStamp ?? false);
@@ -222,7 +219,6 @@ class _VisitForm extends HookWidget {
         parkId: park.id,
         dates: $(dates.toOption()),
         notes: $(parsedNotes.toOption()),
-        rating: rating.value,
         companions: companions.value,
         activities: activities.value,
         photos: [
@@ -432,17 +428,6 @@ class _VisitForm extends HookWidget {
                                 newActivityLink.isRight()
                             ? addActivity
                             : null,
-                      ),
-                    ],
-                  ),
-                  PermitGroup(
-                    label: l10n.visitRatingLabel,
-                    children: [
-                      PermitWell(
-                        child: PeakRating(
-                          rating: rating.value,
-                          onChanged: (value) => rating.value = value,
-                        ),
                       ),
                     ],
                   ),

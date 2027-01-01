@@ -141,8 +141,6 @@ void main() {
     await tester.tap(find.byTooltip('Remove Swim'));
     await tester.pump();
 
-    await tester.tap(find.bySemanticsLabel('4 of 5'));
-    await tester.pump();
     await tester.enterText(_field('Notes'), 'Windy');
     await tester.enterText(_field('Google Photos album link'), albumLink);
     await tester.tap(find.text('Passport stamp'));
@@ -163,7 +161,6 @@ void main() {
       draft.activities.single.allTrails.map((u) => '$u'),
       const Some(trailLink),
     );
-    expect(draft.rating.map((r) => r.value), const Some(4));
     expect(draft.notes.map((n) => n.value), const Some('Windy'));
     expect(draft.photos, hasLength(1));
     expect(draft.souvenirs, const Souvenirs(passportStamp: true, magnet: true));
@@ -179,9 +176,6 @@ void main() {
     expect(find.text('Apr 12, 2026'), findsOneWidget);
     expect(find.text(trailLink), findsOneWidget);
 
-    // Tapping the chosen rating clears it.
-    await tester.tap(find.bySemanticsLabel('4 of 5'));
-    await tester.pump();
     await tester.enterText(_field('Google Photos album link'), '');
     await tester.pump();
     await tester.tap(find.text('Save'));
@@ -189,7 +183,6 @@ void main() {
 
     final draft = _savedDraft(bloc);
     expect(draft.id, Some(visit.id));
-    expect(draft.rating, const None());
     expect(draft.photos, [
       for (final photo in visit.photos)
         if (photo case DevicePhotoRef()) photo,

@@ -49,7 +49,6 @@ void main() {
       parkId: edit.parkId,
       dates: edit.dates,
       notes: edit.notes,
-      rating: edit.rating,
       companions: edit.companions,
       activities: edit.activities,
       photos: edit.photos,
