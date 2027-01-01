@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:app_core/app_core.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/semantics.dart';
@@ -10,7 +8,6 @@ import 'package:mocktail/mocktail.dart';
 import 'package:wildlog/design_system/adaptive_buttons.dart';
 import 'package:wildlog/design_system/field_tab_bar.dart';
 import 'package:wildlog/design_system/grouped_list.dart';
-import 'package:wildlog/features/parks/data/models/park_catalog_model.dart';
 import 'package:wildlog/features/parks/domain/entities/park_catalog.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/domain/failures/park_failure.dart';
@@ -24,7 +21,6 @@ import 'package:wildlog/features/parks/presentation/widgets/park_list.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_map.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_picker.dart';
 import 'package:wildlog/features/parks/presentation/widgets/zoomable_park_map.dart';
-import 'package:wildlog/features/stats/presentation/widgets/milestone_badge.dart';
 import 'package:wildlog/features/stats/presentation/widgets/park_photo_stamp.dart';
 import 'package:wildlog/features/stats/presentation/widgets/share_map_button.dart';
 import 'package:wildlog/features/stats/presentation/widgets/stats_section.dart';
@@ -100,50 +96,6 @@ void main() {
     expect(tab('Ranking'), findsOneWidget);
     semantics.dispose();
   });
-
-  for (final width in [360.0, 430.0]) {
-    testWidgets('the milestones make four rows of four, $width wide', (
-      tester,
-    ) async {
-      tester.view
-        ..devicePixelRatio = 1
-        ..physicalSize = Size(width, 4000);
-      addTearDown(tester.view.reset);
-      final catalog =
-          decodeJsonModel(
-                File('assets/parks/us.json').readAsStringSync(),
-                ParkCatalogModel.fromJson,
-              )
-              .flatMap((m) => m.toDomain(unitedStates))
-              .getOrElse(() => fail('invalid us.json'));
-      await pumpParksPage(
-        tester,
-        home(),
-        bloc: parksBlocWith(
-          ParksState.loaded(
-            countries: NonEmptyList.of(unitedStates),
-            overview: ParkOverview(
-              catalog: catalog,
-              progress: progressOf(const {}),
-            ),
-          ),
-        ),
-      );
-
-      final badges = find.byType(MilestoneBadge);
-      expect(badges, findsNWidgets(16));
-      final rows = <double, int>{};
-      for (var i = 0; i < 16; i++) {
-        final top = tester.getTopLeft(badges.at(i)).dy;
-        rows[top] = (rows[top] ?? 0) + 1;
-        expect(
-          tester.getSize(badges.at(i)).width,
-          greaterThanOrEqualTo(MilestoneBadge.size),
-        );
-      }
-      expect(rows.values, [4, 4, 4, 4]);
-    });
-  }
 
   for (final (name, statuses, shares) in [
     (

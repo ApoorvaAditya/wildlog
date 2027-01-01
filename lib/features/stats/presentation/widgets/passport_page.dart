@@ -1,24 +1,22 @@
 import 'dart:math' as math;
 
 import 'package:flutter/semantics.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wildlog/design_system/contour_backdrop.dart';
 import 'package:wildlog/design_system/even_grid.dart';
 import 'package:wildlog/features/stats/domain/entities/visit_totals.dart';
 import 'package:wildlog/features/stats/presentation/widgets/distance_units.dart';
 import 'package:wildlog/features/stats/presentation/widgets/passport_ink.dart';
 import 'package:wildlog/l10n/l10n.dart';
-import 'package:wildlog/theme/app_theme.dart';
 import 'package:wildlog/theme/theme_context.dart';
 
 /// The totals as a page of a park passport: the days in the postmark, and
 /// visits, nights, stamps and magnets as ink stamps around it. The recorded
-/// hikes are a quiet line below. The page is light paper in either theme.
+/// hikes are a quiet line below. There is no card: the stamps are put
+/// straight on the ground of the screen, in the theme's own inks.
 ///
 /// At large text or on a narrow page the stamps give way to plain figures.
-class PassportPage extends HookWidget {
+class PassportPage extends StatelessWidget {
   /// Shows [totals], since the year [since] of the first visit.
   const new({
     required this.totals,
@@ -45,50 +43,8 @@ class PassportPage extends HookWidget {
   /// The widest the stamps spread on a large screen.
   static const double _maxWidth = 480;
 
-  /// The corner radius of the page.
-  static const double _radius = 16;
-
   @override
   Widget build(BuildContext context) {
-    final outer = Theme.of(context);
-    final highContrast = MediaQuery.highContrastOf(context);
-    final theme = useMemoized(
-      () => AppTheme.ticket(outer, highContrast: highContrast),
-      [outer.brightness, outer.platform, outer.visualDensity, highContrast],
-    );
-    final corners = BorderRadius.circular(_radius);
-    return Theme(
-      data: theme,
-      child: Builder(
-        builder: (context) => DecoratedBox(
-          position: DecorationPosition.foreground,
-          decoration: BoxDecoration(
-            borderRadius: corners,
-            // On the light ground the paper needs a line round it.
-            border: switch (outer.brightness) {
-              Brightness.light => Border.all(color: outer.colorScheme.outline),
-              Brightness.dark => null,
-            },
-          ),
-          child: ClipRRect(
-            borderRadius: corners,
-            child: ColoredBox(
-              color: context.colorScheme.surface,
-              child: CustomPaint(
-                painter: ContourPainter(color: context.colorScheme.onSurface),
-                child: Padding(
-                  padding: EdgeInsets.all(context.spacing.md - 4),
-                  child: _content(context),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _content(BuildContext context) {
     final l10n = context.l10n;
     final isLarge =
         MediaQuery.textScalerOf(context).scale(10) > 10 * _plainScale;

@@ -675,11 +675,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statsYearHide => 'Hide the new parks';
 
   @override
-  String statsPhotoCredits(String credits) {
-    return 'Photos: $credits';
-  }
-
-  @override
   String get statsShareMap => 'Share map';
 
   @override

@@ -760,15 +760,6 @@
   "@statsYearHide": {
     "description": "Folds the opened year again."
   },
-  "statsPhotoCredits": "Photos: {credits}",
-  "@statsPhotoCredits": {
-    "description": "Who took the pictures on a year's photo stamps.",
-    "placeholders": {
-      "credits": {
-        "type": "String"
-      }
-    }
-  },
   "statsShareMap": "Share map",
   "@statsShareMap": {
     "description": "Button that shares the map as a picture."

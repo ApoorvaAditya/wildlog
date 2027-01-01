@@ -483,10 +483,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String get statsYearHide => pseudoLocalize(super.statsYearHide);
 
   @override
-  String statsPhotoCredits(String credits) =>
-      pseudoLocalize(super.statsPhotoCredits(credits));
-
-  @override
   String get statsShareMap => pseudoLocalize(super.statsShareMap);
 
   @override
