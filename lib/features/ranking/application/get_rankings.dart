@@ -7,8 +7,7 @@ import 'package:wildlog/features/ranking/domain/repositories/i_ranking_repositor
 
 /// Loads the user's rankings.
 @injectable
-class GetRankings
-    implements UseCase<RankingFailure, ParkRankings, NoParams> {
+class GetRankings implements UseCase<RankingFailure, ParkRankings, NoParams> {
   /// Creates the use case on top of [_repository].
   const new(this._repository);
 

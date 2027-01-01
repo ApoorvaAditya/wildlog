@@ -14,10 +14,8 @@ part 'change_ranking.freezed.dart';
 @freezed
 abstract class ChangeRankingParams with _$ChangeRankingParams {
   /// Creates the parameters.
-  const factory({
-    required CountryCode country,
-    required RankingChange change,
-  }) = _ChangeRankingParams;
+  const factory({required CountryCode country, required RankingChange change}) =
+      _ChangeRankingParams;
 }
 
 /// Changes a ranking and returns the saved rankings.

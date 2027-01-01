@@ -46,8 +46,9 @@ final class RankingRepositoryImpl implements IRankingRepository {
       // in it.
       .orElse<RankingFailure>(
         (failure) => switch (failure) {
-          RankingCorrupted() =>
-            TaskEither<RankingFailure, ParkRankings>.right(ParkRankings.empty),
+          RankingCorrupted() => TaskEither<RankingFailure, ParkRankings>.right(
+            ParkRankings.empty,
+          ),
           RankingStorageFailure() =>
             TaskEither<RankingFailure, ParkRankings>.left(failure),
         },
@@ -62,19 +63,19 @@ final class RankingRepositoryImpl implements IRankingRepository {
           ParkRanking(order: changed, updatedAt: _clock.now()),
         );
         return TaskEither<RankingFailure, ParkRankings>(
-          () async => (await _source.saveRankings(
-            RankingStoreModel.fromDomain(updated),
-          )).bimap((failure) {
-            _logger.error('Failed to save the park rankings: $failure');
-            return _failureOf(failure);
-          }, (_) => updated),
+          () async =>
+              (await _source.saveRankings(
+                RankingStoreModel.fromDomain(updated),
+              )).bimap((failure) {
+                _logger.error('Failed to save the park rankings: $failure');
+                return _failureOf(failure);
+              }, (_) => updated),
         );
       })
       .run();
 
-  static RankingFailure _failureOf(StorageFailure failure) =>
-      switch (failure) {
-        StorageUnavailable() => const RankingFailure.storage(),
-        StorageCorrupted() => const RankingFailure.corrupted(),
-      };
+  static RankingFailure _failureOf(StorageFailure failure) => switch (failure) {
+    StorageUnavailable() => const RankingFailure.storage(),
+    StorageCorrupted() => const RankingFailure.corrupted(),
+  };
 }

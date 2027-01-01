@@ -916,6 +916,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your stats'**
   String get statsSection;
+
+  /// Heading above the parks the user ranked
+  ///
+  /// In en, this message translates to:
+  /// **'Your ranking'**
+  String get rankingYourTitle;
+
+  /// Says how to reorder the ranking
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the handle to put your favorite first.'**
+  String get rankingHelp;
+
+  /// Shown instead of the help while no park is ranked
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing ranked yet. Add parks from the list below, then drag them into order.'**
+  String get rankingEmpty;
+
+  /// Heading above the parks without a rank
+  ///
+  /// In en, this message translates to:
+  /// **'Not ranked yet'**
+  String get rankingUnrankedTitle;
+
+  /// The number of a park's place in the ranking
+  ///
+  /// In en, this message translates to:
+  /// **'{rank}'**
+  String rankingRankNumber(int rank);
+
+  /// Screen reader text of a park's place in the ranking
+  ///
+  /// In en, this message translates to:
+  /// **'Rank {rank}'**
+  String rankingRankLabel(int rank);
+
+  /// Button that ranks a park
+  ///
+  /// In en, this message translates to:
+  /// **'Add {park} to your ranking'**
+  String rankingAddTooltip(String park);
+
+  /// Button that takes a park out of the ranking
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {park} from your ranking'**
+  String rankingRemoveTooltip(String park);
+
+  /// The ranking could not be read or written
+  ///
+  /// In en, this message translates to:
+  /// **'Wildlog couldn\'t read or save your ranking.'**
+  String get rankingErrorStorage;
+
+  /// The stored ranking is not understandable
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved ranking couldn\'t be read. Your next change replaces it.'**
+  String get rankingErrorCorrupted;
 }
 
 class _AppLocalizationsDelegate

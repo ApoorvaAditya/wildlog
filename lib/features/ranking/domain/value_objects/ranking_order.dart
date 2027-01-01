@@ -12,7 +12,9 @@ abstract class RankingOrder with _$RankingOrder {
   const factory _internal(List<ParkId> parkIds) = _RankingOrder;
 
   /// The order of [parkIds]. A park named twice keeps its first place.
-  factory of(Iterable<ParkId> parkIds) =>
+  // Not a constructor: a validated type has no public one with arguments.
+  // ignore: prefer_constructors_over_static_methods
+  static RankingOrder of(Iterable<ParkId> parkIds) =>
       RankingOrder._internal(List.unmodifiable(<ParkId>{...parkIds}));
 
   /// Nothing ranked.

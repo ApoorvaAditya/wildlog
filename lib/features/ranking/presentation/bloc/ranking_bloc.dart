@@ -68,8 +68,9 @@ class RankingBloc extends Bloc<RankingEvent, RankingState> {
     Emitter<RankingState> emit,
   ) => switch (state) {
     final RankingLoaded current => _save(current, country, change, emit),
-    RankingInitial() || RankingLoading() || RankingError() =>
-      Future<void>.value(),
+    RankingInitial() ||
+    RankingLoading() ||
+    RankingError() => Future<void>.value(),
   };
 
   Future<void> _save(

@@ -17,7 +17,9 @@ abstract class CountryCode with _$CountryCode {
   static final RegExp _pattern = RegExp(r'^[A-Z]{2}$');
 
   /// The code of [country], which is valid already.
-  factory of(Country country) => CountryCode._internal(country.code);
+  // Not a constructor: a validated type has no public one with arguments.
+  // ignore: prefer_constructors_over_static_methods
+  static CountryCode of(Country country) => CountryCode._internal(country.code);
 
   /// Validates [input].
   static Either<ValueFailure<String>, CountryCode> create(String input) =>

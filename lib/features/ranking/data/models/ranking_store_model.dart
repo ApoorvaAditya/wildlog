@@ -1,5 +1,5 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:fpdart/fpdart.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_id.dart';
 import 'package:wildlog/features/ranking/domain/entities/park_ranking.dart';
 import 'package:wildlog/features/ranking/domain/entities/park_rankings.dart';
@@ -53,19 +53,18 @@ abstract class RankingStoreModel with _$RankingStoreModel {
   static Option<Map<CountryCode, ParkRanking>> _entry(
     String code,
     RankingModel model,
-  ) => CountryCode.create(code)
-      .toOption()
-      .map((code) => {code: model.toDomain()});
+  ) =>
+      CountryCode.create(code)
+          .toOption()
+          .map((code) => {code: model.toDomain()});
 }
 
 /// One stored ranking. Raw and unvalidated.
 @freezed
 abstract class RankingModel with _$RankingModel {
   /// Creates a model from raw fields.
-  const factory({
-    required List<String> parkIds,
-    required DateTime updatedAt,
-  }) = _RankingModel;
+  const factory({required List<String> parkIds, required DateTime updatedAt}) =
+      _RankingModel;
 
   const new _();
 
