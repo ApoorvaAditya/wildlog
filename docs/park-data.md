@@ -67,8 +67,13 @@ stay as the first-run fallback.
 - `location` is a point the pin can stand on; for parks that are mostly
   water it is the main visitor area.
 - `bestMonths` are rough suggestions, not agency data.
-- `description` and `photo` (its `credit` and `alt` text) go with the picture
-  at `assets/parks/photos/<id>.jpg`, 1200 x 800. See below.
+- `description` and `photo` are optional, in English. A `description` is 1
+  to 2000 characters; `photo.credit` and `photo.alt` (what the picture
+  shows, for screen readers) are 1 to 500 each, and both are required when
+  `photo` is written.
+- The picture of a park with a `photo` is
+  `assets/parks/photos/<id>.jpg`, 1200 x 800. A missing file leaves the page
+  without a picture (ADR 26).
 - An app refuses a park file of another `schemaVersion` and an index of a
   newer one, and leaves out (and logs) any park or country with an invalid
   field rather than hiding the others.

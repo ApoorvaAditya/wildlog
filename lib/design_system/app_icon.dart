@@ -104,6 +104,13 @@ abstract final class AppIcons {
     sfSymbol: 'checkmark',
   );
 
+  /// Cannot be chosen.
+  static const AppIcon lock = AppIcon._(
+    material: Icons.lock_outline,
+    cupertino: CupertinoIcons.lock,
+    sfSymbol: 'lock',
+  );
+
   /// Choose from a list.
   static const AppIcon choose = AppIcon._(
     material: Icons.unfold_more,

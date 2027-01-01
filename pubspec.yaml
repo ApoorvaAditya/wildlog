@@ -103,6 +103,8 @@ flutter:
   assets:
     # The park data file of each country (see docs/park-data.md).
     - assets/parks/
+    # One picture per park, named by its id (ADR 26).
+    - assets/parks/photos/
   # Bundled so the look works offline. SIL Open Font License, except
   # Yellowtail (Apache License 2.0); the license texts are next to the files.
   fonts:

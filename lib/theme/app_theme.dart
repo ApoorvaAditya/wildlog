@@ -78,6 +78,17 @@ abstract final class AppTheme {
     );
   }
 
+  /// The colours of a stamp stuck on a page of brightness [page]: paper and
+  /// ink of the other brightness, so bone on the field theme and spruce in
+  /// daylight.
+  static ColorScheme stampColors(
+    Brightness page, {
+    required bool highContrast,
+  }) => _colors(switch (page) {
+    Brightness.dark => Brightness.light,
+    Brightness.light => Brightness.dark,
+  }, highContrast: highContrast);
+
   /// Status bar icons that show on a ground of the theme's [brightness].
   static SystemUiOverlayStyle overlayStyle(Brightness brightness) =>
       SystemUiOverlayStyle(

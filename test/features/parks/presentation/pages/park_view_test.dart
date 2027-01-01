@@ -1,11 +1,17 @@
+import 'package:app_core/app_core.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/domain/failures/park_failure.dart';
+import 'package:wildlog/features/parks/domain/value_objects/park_description.dart';
+import 'package:wildlog/features/parks/domain/value_objects/park_photo.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
 import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
+import 'package:wildlog/features/parks/presentation/widgets/park_photo_header.dart';
 import 'package:wildlog/features/visits/domain/failures/visit_failure.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/theme/app_theme.dart';
@@ -13,9 +19,16 @@ import 'package:wildlog/theme/app_theme.dart';
 import '../../../visits/helpers.dart';
 import '../../helpers.dart';
 import 'parks_test_app.dart';
+import 'photo_bundle.dart';
+
+/// What a screen reader is told of the place of the status named [label].
+SemanticsNode _radio(WidgetTester tester, String label) =>
+    tester.getSemantics(find.text(label));
 
 void main() {
   final loaded = loadedOf({'zion': ParkStatus.mostlyComplete});
+
+  setUpAll(() => registerFallbackValue(const ParksEvent.started()));
 
   testWidgets('shows the park and its status', (tester) async {
     await pumpParksPage(
@@ -28,10 +41,8 @@ void main() {
     expect(find.text('Established 1919'), findsOneWidget);
     expect(find.text('Best months: Apr, Oct'), findsOneWidget);
     expect(find.text('Your status'), findsOneWidget);
-    ChoiceChip chip(String label) =>
-        tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, label));
-    expect(chip('Mostly complete').selected, isTrue);
-    expect(chip('Completed').selected, isFalse);
+    expect(_radio(tester, 'Mostly complete'), isSemantics(isChecked: true));
+    expect(_radio(tester, 'Completed'), isSemantics(isChecked: false));
   });
 
   testWidgets('a park with no best months leaves them out', (tester) async {
@@ -46,39 +57,55 @@ void main() {
   testWidgets('choosing a status sets it', (tester) async {
     final bloc = parksBlocWith(loaded);
     await pumpParksPage(tester, const ParkView(parkId: 'zion'), bloc: bloc);
+    await tester.ensureVisible(find.text('Completed'));
     await tester.tap(find.text('Completed'));
-    verify(
-      () => bloc.add(
-        ParksEvent.statusChanged(
-          parkId: parkIdOf('zion'),
-          status: ParkStatus.completed,
+    await tester.ensureVisible(find.text('Not visited'));
+    await tester.tap(find.text('Not visited'));
+    for (final status in [ParkStatus.completed, ParkStatus.notVisited]) {
+      verify(
+        () => bloc.add(
+          ParksEvent.statusChanged(parkId: parkIdOf('zion'), status: status),
         ),
-      ),
-    ).called(1);
+      ).called(1);
+    }
   });
 
   testWidgets('a park with a visit cannot be marked not visited', (
     tester,
   ) async {
+    final bloc = parksBlocWith(loaded);
     await pumpParksPage(
       tester,
       const ParkView(parkId: 'zion'),
-      bloc: parksBlocWith(loaded),
+      bloc: bloc,
       visits: visitsBlocWith(VisitsState.loaded(visits: [visitOf()])),
     );
-    ChoiceChip chip(String label) =>
-        tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, label));
-    expect(chip('Not visited').onSelected, isNull);
-    expect(chip('Completed').onSelected, isNotNull);
     expect(
       find.text(
         "You've logged a visit here, so it can't be marked not visited.",
       ),
       findsOneWidget,
     );
+    await tester.ensureVisible(find.text('Not visited'));
+    await tester.tap(find.text('Not visited'));
+    verifyNever(() => bloc.add(any()));
+    expect(find.text('Park no.'), findsOneWidget);
+    expect(find.text('Visits'), findsOneWidget);
+    expect(find.text('Days'), findsOneWidget);
   });
 
-  testWidgets('a park without a visit can be marked not visited', (
+  testWidgets('while the visits load there are no facts', (tester) async {
+    await pumpParksPage(
+      tester,
+      const ParkView(parkId: 'zion'),
+      bloc: parksBlocWith(loaded),
+      visits: visitsBlocWith(const VisitsState.loading()),
+    );
+    expect(find.text('Park no.'), findsNothing);
+    expect(find.text('Your status'), findsOneWidget);
+  });
+
+  testWidgets('a park without a visit has no facts and no lock', (
     tester,
   ) async {
     await pumpParksPage(
@@ -86,13 +113,128 @@ void main() {
       const ParkView(parkId: 'zion'),
       bloc: parksBlocWith(loaded),
     );
-    expect(
-      tester
-          .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Not visited'))
-          .onSelected,
-      isNotNull,
-    );
+    expect(find.text('Park no.'), findsNothing);
     expect(find.textContaining("can't be marked"), findsNothing);
+  });
+
+  group('photo and description', () {
+    setUp(() {
+      imageCache
+        ..clear()
+        ..clearLiveImages();
+    });
+
+    final park = parkOf().copyWith(
+      description: ParkDescription.create(
+        List.filled(60, 'Red cliffs over a narrow canyon.').join(' '),
+      ).toOption(),
+      photo: ParkPhoto.create(
+        credit: 'NPS / Jane Doe',
+        alt: 'Cliffs at sunset',
+      ).toOption(),
+    );
+    final state = ParksState.loaded(
+      countries: NonEmptyList.fromList([unitedStates])
+          .getOrElse(() => fail('no country')),
+      overview: ParkOverview(
+        catalog: catalogOf([park]),
+        progress: progressOf(const {}),
+      ),
+    );
+
+    Future<void> open(
+      WidgetTester tester, {
+      required bool hasFile,
+      ThemeData? theme,
+      TextDirection direction = TextDirection.ltr,
+    }) async {
+      await pumpParksPage(
+        tester,
+        Builder(
+          builder: (context) => TextButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => DefaultAssetBundle(
+                  bundle: PhotoBundle(hasFile: hasFile),
+                  child: Directionality(
+                    textDirection: direction,
+                    child: const ParkView(parkId: 'zion'),
+                  ),
+                ),
+              ),
+            ),
+            child: const Text('open'),
+          ),
+        ),
+        bloc: parksBlocWith(state),
+        theme: theme,
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    Color? barColor(WidgetTester tester) =>
+        tester.widget<AppBar>(find.byType(AppBar)).backgroundColor;
+
+    for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+      testWidgets('shows them, credit and all (${platform.name})', (
+        tester,
+      ) async {
+        final semantics = tester.ensureSemantics();
+        await open(
+          tester,
+          hasFile: true,
+          theme: AppTheme.dark().copyWith(platform: platform),
+        );
+        expect(find.byType(ParkPhotoHeader), findsOneWidget);
+        expect(find.bySemanticsLabel('Cliffs at sunset'), findsOneWidget);
+        expect(find.textContaining('Red cliffs'), findsOneWidget);
+        expect(find.text('Photo: NPS / Jane Doe'), findsOneWidget);
+        expect(find.byType(BackButton), findsOneWidget);
+        expect(barColor(tester), isNull);
+
+        // Once the picture has gone, the bar covers what scrolls under it.
+        await tester.drag(find.byType(ListView), const Offset(0, -500));
+        await tester.pumpAndSettle();
+        expect(barColor(tester), AppTheme.dark().colorScheme.surface);
+        semantics.dispose();
+      });
+    }
+
+    for (final direction in TextDirection.values) {
+      testWidgets('fits 360 wide at twice the text size (${direction.name})', (
+        tester,
+      ) async {
+        tester.view
+          ..physicalSize = const Size(360, 780)
+          ..devicePixelRatio = 1;
+        tester.platformDispatcher.textScaleFactorTestValue = 2;
+        addTearDown(tester.view.reset);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await open(tester, hasFile: true, direction: direction);
+        for (var i = 0; i < 12; i++) {
+          await tester.drag(find.byType(ListView), const Offset(0, -400));
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+        }
+        expect(find.text('Your visits'), findsOneWidget);
+      });
+    }
+
+    testWidgets('a missing file leaves the page without a picture', (
+      tester,
+    ) async {
+      await open(tester, hasFile: false);
+      expect(find.byType(ParkPhotoHeader), findsNothing);
+      expect(find.textContaining('Photo:'), findsNothing);
+      expect(find.textContaining('Red cliffs'), findsOneWidget);
+      expect(find.byType(BackButton), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
   });
 
   testWidgets('an unknown or invalid park id is not found', (tester) async {
@@ -155,6 +297,8 @@ void main() {
         visited: visited,
       );
       await tester.scrollUntilVisible(find.text('Log a visit'), 100);
+      await tester.ensureVisible(find.text('Log a visit'));
+      await tester.pumpAndSettle();
       expect(find.text('Your visits'), findsOneWidget);
       expect(find.text('No visits logged yet.'), findsOneWidget);
       await tester.tap(find.text('Log a visit'));
@@ -187,6 +331,8 @@ void main() {
         visited: visited,
       );
       await tester.scrollUntilVisible(find.text('Log a visit'), 100);
+      await tester.ensureVisible(find.text('Log a visit'));
+      await tester.pumpAndSettle();
       expect(find.text('Apr 10, 2026 to Apr 12, 2026'), findsOneWidget);
       expect(find.text('With Sam, Lee'), findsOneWidget);
       expect(find.text('Jul 4, 2019'), findsOneWidget);

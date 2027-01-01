@@ -6,9 +6,11 @@ import 'package:wildlog/features/parks/domain/value_objects/country.dart';
 import 'package:wildlog/features/parks/domain/value_objects/established_year.dart';
 import 'package:wildlog/features/parks/domain/value_objects/geo_point.dart';
 import 'package:wildlog/features/parks/domain/value_objects/month.dart';
+import 'package:wildlog/features/parks/domain/value_objects/park_description.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_designation.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_id.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_name.dart';
+import 'package:wildlog/features/parks/domain/value_objects/park_photo.dart';
 import 'package:wildlog/features/parks/domain/value_objects/region_code.dart';
 import 'package:wildlog/features/parks/domain/value_objects/source_id.dart';
 
@@ -18,7 +20,8 @@ part 'park_model.g.dart';
 /// A park as written in a park data file. [regions] are ISO 3166-2 codes;
 /// [sources] maps whose data (such as `nps`) to the park's id there. Raw and
 /// unvalidated; [toDomain] validates. [designation] is written only for a park
-/// that is not plainly a "National Park".
+/// that is not plainly a "National Park". [description] and [photo] may be
+/// left out.
 @freezed
 abstract class ParkModel with _$ParkModel {
   /// Creates a model from raw fields.
@@ -31,6 +34,8 @@ abstract class ParkModel with _$ParkModel {
     required int established,
     required List<int> bestMonths,
     @Default('nationalPark') String designation,
+    String? description,
+    ParkPhotoModel? photo,
   }) = _ParkModel;
 
   const new _();
@@ -40,7 +45,26 @@ abstract class ParkModel with _$ParkModel {
 
   /// The park in [country], or `None` when any field is invalid (an unknown
   /// region, month or designation included).
-  Option<Park> toDomain(Country country) {
+  Option<Park> toDomain(Country country) => _parkIn(country).flatMap(
+    (park) =>
+        _optional(
+          description,
+          (text) => ParkDescription.create(text).toOption(),
+        ).flatMap(
+          (description) => _optional(photo, (model) => model.toDomain()).map(
+            (photo) => park.copyWith(description: description, photo: photo),
+          ),
+        ),
+  );
+
+  /// What is left out stays out; what is written has to be valid.
+  static Option<Option<T>> _optional<R extends Object, T>(
+    R? raw,
+    Option<T> Function(R raw) validate,
+  ) => Option.fromNullable(raw)
+      .match(() => const Some(None()), (raw) => validate(raw).map(Some.new));
+
+  Option<Park> _parkIn(Country country) {
     final regionCodes = _all(
       regions.map((r) => RegionCode.create(r, country).toOption()),
     );
@@ -87,6 +111,23 @@ abstract class ParkModel with _$ParkModel {
         const Some([]),
         (all, option) => all.flatMap((list) => option.map((v) => [...list, v])),
       );
+}
+
+/// What the park data file says about a park's picture.
+@freezed
+abstract class ParkPhotoModel with _$ParkPhotoModel {
+  /// Creates a model from raw fields.
+  const factory({required String credit, required String alt}) =
+      _ParkPhotoModel;
+
+  const new _();
+
+  /// Decodes a model from JSON.
+  factory fromJson(Map<String, dynamic> json) => _$ParkPhotoModelFromJson(json);
+
+  /// The picture's facts, or `None` when either is empty or too long.
+  Option<ParkPhoto> toDomain() =>
+      ParkPhoto.create(credit: credit, alt: alt).toOption();
 }
 
 /// A point as written in the park data file.
