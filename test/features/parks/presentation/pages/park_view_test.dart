@@ -57,6 +57,44 @@ void main() {
     ).called(1);
   });
 
+  testWidgets('a park with a visit cannot be marked not visited', (
+    tester,
+  ) async {
+    await pumpParksPage(
+      tester,
+      const ParkView(parkId: 'zion'),
+      bloc: parksBlocWith(loaded),
+      visits: visitsBlocWith(VisitsState.loaded(visits: [visitOf()])),
+    );
+    ChoiceChip chip(String label) =>
+        tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, label));
+    expect(chip('Not visited').onSelected, isNull);
+    expect(chip('Completed').onSelected, isNotNull);
+    expect(
+      find.text(
+        "You've logged a visit here, so it can't be marked not visited.",
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a park without a visit can be marked not visited', (
+    tester,
+  ) async {
+    await pumpParksPage(
+      tester,
+      const ParkView(parkId: 'zion'),
+      bloc: parksBlocWith(loaded),
+    );
+    expect(
+      tester
+          .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Not visited'))
+          .onSelected,
+      isNotNull,
+    );
+    expect(find.textContaining("can't be marked"), findsNothing);
+  });
+
   testWidgets('an unknown or invalid park id is not found', (tester) async {
     for (final id in ['acadia', 'Not A Park']) {
       await pumpParksPage(

@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "country": "US",
   "kind": "nationalPark",
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "parks": [
     {
       "id": "acadia",
@@ -994,6 +994,28 @@
         7,
         8,
         9
+      ]
+    },
+    {
+      "id": "ocmulgee-mounds",
+      "name": "Ocmulgee Mounds",
+      "sources": {
+        "nps": "ocmu"
+      },
+      "regions": [
+        "US-GA"
+      ],
+      "location": {
+        "lat": 32.84,
+        "lng": -83.6
+      },
+      "established": 2026,
+      "bestMonths": [
+        3,
+        4,
+        5,
+        10,
+        11
       ]
     },
     {

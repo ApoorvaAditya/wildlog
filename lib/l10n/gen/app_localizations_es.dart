@@ -140,15 +140,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeViewList => 'Lista';
 
   @override
-  String parkStatusCount(String status, int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
-    return '$status: $countString';
-  }
-
-  @override
   String get parkStatusCompleted => 'Completado';
 
   @override
@@ -226,21 +217,6 @@ class AppLocalizationsEs extends AppLocalizations {
     final String totalString = totalNumberFormat.format(total);
 
     return '/ $totalString';
-  }
-
-  @override
-  String get parksCompletedCaption => 'parques completados';
-
-  @override
-  String parksCompletedSemanticLabel(int completed, int total) {
-    final intl.NumberFormat completedNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String completedString = completedNumberFormat.format(completed);
-    final intl.NumberFormat totalNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String totalString = totalNumberFormat.format(total);
-
-    return '$completedString de $totalString parques completados';
   }
 
   @override
@@ -386,17 +362,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get homeCountryLabel => 'País';
-
-  @override
-  String get homeViewGlobe => 'Globo';
-
-  @override
-  String get parkGlobeSemanticLabel =>
-      'Globo de parques. Usa la lista para abrir uno.';
-
-  @override
-  String get parkGlobeUnavailable =>
-      'El globo no se puede mostrar en este dispositivo. El mapa y la lista siguen funcionando.';
 
   @override
   String get statsOpenTooltip => 'Estadísticas';
@@ -722,4 +687,53 @@ class AppLocalizationsEs extends AppLocalizations {
 
     return '$visitedString de $totalString parques';
   }
+
+  @override
+  String parksVisitedCaption(double share) {
+    final intl.NumberFormat shareNumberFormat =
+        intl.NumberFormat.percentPattern(localeName);
+    final String shareString = shareNumberFormat.format(share);
+
+    return 'parques visitados · $shareString';
+  }
+
+  @override
+  String parksVisitedSemanticLabel(int visited, int total, double share) {
+    final intl.NumberFormat visitedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String visitedString = visitedNumberFormat.format(visited);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+    final intl.NumberFormat shareNumberFormat =
+        intl.NumberFormat.percentPattern(localeName);
+    final String shareString = shareNumberFormat.format(share);
+
+    return '$visitedString de $totalString parques visitados, $shareString';
+  }
+
+  @override
+  String parksShare(double share) {
+    final intl.NumberFormat shareNumberFormat =
+        intl.NumberFormat.percentPattern(localeName);
+    final String shareString = shareNumberFormat.format(share);
+
+    return '$shareString';
+  }
+
+  @override
+  String parkStatusCountShare(String status, int count, double share) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat shareNumberFormat =
+        intl.NumberFormat.percentPattern(localeName);
+    final String shareString = shareNumberFormat.format(share);
+
+    return '$status: $countString, $shareString';
+  }
+
+  @override
+  String get parkStatusVisitedHint =>
+      'Registraste una visita aquí, así que no se puede marcar como no visitado.';
 }

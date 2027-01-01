@@ -156,19 +156,6 @@
   "@homeViewList": {
     "description": "Home screen option that shows parks as a list."
   },
-  "parkStatusCount": "{status}: {count}",
-  "@parkStatusCount": {
-    "description": "How many parks have a status, e.g. \"Completed: 12\".",
-    "placeholders": {
-      "status": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
   "parkStatusCompleted": "Completed",
   "@parkStatusCompleted": {
     "description": "Park status: the user has seen what they wanted to see."
@@ -266,24 +253,6 @@
   "@parksCompletedOfTotal": {
     "description": "After the big number of completed parks: out of how many.",
     "placeholders": {
-      "total": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "parksCompletedCaption": "parks completed",
-  "@parksCompletedCaption": {
-    "description": "Caption under the number of completed parks."
-  },
-  "parksCompletedSemanticLabel": "{completed} of {total} parks completed",
-  "@parksCompletedSemanticLabel": {
-    "description": "Screen reader text for the number of completed parks.",
-    "placeholders": {
-      "completed": {
-        "type": "int",
-        "format": "decimalPattern"
-      },
       "total": {
         "type": "int",
         "format": "decimalPattern"
@@ -477,18 +446,6 @@
   "homeCountryLabel": "Country",
   "@homeCountryLabel": {
     "description": "Screen reader label of the choice of country on the home screen."
-  },
-  "homeViewGlobe": "Globe",
-  "@homeViewGlobe": {
-    "description": "Choice on the home screen that shows the parks on a globe."
-  },
-  "parkGlobeSemanticLabel": "Globe of parks. Use the list to open one.",
-  "@parkGlobeSemanticLabel": {
-    "description": "Screen reader label of the globe on the home screen."
-  },
-  "parkGlobeUnavailable": "The globe can't be shown on this device. The map and the list still work.",
-  "@parkGlobeUnavailable": {
-    "description": "Shown in place of the globe when the device cannot draw it."
   },
   "statsOpenTooltip": "Stats",
   "@statsOpenTooltip": {
@@ -789,5 +746,64 @@
         "format": "decimalPattern"
       }
     }
+  },
+  "parksVisitedCaption": "parks visited · {share}",
+  "@parksVisitedCaption": {
+    "description": "Under the big count: the share of all parks visited, e.g. \"parks visited · 18%\".",
+    "placeholders": {
+      "share": {
+        "type": "double",
+        "format": "percentPattern"
+      }
+    }
+  },
+  "parksVisitedSemanticLabel": "{visited} of {total} parks visited, {share}",
+  "@parksVisitedSemanticLabel": {
+    "description": "Screen reader text for the number of parks visited.",
+    "placeholders": {
+      "visited": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "share": {
+        "type": "double",
+        "format": "percentPattern"
+      }
+    }
+  },
+  "parksShare": "{share}",
+  "@parksShare": {
+    "description": "A status's share of all parks, as a percentage.",
+    "placeholders": {
+      "share": {
+        "type": "double",
+        "format": "percentPattern"
+      }
+    }
+  },
+  "parkStatusCountShare": "{status}: {count}, {share}",
+  "@parkStatusCountShare": {
+    "description": "Screen reader text for a status card, e.g. \"Completed: 12, 18%\".",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "share": {
+        "type": "double",
+        "format": "percentPattern"
+      }
+    }
+  },
+  "parkStatusVisitedHint": "You've logged a visit here, so it can't be marked not visited.",
+  "@parkStatusVisitedHint": {
+    "description": "Under the status choices of a park that has a visit: why Not visited can't be picked."
   }
 }

@@ -13,13 +13,6 @@ extension ThemePreferencePresentation on ThemePreference {
     ThemePreference.light => ThemeMode.light,
     ThemePreference.dark => ThemeMode.dark,
   };
-
-  /// Localized label.
-  String label(AppLocalizations l10n) => switch (this) {
-    ThemePreference.system => l10n.settingsThemeSystem,
-    ThemePreference.light => l10n.settingsThemeLight,
-    ThemePreference.dark => l10n.settingsThemeDark,
-  };
 }
 
 /// Flutter-side mapping of [LocalePreference].

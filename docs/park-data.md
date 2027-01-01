@@ -63,7 +63,7 @@ stay as the first-run fallback.
 
 `test/features/parks/data/bundled_parks_test.dart` checks the index and
 every country's file: every park valid, ids unique across countries, every
-region of a mapped park outlined, and the 64 US parks with their Park
+region of a mapped park outlined, and the 65 US parks with their Park
 Service codes.
 
 ## The flat map

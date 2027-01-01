@@ -9,14 +9,12 @@ import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/domain/failures/park_failure.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
-import 'package:wildlog/features/parks/presentation/globe/park_globe.dart';
 import 'package:wildlog/features/parks/presentation/map/country_map.dart';
 import 'package:wildlog/features/parks/presentation/map/park_map_layout.dart';
 import 'package:wildlog/features/parks/presentation/pages/home_view.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_map.dart';
 import 'package:wildlog/theme/app_theme.dart';
 
-import '../../../../helpers/fake_globe.dart';
 import '../../helpers.dart';
 import 'parks_test_app.dart';
 
@@ -32,35 +30,19 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('starts on the globe and taps on it open parks', (tester) async {
-    final visited = <String>[];
-    await pumpParksPage(
-      tester,
-      const HomeView(),
-      bloc: parksBlocWith(loaded),
-      visited: visited,
-    );
-    await tester.pump();
-    expect(find.byType(ParkGlobe), findsOneWidget);
-    expect(find.byType(ParkMap), findsNothing);
-    expect(FakeGlobe.current.count('parks'), 1);
-    FakeGlobe.current.tap(37.31, -113.04);
-    await tester.pumpAndSettle();
-    expect(visited, ['/parks/zion']);
-  });
-
   testWidgets('shows the counts and the map', (tester) async {
     await pumpParksPage(tester, const HomeView(), bloc: parksBlocWith(loaded));
     await showMap(tester);
 
     final semantics = tester.ensureSemantics();
     expect(find.text('Wildlog'), findsOneWidget);
-    expect(find.text('1 / 3', findRichText: true), findsOneWidget);
-    expect(find.text('parks completed'), findsOneWidget);
-    expect(find.bySemanticsLabel('1 of 3 parks completed'), findsOneWidget);
-    expect(find.bySemanticsLabel('Mostly complete: 0'), findsOneWidget);
-    expect(find.bySemanticsLabel('Need to go back: 1'), findsOneWidget);
-    expect(find.bySemanticsLabel('Not visited: 1'), findsOneWidget);
+    expect(find.text('2 / 3', findRichText: true), findsOneWidget);
+    expect(find.text('parks visited · 67%'), findsOneWidget);
+    expect(find.bySemanticsLabel('2 of 3 parks visited, 67%'), findsOneWidget);
+    expect(find.bySemanticsLabel('Completed: 1, 33%'), findsOneWidget);
+    expect(find.bySemanticsLabel('Mostly complete: 0, 0%'), findsOneWidget);
+    expect(find.bySemanticsLabel('Need to go back: 1, 33%'), findsOneWidget);
+    expect(find.bySemanticsLabel('Not visited: 1, 33%'), findsOneWidget);
     expect(find.byType(ParkMap), findsOneWidget);
     expect(find.text('Not on the map'), findsOneWidget);
     semantics.dispose();
@@ -100,6 +82,8 @@ void main() {
           matching: find.byType(CustomPaint),
         )
         .first;
+    await tester.ensureVisible(map);
+    await tester.pumpAndSettle();
     final box = tester.renderObject<RenderBox>(map);
     final zion = ParkMapLayout.of(
       overviewOf(),
@@ -276,9 +260,7 @@ void main() {
       );
       expect(find.byType(ParkMap), findsNothing);
       expect(find.text('Map'), findsNothing);
-      expect(find.byType(ParkGlobe), findsOneWidget);
-      await tester.tap(find.text('List'));
-      await tester.pumpAndSettle();
+      expect(find.text('List'), findsNothing);
       expect(find.text('Banff'), findsOneWidget);
       expect(find.text('AB'), findsNothing);
     });
