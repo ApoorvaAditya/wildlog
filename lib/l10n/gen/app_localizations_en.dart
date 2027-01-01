@@ -758,9 +758,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rankingYourTitle => 'Your ranking';
 
   @override
-  String get rankingHelp => 'Drag the handle to put your favorite first.';
-
-  @override
   String get rankingEmpty =>
       'Parks you\'ve been to show up here. Set a park\'s status or log a visit to add one.';
 

@@ -530,9 +530,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String get rankingYourTitle => pseudoLocalize(super.rankingYourTitle);
 
   @override
-  String get rankingHelp => pseudoLocalize(super.rankingHelp);
-
-  @override
   String get rankingEmpty => pseudoLocalize(super.rankingEmpty);
 
   @override

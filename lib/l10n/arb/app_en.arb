@@ -884,13 +884,9 @@
   "@rankingYourTitle": {
     "description": "Heading above the parks the user has been to, in their order"
   },
-  "rankingHelp": "Drag the handle to put your favorite first.",
-  "@rankingHelp": {
-    "description": "Says how to reorder the ranking"
-  },
   "rankingEmpty": "Parks you've been to show up here. Set a park's status or log a visit to add one.",
   "@rankingEmpty": {
-    "description": "Shown instead of the help while the user has been to no park"
+    "description": "Shown while the user has been to no park"
   },
   "rankingRankNumber": "{rank}",
   "@rankingRankNumber": {

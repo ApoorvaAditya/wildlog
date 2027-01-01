@@ -153,7 +153,6 @@
   "calendarYearLabel": "Año",
   "calendarNoVisits": "No hay visitas registradas en {year}.",
   "rankingYourTitle": "Tu clasificación",
-  "rankingHelp": "Arrastra el asa para poner tu favorito primero.",
   "rankingEmpty": "Aquí aparecen los parques en los que has estado. Marca el estado de un parque o registra una visita para añadir uno.",
   "rankingRankNumber": "{rank}",
   "rankingRankLabel": "Puesto {rank}",

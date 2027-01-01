@@ -6,7 +6,8 @@ import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/theme_context.dart';
 
 /// A park's description, cut to [shownLines] with "Read more" when it is
-/// longer. It is park data, so it reads as English, left to right.
+/// longer. It is park data, so it reads as English, left to right. Its lines
+/// fill the width, except at large text, where that would tear holes in them.
 class ParkDescriptionText extends HookWidget {
   /// Shows [description].
   const new(this.description, {super.key});
@@ -16,6 +17,9 @@ class ParkDescriptionText extends HookWidget {
 
   /// How many lines show before "Read more".
   static const int shownLines = 4;
+
+  /// From this share of the normal text size, the right edge is ragged.
+  static const double _raggedScale = 1.3;
 
   @override
   Widget build(BuildContext context) {
@@ -49,6 +53,9 @@ class ParkDescriptionText extends HookWidget {
               description.value,
               locale: ParkNameText.dataLocale,
               textDirection: TextDirection.ltr,
+              textAlign: scaler.scale(10) > 10 * _raggedScale
+                  ? TextAlign.start
+                  : TextAlign.justify,
               style: style,
               maxLines: isOpen.value ? null : shownLines,
               overflow: isOpen.value ? null : TextOverflow.ellipsis,

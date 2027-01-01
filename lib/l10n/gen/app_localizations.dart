@@ -1013,13 +1013,7 @@ abstract class AppLocalizations {
   /// **'Your ranking'**
   String get rankingYourTitle;
 
-  /// Says how to reorder the ranking
-  ///
-  /// In en, this message translates to:
-  /// **'Drag the handle to put your favorite first.'**
-  String get rankingHelp;
-
-  /// Shown instead of the help while the user has been to no park
+  /// Shown while the user has been to no park
   ///
   /// In en, this message translates to:
   /// **'Parks you\'ve been to show up here. Set a park\'s status or log a visit to add one.'**

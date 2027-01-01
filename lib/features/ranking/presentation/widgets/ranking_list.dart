@@ -111,7 +111,7 @@ class RankingList extends StatelessWidget {
         SliverToBoxAdapter(
           child: SectionHeading(
             l10n.rankingYourTitle,
-            help: ranked.isEmpty ? l10n.rankingEmpty : l10n.rankingHelp,
+            help: ranked.isEmpty ? l10n.rankingEmpty : null,
           ),
         ),
         SliverReorderableList(
