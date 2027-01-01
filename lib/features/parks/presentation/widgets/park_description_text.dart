@@ -8,6 +8,9 @@ import 'package:wildlog/theme/theme_context.dart';
 /// A park's description, cut to [shownLines] with "Read more" when it is
 /// longer. It is park data, so it reads as English, left to right. Its lines
 /// fill the width, except at large text, where that would tear holes in them.
+///
+/// It leaves the gap to what comes below: the foot of the button's target, or
+/// as much without a button.
 class ParkDescriptionText extends HookWidget {
   /// Shows [description].
   const new(this.description, {super.key});
@@ -90,7 +93,9 @@ class ParkDescriptionText extends HookWidget {
                     ),
                   ),
                 ),
-              ),
+              )
+            else
+              SizedBox(height: context.spacing.lg),
           ],
         );
       },

@@ -233,11 +233,10 @@ class _Park extends HookWidget {
                       )) ...[
                         SizedBox(height: context.spacing.md),
                         ParkDescriptionText(description),
-                      ],
-                      if (rank.isSome() || facts.isSome()) ...[
+                      ] else
                         SizedBox(height: context.spacing.md),
+                      if (rank.isSome() || facts.isSome())
                         ParkVisitFactsRow(rank: rank, facts: facts),
-                      ],
                       SectionHeading(l10n.parkStatusSection),
                       ParkStatusPicker(
                         status: overview.statusOf(park),

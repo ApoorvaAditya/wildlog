@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,8 +13,8 @@ import 'package:wildlog/theme/theme_context.dart';
 /// below, where it says who took it. It is bundled with the app (ADR 26).
 ///
 /// The whole picture is below the status bar, or the bar would cover what it
-/// is about. Behind the bar is a mirror image of its upper edge, so that the
-/// sky goes on, with a shade so that the time reads on any picture.
+/// is about. Behind the bar its upper edge is drawn out, so that the sky goes
+/// on, with a shade so that the time reads on any picture.
 class ParkPhotoHeader extends StatelessWidget {
   /// Shows the picture of the park with id [parkId].
   const new({
@@ -42,6 +43,10 @@ class ParkPhotoHeader extends StatelessWidget {
 
   /// The width of the bundled files; decoding wider gains nothing.
   static const int _sourceWidth = 1200;
+
+  /// How far the upper edge is drawn out behind the status bar, and blurred.
+  static const double _edgeStretch = 40;
+  static const double _edgeBlur = 10;
 
   /// Where the file of the park with id [parkId] is.
   static String assetOf(ParkId parkId) =>
@@ -86,10 +91,22 @@ class ParkPhotoHeader extends StatelessWidget {
                 right: 0,
                 height: bar,
                 child: ClipRect(
-                  child: OverflowBox(
-                    alignment: Alignment.bottomCenter,
-                    maxHeight: height,
-                    child: Transform.flip(flipY: true, child: picture),
+                  // Without the blur, what stands at the edge would become
+                  // stripes.
+                  child: ImageFiltered(
+                    imageFilter: ImageFilter.blur(
+                      sigmaX: _edgeBlur,
+                      tileMode: TileMode.clamp,
+                    ),
+                    child: OverflowBox(
+                      alignment: Alignment.topCenter,
+                      maxHeight: height,
+                      child: Transform.scale(
+                        alignment: Alignment.topCenter,
+                        scaleY: _edgeStretch,
+                        child: picture,
+                      ),
+                    ),
                   ),
                 ),
               ),
