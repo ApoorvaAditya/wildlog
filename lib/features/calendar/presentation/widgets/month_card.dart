@@ -53,21 +53,29 @@ class MonthCard extends StatelessWidget {
       firstWeekday: MaterialLocalizations.of(context).firstDayOfWeekIndex,
     );
     final title = l10n.calendarMonth(DateTime(calendar.year, month.number));
-    final busiest = grid.days.fold(
+    int busiest(Iterable<CalendarDate> days) => days.fold(
       0,
       (most, day) => math.max(most, calendar.parksOn(day).length),
     );
     final scaler = MediaQuery.textScalerOf(context);
     final numberHeight =
         scaler.scale(context.textTheme.bodySmall?.fontSize ?? 12) * 1.5;
-    // Every day of a month is as tall as its busiest one needs.
-    final dayHeight = math.max(
-      kMinInteractiveDimension,
-      numberHeight +
-          math.min(busiest, maxBars) * (_barHeight + _barGap) +
-          (busiest > maxBars ? numberHeight : 0) +
-          context.spacing.xs,
-    );
+    // Every day of a week is as tall as its busiest one needs.
+    double heightOf(List<Option<CalendarDate>> week) {
+      final most = busiest([
+        for (final cell in week)
+          if (cell case Some(value: final day)) day,
+      ]);
+      return math.max(
+        kMinInteractiveDimension,
+        numberHeight +
+            math.min(most, maxBars) * (_barHeight + _barGap) +
+            (most > maxBars ? numberHeight : 0) +
+            context.spacing.xs,
+      );
+    }
+
+    final isEmpty = busiest(grid.days) == 0;
     final labelStyle = context.textTheme.labelSmall?.copyWith(
       color: context.colorScheme.onSurfaceVariant,
     );
@@ -91,7 +99,7 @@ class MonthCard extends StatelessWidget {
               padding: EdgeInsets.all(context.spacing.xs),
               child: Semantics(
                 header: true,
-                label: busiest == 0 ? l10n.calendarMonthEmpty(title) : title,
+                label: isEmpty ? l10n.calendarMonthEmpty(title) : title,
                 excludeSemantics: true,
                 child: Text(title, style: context.textTheme.titleMedium),
               ),
@@ -121,7 +129,7 @@ class MonthCard extends StatelessWidget {
                   for (final cell in week)
                     Expanded(
                       child: SizedBox(
-                        height: dayHeight,
+                        height: heightOf(week),
                         child: switch (cell) {
                           Some(value: final day) => _Day(
                             day: day,

@@ -7,6 +7,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:wildlog/design_system/adaptive_buttons.dart';
 import 'package:wildlog/features/calendar/presentation/widgets/month_card.dart';
 import 'package:wildlog/features/calendar/presentation/widgets/park_swatch.dart';
+import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/domain/entities/park_progress.dart';
 import 'package:wildlog/features/parks/domain/failures/park_failure.dart';
@@ -22,7 +23,7 @@ import '../../helpers.dart';
 import 'parks_test_app.dart';
 
 /// Six parks, more than a day has bars for.
-final _manyParks = [
+final List<Park> _manyParks = [
   for (final id in ['a', 'b', 'c', 'd', 'e', 'f'])
     parkOf(id: 'park-$id', name: 'Park $id', npsCode: 'npk$id'),
 ];
@@ -265,7 +266,6 @@ void main() {
             catalog: catalogOf(_manyParks),
             progress: ParkProgress.empty,
           ),
-          saveFailure: const None(),
         ),
         visits: [
           for (final (i, park) in _manyParks.take(count).indexed)

@@ -36,6 +36,9 @@ class FieldTabBar extends StatelessWidget {
   /// Height of the bar and the side of the add button.
   static const double height = 60;
 
+  /// The most a tab's label grows with the user's text size.
+  static const double maxLabelScale = 1.3;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colorScheme;
@@ -126,21 +129,31 @@ class _Tab extends StatelessWidget {
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minHeight: FieldTabBar.height),
-          padding: EdgeInsets.symmetric(vertical: context.spacing.xs),
+          padding: EdgeInsets.symmetric(
+            horizontal: context.spacing.xs / 2,
+            vertical: context.spacing.xs,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(tab.icon.of(context), color: color, size: 22),
-              // A long label or large text shrinks to stay whole.
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  tab.label,
-                  maxLines: 1,
-                  style: context.textTheme.labelSmall?.copyWith(
-                    color: color,
-                    fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
+              // A long label or large text shrinks to stay whole. Growth is
+              // capped, as in Material's navigation bar, so that a short
+              // label does not dwarf a long one beside it.
+              MediaQuery.withClampedTextScaling(
+                maxScaleFactor: FieldTabBar.maxLabelScale,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    tab.label,
+                    maxLines: 1,
+                    style: context.textTheme.labelSmall?.copyWith(
+                      color: color,
+                      fontWeight: isSelected
+                          ? FontWeight.w800
+                          : FontWeight.w600,
+                    ),
                   ),
                 ),
               ),
