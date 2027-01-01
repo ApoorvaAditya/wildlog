@@ -475,4 +475,158 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
 
   @override
   String get statsSection => pseudoLocalize(super.statsSection);
+
+  @override
+  String get tabCalendar => pseudoLocalize(super.tabCalendar);
+
+  @override
+  String calendarMonth(DateTime month) =>
+      pseudoLocalize(super.calendarMonth(month));
+
+  @override
+  String calendarMonthEmpty(String month) =>
+      pseudoLocalize(super.calendarMonthEmpty(month));
+
+  @override
+  String calendarWeekday(DateTime day) =>
+      pseudoLocalize(super.calendarWeekday(day));
+
+  @override
+  String calendarDate(DateTime date) =>
+      pseudoLocalize(super.calendarDate(date));
+
+  @override
+  String calendarDayVisits(String date, String parks) =>
+      pseudoLocalize(super.calendarDayVisits(date, parks));
+
+  @override
+  String calendarToday(String day) => pseudoLocalize(super.calendarToday(day));
+
+  @override
+  String calendarMoreParks(int count) =>
+      pseudoLocalize(super.calendarMoreParks(count));
+
+  @override
+  String get calendarLegendLabel => pseudoLocalize(super.calendarLegendLabel);
+
+  @override
+  String calendarNoVisits(String year) =>
+      pseudoLocalize(super.calendarNoVisits(year));
+
+  @override
+  String get rankingYourTitle => pseudoLocalize(super.rankingYourTitle);
+
+  @override
+  String get rankingHelp => pseudoLocalize(super.rankingHelp);
+
+  @override
+  String get rankingEmpty => pseudoLocalize(super.rankingEmpty);
+
+  @override
+  String get rankingUnrankedTitle => pseudoLocalize(super.rankingUnrankedTitle);
+
+  @override
+  String rankingRankNumber(int rank) =>
+      pseudoLocalize(super.rankingRankNumber(rank));
+
+  @override
+  String rankingRankLabel(int rank) =>
+      pseudoLocalize(super.rankingRankLabel(rank));
+
+  @override
+  String rankingAddTooltip(String park) =>
+      pseudoLocalize(super.rankingAddTooltip(park));
+
+  @override
+  String rankingRemoveTooltip(String park) =>
+      pseudoLocalize(super.rankingRemoveTooltip(park));
+
+  @override
+  String get rankingErrorStorage => pseudoLocalize(super.rankingErrorStorage);
+
+  @override
+  String get rankingErrorCorrupted =>
+      pseudoLocalize(super.rankingErrorCorrupted);
+
+  @override
+  String get parkDesignationNationalPark =>
+      pseudoLocalize(super.parkDesignationNationalPark);
+
+  @override
+  String parkDesignationNationalParkName(String name) =>
+      pseudoLocalize(super.parkDesignationNationalParkName(name));
+
+  @override
+  String get parkDesignationPreserve =>
+      pseudoLocalize(super.parkDesignationPreserve);
+
+  @override
+  String parkDesignationPreserveName(String name) =>
+      pseudoLocalize(super.parkDesignationPreserveName(name));
+
+  @override
+  String get parkDesignationOf => pseudoLocalize(super.parkDesignationOf);
+
+  @override
+  String parkDesignationOfName(String name) =>
+      pseudoLocalize(super.parkDesignationOfName(name));
+
+  @override
+  String get parkDesignationStateParks =>
+      pseudoLocalize(super.parkDesignationStateParks);
+
+  @override
+  String parkDesignationStateParksName(String name) =>
+      pseudoLocalize(super.parkDesignationStateParksName(name));
+
+  @override
+  String get ticketParkLabel => pseudoLocalize(super.ticketParkLabel);
+
+  @override
+  String ticketDateButton(String label, String date) =>
+      pseudoLocalize(super.ticketDateButton(label, date));
+
+  @override
+  String get parkMapRegionAlaska => pseudoLocalize(super.parkMapRegionAlaska);
+
+  @override
+  String get parkMapRegionHawaii => pseudoLocalize(super.parkMapRegionHawaii);
+
+  @override
+  String get parkMapRegionAmericanSamoa =>
+      pseudoLocalize(super.parkMapRegionAmericanSamoa);
+
+  @override
+  String get parkMapRegionVirginIslands =>
+      pseudoLocalize(super.parkMapRegionVirginIslands);
+
+  @override
+  String parkMapRegionVisited(int visited, int total, double share) =>
+      pseudoLocalize(super.parkMapRegionVisited(visited, total, share));
+
+  @override
+  String parkMapRegionLabel(
+    String region,
+    int visited,
+    int total,
+    double share,
+  ) => pseudoLocalize(super.parkMapRegionLabel(region, visited, total, share));
+
+  @override
+  String parkMapOpenPark(String park) =>
+      pseudoLocalize(super.parkMapOpenPark(park));
+
+  @override
+  String get parkMapZoomIn => pseudoLocalize(super.parkMapZoomIn);
+
+  @override
+  String get parkMapZoomOut => pseudoLocalize(super.parkMapZoomOut);
+
+  @override
+  String parkMapZoomInRegion(String region) =>
+      pseudoLocalize(super.parkMapZoomInRegion(region));
+
+  @override
+  String parkMapZoomOutRegion(String region) =>
+      pseudoLocalize(super.parkMapZoomOutRegion(region));
 }

@@ -203,13 +203,13 @@
   "@parkErrorCorruptedProgress": {
     "description": "Error: stored statuses are unreadable; the next save replaces them."
   },
-  "parkMapSemanticLabel": "Map of parks. Use the list to open one.",
+  "parkMapSemanticLabel": "Map of parks. To open a park, go to the Ranking tab.",
   "@parkMapSemanticLabel": {
-    "description": "Screen reader text for the map, which is not navigable by screen readers."
+    "description": "Screen reader text for the map, whose pins screen readers can't reach. Ranking is the tab named by tabRanking."
   },
   "parkMapOffMap": "Not on the map",
   "@parkMapOffMap": {
-    "description": "Header of the parks in territories the map does not show."
+    "description": "Header of the parks that no map shows."
   },
   "parkOpenHint": "Opens the park",
   "@parkOpenHint": {
@@ -785,5 +785,313 @@
   "statsSection": "Your stats",
   "@statsSection": {
     "description": "Heading of the stats on the map screen."
+  },
+  "tabCalendar": "Calendar",
+  "@tabCalendar": {
+    "description": "Tab of the bottom bar: the days of the visits."
+  },
+  "calendarMonth": "{month}",
+  "@calendarMonth": {
+    "description": "Title of a month on the calendar.",
+    "placeholders": {
+      "month": {
+        "type": "DateTime",
+        "format": "yMMMM"
+      }
+    }
+  },
+  "calendarMonthEmpty": "{month}, no visits",
+  "@calendarMonthEmpty": {
+    "description": "Screen reader title of a month without visits.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarWeekday": "{day}",
+  "@calendarWeekday": {
+    "description": "One-letter heading of a weekday column.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "EEEEE",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "calendarDate": "{date}",
+  "@calendarDate": {
+    "description": "A day of the calendar in full.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMMEEEEd"
+      }
+    }
+  },
+  "calendarDayVisits": "{date}: {parks}",
+  "@calendarDayVisits": {
+    "description": "Screen reader label of a day with visits.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "parks": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarToday": "Today, {day}",
+  "@calendarToday": {
+    "description": "Screen reader label of the current day.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarMoreParks": "+{count}",
+  "@calendarMoreParks": {
+    "description": "On a day with more parks than it shows bars for: how many more.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "calendarLegendLabel": "Parks by colour",
+  "@calendarLegendLabel": {
+    "description": "Screen reader label of the list that says which colour is which park."
+  },
+  "calendarNoVisits": "No visits logged in {year}.",
+  "@calendarNoVisits": {
+    "description": "Shown on the calendar for a year without visits.",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingYourTitle": "Your ranking",
+  "@rankingYourTitle": {
+    "description": "Heading above the parks the user ranked"
+  },
+  "rankingHelp": "Drag the handle to put your favorite first.",
+  "@rankingHelp": {
+    "description": "Says how to reorder the ranking"
+  },
+  "rankingEmpty": "Nothing ranked yet. Add parks from the list below, then drag them into order.",
+  "@rankingEmpty": {
+    "description": "Shown instead of the help while no park is ranked"
+  },
+  "rankingUnrankedTitle": "Not ranked yet",
+  "@rankingUnrankedTitle": {
+    "description": "Heading above the parks without a rank"
+  },
+  "rankingRankNumber": "{rank}",
+  "@rankingRankNumber": {
+    "description": "The number of a park's place in the ranking",
+    "placeholders": {
+      "rank": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "rankingRankLabel": "Rank {rank}",
+  "@rankingRankLabel": {
+    "description": "Screen reader text of a park's place in the ranking",
+    "placeholders": {
+      "rank": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "rankingAddTooltip": "Add {park} to your ranking",
+  "@rankingAddTooltip": {
+    "description": "Button that ranks a park",
+    "placeholders": {
+      "park": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingRemoveTooltip": "Remove {park} from your ranking",
+  "@rankingRemoveTooltip": {
+    "description": "Button that takes a park out of the ranking",
+    "placeholders": {
+      "park": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingErrorStorage": "Wildlog couldn't read or save your ranking.",
+  "@rankingErrorStorage": {
+    "description": "The ranking could not be read or written"
+  },
+  "rankingErrorCorrupted": "Your saved ranking couldn't be read. Your next change replaces it.",
+  "@rankingErrorCorrupted": {
+    "description": "The stored ranking is not understandable"
+  },
+  "parkDesignationNationalPark": "National Park",
+  "@parkDesignationNationalPark": {
+    "description": "Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language."
+  },
+  "parkDesignationNationalParkName": "{name} National Park",
+  "@parkDesignationNationalParkName": {
+    "description": "A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "parkDesignationPreserve": "National Park & Preserve",
+  "@parkDesignationPreserve": {
+    "description": "Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language."
+  },
+  "parkDesignationPreserveName": "{name} National Park & Preserve",
+  "@parkDesignationPreserveName": {
+    "description": "A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "parkDesignationOf": "National Park of",
+  "@parkDesignationOf": {
+    "description": "Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language."
+  },
+  "parkDesignationOfName": "National Park of {name}",
+  "@parkDesignationOfName": {
+    "description": "A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "parkDesignationStateParks": "National and State Parks",
+  "@parkDesignationStateParks": {
+    "description": "Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language."
+  },
+  "parkDesignationStateParksName": "{name} National and State Parks",
+  "@parkDesignationStateParksName": {
+    "description": "A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ticketParkLabel": "Park",
+  "@ticketParkLabel": {
+    "description": "Heading of the park's name on the visit permit."
+  },
+  "ticketDateButton": "{label}, {date}",
+  "@ticketDateButton": {
+    "description": "Screen reader label of a day on the visit permit, such as \"Arrive, Dec 30, 2026\".",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "parkMapRegionAlaska": "Alaska",
+  "@parkMapRegionAlaska": {
+    "description": "Name of the small map of Alaska."
+  },
+  "parkMapRegionHawaii": "Hawaii",
+  "@parkMapRegionHawaii": {
+    "description": "Name of the small map of Hawaii."
+  },
+  "parkMapRegionAmericanSamoa": "American Samoa",
+  "@parkMapRegionAmericanSamoa": {
+    "description": "Name of the small map of American Samoa."
+  },
+  "parkMapRegionVirginIslands": "Virgin Islands",
+  "@parkMapRegionVirginIslands": {
+    "description": "Name of the small map of the US Virgin Islands."
+  },
+  "parkMapRegionVisited": "{visited}/{total} visited · {share}",
+  "@parkMapRegionVisited": {
+    "description": "Under a small map, e.g. of Alaska: the parks visited there of all parks there, and their share.",
+    "placeholders": {
+      "visited": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "share": {
+        "type": "double",
+        "format": "percentPattern"
+      }
+    }
+  },
+  "parkMapRegionLabel": "{region}: {visited} of {total} {total, plural, =1{park} other{parks}} visited, {share}",
+  "@parkMapRegionLabel": {
+    "description": "Screen reader text for a small map, e.g. \"Alaska: 2 of 8 parks visited, 25%\".",
+    "placeholders": {
+      "region": {
+        "type": "String"
+      },
+      "visited": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "total": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "share": {
+        "type": "double",
+        "format": "percentPattern"
+      }
+    }
+  },
+  "parkMapOpenPark": "Open {park}",
+  "@parkMapOpenPark": {
+    "description": "Screen reader action on a small map: opens one of its parks.",
+    "placeholders": {
+      "park": {
+        "type": "String"
+      }
+    }
+  },
+  "parkMapZoomIn": "Zoom in",
+  "@parkMapZoomIn": {
+    "description": "Button that shows the map from closer."
+  },
+  "parkMapZoomOut": "Zoom out",
+  "@parkMapZoomOut": {
+    "description": "Button that shows the map from further away."
+  },
+  "parkMapZoomInRegion": "Zoom in on {region}",
+  "@parkMapZoomInRegion": {
+    "description": "Button that shows a small map, e.g. of Alaska, from closer.",
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
+  },
+  "parkMapZoomOutRegion": "Show all of {region}",
+  "@parkMapZoomOutRegion": {
+    "description": "Button that shows the whole of a small map, e.g. of Alaska, again.",
+    "placeholders": {
+      "region": {
+        "type": "String"
+      }
+    }
   }
 }

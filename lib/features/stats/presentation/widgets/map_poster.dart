@@ -4,16 +4,17 @@ import 'package:wildlog/design_system/contour_backdrop.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/presentation/map/country_map.dart';
 import 'package:wildlog/features/parks/presentation/map/park_map_layout.dart';
-import 'package:wildlog/features/parks/presentation/widgets/park_map.dart';
+import 'package:wildlog/features/parks/presentation/widgets/map_insets.dart';
+import 'package:wildlog/features/parks/presentation/widgets/park_map_painter.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_name_text.dart';
 import 'package:wildlog/features/parks/presentation/widgets/status_mark.dart';
 import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/theme_context.dart';
 
 /// The user's parks as a picture to share: the app's name, how many parks
-/// they have been to and the country's flat map with every park in its
-/// status. Parks off the map, or every park when the country has no flat
-/// map, are listed below it with their marks.
+/// they have been to and the country's flat map, insets included, with every
+/// park in its status. Parks off the map, or every park when the country has
+/// no flat map, are listed below it with their marks.
 class MapPoster extends StatelessWidget {
   /// Creates the poster of [overview].
   const new({required this.overview, super.key});
@@ -60,17 +61,21 @@ class MapPoster extends StatelessWidget {
             if (layout case Some(value: final layout)) ...[
               SizedBox(height: context.spacing.sm),
               AspectRatio(
-                aspectRatio: layout.map.size.aspectRatio,
+                aspectRatio: layout.main.area.size.aspectRatio,
                 child: ClipRect(
                   child: CustomPaint(
                     painter: ContourPainter(color: colors.onSurface),
                     foregroundPainter: ParkMapPainter(
-                      layout: layout,
+                      layout: layout.main,
                       colors: colors,
                     ),
                   ),
                 ),
               ),
+              if (layout.insets.isNotEmpty) ...[
+                SizedBox(height: context.spacing.sm),
+                MapInsets(insets: layout.insets),
+              ],
             ],
             if (listed.isNotEmpty) ...[
               SizedBox(height: context.spacing.sm),

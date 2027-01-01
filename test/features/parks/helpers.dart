@@ -10,6 +10,7 @@ import 'package:wildlog/features/parks/domain/value_objects/country.dart';
 import 'package:wildlog/features/parks/domain/value_objects/established_year.dart';
 import 'package:wildlog/features/parks/domain/value_objects/geo_point.dart';
 import 'package:wildlog/features/parks/domain/value_objects/month.dart';
+import 'package:wildlog/features/parks/domain/value_objects/park_designation.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_id.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_name.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
@@ -44,6 +45,7 @@ Park parkOf({
   String npsCode = 'zion',
   int established = 1919,
   Set<Month> bestMonths = const {Month.april, Month.october},
+  ParkDesignation designation = ParkDesignation.nationalPark,
 }) => Park(
   id: parkIdOf(id),
   name: ParkName.create(name).getOrElse((f) => fail('$f')),
@@ -63,10 +65,11 @@ Park parkOf({
   ],
   established: EstablishedYear.create(established).getOrElse((f) => fail('$f')),
   bestMonths: bestMonths,
+  designation: designation,
 );
 
-/// Zion (Utah), Yosemite (California) and American Samoa, which is off the
-/// map.
+/// Zion (Utah), Yosemite (California) and American Samoa, which has an
+/// inset.
 final List<Park> sampleParks = [
   parkOf(),
   parkOf(
@@ -87,8 +90,39 @@ final List<Park> sampleParks = [
     npsCode: 'npsa',
     established: 1988,
     bestMonths: const {},
+    designation: ParkDesignation.nationalParkOf,
   ),
 ];
+
+/// Lake Clark and Kenai Fjords, neighbours on the inset of Alaska.
+final List<Park> alaskaParks = [
+  parkOf(
+    id: 'lake-clark',
+    name: 'Lake Clark',
+    regions: const ['US-AK'],
+    latitude: 60.97,
+    longitude: -153.42,
+    npsCode: 'lacl',
+  ),
+  parkOf(
+    id: 'kenai-fjords',
+    name: 'Kenai Fjords',
+    regions: const ['US-AK'],
+    latitude: 60.19,
+    longitude: -149.63,
+    npsCode: 'kefj',
+  ),
+];
+
+/// A park that is on no map.
+final Park guamPark = parkOf(
+  id: 'war-in-the-pacific',
+  name: 'War in the Pacific',
+  regions: const ['US-GU'],
+  latitude: 13.45,
+  longitude: 144.78,
+  npsCode: 'wapa',
+);
 
 /// A catalog of [parks] (sorted by name, like the repository does).
 ParkCatalog catalogOf([List<Park>? parks]) => ParkCatalog(

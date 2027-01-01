@@ -7,14 +7,15 @@ import 'package:wildlog/app/app.dart';
 import 'package:wildlog/bootstrap.dart';
 import 'package:wildlog/design_system/field_tab_bar.dart';
 import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
-import 'package:wildlog/features/parks/presentation/widgets/park_list.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_map.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_picker.dart';
+import 'package:wildlog/features/ranking/presentation/widgets/ranking_list.dart';
 import 'package:wildlog/features/visits/presentation/pages/visit_form_view.dart';
 
 /// Registers the end-to-end flow: start the real app (real DI, real storage),
-/// change the language in settings, set a park's status from the ranking,
-/// log a visit with the add button, delete it and restore the settings.
+/// change the language in settings, set a park's status from the ranking, rank
+/// the park, log a visit with the add button, delete it and restore the
+/// settings.
 ///
 /// Shared by the device run (`integration_test/app_test.dart`) and the
 /// headless run (`test/e2e/app_flow_headless_test.dart`). The binding must
@@ -68,6 +69,21 @@ void defineAppFlowTest({VoidCallback? beforeStart}) {
     await tester.pumpAndSettle();
     await tester.pumpUntilFound(find.text('UT · Need to go back'));
     expect(find.text('UT · Need to go back'), findsOneWidget);
+
+    // Rank Zion and take it out again. A place left by an earlier run is not
+    // touched.
+    final add = buttonLabelled('Add Zion to your ranking');
+    if (add.evaluate().isNotEmpty) {
+      await tester.tap(add);
+      await tester.pumpAndSettle();
+      // Its row moved up into the ranking.
+      final remove = buttonLabelled('Remove Zion from your ranking');
+      await tester.scrollUntilVisible(remove, -200, scrollable: _ranking);
+      await tester.pumpAndSettle();
+      await tester.tap(remove);
+      await tester.pumpAndSettle();
+      expect(remove, findsNothing);
+    }
 
     // Log a visit to Zion with the add button on the map tab.
     await tester.tap(tabLabelled('Map'));
@@ -148,6 +164,11 @@ Finder buttonLabelled(String label) => find.byWidgetPredicate(
   description: 'button "$label"',
 );
 
+/// The scrollable of the ranking tab.
+Finder get _ranking => find
+    .descendant(of: find.byType(RankingList), matching: find.byType(Scrollable))
+    .first;
+
 /// The tab labelled [label] on the bar at the foot of the main screens.
 /// Flutter draws the bar on every platform, so it can be tapped.
 Finder tabLabelled(String label) =>
@@ -204,10 +225,14 @@ extension on WidgetTester {
   Future<void> openZionFromRanking() async {
     await tap(tabLabelled('Ranking'));
     await pumpAndSettle();
+    // Zion is far down the list unless it is ranked, and the list only builds
+    // the rows near the screen.
     final row = find.descendant(
-      of: find.byType(ParkList),
+      of: find.byType(RankingList),
       matching: find.text('Zion'),
     );
+    await pumpUntilFound(_ranking);
+    await scrollUntilVisible(row, 200, scrollable: _ranking);
     await ensureVisible(row);
     await pumpAndSettle();
     await tap(row);

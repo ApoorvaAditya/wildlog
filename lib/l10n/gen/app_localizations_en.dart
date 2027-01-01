@@ -180,7 +180,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your saved statuses couldn\'t be read. Setting a status saves them again.';
 
   @override
-  String get parkMapSemanticLabel => 'Map of parks. Use the list to open one.';
+  String get parkMapSemanticLabel =>
+      'Map of parks. To open a park, go to the Ranking tab.';
 
   @override
   String get parkMapOffMap => 'Not on the map';
@@ -710,4 +711,230 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statsSection => 'Your stats';
+
+  @override
+  String get tabCalendar => 'Calendar';
+
+  @override
+  String calendarMonth(DateTime month) {
+    final intl.DateFormat monthDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String monthString = monthDateFormat.format(month);
+
+    return '$monthString';
+  }
+
+  @override
+  String calendarMonthEmpty(String month) {
+    return '$month, no visits';
+  }
+
+  @override
+  String calendarWeekday(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat('EEEEE', localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String calendarDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(
+      localeName,
+    );
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String calendarDayVisits(String date, String parks) {
+    return '$date: $parks';
+  }
+
+  @override
+  String calendarToday(String day) {
+    return 'Today, $day';
+  }
+
+  @override
+  String calendarMoreParks(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '+$countString';
+  }
+
+  @override
+  String get calendarLegendLabel => 'Parks by colour';
+
+  @override
+  String calendarNoVisits(String year) {
+    return 'No visits logged in $year.';
+  }
+
+  @override
+  String get rankingYourTitle => 'Your ranking';
+
+  @override
+  String get rankingHelp => 'Drag the handle to put your favorite first.';
+
+  @override
+  String get rankingEmpty =>
+      'Nothing ranked yet. Add parks from the list below, then drag them into order.';
+
+  @override
+  String get rankingUnrankedTitle => 'Not ranked yet';
+
+  @override
+  String rankingRankNumber(int rank) {
+    final intl.NumberFormat rankNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String rankString = rankNumberFormat.format(rank);
+
+    return '$rankString';
+  }
+
+  @override
+  String rankingRankLabel(int rank) {
+    final intl.NumberFormat rankNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String rankString = rankNumberFormat.format(rank);
+
+    return 'Rank $rankString';
+  }
+
+  @override
+  String rankingAddTooltip(String park) {
+    return 'Add $park to your ranking';
+  }
+
+  @override
+  String rankingRemoveTooltip(String park) {
+    return 'Remove $park from your ranking';
+  }
+
+  @override
+  String get rankingErrorStorage =>
+      'Wildlog couldn\'t read or save your ranking.';
+
+  @override
+  String get rankingErrorCorrupted =>
+      'Your saved ranking couldn\'t be read. Your next change replaces it.';
+
+  @override
+  String get parkDesignationNationalPark => 'National Park';
+
+  @override
+  String parkDesignationNationalParkName(String name) {
+    return '$name National Park';
+  }
+
+  @override
+  String get parkDesignationPreserve => 'National Park & Preserve';
+
+  @override
+  String parkDesignationPreserveName(String name) {
+    return '$name National Park & Preserve';
+  }
+
+  @override
+  String get parkDesignationOf => 'National Park of';
+
+  @override
+  String parkDesignationOfName(String name) {
+    return 'National Park of $name';
+  }
+
+  @override
+  String get parkDesignationStateParks => 'National and State Parks';
+
+  @override
+  String parkDesignationStateParksName(String name) {
+    return '$name National and State Parks';
+  }
+
+  @override
+  String get ticketParkLabel => 'Park';
+
+  @override
+  String ticketDateButton(String label, String date) {
+    return '$label, $date';
+  }
+
+  @override
+  String get parkMapRegionAlaska => 'Alaska';
+
+  @override
+  String get parkMapRegionHawaii => 'Hawaii';
+
+  @override
+  String get parkMapRegionAmericanSamoa => 'American Samoa';
+
+  @override
+  String get parkMapRegionVirginIslands => 'Virgin Islands';
+
+  @override
+  String parkMapRegionVisited(int visited, int total, double share) {
+    final intl.NumberFormat visitedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String visitedString = visitedNumberFormat.format(visited);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+    final intl.NumberFormat shareNumberFormat =
+        intl.NumberFormat.percentPattern(localeName);
+    final String shareString = shareNumberFormat.format(share);
+
+    return '$visitedString/$totalString visited · $shareString';
+  }
+
+  @override
+  String parkMapRegionLabel(
+    String region,
+    int visited,
+    int total,
+    double share,
+  ) {
+    final intl.NumberFormat visitedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String visitedString = visitedNumberFormat.format(visited);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+    final intl.NumberFormat shareNumberFormat =
+        intl.NumberFormat.percentPattern(localeName);
+    final String shareString = shareNumberFormat.format(share);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'parks',
+      one: 'park',
+    );
+    return '$region: $visitedString of $totalString $_temp0 visited, $shareString';
+  }
+
+  @override
+  String parkMapOpenPark(String park) {
+    return 'Open $park';
+  }
+
+  @override
+  String get parkMapZoomIn => 'Zoom in';
+
+  @override
+  String get parkMapZoomOut => 'Zoom out';
+
+  @override
+  String parkMapZoomInRegion(String region) {
+    return 'Zoom in on $region';
+  }
+
+  @override
+  String parkMapZoomOutRegion(String region) {
+    return 'Show all of $region';
+  }
 }

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:app_core/testing.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,10 +12,13 @@ import 'package:wildlog/features/offline_data/presentation/bloc/offline_data_blo
 import 'package:wildlog/features/parks/domain/failures/park_failure.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
+import 'package:wildlog/features/parks/presentation/pages/calendar_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/home_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/ranking_view.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_picker.dart';
+import 'package:wildlog/features/ranking/domain/failures/ranking_failure.dart';
+import 'package:wildlog/features/ranking/presentation/bloc/ranking_bloc.dart';
 import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
 import 'package:wildlog/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:wildlog/features/settings/presentation/pages/settings_page.dart';
@@ -28,6 +32,7 @@ import 'package:wildlog/theme/app_theme.dart';
 import '../../tool/pseudo_localizations.dart';
 import '../features/parks/helpers.dart';
 import '../features/parks/presentation/pages/parks_test_app.dart';
+import '../features/ranking/helpers.dart';
 import '../features/visits/helpers.dart';
 import '../helpers/fake_share.dart';
 import '../helpers/pseudo.dart';
@@ -134,7 +139,34 @@ void main() {
             HomeView(share: FakeShareService()),
           ),
           'park': (loaded, const ParkView(parkId: 'zion')),
-          'ranking': (loaded, const RankingView()),
+          // April 2026 has the visit below.
+          'calendar': (
+            loaded,
+            CalendarView(clock: FakeClock(DateTime(2026, 4, 20))),
+          ),
+          'ranking': (
+            loaded,
+            BlocProvider<RankingBloc>.value(
+              value: rankingBlocWith(rankedOf(['zion'])),
+              child: const RankingView(),
+            ),
+          ),
+          'ranking empty': (
+            loaded,
+            BlocProvider<RankingBloc>.value(
+              value: rankingBlocWith(rankedOf()),
+              child: const RankingView(),
+            ),
+          ),
+          'ranking error': (
+            loaded,
+            BlocProvider<RankingBloc>.value(
+              value: rankingBlocWith(
+                const RankingState.error(RankingFailure.storage()),
+              ),
+              child: const RankingView(),
+            ),
+          ),
           'park picker': (
             loaded,
             Scaffold(body: ParkPicker(catalog: catalogOf())),

@@ -1,0 +1,448 @@
+import 'package:app_core/app_core.dart';
+import 'package:app_core/testing.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:wildlog/design_system/adaptive_buttons.dart';
+import 'package:wildlog/features/calendar/presentation/widgets/month_card.dart';
+import 'package:wildlog/features/calendar/presentation/widgets/park_swatch.dart';
+import 'package:wildlog/features/parks/domain/entities/park.dart';
+import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
+import 'package:wildlog/features/parks/domain/entities/park_progress.dart';
+import 'package:wildlog/features/parks/domain/failures/park_failure.dart';
+import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
+import 'package:wildlog/features/parks/presentation/pages/calendar_view.dart';
+import 'package:wildlog/features/visits/domain/entities/visit.dart';
+import 'package:wildlog/features/visits/domain/failures/visit_failure.dart';
+import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
+import 'package:wildlog/theme/app_theme.dart';
+
+import '../../../visits/helpers.dart';
+import '../../helpers.dart';
+import 'parks_test_app.dart';
+
+/// Six parks, more than a day has bars for.
+final List<Park> _manyParks = [
+  for (final id in ['a', 'b', 'c', 'd', 'e', 'f'])
+    parkOf(id: 'park-$id', name: 'Park $id', npsCode: 'npk$id'),
+];
+
+const _phone = Size(390, 844);
+
+Future<void> _pump(
+  WidgetTester tester, {
+  List<Visit> visits = const [],
+  ParksState? parks,
+  VisitsBloc? visitsBloc,
+  List<String>? visited,
+  ThemeData? theme,
+  Size size = _phone,
+  double scale = 1,
+  TextDirection direction = TextDirection.ltr,
+  String today = '2027-01-15',
+}) {
+  tester.view
+    ..devicePixelRatio = 1
+    ..physicalSize = size;
+  addTearDown(tester.view.reset);
+  tester.platformDispatcher.textScaleFactorTestValue = scale;
+  addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+  return pumpParksPage(
+    tester,
+    Directionality(
+      textDirection: direction,
+      child: CalendarView(clock: FakeClock(dayOf(today).local)),
+    ),
+    bloc: parksBlocWith(parks ?? loadedOf()),
+    visits: visitsBloc ?? visitsBlocWith(VisitsState.loaded(visits: visits)),
+    visited: visited,
+    theme: theme,
+  );
+}
+
+/// The day whose screen reader label is `label`.
+Finder _day(String label) => find.bySemanticsLabel(label);
+
+void main() {
+  for (final (name, state) in [
+    ('before loading starts', const ParksState.initial()),
+    ('while the parks load', const ParksState.loading()),
+  ]) {
+    testWidgets('shows a spinner $name', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await _pump(tester, parks: state);
+
+      expect(_day('Loading'), findsOneWidget);
+      expect(find.byType(MonthCard), findsNothing);
+      semantics.dispose();
+    });
+  }
+
+  testWidgets('shows that the parks could not be read', (tester) async {
+    await _pump(
+      tester,
+      parks: const ParksState.error(ParkFailure.catalogUnavailable()),
+    );
+
+    expect(
+      find.text("Wildlog couldn't read its list of parks."),
+      findsOneWidget,
+    );
+  });
+
+  for (final (name, state) in [
+    ('before loading starts', const VisitsState.initial()),
+    ('while the visits load', const VisitsState.loading()),
+  ]) {
+    testWidgets('waits for the visits $name', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await _pump(tester, visitsBloc: visitsBlocWith(state));
+
+      expect(_day('Loading'), findsOneWidget);
+      expect(find.byType(MonthCard), findsNothing);
+      semantics.dispose();
+    });
+  }
+
+  testWidgets('offers to read the visits again', (tester) async {
+    final bloc = visitsBlocWith(
+      const VisitsState.error(VisitFailure.storage()),
+    );
+    await _pump(tester, visitsBloc: bloc);
+
+    await tester.tap(find.widgetWithText(AdaptiveButton, 'Try again'));
+
+    verify(() => bloc.add(const VisitsEvent.started())).called(1);
+  });
+
+  testWidgets('shows this year from January, and says when it is empty', (
+    tester,
+  ) async {
+    await _pump(tester);
+
+    expect(find.widgetWithText(ChoiceChip, '2027'), findsOneWidget);
+    expect(find.text('No visits logged in 2027.'), findsOneWidget);
+    expect(find.text('January 2027'), findsOneWidget);
+    expect(find.byType(ParkSwatch), findsNothing);
+    await tester.scrollUntilVisible(
+      find.text('December 2027'),
+      400,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('December 2027'), findsOneWidget);
+  });
+
+  testWidgets('changes the year', (tester) async {
+    await _pump(tester, visits: [visitOf(first: '2026-01-05')]);
+    expect(find.byType(ParkSwatch), findsNothing);
+
+    await tester.tap(find.widgetWithText(ChoiceChip, '2026'));
+    await tester.pump();
+
+    expect(find.text('January 2026'), findsOneWidget);
+    expect(find.text('Zion'), findsOneWidget);
+    expect(find.byType(ParkSwatch), findsOneWidget);
+    expect(
+      tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, '2026')),
+      isA<ChoiceChip>().having((chip) => chip.selected, 'selected', isTrue),
+    );
+  });
+
+  testWidgets('the week starts on Sunday in the US', (tester) async {
+    await _pump(tester);
+
+    final row = find.descendant(
+      of: find.byType(MonthCard).first,
+      matching: find.byType(Row),
+    );
+    expect(
+      [
+        for (final text in tester.widgetList<Text>(
+          find.descendant(of: row.first, matching: find.byType(Text)),
+        ))
+          text.data,
+      ],
+      ['S', 'M', 'T', 'W', 'T', 'F', 'S'],
+    );
+  });
+
+  testWidgets('tapping a day with one park opens it', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final visited = <String>[];
+    await _pump(
+      tester,
+      visits: [visitOf(first: '2027-01-05', last: '2027-01-06')],
+      visited: visited,
+    );
+
+    await tester.tap(_day('Wednesday, January 6, 2027: Zion'));
+    await tester.pumpAndSettle();
+
+    expect(visited, ['/parks/zion']);
+    semantics.dispose();
+  });
+
+  testWidgets('a day with several parks asks which one', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final visited = <String>[];
+    await _pump(
+      tester,
+      visits: [
+        visitOf(first: '2027-01-05'),
+        visitOf(id: 2, park: 'yosemite', first: '2027-01-05'),
+      ],
+      visited: visited,
+    );
+    final day = _day('Tuesday, January 5, 2027: Yosemite, Zion');
+
+    // Closed without a choice.
+    await tester.tap(day);
+    await tester.pumpAndSettle();
+    expect(find.text('Tuesday, January 5, 2027'), findsOneWidget);
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+    expect(visited, isEmpty);
+
+    await tester.tap(day);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ListTile, 'Yosemite'));
+    await tester.pumpAndSettle();
+    expect(visited, ['/parks/yosemite']);
+    semantics.dispose();
+  });
+
+  testWidgets('a screen reader can open a day', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final visited = <String>[];
+    await _pump(
+      tester,
+      visits: [visitOf(first: '2027-01-05')],
+      visited: visited,
+    );
+    const label = 'Tuesday, January 5, 2027: Zion';
+
+    expect(
+      tester.getSemantics(_day(label)),
+      isSemantics(label: label, isButton: true, hasTapAction: true),
+    );
+    tester.semantics.tap(find.semantics.byLabel(label));
+    await tester.pumpAndSettle();
+
+    expect(visited, ['/parks/zion']);
+    semantics.dispose();
+  });
+
+  testWidgets('names today, and months without visits', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await _pump(tester);
+
+    expect(_day('Today, Friday, January 15, 2027'), findsOneWidget);
+    expect(_day('January 2027, no visits'), findsOneWidget);
+    // Other empty days are left out.
+    expect(find.bySemanticsLabel(RegExp('January 14')), findsNothing);
+    semantics.dispose();
+  });
+
+  testWidgets('names today with its parks', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await _pump(tester, visits: [visitOf(first: '2027-01-15')]);
+
+    expect(_day('Today, Friday, January 15, 2027: Zion'), findsOneWidget);
+    expect(_day('January 2027'), findsOneWidget);
+    semantics.dispose();
+  });
+
+  for (final (count, more) in [(5, null), (6, '+1')]) {
+    testWidgets('a day with $count parks counts those without a bar', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        parks: ParksState.loaded(
+          countries: NonEmptyList.fromList([unitedStates])
+              .getOrElse(() => fail('no country')),
+          overview: ParkOverview(
+            catalog: catalogOf(_manyParks),
+            progress: ParkProgress.empty,
+          ),
+        ),
+        visits: [
+          for (final (i, park) in _manyParks.take(count).indexed)
+            visitOf(id: i + 1, park: park.id.value, first: '2027-01-05'),
+        ],
+      );
+
+      expect(
+        find.descendant(
+          of: find.byType(MonthCard),
+          matching: find.textContaining('+'),
+        ),
+        more == null ? findsNothing : findsOneWidget,
+      );
+      if (more != null) expect(find.text(more), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  for (final (width, columns) in [(390.0, 1), (800.0, 2), (1920.0, 4)]) {
+    testWidgets('puts $columns months beside each other at $width', (
+      tester,
+    ) async {
+      await _pump(tester, size: Size(width, 900));
+
+      final top = tester.getTopLeft(find.byType(MonthCard).first).dy;
+      expect(
+        tester
+            .widgetList(find.byType(MonthCard))
+            .indexed
+            .where(
+              (card) =>
+                  tester.getTopLeft(find.byType(MonthCard).at(card.$1)).dy ==
+                  top,
+            ),
+        hasLength(columns),
+      );
+    });
+  }
+
+  for (final width in [360.0, 390.0, 800.0]) {
+    testWidgets('a day is big enough to tap at $width', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await _pump(
+        tester,
+        size: Size(width, 844),
+        visits: [visitOf(first: '2027-01-05')],
+      );
+
+      final size = tester
+          .getSemantics(_day('Tuesday, January 5, 2027: Zion'))
+          .rect
+          .size;
+      expect(size.width, greaterThanOrEqualTo(48));
+      expect(size.height, greaterThanOrEqualTo(48));
+      semantics.dispose();
+    });
+  }
+
+  for (final direction in TextDirection.values) {
+    for (final width in [320.0, 390.0]) {
+      testWidgets('fits 2x text at $width (${direction.name})', (tester) async {
+        await _pump(
+          tester,
+          size: Size(width, 720),
+          scale: 2,
+          direction: direction,
+          visits: [
+            visitOf(first: '2027-01-05'),
+            visitOf(id: 2, park: 'yosemite', first: '2027-01-05'),
+          ],
+        );
+        expect(tester.takeException(), isNull);
+
+        await tester.scrollUntilVisible(
+          find.text('December 2027'),
+          500,
+          scrollable: find.byType(Scrollable).first,
+        );
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
+
+  /// Opens the sheet of a day spent in six parks.
+  Future<void> openSheet(
+    WidgetTester tester, {
+    ThemeData? theme,
+    Size size = _phone,
+    double scale = 1,
+    TextDirection direction = TextDirection.ltr,
+  }) async {
+    await _pump(
+      tester,
+      theme: theme,
+      size: size,
+      scale: scale,
+      direction: direction,
+      parks: ParksState.loaded(
+        countries: NonEmptyList.fromList([unitedStates])
+            .getOrElse(() => fail('no country')),
+        overview: ParkOverview(
+          catalog: catalogOf(_manyParks),
+          progress: ParkProgress.empty,
+        ),
+      ),
+      visits: [
+        for (final (i, park) in _manyParks.indexed)
+          visitOf(id: i + 1, park: park.id.value, first: '2027-01-05'),
+      ],
+    );
+    final day = find.bySemanticsLabel(RegExp('January 5, 2027: '));
+    await tester.scrollUntilVisible(
+      day,
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(day);
+    await tester.pumpAndSettle();
+    await tester.tap(day);
+    await tester.pumpAndSettle();
+    expect(find.byType(BottomSheet), findsOneWidget);
+  }
+
+  for (final direction in TextDirection.values) {
+    testWidgets('the day sheet fits 2x text (${direction.name})', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await openSheet(
+        tester,
+        size: const Size(320, 640),
+        scale: 2,
+        direction: direction,
+      );
+
+      expect(tester.takeException(), isNull);
+      await tester.scrollUntilVisible(
+        find.widgetWithText(ListTile, 'Park f'),
+        100,
+        scrollable: find.byType(Scrollable).last,
+      );
+      expect(tester.takeException(), isNull);
+      semantics.dispose();
+    });
+  }
+
+  for (final (name, theme) in [
+    ('light', AppTheme.light()),
+    ('dark', AppTheme.dark()),
+  ]) {
+    testWidgets('the day sheet meets accessibility guidelines ($name)', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await openSheet(tester, theme: theme);
+
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+      semantics.dispose();
+    });
+
+    testWidgets('meets accessibility guidelines ($name)', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await _pump(
+        tester,
+        theme: theme,
+        visits: [visitOf(first: '2027-01-05', last: '2027-01-15')],
+      );
+
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+      semantics.dispose();
+    });
+  }
+}

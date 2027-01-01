@@ -383,13 +383,13 @@ abstract class AppLocalizations {
   /// **'Your saved statuses couldn\'t be read. Setting a status saves them again.'**
   String get parkErrorCorruptedProgress;
 
-  /// Screen reader text for the map, which is not navigable by screen readers.
+  /// Screen reader text for the map, whose pins screen readers can't reach. Ranking is the tab named by tabRanking.
   ///
   /// In en, this message translates to:
-  /// **'Map of parks. Use the list to open one.'**
+  /// **'Map of parks. To open a park, go to the Ranking tab.'**
   String get parkMapSemanticLabel;
 
-  /// Header of the parks in territories the map does not show.
+  /// Header of the parks that no map shows.
   ///
   /// In en, this message translates to:
   /// **'Not on the map'**
@@ -916,6 +916,257 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your stats'**
   String get statsSection;
+
+  /// Tab of the bottom bar: the days of the visits.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get tabCalendar;
+
+  /// Title of a month on the calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'{month}'**
+  String calendarMonth(DateTime month);
+
+  /// Screen reader title of a month without visits.
+  ///
+  /// In en, this message translates to:
+  /// **'{month}, no visits'**
+  String calendarMonthEmpty(String month);
+
+  /// One-letter heading of a weekday column.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String calendarWeekday(DateTime day);
+
+  /// A day of the calendar in full.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String calendarDate(DateTime date);
+
+  /// Screen reader label of a day with visits.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {parks}'**
+  String calendarDayVisits(String date, String parks);
+
+  /// Screen reader label of the current day.
+  ///
+  /// In en, this message translates to:
+  /// **'Today, {day}'**
+  String calendarToday(String day);
+
+  /// On a day with more parks than it shows bars for: how many more.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count}'**
+  String calendarMoreParks(int count);
+
+  /// Screen reader label of the list that says which colour is which park.
+  ///
+  /// In en, this message translates to:
+  /// **'Parks by colour'**
+  String get calendarLegendLabel;
+
+  /// Shown on the calendar for a year without visits.
+  ///
+  /// In en, this message translates to:
+  /// **'No visits logged in {year}.'**
+  String calendarNoVisits(String year);
+
+  /// Heading above the parks the user ranked
+  ///
+  /// In en, this message translates to:
+  /// **'Your ranking'**
+  String get rankingYourTitle;
+
+  /// Says how to reorder the ranking
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the handle to put your favorite first.'**
+  String get rankingHelp;
+
+  /// Shown instead of the help while no park is ranked
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing ranked yet. Add parks from the list below, then drag them into order.'**
+  String get rankingEmpty;
+
+  /// Heading above the parks without a rank
+  ///
+  /// In en, this message translates to:
+  /// **'Not ranked yet'**
+  String get rankingUnrankedTitle;
+
+  /// The number of a park's place in the ranking
+  ///
+  /// In en, this message translates to:
+  /// **'{rank}'**
+  String rankingRankNumber(int rank);
+
+  /// Screen reader text of a park's place in the ranking
+  ///
+  /// In en, this message translates to:
+  /// **'Rank {rank}'**
+  String rankingRankLabel(int rank);
+
+  /// Button that ranks a park
+  ///
+  /// In en, this message translates to:
+  /// **'Add {park} to your ranking'**
+  String rankingAddTooltip(String park);
+
+  /// Button that takes a park out of the ranking
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {park} from your ranking'**
+  String rankingRemoveTooltip(String park);
+
+  /// The ranking could not be read or written
+  ///
+  /// In en, this message translates to:
+  /// **'Wildlog couldn\'t read or save your ranking.'**
+  String get rankingErrorStorage;
+
+  /// The stored ranking is not understandable
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved ranking couldn\'t be read. Your next change replaces it.'**
+  String get rankingErrorCorrupted;
+
+  /// Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'National Park'**
+  String get parkDesignationNationalPark;
+
+  /// A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} National Park'**
+  String parkDesignationNationalParkName(String name);
+
+  /// Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'National Park & Preserve'**
+  String get parkDesignationPreserve;
+
+  /// A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} National Park & Preserve'**
+  String parkDesignationPreserveName(String name);
+
+  /// Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'National Park of'**
+  String get parkDesignationOf;
+
+  /// A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.
+  ///
+  /// In en, this message translates to:
+  /// **'National Park of {name}'**
+  String parkDesignationOfName(String name);
+
+  /// Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'National and State Parks'**
+  String get parkDesignationStateParks;
+
+  /// A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} National and State Parks'**
+  String parkDesignationStateParksName(String name);
+
+  /// Heading of the park's name on the visit permit.
+  ///
+  /// In en, this message translates to:
+  /// **'Park'**
+  String get ticketParkLabel;
+
+  /// Screen reader label of a day on the visit permit, such as "Arrive, Dec 30, 2026".
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {date}'**
+  String ticketDateButton(String label, String date);
+
+  /// Name of the small map of Alaska.
+  ///
+  /// In en, this message translates to:
+  /// **'Alaska'**
+  String get parkMapRegionAlaska;
+
+  /// Name of the small map of Hawaii.
+  ///
+  /// In en, this message translates to:
+  /// **'Hawaii'**
+  String get parkMapRegionHawaii;
+
+  /// Name of the small map of American Samoa.
+  ///
+  /// In en, this message translates to:
+  /// **'American Samoa'**
+  String get parkMapRegionAmericanSamoa;
+
+  /// Name of the small map of the US Virgin Islands.
+  ///
+  /// In en, this message translates to:
+  /// **'Virgin Islands'**
+  String get parkMapRegionVirginIslands;
+
+  /// Under a small map, e.g. of Alaska: the parks visited there of all parks there, and their share.
+  ///
+  /// In en, this message translates to:
+  /// **'{visited}/{total} visited · {share}'**
+  String parkMapRegionVisited(int visited, int total, double share);
+
+  /// Screen reader text for a small map, e.g. "Alaska: 2 of 8 parks visited, 25%".
+  ///
+  /// In en, this message translates to:
+  /// **'{region}: {visited} of {total} {total, plural, =1{park} other{parks}} visited, {share}'**
+  String parkMapRegionLabel(
+    String region,
+    int visited,
+    int total,
+    double share,
+  );
+
+  /// Screen reader action on a small map: opens one of its parks.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {park}'**
+  String parkMapOpenPark(String park);
+
+  /// Button that shows the map from closer.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get parkMapZoomIn;
+
+  /// Button that shows the map from further away.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get parkMapZoomOut;
+
+  /// Button that shows a small map, e.g. of Alaska, from closer.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in on {region}'**
+  String parkMapZoomInRegion(String region);
+
+  /// Button that shows the whole of a small map, e.g. of Alaska, again.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all of {region}'**
+  String parkMapZoomOutRegion(String region);
 }
 
 class _AppLocalizationsDelegate

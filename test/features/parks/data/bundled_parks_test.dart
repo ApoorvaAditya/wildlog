@@ -7,6 +7,7 @@ import 'package:wildlog/features/parks/data/datasources/asset_park_catalog_data_
 import 'package:wildlog/features/parks/data/models/country_index_model.dart';
 import 'package:wildlog/features/parks/data/models/park_catalog_model.dart';
 import 'package:wildlog/features/parks/domain/entities/park_catalog.dart';
+import 'package:wildlog/features/parks/domain/value_objects/park_designation.dart';
 import 'package:wildlog/features/parks/presentation/map/country_map.dart';
 
 /// Checks the park data that ships with the app: the index and every
@@ -52,11 +53,16 @@ void main() {
   test('a country with a flat map has an outline for every park region', () {
     for (final catalog in catalogs) {
       if (CountryMap.of(catalog.country) case Some(value: final map)) {
+        final areas = [map.main, for (final inset in map.insets) inset.area];
         for (final park in catalog.parks.items) {
+          expect(
+            areas.any((area) => area.project(park.location).isSome()),
+            isTrue,
+            reason: '${park.id} is on no map',
+          );
           for (final region in park.regions.items) {
             expect(
-              map.outlines.containsKey(region.value) ||
-                  map.project(park.location).isNone(),
+              areas.any((area) => area.outlines.containsKey(region.value)),
               isTrue,
               reason: '${park.id} ${region.value}',
             );
@@ -64,6 +70,32 @@ void main() {
         }
       }
     }
+  });
+
+  test('the parks that are not plainly "National Park" say what they are', () {
+    final us = catalogs.first;
+    expect(
+      {
+        for (final park in us.parks.items)
+          if (park.designation != ParkDesignation.nationalPark)
+            park.id.value: park.designation,
+      },
+      {
+        'american-samoa': ParkDesignation.nationalParkOf,
+        'redwood': ParkDesignation.nationalAndStateParks,
+        for (final id in [
+          'denali',
+          'gates-of-the-arctic',
+          'glacier-bay',
+          'great-sand-dunes',
+          'katmai',
+          'lake-clark',
+          'new-river-gorge',
+          'wrangell-st-elias',
+        ])
+          id: ParkDesignation.nationalParkAndPreserve,
+      },
+    );
   });
 
   test('the US lists the 65 national parks, each with its Park Service id', () {

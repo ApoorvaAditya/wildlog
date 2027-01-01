@@ -1,13 +1,12 @@
-import 'dart:ui' show Offset, Size;
-
 import 'package:fpdart/fpdart.dart';
+import 'package:material_ui/material_ui.dart' show Alignment, Rect;
 import 'package:wildlog/features/parks/domain/value_objects/country.dart';
-import 'package:wildlog/features/parks/domain/value_objects/geo_point.dart';
-import 'package:wildlog/features/parks/presentation/map/albers_usa_projection.dart';
+import 'package:wildlog/features/parks/presentation/map/map_area.dart';
+import 'package:wildlog/features/parks/presentation/map/us_projections.dart';
 import 'package:wildlog/features/parks/presentation/map/us_state_outlines.g.dart';
 
-/// A flat map of one country: its region outlines, already projected into a
-/// viewport of [size], and how to place a park on it.
+/// The flat map of one country: the main map and, for what lies too far
+/// away from it, insets.
 ///
 /// Flat maps are code, because each country needs its own projection; the
 /// parks are data. A country without one is still shown in lists.
@@ -18,28 +17,76 @@ abstract interface class CountryMap {
     _ => const None(),
   };
 
-  /// The viewport the outlines are drawn in.
-  Size get size;
+  /// The map that shows most of the country.
+  MapArea get main;
 
-  /// Each region's rings as flat `x0, y0, x1, y1, ...` lists, keyed by ISO
-  /// 3166-2 code.
-  Map<String, List<List<double>>> get outlines;
+  /// The places [main] leaves out, in the order they are shown.
+  List<MapInset> get insets;
 
-  /// Where [point] lies in the viewport, or `None` when it is off the map.
-  Option<Offset> project(GeoPoint point);
+  /// The corner of [main] without parks, where the zoom buttons go.
+  Alignment get freeCorner;
 }
 
-/// The US with Alaska and Hawaii in insets (d3's Albers USA).
+/// The US: the 48 states between Canada and Mexico, with insets for Alaska,
+/// Hawaii and the two territories that have a national park.
 final class UsMap implements CountryMap {
   /// Creates the map.
   const new();
 
-  @override
-  Size get size => const Size(usMapWidth, usMapHeight);
+  static final MapArea _lower48 = MapArea(
+    // us-atlas draws in 975 x 610. A little more at the foot keeps the pin
+    // of Dry Tortugas, the southernmost park, whole.
+    window: const Rect.fromLTWH(0, 0, 975, 624),
+    outlines: usStateOutlines,
+    projection: UsProjections.lower48,
+  );
+
+  static final List<MapInset> _insets = [
+    MapInset(
+      name: (l10n) => l10n.parkMapRegionAlaska,
+      area: MapArea(
+        // Without the far Aleutians, which have no park and would make the
+        // rest of Alaska a third smaller.
+        window: const Rect.fromLTWH(28, 463, 180, 144),
+        outlines: usAlaskaOutlines,
+        projection: UsProjections.alaska,
+      ),
+    ),
+    MapInset(
+      name: (l10n) => l10n.parkMapRegionHawaii,
+      area: MapArea(
+        window: const Rect.fromLTWH(210, 515, 128, 102.4),
+        outlines: usHawaiiOutlines,
+        projection: UsProjections.hawaii,
+      ),
+    ),
+    MapInset(
+      name: (l10n) => l10n.parkMapRegionAmericanSamoa,
+      area: MapArea(
+        window: _island,
+        outlines: usAmericanSamoaOutlines,
+        projection: UsProjections.americanSamoa,
+      ),
+    ),
+    MapInset(
+      name: (l10n) => l10n.parkMapRegionVirginIslands,
+      area: MapArea(
+        window: _island,
+        outlines: usVirginIslandsOutlines,
+        projection: UsProjections.virginIslands,
+      ),
+    ),
+  ];
+
+  static const Rect _island = Rect.fromLTWH(0, 0, 200, 160);
 
   @override
-  Map<String, List<List<double>>> get outlines => usStateOutlines;
+  MapArea get main => _lower48;
 
   @override
-  Option<Offset> project(GeoPoint point) => AlbersUsaProjection.project(point);
+  List<MapInset> get insets => _insets;
+
+  // Below California, where Albers USA has Alaska and Hawaii.
+  @override
+  Alignment get freeCorner => Alignment.bottomLeft;
 }

@@ -48,6 +48,20 @@ abstract final class AppIcons {
     sfSymbol: 'minus',
   );
 
+  /// See from closer.
+  static const AppIcon zoomIn = AppIcon._(
+    material: Icons.zoom_in,
+    cupertino: CupertinoIcons.zoom_in,
+    sfSymbol: 'plus.magnifyingglass',
+  );
+
+  /// See from further away.
+  static const AppIcon zoomOut = AppIcon._(
+    material: Icons.zoom_out,
+    cupertino: CupertinoIcons.zoom_out,
+    sfSymbol: 'minus.magnifyingglass',
+  );
+
   /// Settings.
   static const AppIcon settings = AppIcon._(
     material: Icons.settings_outlined,
@@ -67,6 +81,20 @@ abstract final class AppIcons {
     material: Icons.format_list_numbered,
     cupertino: CupertinoIcons.list_number,
     sfSymbol: 'list.number',
+  );
+
+  /// The calendar of visits.
+  static const AppIcon calendar = AppIcon._(
+    material: Icons.calendar_month_outlined,
+    cupertino: CupertinoIcons.calendar,
+    sfSymbol: 'calendar',
+  );
+
+  /// Grab a row to drag it.
+  static const AppIcon dragHandle = AppIcon._(
+    material: Icons.drag_handle,
+    cupertino: CupertinoIcons.line_horizontal_3,
+    sfSymbol: 'line.3.horizontal',
   );
 
   /// Stats and totals.

@@ -39,6 +39,22 @@ import 'package:wildlog/features/parks/domain/repositories/i_park_repository.dar
     as _i629;
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart'
     as _i1062;
+import 'package:wildlog/features/ranking/application/change_ranking.dart'
+    as _i89;
+import 'package:wildlog/features/ranking/application/get_rankings.dart'
+    as _i489;
+import 'package:wildlog/features/ranking/data/datasources/ranking_local_data_source.dart'
+    as _i151;
+import 'package:wildlog/features/ranking/data/datasources/ranking_local_data_source_impl.dart'
+    as _i178;
+import 'package:wildlog/features/ranking/data/ranking_data_module.dart'
+    as _i931;
+import 'package:wildlog/features/ranking/data/repositories/ranking_repository_impl.dart'
+    as _i342;
+import 'package:wildlog/features/ranking/domain/repositories/i_ranking_repository.dart'
+    as _i492;
+import 'package:wildlog/features/ranking/presentation/bloc/ranking_bloc.dart'
+    as _i212;
 import 'package:wildlog/features/settings/application/get_settings.dart'
     as _i470;
 import 'package:wildlog/features/settings/application/update_locale_preference.dart'
@@ -113,6 +129,7 @@ extension GetItInjectableX on _i174.GetIt {
     final loggingModule = _$LoggingModule();
     final settingsDataModule = _$SettingsDataModule();
     final visitsDataModule = _$VisitsDataModule();
+    final rankingDataModule = _$RankingDataModule();
     final parksDataModule = _$ParksDataModule();
     final reportingModule = _$ReportingModule();
     final networkModule = _$NetworkModule();
@@ -172,9 +189,21 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i257.SecureStorageAccessTokenProvider(gh<_i130.SecureStorage>()),
     );
     await gh.singletonAsync<_i130.KeyValueStorage>(
+      () => rankingDataModule.rankingKeyValueStorage(
+        gh<_i130.KeyValueStorageFactory>(),
+      ),
+      instanceName: 'parkRankings',
+      preResolve: true,
+    );
+    await gh.singletonAsync<_i130.KeyValueStorage>(
       () => offlineModule.offlineCacheStore(gh<_i130.KeyValueStorageFactory>()),
       instanceName: 'offline_cache',
       preResolve: true,
+    );
+    gh.lazySingleton<_i151.RankingLocalDataSource>(
+      () => _i178.RankingLocalDataSourceImpl(
+        gh<_i130.KeyValueStorage>(instanceName: 'parkRankings'),
+      ),
     );
     await gh.singletonAsync<_i130.KeyValueStorage>(
       () => parksDataModule.parkStatusKeyValueStorage(
@@ -255,6 +284,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i1032.DeleteVisit>(
       () => _i1032.DeleteVisit(gh<_i559.IVisitRepository>()),
     );
+    gh.lazySingleton<_i492.IRankingRepository>(
+      () => _i342.RankingRepositoryImpl(
+        gh<_i151.RankingLocalDataSource>(),
+        gh<_i130.Clock>(),
+        gh<_i130.AppLogger>(),
+      ),
+    );
     gh.lazySingleton<_i629.IParkRepository>(
       () => _i14.ParkRepositoryImpl(
         gh<_i724.ParkCatalogDataSource>(),
@@ -299,6 +335,16 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i130.IdGenerator>(),
         gh<_i130.Clock>(),
       ),
+    );
+    gh.factory<_i89.ChangeRanking>(
+      () => _i89.ChangeRanking(gh<_i492.IRankingRepository>()),
+    );
+    gh.factory<_i489.GetRankings>(
+      () => _i489.GetRankings(gh<_i492.IRankingRepository>()),
+    );
+    gh.factory<_i212.RankingBloc>(
+      () =>
+          _i212.RankingBloc(gh<_i489.GetRankings>(), gh<_i89.ChangeRanking>()),
     );
     gh.factory<_i470.GetSettings>(
       () => _i470.GetSettings(gh<_i180.ISettingsRepository>()),
@@ -347,6 +393,8 @@ class _$LoggingModule extends _i650.LoggingModule {}
 class _$SettingsDataModule extends _i900.SettingsDataModule {}
 
 class _$VisitsDataModule extends _i967.VisitsDataModule {}
+
+class _$RankingDataModule extends _i931.RankingDataModule {}
 
 class _$ParksDataModule extends _i700.ParksDataModule {}
 

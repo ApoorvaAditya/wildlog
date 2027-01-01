@@ -1,0 +1,180 @@
+import 'dart:convert';
+
+import 'package:app_core/app_core.dart';
+import 'package:app_core/testing.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:wildlog/features/ranking/data/datasources/ranking_local_data_source_impl.dart';
+import 'package:wildlog/features/ranking/data/repositories/ranking_repository_impl.dart';
+import 'package:wildlog/features/ranking/domain/entities/park_rankings.dart';
+import 'package:wildlog/features/ranking/domain/failures/ranking_failure.dart';
+import 'package:wildlog/features/ranking/domain/value_objects/country_code.dart';
+import 'package:wildlog/features/ranking/domain/value_objects/ranking_change.dart';
+
+import '../../parks/helpers.dart';
+import '../helpers.dart';
+
+class _MockLogger extends Mock implements AppLogger;
+
+void main() {
+  const key = 'rankings';
+  late FakeStorage storage;
+  late FakeClock clock;
+  late _MockLogger logger;
+  late RankingRepositoryImpl repository;
+
+  setUp(() {
+    storage = FakeStorage();
+    clock = FakeClock(testNow);
+    logger = _MockLogger();
+    repository = RankingRepositoryImpl(
+      RankingLocalDataSourceImpl(storage),
+      clock,
+      logger,
+    );
+  });
+
+  Future<Either<RankingFailure, ParkRankings>> add(
+    String id, [
+    CountryCode? country,
+  ]) => repository.changeRanking(
+    country ?? us,
+    RankingChange.added(parkIdOf(id)),
+  );
+
+  Object? stored() => jsonDecode(storage.data[key]!);
+
+  test('is empty when nothing is stored', () async {
+    expect(
+      await repository.getRankings(),
+      const Right<RankingFailure, ParkRankings>(ParkRankings.empty),
+    );
+  });
+
+  test('stores each country with the time of its last change', () async {
+    final canada = CountryCode.of(countryOf('CA', 'Canada'));
+    await add('zion').then((r) => expect(r.isRight(), isTrue));
+    clock.advance(const Duration(hours: 1));
+    final result = await add('ca-banff', canada);
+
+    // The key and the shape are on disk: change them only with a migration.
+    expect(stored(), {
+      'rankings': {
+        'US': {
+          'parkIds': ['zion'],
+          'updatedAt': '2026-12-29T12:00:00.000Z',
+        },
+        'CA': {
+          'parkIds': ['ca-banff'],
+          'updatedAt': '2026-12-29T13:00:00.000Z',
+        },
+      },
+    });
+    expect(await repository.getRankings(), result);
+  });
+
+  test('stores the time in UTC', () async {
+    clock.time = testNow.toLocal();
+    await add('zion').then((r) => expect(r.isRight(), isTrue));
+
+    expect(storage.data[key], contains('2026-12-29T12:00:00.000Z'));
+  });
+
+  test('a change that changes nothing is not an edit', () async {
+    await add('zion').then((r) => expect(r.isRight(), isTrue));
+    final before = storage.data[key];
+    clock.advance(const Duration(days: 1));
+
+    expect(
+      (await add('zion')).map((r) => r.orderOf(us)),
+      right<RankingFailure, Object>(orderOf(['zion'])),
+    );
+    expect(storage.data[key], before);
+  });
+
+  test('keeps ids of parks the catalog no longer has', () async {
+    storage.data[key] = jsonEncode({
+      'rankings': {
+        'US': {
+          'parkIds': ['gone-park', 'zion'],
+          'updatedAt': '2026-01-01T00:00:00.000Z',
+        },
+      },
+    });
+
+    final result = await add('yosemite');
+
+    expect(
+      result.map((r) => r.orderOf(us)),
+      right<RankingFailure, Object>(orderOf(['gone-park', 'zion', 'yosemite'])),
+    );
+  });
+
+  test('leaves invalid entries out and reports them', () async {
+    storage.data[key] = jsonEncode({
+      'rankings': {
+        'US': {
+          'parkIds': ['Not An Id', 'zion'],
+          'updatedAt': '2026-01-01T00:00:00.000Z',
+        },
+        'nowhere': {
+          'parkIds': <String>[],
+          'updatedAt': '2026-01-01T00:00:00.000Z',
+        },
+      },
+    });
+
+    final rankings = (await repository.getRankings()).getOrElse(
+      (f) => fail('$f'),
+    );
+
+    expect(rankings.byCountry.keys, [us]);
+    expect(rankings.orderOf(us), orderOf(['zion']));
+    verify(() => logger.warning('Invalid ranking entries left out')).called(1);
+  });
+
+  group('unreadable data', () {
+    for (final (name, raw) in [
+      ('not JSON', 'nonsense'),
+      ('the wrong shape', '{"rankings": 3}'),
+      ('a bad date', '{"rankings": {"US": {"parkIds": [], "updatedAt": "x"}}}'),
+    ]) {
+      test('($name) is reported, then replaced by the next change', () async {
+        storage.data[key] = raw;
+
+        expect(
+          await repository.getRankings(),
+          const Left<RankingFailure, ParkRankings>(RankingFailure.corrupted()),
+        );
+        expect((await add('zion')).isRight(), isTrue);
+        expect(
+          (await repository.getRankings()).map((r) => r.orderOf(us)),
+          right<RankingFailure, Object>(orderOf(['zion'])),
+        );
+      });
+    }
+  });
+
+  test('a store that cannot be read is not overwritten', () async {
+    await add('zion').then((r) => expect(r.isRight(), isTrue));
+    final before = storage.data[key];
+    storage.readFailure = const Some(StorageFailure.unavailable());
+
+    expect(
+      await add('yosemite'),
+      const Left<RankingFailure, ParkRankings>(RankingFailure.storage()),
+    );
+    expect(storage.data[key], before);
+  });
+
+  test('reports a change that cannot be saved', () async {
+    storage.writeFailure = const Some(StorageFailure.unavailable());
+
+    expect(
+      await add('zion'),
+      const Left<RankingFailure, ParkRankings>(RankingFailure.storage()),
+    );
+    verify(() => logger.error(any(that: contains('save')))).called(1);
+  });
+}

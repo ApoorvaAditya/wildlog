@@ -8,7 +8,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/design_system/adaptive_buttons.dart';
 import 'package:wildlog/design_system/adaptive_confirmation.dart';
 import 'package:wildlog/design_system/adaptive_date_picker.dart';
-import 'package:wildlog/design_system/app_icon.dart';
 import 'package:wildlog/design_system/contour_backdrop.dart';
 import 'package:wildlog/design_system/user_text.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
@@ -33,7 +32,7 @@ import 'package:wildlog/features/visits/domain/value_objects/visit_rating.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/features/visits/presentation/l10n/visit_failure_message.dart';
 import 'package:wildlog/features/visits/presentation/widgets/peak_rating.dart';
-import 'package:wildlog/features/visits/presentation/widgets/permit_divider.dart';
+import 'package:wildlog/features/visits/presentation/widgets/permit_ticket.dart';
 import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/theme_context.dart';
 
@@ -312,191 +311,184 @@ class _VisitForm extends HookWidget {
       child: ListView(
         padding: EdgeInsets.all(spacing.md),
         children: [
-          Card(
-            margin: EdgeInsets.zero,
-            color: context.colorScheme.surfaceContainerHigh,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Padding(
-              padding: EdgeInsets.all(spacing.md),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+          PermitTicket(
+            stub: [
+              MergeSemantics(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    PermitLabel(l10n.ticketParkLabel),
+                    // Below the permit, for its ink.
+                    Builder(
+                      builder: (context) => DefaultTextStyle.merge(
+                        style: context.textTheme.headlineMedium,
+                        child: ParkNameText(park),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: spacing.md),
+              // Side by side, and one under the other when they don't fit.
+              Wrap(
+                spacing: spacing.lg,
+                runSpacing: spacing.sm,
                 children: [
-                  DefaultTextStyle.merge(
-                    style: context.textTheme.headlineMedium,
-                    child: ParkNameText(park),
+                  PermitDateField(
+                    label: l10n.visitArriveLabel,
+                    date: first.value,
+                    onPressed: () => pick(arrive: true),
                   ),
-                  SizedBox(height: spacing.sm),
-                  Wrap(
-                    spacing: spacing.md,
-                    runSpacing: spacing.sm,
-                    children: [
-                      _DateField(
-                        label: l10n.visitArriveLabel,
-                        date: first.value,
-                        onPressed: () => pick(arrive: true),
-                      ),
-                      _DateField(
-                        label: l10n.visitLeaveLabel,
-                        date: last.value,
-                        onPressed: () => pick(arrive: false),
-                      ),
-                    ],
+                  PermitDateField(
+                    label: l10n.visitLeaveLabel,
+                    date: last.value,
+                    onPressed: () => pick(arrive: false),
                   ),
-                  if (dates.isLeft())
-                    Padding(
-                      padding: EdgeInsets.only(top: spacing.xs),
-                      child: Semantics(
-                        liveRegion: true,
-                        child: Text(
-                          l10n.visitDatesInvalid,
-                          style: context.textTheme.bodySmall?.copyWith(
-                            color: context.colorScheme.error,
-                          ),
-                        ),
-                      ),
+                ],
+              ),
+              if (dates.isLeft())
+                Padding(
+                  padding: EdgeInsets.only(top: spacing.xs),
+                  child: Semantics(
+                    liveRegion: true,
+                    child: _DatesError(l10n.visitDatesInvalid),
+                  ),
+                ),
+            ],
+            body: [
+              PermitLabel(l10n.visitWithLabel),
+              Wrap(
+                spacing: spacing.sm,
+                children: [
+                  for (final (index, name) in companions.value.indexed)
+                    PermitChip(
+                      label: UserText(name.value),
+                      removeLabel: l10n.visitRemoveTooltip(name.value),
+                      onRemoved: () =>
+                          companions.value = [...companions.value]
+                            ..removeAt(index),
                     ),
-                  const PermitDivider(),
-                  _Label(l10n.visitWithLabel),
-                  Wrap(
-                    spacing: spacing.xs,
-                    runSpacing: spacing.xs,
-                    children: [
-                      for (final (index, name) in companions.value.indexed)
-                        InputChip(
-                          label: UserText(name.value),
-                          deleteButtonTooltipMessage: l10n.visitRemoveTooltip(
-                            name.value,
-                          ),
-                          onDeleted: () =>
-                              companions.value = [...companions.value]
-                                ..removeAt(index),
-                        ),
-                    ],
-                  ),
-                  TextField(
-                    controller: companionInput,
-                    maxLength: PersonName.maxLength,
-                    decoration: InputDecoration(
-                      hintText: l10n.visitCompanionHint,
-                      counterText: '',
-                    ),
-                    onSubmitted: (_) => addCompanion(),
-                  ),
-                  Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: Padding(
-                      padding: EdgeInsets.only(top: spacing.xs),
-                      child: AdaptiveButton(
-                        label: l10n.visitAddCompanion,
-                        emphasis: ButtonEmphasis.standard,
-                        onPressed: newCompanion.isSome() ? addCompanion : null,
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: spacing.md),
-                  TextField(
-                    controller: stayedAt,
-                    decoration: InputDecoration(
-                      labelText: l10n.visitStayedAtLabel,
-                      errorText: errorOf(parsedStay, l10n.visitTextInvalid),
-                    ),
-                  ),
-                  SizedBox(height: spacing.md),
-                  _Label(l10n.visitActivitiesLabel),
+                ],
+              ),
+              TextField(
+                controller: companionInput,
+                maxLength: PersonName.maxLength,
+                decoration: InputDecoration(
+                  hintText: l10n.visitCompanionHint,
+                  counterText: '',
+                ),
+                onSubmitted: (_) => addCompanion(),
+              ),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: PermitAddChip(
+                  label: l10n.visitAddCompanion,
+                  onPressed: newCompanion.isSome() ? addCompanion : null,
+                ),
+              ),
+              SizedBox(height: spacing.md),
+              TextField(
+                controller: stayedAt,
+                decoration: InputDecoration(
+                  labelText: l10n.visitStayedAtLabel,
+                  errorText: errorOf(parsedStay, l10n.visitTextInvalid),
+                ),
+              ),
+              SizedBox(height: spacing.md),
+              PermitLabel(l10n.visitActivitiesLabel),
+              Wrap(
+                spacing: spacing.sm,
+                children: [
                   for (final (index, activity) in activities.value.indexed)
-                    ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: UserText(activity.name.value),
-                      subtitle: activity.allTrails
-                          .map<Widget>((url) => UserText('$url'))
-                          .toNullable(),
-                      trailing: AdaptiveIconButton(
-                        icon: AppIcons.remove,
-                        label: l10n.visitRemoveTooltip(activity.name.value),
-                        emphasis: ButtonEmphasis.subtle,
-                        onPressed: () =>
-                            activities.value = [...activities.value]
-                              ..removeAt(index),
+                    PermitChip(
+                      label: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          UserText(activity.name.value),
+                          ...activity.allTrails
+                              .map((url) => [UserText('$url')])
+                              .getOrElse(() => const []),
+                        ],
                       ),
+                      removeLabel: l10n.visitRemoveTooltip(activity.name.value),
+                      onRemoved: () =>
+                          activities.value = [...activities.value]
+                            ..removeAt(index),
                     ),
-                  TextField(
-                    controller: activityName,
-                    maxLength: ActivityName.maxLength,
-                    decoration: InputDecoration(
-                      hintText: l10n.visitActivityHint,
-                      counterText: '',
-                    ),
+                ],
+              ),
+              TextField(
+                controller: activityName,
+                maxLength: ActivityName.maxLength,
+                decoration: InputDecoration(
+                  hintText: l10n.visitActivityHint,
+                  counterText: '',
+                ),
+              ),
+              TextField(
+                controller: activityLink,
+                keyboardType: TextInputType.url,
+                decoration: InputDecoration(
+                  hintText: l10n.visitActivityLinkHint,
+                  hintMaxLines: 2,
+                  errorText: errorOf(
+                    newActivityLink,
+                    l10n.visitActivityLinkInvalid,
                   ),
-                  TextField(
-                    controller: activityLink,
-                    keyboardType: TextInputType.url,
-                    decoration: InputDecoration(
-                      hintText: l10n.visitActivityLinkHint,
-                      errorText: errorOf(
-                        newActivityLink,
-                        l10n.visitActivityLinkInvalid,
-                      ),
-                    ),
-                  ),
-                  Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: Padding(
-                      padding: EdgeInsets.only(top: spacing.xs),
-                      child: AdaptiveButton(
-                        label: l10n.visitAddActivity,
-                        emphasis: ButtonEmphasis.standard,
-                        onPressed:
-                            newActivityName.isSome() &&
-                                newActivityLink.isRight()
-                            ? addActivity
-                            : null,
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: spacing.md),
-                  _Label(l10n.visitRatingLabel),
-                  PeakRating(
-                    rating: rating.value,
-                    onChanged: (value) => rating.value = value,
-                  ),
-                  SizedBox(height: spacing.md),
-                  TextField(
-                    controller: notes,
-                    minLines: 3,
-                    maxLines: 8,
-                    decoration: InputDecoration(
-                      labelText: l10n.visitNotesLabel,
-                      alignLabelWithHint: true,
-                      errorText: errorOf(parsedNotes, l10n.visitTextInvalid),
-                    ),
-                  ),
-                  SizedBox(height: spacing.md),
-                  TextField(
-                    controller: album,
-                    keyboardType: TextInputType.url,
-                    decoration: InputDecoration(
-                      labelText: l10n.visitAlbumLabel,
-                      errorText: errorOf(parsedAlbum, l10n.visitAlbumInvalid),
-                    ),
-                  ),
-                  SizedBox(height: spacing.md),
-                  SwitchListTile.adaptive(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(l10n.visitStampLabel),
+                ),
+              ),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: PermitAddChip(
+                  label: l10n.visitAddActivity,
+                  onPressed:
+                      newActivityName.isSome() && newActivityLink.isRight()
+                      ? addActivity
+                      : null,
+                ),
+              ),
+              SizedBox(height: spacing.md),
+              PermitLabel(l10n.visitRatingLabel),
+              PeakRating(
+                rating: rating.value,
+                onChanged: (value) => rating.value = value,
+              ),
+              SizedBox(height: spacing.md),
+              TextField(
+                controller: notes,
+                minLines: 3,
+                maxLines: 8,
+                decoration: InputDecoration(
+                  labelText: l10n.visitNotesLabel,
+                  alignLabelWithHint: true,
+                  errorText: errorOf(parsedNotes, l10n.visitTextInvalid),
+                ),
+              ),
+              SizedBox(height: spacing.md),
+              TextField(
+                controller: album,
+                keyboardType: TextInputType.url,
+                decoration: InputDecoration(
+                  labelText: l10n.visitAlbumLabel,
+                  errorText: errorOf(parsedAlbum, l10n.visitAlbumInvalid),
+                ),
+              ),
+              SizedBox(height: spacing.lg),
+              _Souvenirs(
+                children: [
+                  PermitSwitch(
+                    label: l10n.visitStampLabel,
                     value: stamp.value,
                     onChanged: (value) => stamp.value = value,
                   ),
-                  SwitchListTile.adaptive(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(l10n.visitMagnetLabel),
+                  PermitSwitch(
+                    label: l10n.visitMagnetLabel,
                     value: magnet.value,
                     onChanged: (value) => magnet.value = value,
                   ),
                 ],
               ),
-            ),
+            ],
           ),
           SizedBox(height: spacing.md),
           AdaptiveButton(
@@ -517,40 +509,42 @@ class _VisitForm extends HookWidget {
   }
 }
 
-class _Label extends StatelessWidget {
+class _DatesError extends StatelessWidget {
   const new(this.text);
 
   final String text;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.only(bottom: context.spacing.xs),
-    child: Text(
-      text,
-      style: context.textTheme.labelLarge?.copyWith(
-        color: context.colorScheme.onSurfaceVariant,
-      ),
+  Widget build(BuildContext context) => Text(
+    text,
+    style: context.textTheme.bodySmall?.copyWith(
+      color: context.colorScheme.error,
     ),
   );
 }
 
-class _DateField extends StatelessWidget {
-  const new({required this.label, required this.date, required this.onPressed});
+/// The two switches at the foot of the permit: side by side, or stacked when
+/// large text would crush them.
+class _Souvenirs extends StatelessWidget {
+  const new({required this.children});
 
-  final String label;
-  final CalendarDate date;
-  final VoidCallback onPressed;
+  final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      _Label(label),
-      AdaptiveButton(
-        label: context.l10n.visitDate(date.local),
-        emphasis: ButtonEmphasis.standard,
-        onPressed: onPressed,
-      ),
-    ],
-  );
+  Widget build(BuildContext context) {
+    final gap = context.spacing.sm;
+    return MediaQuery.textScalerOf(context).scale(1) > 1.3
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: gap,
+            children: children,
+          )
+        : IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: gap,
+              children: [for (final child in children) Expanded(child: child)],
+            ),
+          );
+  }
 }

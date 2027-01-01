@@ -179,7 +179,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get parkMapSemanticLabel =>
-      'Mapa de parques. Usa la lista para abrir uno.';
+      'Mapa de parques. Para abrir un parque, ve a la pestaña Clasificación.';
 
   @override
   String get parkMapOffMap => 'Fuera del mapa';
@@ -712,4 +712,236 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get statsSection => 'Tus estadísticas';
+
+  @override
+  String get tabCalendar => 'Calendario';
+
+  @override
+  String calendarMonth(DateTime month) {
+    final intl.DateFormat monthDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String monthString = monthDateFormat.format(month);
+
+    return '$monthString';
+  }
+
+  @override
+  String calendarMonthEmpty(String month) {
+    return '$month, sin visitas';
+  }
+
+  @override
+  String calendarWeekday(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat('EEEEE', localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String calendarDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(
+      localeName,
+    );
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String calendarDayVisits(String date, String parks) {
+    return '$date: $parks';
+  }
+
+  @override
+  String calendarToday(String day) {
+    return 'Hoy, $day';
+  }
+
+  @override
+  String calendarMoreParks(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '+$countString';
+  }
+
+  @override
+  String get calendarLegendLabel => 'Parques por color';
+
+  @override
+  String calendarNoVisits(String year) {
+    return 'No hay visitas registradas en $year.';
+  }
+
+  @override
+  String get rankingYourTitle => 'Tu clasificación';
+
+  @override
+  String get rankingHelp => 'Arrastra el asa para poner tu favorito primero.';
+
+  @override
+  String get rankingEmpty =>
+      'Aún no hay nada clasificado. Añade parques de la lista de abajo y arrástralos para ordenarlos.';
+
+  @override
+  String get rankingUnrankedTitle => 'Sin clasificar';
+
+  @override
+  String rankingRankNumber(int rank) {
+    final intl.NumberFormat rankNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String rankString = rankNumberFormat.format(rank);
+
+    return '$rankString';
+  }
+
+  @override
+  String rankingRankLabel(int rank) {
+    final intl.NumberFormat rankNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String rankString = rankNumberFormat.format(rank);
+
+    return 'Puesto $rankString';
+  }
+
+  @override
+  String rankingAddTooltip(String park) {
+    return 'Añadir $park a tu clasificación';
+  }
+
+  @override
+  String rankingRemoveTooltip(String park) {
+    return 'Quitar $park de tu clasificación';
+  }
+
+  @override
+  String get rankingErrorStorage =>
+      'Wildlog no pudo leer ni guardar tu clasificación.';
+
+  @override
+  String get rankingErrorCorrupted =>
+      'No se pudo leer tu clasificación guardada. Tu próximo cambio la sustituirá.';
+
+  @override
+  String get parkDesignationNationalPark => 'National Park';
+
+  @override
+  String parkDesignationNationalParkName(String name) {
+    return '$name National Park';
+  }
+
+  @override
+  String get parkDesignationPreserve => 'National Park & Preserve';
+
+  @override
+  String parkDesignationPreserveName(String name) {
+    return '$name National Park & Preserve';
+  }
+
+  @override
+  String get parkDesignationOf => 'National Park of';
+
+  @override
+  String parkDesignationOfName(String name) {
+    return 'National Park of $name';
+  }
+
+  @override
+  String get parkDesignationStateParks => 'National and State Parks';
+
+  @override
+  String parkDesignationStateParksName(String name) {
+    return '$name National and State Parks';
+  }
+
+  @override
+  String get ticketParkLabel => 'Parque';
+
+  @override
+  String ticketDateButton(String label, String date) {
+    return '$label, $date';
+  }
+
+  @override
+  String get parkMapRegionAlaska => 'Alaska';
+
+  @override
+  String get parkMapRegionHawaii => 'Hawái';
+
+  @override
+  String get parkMapRegionAmericanSamoa => 'Samoa Americana';
+
+  @override
+  String get parkMapRegionVirginIslands => 'Islas Vírgenes';
+
+  @override
+  String parkMapRegionVisited(int visited, int total, double share) {
+    final intl.NumberFormat visitedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String visitedString = visitedNumberFormat.format(visited);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+    final intl.NumberFormat shareNumberFormat =
+        intl.NumberFormat.percentPattern(localeName);
+    final String shareString = shareNumberFormat.format(share);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'visitados',
+      one: 'visitado',
+    );
+    return '$visitedString/$totalString $_temp0 · $shareString';
+  }
+
+  @override
+  String parkMapRegionLabel(
+    String region,
+    int visited,
+    int total,
+    double share,
+  ) {
+    final intl.NumberFormat visitedNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String visitedString = visitedNumberFormat.format(visited);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+    final intl.NumberFormat shareNumberFormat =
+        intl.NumberFormat.percentPattern(localeName);
+    final String shareString = shareNumberFormat.format(share);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: 'parques visitados',
+      one: 'parque visitado',
+    );
+    return '$region: $visitedString de $totalString $_temp0, $shareString';
+  }
+
+  @override
+  String parkMapOpenPark(String park) {
+    return 'Abrir $park';
+  }
+
+  @override
+  String get parkMapZoomIn => 'Acercar';
+
+  @override
+  String get parkMapZoomOut => 'Alejar';
+
+  @override
+  String parkMapZoomInRegion(String region) {
+    return 'Acercar $region';
+  }
+
+  @override
+  String parkMapZoomOutRegion(String region) {
+    return 'Ver todo $region';
+  }
 }

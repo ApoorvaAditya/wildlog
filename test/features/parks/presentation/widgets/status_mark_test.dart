@@ -4,7 +4,7 @@ import 'package:wildlog/design_system/contour_backdrop.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
 import 'package:wildlog/features/parks/presentation/map/country_map.dart';
 import 'package:wildlog/features/parks/presentation/map/park_map_layout.dart';
-import 'package:wildlog/features/parks/presentation/widgets/park_map.dart';
+import 'package:wildlog/features/parks/presentation/widgets/park_map_painter.dart';
 import 'package:wildlog/features/parks/presentation/widgets/status_mark.dart';
 import 'package:wildlog/theme/app_theme.dart';
 
@@ -65,7 +65,7 @@ void main() {
   });
 
   test('the map repaints when its parks or colours change', () {
-    final layout = ParkMapLayout.of(overviewOf(), const UsMap());
+    final layout = ParkMapLayout.of(overviewOf(), const UsMap()).main;
     final colors = AppTheme.light().colorScheme;
     final painter = ParkMapPainter(layout: layout, colors: colors);
     expect(
@@ -77,6 +77,14 @@ void main() {
         ParkMapPainter(layout: layout, colors: AppTheme.dark().colorScheme),
       ),
       isTrue,
+    );
+  });
+
+  test('the outlines become paths once', () {
+    final area = const UsMap().main;
+    expect(
+      ParkMapPainter.shapesOf(area),
+      same(ParkMapPainter.shapesOf(const UsMap().main)),
     );
   });
 }
