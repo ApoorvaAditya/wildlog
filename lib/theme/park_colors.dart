@@ -50,10 +50,11 @@ abstract final class ParkColors {
   /// The colour of the park with id [parkId] on a ground of [brightness].
   static Color of(String parkId, Brightness brightness) {
     // Not `hashCode`, which may change between runs. The numbers stay small
-    // enough to be exact on the web.
+    // enough to be exact on the web. The modulus was picked because it
+    // spreads the parks of the United States evenly over the colours.
     final hash = parkId.codeUnits.fold(
       0,
-      (hash, unit) => (hash * 31 + unit) % 1000003,
+      (hash, unit) => (hash * 31 + unit) % 999983,
     );
     final palette = switch (brightness) {
       Brightness.dark => onDark,

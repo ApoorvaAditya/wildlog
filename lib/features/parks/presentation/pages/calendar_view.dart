@@ -45,40 +45,40 @@ class _Visits extends StatelessWidget {
   final CalendarDate today;
 
   @override
-  Widget build(BuildContext context) =>
-      switch (context.watch<VisitsBloc>().state) {
-        VisitsLoaded(:final visits) => YearCalendar(
-          catalog: catalog,
-          visits: visits,
-          today: today,
-          onParkSelected: (park) =>
-              ParkRoute(parkId: park.id.value).push<void>(context),
-        ),
-        VisitsError(:final failure) => Center(
-          child: SingleChildScrollView(
-            padding: EdgeInsets.all(context.spacing.md),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              spacing: context.spacing.md,
-              children: [
-                Semantics(
-                  liveRegion: true,
-                  child: Text(
-                    failure.message(context.l10n),
-                    textAlign: TextAlign.center,
-                    style: context.textTheme.bodyLarge,
-                  ),
-                ),
-                AdaptiveButton(
-                  label: context.l10n.retryButtonLabel,
-                  onPressed: () => context.read<VisitsBloc>().add(
-                    const VisitsEvent.started(),
-                  ),
-                ),
-              ],
+  Widget build(BuildContext context) => switch (context
+      .watch<VisitsBloc>()
+      .state) {
+    VisitsLoaded(:final visits) => YearCalendar(
+      catalog: catalog,
+      visits: visits,
+      today: today,
+      onParkSelected: (park) =>
+          ParkRoute(parkId: park.id.value).push<void>(context),
+    ),
+    VisitsError(:final failure) => Center(
+      child: SingleChildScrollView(
+        padding: EdgeInsets.all(context.spacing.md),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          spacing: context.spacing.md,
+          children: [
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                failure.message(context.l10n),
+                textAlign: TextAlign.center,
+                style: context.textTheme.bodyLarge,
+              ),
             ),
-          ),
+            AdaptiveButton(
+              label: context.l10n.retryButtonLabel,
+              onPressed: () =>
+                  context.read<VisitsBloc>().add(const VisitsEvent.started()),
+            ),
+          ],
         ),
-        VisitsInitial() || VisitsLoading() => const ParksLoadingView(),
-      };
+      ),
+    ),
+    VisitsInitial() || VisitsLoading() => const ParksLoadingView(),
+  };
 }

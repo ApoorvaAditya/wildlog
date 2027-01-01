@@ -44,7 +44,10 @@ abstract class MonthGrid with _$MonthGrid {
     )
       [
         for (var i = start; i < start + DateTime.daysPerWeek; i++)
-          i < 0 || i >= days.length ? const None() : Some(days[i]),
+          Option.fromPredicate(
+            i,
+            (i) => i >= 0 && i < days.length,
+          ).map((i) => days[i]),
       ],
   ];
 }

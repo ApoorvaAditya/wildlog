@@ -58,9 +58,8 @@ class MonthCard extends StatelessWidget {
       (most, day) => math.max(most, calendar.parksOn(day).length),
     );
     final scaler = MediaQuery.textScalerOf(context);
-    final numberHeight = scaler.scale(
-      context.textTheme.bodySmall?.fontSize ?? 12,
-    ) * 1.5;
+    final numberHeight =
+        scaler.scale(context.textTheme.bodySmall?.fontSize ?? 12) * 1.5;
     // Every day of a month is as tall as its busiest one needs.
     final dayHeight = math.max(
       kMinInteractiveDimension,
@@ -80,7 +79,11 @@ class MonthCard extends StatelessWidget {
         side: BorderSide(color: context.colorScheme.outlineVariant),
       ),
       child: Padding(
-        padding: EdgeInsets.all(context.spacing.xs),
+        // Little at the sides, so that seven days of 48 fit on a phone.
+        padding: EdgeInsets.symmetric(
+          horizontal: context.spacing.xs / 2,
+          vertical: context.spacing.xs,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -93,6 +96,7 @@ class MonthCard extends StatelessWidget {
                 child: Text(title, style: context.textTheme.titleMedium),
               ),
             ),
+            // The second week is always whole, so it names all seven days.
             // Screen readers hear the weekday with each day's date.
             ExcludeSemantics(
               child: Row(
@@ -165,9 +169,7 @@ class _Day extends StatelessWidget {
     final content = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: radius,
-        border: isToday
-            ? Border.all(color: colors.onSurface, width: 2)
-            : null,
+        border: isToday ? Border.all(color: colors.onSurface, width: 2) : null,
       ),
       child: Padding(
         padding: EdgeInsets.symmetric(
@@ -232,10 +234,16 @@ class _Day extends StatelessWidget {
     final label = isToday ? l10n.calendarToday(described) : described;
 
     if (parks.isEmpty) {
-      return Semantics(label: label, excludeSemantics: true, child: content);
+      return Semantics(
+        container: true,
+        label: label,
+        excludeSemantics: true,
+        child: content,
+      );
     }
     void select() => onSelected(day, parks);
     return Semantics(
+      container: true,
       button: true,
       label: label,
       onTap: select,

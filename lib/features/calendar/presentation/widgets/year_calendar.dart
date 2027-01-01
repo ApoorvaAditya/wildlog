@@ -43,7 +43,7 @@ class YearCalendar extends HookWidget {
   final ValueChanged<Park> onParkSelected;
 
   /// The narrowest a month gets beside another, so its days can be tapped.
-  static const double minMonthWidth = 356;
+  static const double minMonthWidth = 344;
 
   /// The most months beside each other.
   static const int maxColumns = 4;
@@ -92,7 +92,13 @@ class YearCalendar extends HookWidget {
             ),
           );
           return ListView.builder(
-            padding: EdgeInsets.fromLTRB(gap, gap, gap, context.spacing.lg),
+            // Narrow sides leave a 360 wide phone days of 48.
+            padding: EdgeInsets.fromLTRB(
+              context.spacing.xs,
+              gap,
+              context.spacing.xs,
+              context.spacing.lg,
+            ),
             itemCount: 1 + (Month.values.length / columns).ceil(),
             itemBuilder: (context, index) {
               if (index == 0) return header;
