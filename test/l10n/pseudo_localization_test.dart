@@ -15,6 +15,8 @@ import 'package:wildlog/features/parks/presentation/pages/home_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/ranking_view.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_picker.dart';
+import 'package:wildlog/features/ranking/domain/failures/ranking_failure.dart';
+import 'package:wildlog/features/ranking/presentation/bloc/ranking_bloc.dart';
 import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
 import 'package:wildlog/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:wildlog/features/settings/presentation/pages/settings_page.dart';
@@ -28,6 +30,7 @@ import 'package:wildlog/theme/app_theme.dart';
 import '../../tool/pseudo_localizations.dart';
 import '../features/parks/helpers.dart';
 import '../features/parks/presentation/pages/parks_test_app.dart';
+import '../features/ranking/helpers.dart';
 import '../features/visits/helpers.dart';
 import '../helpers/fake_share.dart';
 import '../helpers/pseudo.dart';
@@ -134,7 +137,29 @@ void main() {
             HomeView(share: FakeShareService()),
           ),
           'park': (loaded, const ParkView(parkId: 'zion')),
-          'ranking': (loaded, const RankingView()),
+          'ranking': (
+            loaded,
+            BlocProvider<RankingBloc>.value(
+              value: rankingBlocWith(rankedOf(['zion'])),
+              child: const RankingView(),
+            ),
+          ),
+          'ranking empty': (
+            loaded,
+            BlocProvider<RankingBloc>.value(
+              value: rankingBlocWith(rankedOf()),
+              child: const RankingView(),
+            ),
+          ),
+          'ranking error': (
+            loaded,
+            BlocProvider<RankingBloc>.value(
+              value: rankingBlocWith(
+                const RankingState.error(RankingFailure.storage()),
+              ),
+              child: const RankingView(),
+            ),
+          ),
           'park picker': (
             loaded,
             Scaffold(body: ParkPicker(catalog: catalogOf())),

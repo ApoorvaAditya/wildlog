@@ -1,5 +1,4 @@
 import 'package:bloc_test/bloc_test.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:wildlog/features/ranking/domain/entities/park_ranking.dart';
 import 'package:wildlog/features/ranking/domain/entities/park_rankings.dart';

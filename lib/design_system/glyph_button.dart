@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/design_system/app_icon.dart';
+import 'package:wildlog/theme/theme_context.dart';
 
 /// A small icon button that Flutter draws on every platform, for rows of long
 /// lists: dozens of native views would scroll badly there, and a row that is
@@ -41,7 +42,11 @@ class GlyphButton extends StatelessWidget {
         radius: size / 2,
         child: SizedBox.square(
           dimension: size,
-          child: Icon(icon.of(context), size: 22),
+          child: Icon(
+            icon.of(context),
+            size: 22,
+            color: context.colorScheme.onSurfaceVariant,
+          ),
         ),
       ),
     ),
