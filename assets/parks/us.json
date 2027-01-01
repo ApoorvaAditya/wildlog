@@ -29,6 +29,7 @@
     {
       "id": "american-samoa",
       "name": "American Samoa",
+      "designation": "nationalParkOf",
       "sources": {
         "nps": "npsa"
       },
@@ -373,6 +374,7 @@
     {
       "id": "denali",
       "name": "Denali",
+      "designation": "nationalParkAndPreserve",
       "sources": {
         "nps": "dena"
       },
@@ -438,6 +440,7 @@
     {
       "id": "gates-of-the-arctic",
       "name": "Gates of the Arctic",
+      "designation": "nationalParkAndPreserve",
       "sources": {
         "nps": "gaar"
       },
@@ -499,6 +502,7 @@
     {
       "id": "glacier-bay",
       "name": "Glacier Bay",
+      "designation": "nationalParkAndPreserve",
       "sources": {
         "nps": "glba"
       },
@@ -583,6 +587,7 @@
     {
       "id": "great-sand-dunes",
       "name": "Great Sand Dunes",
+      "designation": "nationalParkAndPreserve",
       "sources": {
         "nps": "grsa"
       },
@@ -775,6 +780,7 @@
     {
       "id": "katmai",
       "name": "Katmai",
+      "designation": "nationalParkAndPreserve",
       "sources": {
         "nps": "katm"
       },
@@ -855,6 +861,7 @@
     {
       "id": "lake-clark",
       "name": "Lake Clark",
+      "designation": "nationalParkAndPreserve",
       "sources": {
         "nps": "lacl"
       },
@@ -958,6 +965,7 @@
     {
       "id": "new-river-gorge",
       "name": "New River Gorge",
+      "designation": "nationalParkAndPreserve",
       "sources": {
         "nps": "neri"
       },
@@ -1084,6 +1092,7 @@
     {
       "id": "redwood",
       "name": "Redwood",
+      "designation": "nationalAndStateParks",
       "sources": {
         "nps": "redw"
       },
@@ -1296,6 +1305,7 @@
     {
       "id": "wrangell-st-elias",
       "name": "Wrangell–St. Elias",
+      "designation": "nationalParkAndPreserve",
       "sources": {
         "nps": "wrst"
       },

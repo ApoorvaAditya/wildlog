@@ -50,6 +50,11 @@ stay as the first-run fallback.
 - `regions` are ISO 3166-2 codes of the park's own country (`US-UT`,
   territories included: `US-AS`, `US-VI`). The app writes the part after
   the dash next to the park's name.
+- `designation` is written only for a park that is not plainly a "National
+  Park": `nationalParkAndPreserve`, `nationalParkOf` ("National Park of
+  American Samoa") or `nationalAndStateParks` ("Redwood National and State
+  Parks"). It follows the official name (nps.gov, or the law that made the
+  park). An unknown value makes the park invalid.
 - `sources` maps whose data to the park's id there. `nps` is the US
   National Park Service's park code, for its photos and descriptions later
   (Sequoia and Kings Canyon share `seki`). Another country would use its

@@ -30,6 +30,7 @@ Future<void> _pumpForm(
   ParksState? parks,
   VisitsState? visits,
   MockVisitsBloc? visitsBloc,
+  ThemeData? theme,
 }) {
   tester.view
     ..devicePixelRatio = 1
@@ -70,7 +71,7 @@ Future<void> _pumpForm(
       ],
       child: MaterialApp.router(
         routerConfig: router,
-        theme: AppTheme.light(),
+        theme: theme ?? AppTheme.light(),
         locale: const Locale('en'),
         localizationsDelegates: appLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -112,9 +113,7 @@ void main() {
     await tester.pump();
     expect(find.text('Sam'), findsOneWidget);
     expect(find.text('Lee'), findsOneWidget);
-    final lee = tester.widget<InputChip>(find.widgetWithText(InputChip, 'Lee'));
-    expect(lee.deleteButtonTooltipMessage, 'Remove Lee');
-    lee.onDeleted?.call();
+    await tester.tap(find.byTooltip('Remove Lee'));
     await tester.pump();
     expect(find.text('Lee'), findsNothing);
 
@@ -203,12 +202,7 @@ void main() {
     expect(save().onPressed, isNull);
     expect(
       tester
-          .widget<ButtonStyleButton>(
-            find.ancestor(
-              of: find.text('Add activity'),
-              matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
-            ),
-          )
+          .widget<ActionChip>(find.widgetWithText(ActionChip, 'Add activity'))
           .onPressed,
       isNull,
     );
@@ -322,6 +316,27 @@ void main() {
       });
     }
   });
+
+  for (final theme in [AppTheme.light(), AppTheme.dark()]) {
+    testWidgets(
+      'meets the accessibility guidelines, ${theme.brightness.name}',
+      (tester) async {
+        final semantics = tester.ensureSemantics();
+        final visit = fullVisit();
+        await _pumpForm(
+          tester,
+          visitId: visit.id.value,
+          visits: VisitsState.loaded(visits: [visit]),
+          theme: theme,
+        );
+        await tester.pumpAndSettle();
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
+        semantics.dispose();
+      },
+    );
+  }
 
   testWidgets('shows a spinner while loading', (tester) async {
     await _pumpForm(tester, visits: const VisitsState.loading());

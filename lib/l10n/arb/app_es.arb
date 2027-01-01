@@ -156,5 +156,15 @@
   "rankingAddTooltip": "Añadir {park} a tu clasificación",
   "rankingRemoveTooltip": "Quitar {park} de tu clasificación",
   "rankingErrorStorage": "Wildlog no pudo leer ni guardar tu clasificación.",
-  "rankingErrorCorrupted": "No se pudo leer tu clasificación guardada. Tu próximo cambio la sustituirá."
+  "rankingErrorCorrupted": "No se pudo leer tu clasificación guardada. Tu próximo cambio la sustituirá.",
+  "parkDesignationNationalPark": "National Park",
+  "parkDesignationNationalParkName": "{name} National Park",
+  "parkDesignationPreserve": "National Park & Preserve",
+  "parkDesignationPreserveName": "{name} National Park & Preserve",
+  "parkDesignationOf": "National Park of",
+  "parkDesignationOfName": "National Park of {name}",
+  "parkDesignationStateParks": "National and State Parks",
+  "parkDesignationStateParksName": "{name} National and State Parks",
+  "ticketParkLabel": "Parque",
+  "ticketDateButton": "{label}, {date}"
 }

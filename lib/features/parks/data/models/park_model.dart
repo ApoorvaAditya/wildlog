@@ -6,6 +6,7 @@ import 'package:wildlog/features/parks/domain/value_objects/country.dart';
 import 'package:wildlog/features/parks/domain/value_objects/established_year.dart';
 import 'package:wildlog/features/parks/domain/value_objects/geo_point.dart';
 import 'package:wildlog/features/parks/domain/value_objects/month.dart';
+import 'package:wildlog/features/parks/domain/value_objects/park_designation.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_id.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_name.dart';
 import 'package:wildlog/features/parks/domain/value_objects/region_code.dart';
@@ -16,7 +17,8 @@ part 'park_model.g.dart';
 
 /// A park as written in a park data file. [regions] are ISO 3166-2 codes;
 /// [sources] maps whose data (such as `nps`) to the park's id there. Raw and
-/// unvalidated; [toDomain] validates.
+/// unvalidated; [toDomain] validates. [designation] is written only for a park
+/// that is not plainly a "National Park".
 @freezed
 abstract class ParkModel with _$ParkModel {
   /// Creates a model from raw fields.
@@ -28,6 +30,7 @@ abstract class ParkModel with _$ParkModel {
     required GeoPointModel location,
     required int established,
     required List<int> bestMonths,
+    @Default('nationalPark') String designation,
   }) = _ParkModel;
 
   const new _();
@@ -36,7 +39,7 @@ abstract class ParkModel with _$ParkModel {
   factory fromJson(Map<String, dynamic> json) => _$ParkModelFromJson(json);
 
   /// The park in [country], or `None` when any field is invalid (an unknown
-  /// region or month included).
+  /// region, month or designation included).
   Option<Park> toDomain(Country country) {
     final regionCodes = _all(
       regions.map((r) => RegionCode.create(r, country).toOption()),
@@ -55,16 +58,19 @@ abstract class ParkModel with _$ParkModel {
               (location) => regionCodes
                   .flatMap(NonEmptyList.fromList)
                   .flatMap(
-                    (regions) => months.map(
-                      (months) => Park(
-                        id: id,
-                        name: name,
-                        country: country,
-                        regions: regions,
-                        location: location,
-                        sourceIds: sourceIds,
-                        established: established,
-                        bestMonths: months.toSet(),
+                    (regions) => months.flatMap(
+                      (months) => ParkDesignation.fromWireName(designation).map(
+                        (designation) => Park(
+                          id: id,
+                          name: name,
+                          country: country,
+                          regions: regions,
+                          location: location,
+                          sourceIds: sourceIds,
+                          established: established,
+                          bestMonths: months.toSet(),
+                          designation: designation,
+                        ),
                       ),
                     ),
                   ),

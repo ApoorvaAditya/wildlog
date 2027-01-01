@@ -1036,6 +1036,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your saved ranking couldn\'t be read. Your next change replaces it.'**
   String get rankingErrorCorrupted;
+
+  /// Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'National Park'**
+  String get parkDesignationNationalPark;
+
+  /// A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} National Park'**
+  String parkDesignationNationalParkName(String name);
+
+  /// Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'National Park & Preserve'**
+  String get parkDesignationPreserve;
+
+  /// A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} National Park & Preserve'**
+  String parkDesignationPreserveName(String name);
+
+  /// Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'National Park of'**
+  String get parkDesignationOf;
+
+  /// A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.
+  ///
+  /// In en, this message translates to:
+  /// **'National Park of {name}'**
+  String parkDesignationOfName(String name);
+
+  /// Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'National and State Parks'**
+  String get parkDesignationStateParks;
+
+  /// A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} National and State Parks'**
+  String parkDesignationStateParksName(String name);
+
+  /// Heading of the park's name on the visit permit.
+  ///
+  /// In en, this message translates to:
+  /// **'Park'**
+  String get ticketParkLabel;
+
+  /// Screen reader label of a day on the visit permit, such as "Arrive, Dec 30, 2026".
+  ///
+  /// In en, this message translates to:
+  /// **'{label}, {date}'**
+  String ticketDateButton(String label, String date);
 }
 
 class _AppLocalizationsDelegate

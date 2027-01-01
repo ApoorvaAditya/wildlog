@@ -31,6 +31,9 @@ abstract final class AppTheme {
   /// Font for numbers that line up: dates, miles, coordinates.
   static const String monoFont = 'OverpassMono';
 
+  /// The script of old park signs, for the lettering under a park's name.
+  static const String scriptFont = 'Yellowtail';
+
   /// Daylight theme.
   static ThemeData light() => _build(Brightness.light);
 
@@ -44,6 +47,34 @@ abstract final class AppTheme {
   /// Field theme used when the OS requests high contrast.
   static ThemeData highContrastDark() =>
       _build(Brightness.dark, highContrast: true);
+
+  /// The theme inside the visit permit: dark ink on light paper, whatever
+  /// the theme around it ([outer]) is. The paper is bone on the dark ground,
+  /// and whiter than the bone ground in daylight, so that it still reads as a
+  /// ticket. `primaryContainer` is full blaze, for the rating peaks and the
+  /// switches that are on; `primary` stays the deeper shade that text needs.
+  static ThemeData ticket(ThemeData outer, {required bool highContrast}) {
+    final base = _build(Brightness.light, highContrast: highContrast);
+    final scheme = base.colorScheme.copyWith(
+      surface: switch (outer.brightness) {
+        Brightness.dark => FieldColors.bone,
+        Brightness.light => const Color(0xFFFFFDF7),
+      },
+      primaryContainer: FieldColors.blaze,
+      onPrimaryContainer: FieldColors.ember,
+    );
+    return base.copyWith(
+      platform: outer.platform,
+      visualDensity: outer.visualDensity,
+      colorScheme: scheme,
+      chipTheme: ChipThemeData(
+        backgroundColor: scheme.onSurface.withValues(alpha: 0.08),
+        disabledColor: scheme.onSurface.withValues(alpha: 0.04),
+        side: BorderSide.none,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      ),
+    );
+  }
 
   /// Status bar icons that show on a ground of the theme's [brightness].
   static SystemUiOverlayStyle overlayStyle(Brightness brightness) =>

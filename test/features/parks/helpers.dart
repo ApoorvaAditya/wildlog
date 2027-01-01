@@ -10,6 +10,7 @@ import 'package:wildlog/features/parks/domain/value_objects/country.dart';
 import 'package:wildlog/features/parks/domain/value_objects/established_year.dart';
 import 'package:wildlog/features/parks/domain/value_objects/geo_point.dart';
 import 'package:wildlog/features/parks/domain/value_objects/month.dart';
+import 'package:wildlog/features/parks/domain/value_objects/park_designation.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_id.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_name.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
@@ -44,6 +45,7 @@ Park parkOf({
   String npsCode = 'zion',
   int established = 1919,
   Set<Month> bestMonths = const {Month.april, Month.october},
+  ParkDesignation designation = ParkDesignation.nationalPark,
 }) => Park(
   id: parkIdOf(id),
   name: ParkName.create(name).getOrElse((f) => fail('$f')),
@@ -63,6 +65,7 @@ Park parkOf({
   ],
   established: EstablishedYear.create(established).getOrElse((f) => fail('$f')),
   bestMonths: bestMonths,
+  designation: designation,
 );
 
 /// Zion (Utah), Yosemite (California) and American Samoa, which is off the
@@ -87,6 +90,7 @@ final List<Park> sampleParks = [
     npsCode: 'npsa',
     established: 1988,
     bestMonths: const {},
+    designation: ParkDesignation.nationalParkOf,
   ),
 ];
 
