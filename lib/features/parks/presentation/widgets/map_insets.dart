@@ -138,10 +138,15 @@ class _InsetCard extends HookWidget {
                         ),
                       ),
                       if (canZoom)
-                        _InsetZoomButton(
-                          name: name,
-                          layout: layout,
-                          zoom: zoom,
+                        // Of a given size: a native button cannot say what
+                        // size it would like, which IntrinsicHeight asks.
+                        SizedBox.square(
+                          dimension: kMinInteractiveDimension,
+                          child: _InsetZoomButton(
+                            name: name,
+                            layout: layout,
+                            zoom: zoom,
+                          ),
                         ),
                     ],
                   ),

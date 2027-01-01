@@ -359,6 +359,19 @@ void main() {
     expect(cameraOf(tester, alaskaMap), MapCamera.whole);
   });
 
+  testWidgets('the cards never ask a button for its size', (tester) async {
+    await pump(tester);
+
+    // A native button cannot answer: on a device the home screen would fail
+    // to lay out. Tests draw a stand-in that can, hence this check.
+    final button = find.descendant(
+      of: find.byType(IntrinsicHeight),
+      matching: find.byType(AdaptiveIconButton),
+    );
+    final box = tester.renderObject<RenderBox>(button);
+    expect(box.constraints.isTight, isTrue);
+  });
+
   testWidgets('an inset with one park is a button; the rest are chips', (
     tester,
   ) async {
