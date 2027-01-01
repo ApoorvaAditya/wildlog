@@ -6,16 +6,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/app/app.dart';
 import 'package:wildlog/bootstrap.dart';
 import 'package:wildlog/design_system/field_tab_bar.dart';
+import 'package:wildlog/design_system/grouped_list.dart';
 import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
+import 'package:wildlog/features/parks/presentation/widgets/park_counts.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_map.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_picker.dart';
 import 'package:wildlog/features/ranking/presentation/widgets/ranking_list.dart';
 import 'package:wildlog/features/visits/presentation/pages/visit_form_view.dart';
 
 /// Registers the end-to-end flow: start the real app (real DI, real storage),
-/// change the language in settings, set a park's status from the ranking, rank
-/// the park, log a visit with the add button, delete it and restore the
-/// settings.
+/// change the language in settings, open a park from its status on the map tab
+/// and mark it, see it in the ranking, log a visit with the add button, delete
+/// it and restore the settings.
 ///
 /// Shared by the device run (`integration_test/app_test.dart`) and the
 /// headless run (`test/e2e/app_flow_headless_test.dart`). The binding must
@@ -58,32 +60,19 @@ void defineAppFlowTest({VoidCallback? beforeStart}) {
     // Waits for the route transition to finish.
     await tester.pumpAndSettle();
 
-    // Open Zion from the ranking and mark it: the row shows the new status.
-    await tester.pumpUntilFound(tabLabelled('Ranking'));
-    await tester.openZionFromRanking();
+    // Open Zion and mark it: the ranking lists it with the new status.
+    await tester.pumpUntilFound(find.byType(ParkCounts));
+    await tester.openZion();
     await tester.ensureVisible(find.text('Need to go back'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Need to go back'));
     await tester.pumpAndSettle();
     await tester.pageBack();
     await tester.pumpAndSettle();
-    await tester.pumpUntilFound(find.text('UT · Need to go back'));
-    expect(find.text('UT · Need to go back'), findsOneWidget);
-
-    // Rank Zion and take it out again. A place left by an earlier run is not
-    // touched.
-    final add = buttonLabelled('Add Zion to your ranking');
-    if (add.evaluate().isNotEmpty) {
-      await tester.tap(add);
-      await tester.pumpAndSettle();
-      // Its row moved up into the ranking.
-      final remove = buttonLabelled('Remove Zion from your ranking');
-      await tester.scrollUntilVisible(remove, -200, scrollable: _ranking);
-      await tester.pumpAndSettle();
-      await tester.tap(remove);
-      await tester.pumpAndSettle();
-      expect(remove, findsNothing);
-    }
+    await tester.tap(tabLabelled('Ranking'));
+    await tester.pumpAndSettle();
+    await tester.pumpUntilFound(_zionInRanking);
+    expect(_zionInRanking, findsOneWidget);
 
     // Log a visit to Zion with the add button on the map tab.
     await tester.tap(tabLabelled('Map'));
@@ -94,7 +83,7 @@ void defineAppFlowTest({VoidCallback? beforeStart}) {
     await tester.enterText(
       find.descendant(
         of: find.byType(ParkPicker),
-        matching: find.byType(TextField),
+        matching: find.byType(EditableText),
       ),
       'Zion',
     );
@@ -102,7 +91,7 @@ void defineAppFlowTest({VoidCallback? beforeStart}) {
     await tester.tap(
       find.descendant(
         of: find.byType(ParkPicker),
-        matching: find.widgetWithText(ListTile, 'Zion'),
+        matching: find.widgetWithText(GroupedRow, 'Zion'),
       ),
     );
     await tester.pumpAndSettle();
@@ -119,7 +108,7 @@ void defineAppFlowTest({VoidCallback? beforeStart}) {
     await tester.pumpAndSettle();
 
     // The park page lists it; delete it to leave the device as it was.
-    await tester.openZionFromRanking();
+    await tester.openZion();
     final visit = find.textContaining(name);
     await tester.scrollUntilVisible(
       visit,
@@ -149,6 +138,10 @@ void defineAppFlowTest({VoidCallback? beforeStart}) {
     await tester.tap(find.text('System default'));
     await tester.pumpAndSettle();
 
+    // The cache keeps the park's picture; that is not a leak.
+    PaintingBinding.instance.imageCache
+      ..clear()
+      ..clearLiveImages();
     semantics.dispose();
   });
 }
@@ -164,10 +157,9 @@ Finder buttonLabelled(String label) => find.byWidgetPredicate(
   description: 'button "$label"',
 );
 
-/// The scrollable of the ranking tab.
-Finder get _ranking => find
-    .descendant(of: find.byType(RankingList), matching: find.byType(Scrollable))
-    .first;
+/// Zion's row in the ranking.
+Finder get _zionInRanking =>
+    find.descendant(of: find.byType(RankingList), matching: find.text('Zion'));
 
 /// The tab labelled [label] on the bar at the foot of the main screens.
 /// Flutter draws the bar on every platform, so it can be tapped.
@@ -221,18 +213,24 @@ extension on WidgetTester {
     }
   }
 
-  /// Opens Zion's page from the ranking tab.
-  Future<void> openZionFromRanking() async {
+  /// Opens Zion's page: from the ranking when it has been visited, otherwise
+  /// from the list behind the "Not visited" card.
+  Future<void> openZion() async {
     await tap(tabLabelled('Ranking'));
     await pumpAndSettle();
-    // Zion is far down the list unless it is ranked, and the list only builds
-    // the rows near the screen.
-    final row = find.descendant(
-      of: find.byType(RankingList),
-      matching: find.text('Zion'),
-    );
-    await pumpUntilFound(_ranking);
-    await scrollUntilVisible(row, 200, scrollable: _ranking);
+    var row = _zionInRanking;
+    if (row.evaluate().isEmpty) {
+      await tap(tabLabelled('Map'));
+      await pumpAndSettle();
+      await tap(
+        find.descendant(
+          of: find.byType(ParkCounts),
+          matching: find.text('Not visited'),
+        ),
+      );
+      await pumpAndSettle();
+      row = find.widgetWithText(GroupedRow, 'Zion');
+    }
     await ensureVisible(row);
     await pumpAndSettle();
     await tap(row);

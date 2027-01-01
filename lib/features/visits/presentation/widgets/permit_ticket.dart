@@ -228,7 +228,7 @@ class PermitTextField extends StatelessWidget {
         counterText: '',
         filled: true,
         fillColor: _shade(context),
-        hoverColor: Colors.transparent,
+        hoverColor: _shade(context),
         contentPadding: EdgeInsets.all(context.spacing.sm + context.spacing.xs),
         constraints: const BoxConstraints(minHeight: kMinInteractiveDimension),
         enabledBorder: border(),

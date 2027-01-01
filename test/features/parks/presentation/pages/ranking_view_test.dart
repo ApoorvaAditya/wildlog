@@ -136,7 +136,7 @@ void main() {
       find.text('Drag the handle to put your favorite first.'),
       findsOneWidget,
     );
-    expect(find.text('UT · Completed'), findsOneWidget);
+    expect(find.text('UT ·\u{a0} Completed'), findsOneWidget);
     expect(find.text('3'), findsOneWidget);
     expect(top(tester, 'Zion'), lessThan(top(tester, 'American Samoa')));
     expect(top(tester, 'American Samoa'), lessThan(top(tester, 'Yosemite')));
@@ -173,12 +173,12 @@ void main() {
       ),
     );
 
-    expect(find.text('UT · 2 visits · 6 days'), findsOneWidget);
-    expect(find.text('CA · 1 visit · 1 day'), findsOneWidget);
+    expect(find.text('UT ·\u{a0} 2 visits ·\u{a0} 6 days'), findsOneWidget);
+    expect(find.text('CA ·\u{a0} 1 visit ·\u{a0} 1 day'), findsOneWidget);
     // Logging a visit does not set the status, which is still said.
     expect(
       find.semantics.byLabel(
-        RegExp('Zion\nUT · 2 visits · 6 days · Not visited'),
+        RegExp('Zion\nUT ·\u{a0} 2 visits ·\u{a0} 6 days ·\u{a0} Not visited'),
       ),
       findsOne,
     );
@@ -296,7 +296,7 @@ void main() {
     expect(
       row,
       isSemantics(
-        label: 'Rank 2\nYosemite\nCA · Completed',
+        label: 'Rank 2\nYosemite\nCA ·\u{a0} Completed',
         hint: 'Opens the park',
         isButton: true,
         hasTapAction: true,

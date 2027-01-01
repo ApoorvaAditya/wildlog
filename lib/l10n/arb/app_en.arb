@@ -256,9 +256,9 @@
   "@parkStatusListEmpty": {
     "description": "In the list of parks with a status, when there are none."
   },
-  "parkListSubtitle": "{regions} · {status}",
+  "parkListSubtitle": "{regions} ·  {status}",
   "@parkListSubtitle": {
-    "description": "Second line of a park in the list: its state codes and the user's status.",
+    "description": "Second line of a park in the list: its state codes and the user's status. The font draws the dot off centre; the no-break space after it evens the gaps.",
     "placeholders": {
       "regions": {
         "type": "String"
@@ -912,9 +912,9 @@
       }
     }
   },
-  "rankingRowVisits": "{regions} · {visits, plural, =1{1 visit} other{{visits} visits}} · {days, plural, =1{1 day} other{{days} days}}",
+  "rankingRowVisits": "{regions} ·  {visits, plural, =1{1 visit} other{{visits} visits}} ·  {days, plural, =1{1 day} other{{days} days}}",
   "@rankingRowVisits": {
-    "description": "Second line of a park in the ranking: its states, the visits logged there and the days they add up to",
+    "description": "Second line of a park in the ranking: its states, the visits logged there and the days they add up to. The no-break space after each dot evens the gaps",
     "placeholders": {
       "regions": {
         "type": "String"

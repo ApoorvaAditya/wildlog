@@ -113,6 +113,12 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get retryButtonLabel;
 
+  /// Button that puts away an alert that only tells something.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get okButtonLabel;
+
   /// Button that takes over what was picked and closes the sheet, e.g. of a date.
   ///
   /// In en, this message translates to:
@@ -353,6 +359,42 @@ abstract class AppLocalizations {
   /// **'Best months: {months}'**
   String parkBestMonths(String months);
 
+  /// Button that shows the rest of a park description.
+  ///
+  /// In en, this message translates to:
+  /// **'Read more'**
+  String get parkReadMore;
+
+  /// Button that shortens a park description again.
+  ///
+  /// In en, this message translates to:
+  /// **'Read less'**
+  String get parkReadLess;
+
+  /// Who took the picture of a park.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo: {credit}'**
+  String parkPhotoCredit(String credit);
+
+  /// Label over a number: where the park comes in the order the user first visited their parks.
+  ///
+  /// In en, this message translates to:
+  /// **'Park no.'**
+  String get parkFactOrder;
+
+  /// Label over the number of visits to a park.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits'**
+  String get parkFactVisits;
+
+  /// Label over the number of days spent in a park.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get parkFactDays;
+
   /// Shown when a link opens a park that is not in the park list.
   ///
   /// In en, this message translates to:
@@ -413,10 +455,10 @@ abstract class AppLocalizations {
   /// **'No parks have this status.'**
   String get parkStatusListEmpty;
 
-  /// Second line of a park in the list: its state codes and the user's status.
+  /// Second line of a park in the list: its state codes and the user's status. The font draws the dot off centre; the no-break space after it evens the gaps.
   ///
   /// In en, this message translates to:
-  /// **'{regions} · {status}'**
+  /// **'{regions} ·  {status}'**
   String parkListSubtitle(String regions, String status);
 
   /// A big count of parks on the home screen.
@@ -995,10 +1037,10 @@ abstract class AppLocalizations {
   /// **'Rank {rank}'**
   String rankingRankLabel(int rank);
 
-  /// Second line of a park in the ranking: its states, the visits logged there and the days they add up to
+  /// Second line of a park in the ranking: its states, the visits logged there and the days they add up to. The no-break space after each dot evens the gaps
   ///
   /// In en, this message translates to:
-  /// **'{regions} · {visits, plural, =1{1 visit} other{{visits} visits}} · {days, plural, =1{1 day} other{{days} days}}'**
+  /// **'{regions} ·  {visits, plural, =1{1 visit} other{{visits} visits}} ·  {days, plural, =1{1 day} other{{days} days}}'**
   String rankingRowVisits(String regions, int visits, int days);
 
   /// The ranking could not be read or written

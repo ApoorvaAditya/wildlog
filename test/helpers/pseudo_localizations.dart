@@ -19,6 +19,9 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String get retryButtonLabel => pseudoLocalize(super.retryButtonLabel);
 
   @override
+  String get okButtonLabel => pseudoLocalize(super.okButtonLabel);
+
+  @override
   String get doneButtonLabel => pseudoLocalize(super.doneButtonLabel);
 
   @override
@@ -155,6 +158,25 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   @override
   String parkBestMonths(String months) =>
       pseudoLocalize(super.parkBestMonths(months));
+
+  @override
+  String get parkReadMore => pseudoLocalize(super.parkReadMore);
+
+  @override
+  String get parkReadLess => pseudoLocalize(super.parkReadLess);
+
+  @override
+  String parkPhotoCredit(String credit) =>
+      pseudoLocalize(super.parkPhotoCredit(credit));
+
+  @override
+  String get parkFactOrder => pseudoLocalize(super.parkFactOrder);
+
+  @override
+  String get parkFactVisits => pseudoLocalize(super.parkFactVisits);
+
+  @override
+  String get parkFactDays => pseudoLocalize(super.parkFactDays);
 
   @override
   String get parkNotFound => pseudoLocalize(super.parkNotFound);

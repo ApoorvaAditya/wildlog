@@ -19,6 +19,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retryButtonLabel => 'Try again';
 
   @override
+  String get okButtonLabel => 'OK';
+
+  @override
   String get doneButtonLabel => 'Done';
 
   @override
@@ -161,6 +164,26 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get parkReadMore => 'Read more';
+
+  @override
+  String get parkReadLess => 'Read less';
+
+  @override
+  String parkPhotoCredit(String credit) {
+    return 'Photo: $credit';
+  }
+
+  @override
+  String get parkFactOrder => 'Park no.';
+
+  @override
+  String get parkFactVisits => 'Visits';
+
+  @override
+  String get parkFactDays => 'Days';
+
+  @override
   String get parkNotFound => 'This park isn\'t in Wildlog.';
 
   @override
@@ -197,7 +220,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String parkListSubtitle(String regions, String status) {
-    return '$regions · $status';
+    return '$regions ·  $status';
   }
 
   @override
@@ -775,7 +798,7 @@ class AppLocalizationsEn extends AppLocalizations {
       other: '$days days',
       one: '1 day',
     );
-    return '$regions · $_temp0 · $_temp1';
+    return '$regions ·  $_temp0 ·  $_temp1';
   }
 
   @override
