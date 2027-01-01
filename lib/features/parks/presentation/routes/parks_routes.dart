@@ -1,7 +1,9 @@
+import 'package:app_core/app_core.dart';
 import 'package:app_share/app_share.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/di/injection.dart';
+import 'package:wildlog/features/parks/presentation/pages/calendar_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/home_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/parks_shell.dart';
@@ -28,6 +30,7 @@ part 'parks_routes.g.dart';
       ],
     ),
     TypedGoRoute<RankingRoute>(path: '/ranking'),
+    TypedGoRoute<CalendarRoute>(path: '/calendar'),
   ],
 )
 class ParksShellRoute extends ShellRouteData {
@@ -62,6 +65,19 @@ class RankingRoute extends GoRouteData with $RankingRoute {
   @override
   Page<void> buildPage(BuildContext context, GoRouterState state) =>
       NoTransitionPage(key: state.pageKey, child: const RankingView());
+}
+
+/// The third tab: the days of the user's visits.
+class CalendarRoute extends GoRouteData with $CalendarRoute {
+  /// Creates the route.
+  const new();
+
+  @override
+  Page<void> buildPage(BuildContext context, GoRouterState state) =>
+      NoTransitionPage(
+        key: state.pageKey,
+        child: CalendarView(clock: getIt<Clock>()),
+      );
 }
 
 /// One park's page.

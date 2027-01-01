@@ -26,6 +26,9 @@ enum MainTab {
 
   /// The parks, in the user's order.
   ranking,
+
+  /// The days of the user's visits.
+  calendar,
 }
 
 /// The frame of the main screens: the country and the app's name on top,
@@ -57,11 +60,13 @@ class MainScaffold extends StatelessWidget {
           tabs: [
             (icon: AppIcons.map, label: l10n.tabMap),
             (icon: AppIcons.ranking, label: l10n.tabRanking),
+            (icon: AppIcons.calendar, label: l10n.tabCalendar),
           ],
           selectedIndex: tab.index,
           onSelected: (index) => switch (MainTab.values[index]) {
             MainTab.map => const HomeRoute().go(context),
             MainTab.ranking => const RankingRoute().go(context),
+            MainTab.calendar => const CalendarRoute().go(context),
           },
           addLabel: l10n.visitAddButton,
           onAdd: switch (parks) {
