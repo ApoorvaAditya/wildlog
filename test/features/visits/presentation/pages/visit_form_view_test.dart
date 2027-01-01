@@ -13,6 +13,7 @@ import 'package:wildlog/features/visits/domain/entities/visit_draft.dart';
 import 'package:wildlog/features/visits/domain/failures/visit_failure.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/features/visits/presentation/pages/visit_form_view.dart';
+import 'package:wildlog/features/visits/presentation/widgets/permit_ticket.dart';
 import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/app_theme.dart';
 
@@ -89,7 +90,16 @@ VisitDraft _savedDraft(MockVisitsBloc bloc) {
   };
 }
 
-Finder _field(String label) => find.widgetWithText(TextField, label);
+/// The field with [label] as its heading or, if it has none, as its hint.
+Finder _field(String label) {
+  final hinted = find.widgetWithText(TextField, label);
+  return hinted.evaluate().isNotEmpty
+      ? hinted
+      : find.descendant(
+          of: find.widgetWithText(PermitTextField, label),
+          matching: find.byType(TextField),
+        );
+}
 
 void main() {
   setUpAll(() => registerFallbackValue(const VisitsEvent.started()));
@@ -99,7 +109,7 @@ void main() {
   ) async {
     final bloc = visitsBlocWith(const VisitsState.loaded(visits: []));
     await _pumpForm(tester, visitsBloc: bloc);
-    expect(find.text('New visit'), findsOneWidget);
+    expect(find.text('Add visit'), findsOneWidget);
     expect(find.text('Zion'), findsOneWidget);
     expect(find.text('Dec 30, 2026'), findsNWidgets(2));
     expect(find.text('Delete visit'), findsNothing);
@@ -119,7 +129,7 @@ void main() {
 
     await tester.enterText(_field('Stayed at'), 'Watchman');
     await tester.enterText(_field('Add an activity'), 'Angels Landing');
-    await tester.enterText(_field('AllTrails link (optional)'), trailLink);
+    await tester.enterText(_field('AllTrails link'), trailLink);
     await tester.pump();
     await tester.tap(find.text('Add activity'));
     await tester.pump();
@@ -190,7 +200,7 @@ void main() {
   testWidgets('invalid input disables Save and says why', (tester) async {
     await _pumpForm(tester);
     await tester.enterText(_field('Google Photos album link'), 'nope');
-    await tester.enterText(_field('AllTrails link (optional)'), 'nope');
+    await tester.enterText(_field('AllTrails link'), 'nope');
     await tester.enterText(_field('Notes'), 'a' * 10001);
     await tester.enterText(_field('Stayed at'), 'a' * 201);
     await tester.pump();
@@ -202,7 +212,7 @@ void main() {
     expect(save().onPressed, isNull);
     expect(
       tester
-          .widget<ActionChip>(find.widgetWithText(ActionChip, 'Add activity'))
+          .widget<TextButton>(find.widgetWithText(TextButton, 'Add activity'))
           .onPressed,
       isNull,
     );

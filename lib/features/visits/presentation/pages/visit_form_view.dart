@@ -309,7 +309,12 @@ class _VisitForm extends HookWidget {
     final spacing = context.spacing;
     return ConstrainedContent(
       child: ListView(
-        padding: EdgeInsets.all(spacing.md),
+        padding: EdgeInsets.fromLTRB(
+          spacing.md,
+          spacing.md,
+          spacing.md,
+          spacing.lg,
+        ),
         children: [
           PermitTicket(
             stub: [
@@ -329,10 +334,7 @@ class _VisitForm extends HookWidget {
                 ),
               ),
               SizedBox(height: spacing.md),
-              // Side by side, and one under the other when they don't fit.
-              Wrap(
-                spacing: spacing.lg,
-                runSpacing: spacing.sm,
+              _Pair(
                 children: [
                   PermitDateField(
                     label: l10n.visitArriveLabel,
@@ -356,135 +358,120 @@ class _VisitForm extends HookWidget {
                 ),
             ],
             body: [
-              PermitLabel(l10n.visitWithLabel),
-              Wrap(
-                spacing: spacing.sm,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: spacing.md,
                 children: [
-                  for (final (index, name) in companions.value.indexed)
-                    PermitChip(
-                      label: UserText(name.value),
-                      removeLabel: l10n.visitRemoveTooltip(name.value),
-                      onRemoved: () =>
-                          companions.value = [...companions.value]
-                            ..removeAt(index),
-                    ),
-                ],
-              ),
-              TextField(
-                controller: companionInput,
-                maxLength: PersonName.maxLength,
-                decoration: InputDecoration(
-                  hintText: l10n.visitCompanionHint,
-                  counterText: '',
-                ),
-                onSubmitted: (_) => addCompanion(),
-              ),
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: PermitAddChip(
-                  label: l10n.visitAddCompanion,
-                  onPressed: newCompanion.isSome() ? addCompanion : null,
-                ),
-              ),
-              SizedBox(height: spacing.md),
-              TextField(
-                controller: stayedAt,
-                decoration: InputDecoration(
-                  labelText: l10n.visitStayedAtLabel,
-                  errorText: errorOf(parsedStay, l10n.visitTextInvalid),
-                ),
-              ),
-              SizedBox(height: spacing.md),
-              PermitLabel(l10n.visitActivitiesLabel),
-              Wrap(
-                spacing: spacing.sm,
-                children: [
-                  for (final (index, activity) in activities.value.indexed)
-                    PermitChip(
-                      label: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          UserText(activity.name.value),
-                          ...activity.allTrails
-                              .map((url) => [UserText('$url')])
-                              .getOrElse(() => const []),
-                        ],
+                  PermitGroup(
+                    label: l10n.visitWithLabel,
+                    children: [
+                      for (final (index, name) in companions.value.indexed)
+                        PermitChip(
+                          label: UserText(name.value),
+                          removeLabel: l10n.visitRemoveTooltip(name.value),
+                          onRemoved: () =>
+                              companions.value = [...companions.value]
+                                ..removeAt(index),
+                        ),
+                      PermitTextField(
+                        controller: companionInput,
+                        maxLength: PersonName.maxLength,
+                        hint: l10n.visitCompanionHint,
+                        onSubmitted: (_) => addCompanion(),
                       ),
-                      removeLabel: l10n.visitRemoveTooltip(activity.name.value),
-                      onRemoved: () =>
-                          activities.value = [...activities.value]
-                            ..removeAt(index),
-                    ),
-                ],
-              ),
-              TextField(
-                controller: activityName,
-                maxLength: ActivityName.maxLength,
-                decoration: InputDecoration(
-                  hintText: l10n.visitActivityHint,
-                  counterText: '',
-                ),
-              ),
-              TextField(
-                controller: activityLink,
-                keyboardType: TextInputType.url,
-                decoration: InputDecoration(
-                  hintText: l10n.visitActivityLinkHint,
-                  hintMaxLines: 2,
-                  errorText: errorOf(
-                    newActivityLink,
-                    l10n.visitActivityLinkInvalid,
+                      PermitAddButton(
+                        label: l10n.visitAddCompanion,
+                        onPressed: newCompanion.isSome() ? addCompanion : null,
+                      ),
+                    ],
                   ),
-                ),
-              ),
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: PermitAddChip(
-                  label: l10n.visitAddActivity,
-                  onPressed:
-                      newActivityName.isSome() && newActivityLink.isRight()
-                      ? addActivity
-                      : null,
-                ),
-              ),
-              SizedBox(height: spacing.md),
-              PermitLabel(l10n.visitRatingLabel),
-              PeakRating(
-                rating: rating.value,
-                onChanged: (value) => rating.value = value,
-              ),
-              SizedBox(height: spacing.md),
-              TextField(
-                controller: notes,
-                minLines: 3,
-                maxLines: 8,
-                decoration: InputDecoration(
-                  labelText: l10n.visitNotesLabel,
-                  alignLabelWithHint: true,
-                  errorText: errorOf(parsedNotes, l10n.visitTextInvalid),
-                ),
-              ),
-              SizedBox(height: spacing.md),
-              TextField(
-                controller: album,
-                keyboardType: TextInputType.url,
-                decoration: InputDecoration(
-                  labelText: l10n.visitAlbumLabel,
-                  errorText: errorOf(parsedAlbum, l10n.visitAlbumInvalid),
-                ),
-              ),
-              SizedBox(height: spacing.lg),
-              _Souvenirs(
-                children: [
-                  PermitSwitch(
-                    label: l10n.visitStampLabel,
-                    value: stamp.value,
-                    onChanged: (value) => stamp.value = value,
+                  PermitTextField(
+                    controller: stayedAt,
+                    label: l10n.visitStayedAtLabel,
+                    error: errorOf(parsedStay, l10n.visitTextInvalid),
                   ),
-                  PermitSwitch(
-                    label: l10n.visitMagnetLabel,
-                    value: magnet.value,
-                    onChanged: (value) => magnet.value = value,
+                  PermitGroup(
+                    label: l10n.visitActivitiesLabel,
+                    children: [
+                      for (final (index, activity) in activities.value.indexed)
+                        PermitChip(
+                          label: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              UserText(activity.name.value),
+                              ...activity.allTrails
+                                  .map((url) => [UserText('$url')])
+                                  .getOrElse(() => const []),
+                            ],
+                          ),
+                          removeLabel: l10n.visitRemoveTooltip(
+                            activity.name.value,
+                          ),
+                          onRemoved: () =>
+                              activities.value = [...activities.value]
+                                ..removeAt(index),
+                        ),
+                      PermitTextField(
+                        controller: activityName,
+                        maxLength: ActivityName.maxLength,
+                        hint: l10n.visitActivityHint,
+                      ),
+                      PermitTextField(
+                        controller: activityLink,
+                        keyboardType: TextInputType.url,
+                        hint: l10n.visitActivityLinkHint,
+                        error: errorOf(
+                          newActivityLink,
+                          l10n.visitActivityLinkInvalid,
+                        ),
+                      ),
+                      PermitAddButton(
+                        label: l10n.visitAddActivity,
+                        onPressed:
+                            newActivityName.isSome() &&
+                                newActivityLink.isRight()
+                            ? addActivity
+                            : null,
+                      ),
+                    ],
+                  ),
+                  PermitGroup(
+                    label: l10n.visitRatingLabel,
+                    children: [
+                      PermitWell(
+                        child: PeakRating(
+                          rating: rating.value,
+                          onChanged: (value) => rating.value = value,
+                        ),
+                      ),
+                    ],
+                  ),
+                  PermitTextField(
+                    controller: notes,
+                    minLines: 3,
+                    maxLines: 8,
+                    label: l10n.visitNotesLabel,
+                    error: errorOf(parsedNotes, l10n.visitTextInvalid),
+                  ),
+                  PermitTextField(
+                    controller: album,
+                    keyboardType: TextInputType.url,
+                    label: l10n.visitAlbumLabel,
+                    error: errorOf(parsedAlbum, l10n.visitAlbumInvalid),
+                  ),
+                  _Pair(
+                    children: [
+                      PermitSwitch(
+                        label: l10n.visitStampLabel,
+                        value: stamp.value,
+                        onChanged: (value) => stamp.value = value,
+                      ),
+                      PermitSwitch(
+                        label: l10n.visitMagnetLabel,
+                        value: magnet.value,
+                        onChanged: (value) => magnet.value = value,
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -523,28 +510,26 @@ class _DatesError extends StatelessWidget {
   );
 }
 
-/// The two switches at the foot of the permit: side by side, or stacked when
-/// large text would crush them.
-class _Souvenirs extends StatelessWidget {
+/// Two fields that share the width half and half, as high as each other, or
+/// one under the other when large text would crush them.
+class _Pair extends StatelessWidget {
   const new({required this.children});
 
   final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) {
-    final gap = context.spacing.sm;
-    return MediaQuery.textScalerOf(context).scale(1) > 1.3
-        ? Column(
+  Widget build(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(1) > 1.15
+      ? Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: context.spacing.md,
+          children: children,
+        )
+      : IntrinsicHeight(
+          child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: gap,
-            children: children,
-          )
-        : IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: gap,
-              children: [for (final child in children) Expanded(child: child)],
-            ),
-          );
-  }
+            spacing: context.spacing.sm,
+            children: [for (final child in children) Expanded(child: child)],
+          ),
+        );
 }
