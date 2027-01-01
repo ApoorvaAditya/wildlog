@@ -685,6 +685,90 @@
   "@statsNoVisits": {
     "description": "Shown in place of the years when there are no visits."
   },
+  "statsPassportTitle": "National parks",
+  "@statsPassportTitle": {
+    "description": "Lettering around the top of the round postmark in the stats. Drawn in capitals."
+  },
+  "statsPassportSince": "Since {year}",
+  "@statsPassportSince": {
+    "description": "Lettering around the bottom of the postmark: the year of the first visit. Drawn in capitals.",
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "statsPassportDays": "{count, plural, =1{day} other{days}}",
+  "@statsPassportDays": {
+    "description": "Short word under the number of days, inside the postmark.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsPassportStamps": "{count, plural, =1{stamp} other{stamps}}",
+  "@statsPassportStamps": {
+    "description": "Short word under the number of passport stamps, inside its ink stamp.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statsPassportDaysSince": "{count, plural, =1{1 day} other{{count} days}} in national parks since {year}",
+  "@statsPassportDaysSince": {
+    "description": "What screen readers say for the postmark.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "statsYearMore": "+{count}",
+  "@statsYearMore": {
+    "description": "On the tile after a year's photo stamps: how many more new parks there are.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "statsYearSeeAll": "See all",
+  "@statsYearSeeAll": {
+    "description": "On the tile that opens all of a year's new parks."
+  },
+  "statsYearSeeAllLabel": "See all {count} new parks of {year}",
+  "@statsYearSeeAllLabel": {
+    "description": "What screen readers say for the tile that opens a year.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "statsYearHide": "Hide the new parks",
+  "@statsYearHide": {
+    "description": "Folds the opened year again."
+  },
+  "statsPhotoCredits": "Photos: {credits}",
+  "@statsPhotoCredits": {
+    "description": "Who took the pictures on a year's photo stamps.",
+    "placeholders": {
+      "credits": {
+        "type": "String"
+      }
+    }
+  },
   "statsShareMap": "Share map",
   "@statsShareMap": {
     "description": "Button that shares the map as a picture."

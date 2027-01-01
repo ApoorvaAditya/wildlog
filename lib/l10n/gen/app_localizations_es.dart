@@ -606,6 +606,80 @@ class AppLocalizationsEs extends AppLocalizations {
   String get statsNoVisits => 'Registra una visita y su año aparecerá aquí.';
 
   @override
+  String get statsPassportTitle => 'Parques nacionales';
+
+  @override
+  String statsPassportSince(int year) {
+    return 'Desde $year';
+  }
+
+  @override
+  String statsPassportDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'días',
+      one: 'día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsPassportStamps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'sellos',
+      one: 'sello',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statsPassportDaysSince(int count, int year) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString días',
+      one: '1 día',
+    );
+    return '$_temp0 en parques nacionales desde $year';
+  }
+
+  @override
+  String statsYearMore(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '+$countString';
+  }
+
+  @override
+  String get statsYearSeeAll => 'Ver todos';
+
+  @override
+  String statsYearSeeAllLabel(int count, int year) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Ver los $countString parques nuevos de $year';
+  }
+
+  @override
+  String get statsYearHide => 'Ocultar los parques nuevos';
+
+  @override
+  String statsPhotoCredits(String credits) {
+    return 'Fotos: $credits';
+  }
+
+  @override
   String get statsShareMap => 'Compartir mapa';
 
   @override

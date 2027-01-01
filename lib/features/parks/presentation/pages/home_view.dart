@@ -83,7 +83,7 @@ class _Home extends HookWidget {
           None() => ParkList(overview: overview, onParkSelected: open),
         },
         SectionHeading(context.l10n.statsSection),
-        StatsSection(overview: overview),
+        StatsSection(overview: overview, onParkSelected: open),
       ],
     );
   }
