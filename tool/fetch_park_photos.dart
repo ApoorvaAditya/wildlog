@@ -301,7 +301,14 @@ Future<void> main(List<String> arguments) async {
     }
     park['description'] =
         _descriptions[id] ?? _clean(unit['description'] as String);
-    park['photo'] = {'credit': credit, 'alt': _sentence(alt)};
+    // Measured by test/features/parks/data/park_photos_test.dart, which says
+    // so when a new picture needs another.
+    final isDark = (park['photo'] as Map<String, dynamic>?)?['darkTop'] == true;
+    park['photo'] = {
+      'credit': credit,
+      'alt': _sentence(alt),
+      if (isDark) 'darkTop': true,
+    };
     stdout.writeln(id);
   }
   client.close();

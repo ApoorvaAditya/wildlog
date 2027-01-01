@@ -8,12 +8,17 @@ part 'park_photo.freezed.dart';
 /// and what it shows. Both are trimmed and never empty, so a picture is
 /// never shown without its credit or its words for screen readers. The file
 /// itself is found by the park's id (ADR 26).
+///
+/// [isTopDark] says what the status bar icons stand on.
 @Freezed(copyWith: false)
 abstract class ParkPhoto with _$ParkPhoto {
   const new _();
 
-  const factory _internal({required String credit, required String alt}) =
-      _ParkPhoto;
+  const factory _internal({
+    required String credit,
+    required String alt,
+    required bool isTopDark,
+  }) = _ParkPhoto;
 
   /// Longest credit or description of the picture accepted.
   static const int maxLength = 500;
@@ -23,9 +28,12 @@ abstract class ParkPhoto with _$ParkPhoto {
   static Either<ValueFailure<int>, ParkPhoto> create({
     required String credit,
     required String alt,
+    bool isTopDark = false,
   }) => _text(credit).flatMap(
-    (credit) =>
-        _text(alt).map((alt) => ParkPhoto._internal(credit: credit, alt: alt)),
+    (credit) => _text(alt).map(
+      (alt) =>
+          ParkPhoto._internal(credit: credit, alt: alt, isTopDark: isTopDark),
+    ),
   );
 
   static Either<ValueFailure<int>, String> _text(String input) {

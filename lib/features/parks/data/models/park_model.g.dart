@@ -41,10 +41,15 @@ _ParkPhotoModel _$ParkPhotoModelFromJson(Map<String, dynamic> json) =>
     _ParkPhotoModel(
       credit: json['credit'] as String,
       alt: json['alt'] as String,
+      darkTop: json['darkTop'] as bool? ?? false,
     );
 
 Map<String, dynamic> _$ParkPhotoModelToJson(_ParkPhotoModel instance) =>
-    <String, dynamic>{'credit': instance.credit, 'alt': instance.alt};
+    <String, dynamic>{
+      'credit': instance.credit,
+      'alt': instance.alt,
+      'darkTop': instance.darkTop,
+    };
 
 _GeoPointModel _$GeoPointModelFromJson(Map<String, dynamic> json) =>
     _GeoPointModel(
