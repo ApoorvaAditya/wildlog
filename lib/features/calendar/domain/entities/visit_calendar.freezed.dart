@@ -15,27 +15,27 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$VisitCalendar {
 
- int get year; List<int> get years; List<Park> get parks; Map<CalendarDate, List<Park>> get days;
+ int get year; List<int> get years; List<Park> get parks; List<Stay> get stays; Map<CalendarDate, List<Park>> get days;
 
 
 
 @override
 bool operator ==(Object other) {
   final _this = this as VisitCalendar;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is VisitCalendar&&(identical(other.year, _this.year) || other.year == _this.year)&&const DeepCollectionEquality().equals(other.years, _this.years)&&const DeepCollectionEquality().equals(other.parks, _this.parks)&&const DeepCollectionEquality().equals(other.days, _this.days));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VisitCalendar&&(identical(other.year, _this.year) || other.year == _this.year)&&const DeepCollectionEquality().equals(other.years, _this.years)&&const DeepCollectionEquality().equals(other.parks, _this.parks)&&const DeepCollectionEquality().equals(other.stays, _this.stays)&&const DeepCollectionEquality().equals(other.days, _this.days));
 }
 
 
 @override
 int get hashCode {
   final _this = this as VisitCalendar;
-  return Object.hash(runtimeType,_this.year,const DeepCollectionEquality().hash(_this.years),const DeepCollectionEquality().hash(_this.parks),const DeepCollectionEquality().hash(_this.days));
+  return Object.hash(runtimeType,_this.year,const DeepCollectionEquality().hash(_this.years),const DeepCollectionEquality().hash(_this.parks),const DeepCollectionEquality().hash(_this.stays),const DeepCollectionEquality().hash(_this.days));
 }
 
 @override
 String toString() {
   final _this = this as VisitCalendar;
-  return 'VisitCalendar(year: ${_this.year}, years: ${_this.years}, parks: ${_this.parks}, days: ${_this.days})';
+  return 'VisitCalendar(year: ${_this.year}, years: ${_this.years}, parks: ${_this.parks}, stays: ${_this.stays}, days: ${_this.days})';
 }
 
 
@@ -49,7 +49,7 @@ String toString() {
 
 
 class _VisitCalendar extends VisitCalendar {
-  const _VisitCalendar({required this.year, required  List<int> years, required  List<Park> parks, required  Map<CalendarDate, List<Park>> days}): _years = years,_parks = parks,_days = days,super._();
+  const _VisitCalendar({required this.year, required  List<int> years, required  List<Park> parks, required  List<Stay> stays, required  Map<CalendarDate, List<Park>> days}): _years = years,_parks = parks,_stays = stays,_days = days,super._();
   
 
 @override final  int year;
@@ -67,6 +67,13 @@ class _VisitCalendar extends VisitCalendar {
   return EqualUnmodifiableListView(_parks);
 }
 
+ final  List<Stay> _stays;
+@override List<Stay> get stays {
+  if (_stays is EqualUnmodifiableListView) return _stays;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_stays);
+}
+
  final  Map<CalendarDate, List<Park>> _days;
 @override Map<CalendarDate, List<Park>> get days {
   if (_days is EqualUnmodifiableMapView) return _days;
@@ -80,18 +87,18 @@ class _VisitCalendar extends VisitCalendar {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VisitCalendar&&(identical(other.year, year) || other.year == year)&&const DeepCollectionEquality().equals(other.years, _years)&&const DeepCollectionEquality().equals(other.parks, _parks)&&const DeepCollectionEquality().equals(other.days, _days));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _VisitCalendar&&(identical(other.year, year) || other.year == year)&&const DeepCollectionEquality().equals(other.years, _years)&&const DeepCollectionEquality().equals(other.parks, _parks)&&const DeepCollectionEquality().equals(other.stays, _stays)&&const DeepCollectionEquality().equals(other.days, _days));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,year,const DeepCollectionEquality().hash(_years),const DeepCollectionEquality().hash(_parks),const DeepCollectionEquality().hash(_days));
+    return Object.hash(runtimeType,year,const DeepCollectionEquality().hash(_years),const DeepCollectionEquality().hash(_parks),const DeepCollectionEquality().hash(_stays),const DeepCollectionEquality().hash(_days));
 }
 
 @override
 String toString() {
-    return 'VisitCalendar._internal(year: $year, years: $years, parks: $parks, days: $days)';
+    return 'VisitCalendar._internal(year: $year, years: $years, parks: $parks, stays: $stays, days: $days)';
 }
 
 

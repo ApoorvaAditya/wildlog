@@ -1,11 +1,13 @@
 import 'package:app_core/app_core.dart';
 import 'package:flutter/gestures.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:wildlog/design_system/adaptive_buttons.dart';
 import 'package:wildlog/design_system/field_tab_bar.dart';
+import 'package:wildlog/design_system/grouped_list.dart';
 import 'package:wildlog/features/parks/domain/entities/park_catalog.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/domain/failures/park_failure.dart';
@@ -18,6 +20,7 @@ import 'package:wildlog/features/parks/presentation/widgets/park_list.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_map.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_picker.dart';
 import 'package:wildlog/features/parks/presentation/widgets/zoomable_park_map.dart';
+import 'package:wildlog/features/stats/presentation/widgets/share_map_button.dart';
 import 'package:wildlog/features/stats/presentation/widgets/stats_section.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/theme/app_theme.dart';
@@ -70,8 +73,10 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('United States'), findsOneWidget);
-    expect(find.text('2 / 3', findRichText: true), findsOneWidget);
-    expect(find.text('parks visited · 67%'), findsOneWidget);
+    expect(find.text('2 / 3  67%', findRichText: true), findsOneWidget);
+    expect(find.text('parks visited'), findsOneWidget);
+    // A status card's count and share share a line.
+    expect(find.text('1  33%', findRichText: true), findsNWidgets(3));
     expect(find.bySemanticsLabel('2 of 3 parks visited, 67%'), findsOneWidget);
     expect(find.bySemanticsLabel('Completed: 1, 33%'), findsOneWidget);
     expect(find.bySemanticsLabel('Mostly complete: 0, 0%'), findsOneWidget);
@@ -80,21 +85,92 @@ void main() {
     expect(find.byType(ParkMap), findsOneWidget);
     expect(find.byType(ParkList), findsNothing);
     expect(find.text('American Samoa'), findsOneWidget);
-    expect(find.text('0/1 visited · 0%'), findsOneWidget);
+    expect(find.text('0/1 · 0%'), findsOneWidget);
     expect(find.text('Not on the map'), findsNothing);
     expect(tab('Map'), findsOneWidget);
     expect(tab('Ranking'), findsOneWidget);
     semantics.dispose();
   });
 
-  testWidgets('shows the stats under the map, sharing through share', (
+  testWidgets('a status card lists its parks, and a tap opens one', (
     tester,
   ) async {
+    final visited = <String>[];
+    await pumpParksPage(
+      tester,
+      home(),
+      bloc: parksBlocWith(loaded),
+      visited: visited,
+    );
+    await tester.tap(find.bySemanticsLabel('Completed: 1, 33%'));
+    await tester.pumpAndSettle();
+    final list = find.byType(ParkList);
+    expect(
+      find.descendant(of: list, matching: find.text('Zion')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: list, matching: find.text('Yosemite')),
+      findsNothing,
+    );
+
+    await tester.tap(find.descendant(of: list, matching: find.text('Zion')));
+    await tester.pumpAndSettle();
+    expect(visited, ['/parks/zion']);
+    expect(find.byType(ParkList), findsNothing);
+  });
+
+  testWidgets('a status with no parks says so, and closing opens nothing', (
+    tester,
+  ) async {
+    final visited = <String>[];
+    await pumpParksPage(
+      tester,
+      home(),
+      bloc: parksBlocWith(loaded),
+      visited: visited,
+      theme: ThemeData(platform: TargetPlatform.iOS),
+    );
+    await tester.tap(find.bySemanticsLabel('Mostly complete: 0, 0%'));
+    await tester.pumpAndSettle();
+    expect(find.text('No parks have this status.'), findsOneWidget);
+
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+    expect(find.text('No parks have this status.'), findsNothing);
+    expect(visited, isEmpty);
+  });
+
+  testWidgets('screen readers can open a status card', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pumpParksPage(tester, home(), bloc: parksBlocWith(loaded));
+    final card = find.bySemanticsLabel('Completed: 1, 33%');
+    expect(
+      tester.getSemantics(card),
+      isSemantics(
+        isButton: true,
+        hasTapAction: true,
+        hint: 'Lists these parks',
+      ),
+    );
+    tester.platformDispatcher.onSemanticsActionEvent!(
+      SemanticsActionEvent(
+        type: SemanticsAction.tap,
+        viewId: tester.view.viewId,
+        nodeId: tester.getSemantics(card).id,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(ParkList), findsOneWidget);
+    semantics.dispose();
+  });
+
+  testWidgets('shows the stats under the map', (tester) async {
     useTallScreen(tester);
     await pumpParksPage(tester, home(), bloc: parksBlocWith(loaded));
 
-    final section = tester.widget<StatsSection>(find.byType(StatsSection));
-    expect(section.share, same(share));
+    final button = tester.widget<ShareMapButton>(find.byType(ShareMapButton));
+    expect(button.share, same(share));
     expect(
       tester.getTopLeft(find.text('Your stats')).dy,
       greaterThan(tester.getBottomLeft(find.byType(ParkMap)).dy),
@@ -199,7 +275,7 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(ParkPicker),
-        matching: find.widgetWithText(ListTile, 'Zion'),
+        matching: find.widgetWithText(GroupedRow, 'Zion'),
       ),
     );
     await tester.pumpAndSettle();
@@ -244,6 +320,8 @@ void main() {
       bloc: parksBlocWith(const ParksState.loading()),
     );
     expect(find.bySemanticsLabel('Loading'), findsOneWidget);
+    expect(find.bySemanticsLabel('Share map'), findsNothing);
+    expect(find.byTooltip('Share map'), findsNothing);
     // There is no park to add a visit to yet.
     await tester.tap(addButton);
     await tester.pump();
@@ -314,7 +392,7 @@ void main() {
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
       await expectLater(tester, meetsGuideline(textContrastGuideline));
       // Down to the stats under the map.
-      await tester.drag(find.byType(ListView), const Offset(0, -600));
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -600));
       await tester.pumpAndSettle();
       await expectLater(tester, meetsGuideline(textContrastGuideline));
       await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));

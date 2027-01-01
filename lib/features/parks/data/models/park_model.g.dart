@@ -17,6 +17,10 @@ _ParkModel _$ParkModelFromJson(Map<String, dynamic> json) => _ParkModel(
       .map((e) => (e as num).toInt())
       .toList(),
   designation: json['designation'] as String? ?? 'nationalPark',
+  description: json['description'] as String?,
+  photo: json['photo'] == null
+      ? null
+      : ParkPhotoModel.fromJson(json['photo'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$ParkModelToJson(_ParkModel instance) =>
@@ -29,7 +33,18 @@ Map<String, dynamic> _$ParkModelToJson(_ParkModel instance) =>
       'established': instance.established,
       'bestMonths': instance.bestMonths,
       'designation': instance.designation,
+      'description': instance.description,
+      'photo': instance.photo,
     };
+
+_ParkPhotoModel _$ParkPhotoModelFromJson(Map<String, dynamic> json) =>
+    _ParkPhotoModel(
+      credit: json['credit'] as String,
+      alt: json['alt'] as String,
+    );
+
+Map<String, dynamic> _$ParkPhotoModelToJson(_ParkPhotoModel instance) =>
+    <String, dynamic>{'credit': instance.credit, 'alt': instance.alt};
 
 _GeoPointModel _$GeoPointModelFromJson(Map<String, dynamic> json) =>
     _GeoPointModel(

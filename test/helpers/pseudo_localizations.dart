@@ -19,6 +19,9 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String get retryButtonLabel => pseudoLocalize(super.retryButtonLabel);
 
   @override
+  String get okButtonLabel => pseudoLocalize(super.okButtonLabel);
+
+  @override
   String get doneButtonLabel => pseudoLocalize(super.doneButtonLabel);
 
   @override
@@ -157,6 +160,25 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
       pseudoLocalize(super.parkBestMonths(months));
 
   @override
+  String get parkReadMore => pseudoLocalize(super.parkReadMore);
+
+  @override
+  String get parkReadLess => pseudoLocalize(super.parkReadLess);
+
+  @override
+  String parkPhotoCredit(String credit) =>
+      pseudoLocalize(super.parkPhotoCredit(credit));
+
+  @override
+  String get parkFactOrder => pseudoLocalize(super.parkFactOrder);
+
+  @override
+  String get parkFactVisits => pseudoLocalize(super.parkFactVisits);
+
+  @override
+  String get parkFactDays => pseudoLocalize(super.parkFactDays);
+
+  @override
   String get parkNotFound => pseudoLocalize(super.parkNotFound);
 
   @override
@@ -182,6 +204,12 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
 
   @override
   String get parkOpenHint => pseudoLocalize(super.parkOpenHint);
+
+  @override
+  String get parkStatusCardHint => pseudoLocalize(super.parkStatusCardHint);
+
+  @override
+  String get parkStatusListEmpty => pseudoLocalize(super.parkStatusListEmpty);
 
   @override
   String parkListSubtitle(String regions, String status) =>
@@ -319,9 +347,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String get homeCountryLabel => pseudoLocalize(super.homeCountryLabel);
 
   @override
-  String get statsTotalsSection => pseudoLocalize(super.statsTotalsSection);
-
-  @override
   String statsNumber(int count) => pseudoLocalize(super.statsNumber(count));
 
   @override
@@ -407,22 +432,11 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
       pseudoLocalize(super.statsYearHeading(year));
 
   @override
-  String statsYearNewParks(int count) =>
-      pseudoLocalize(super.statsYearNewParks(count));
-
-  @override
-  String statsYearVisits(int count) =>
-      pseudoLocalize(super.statsYearVisits(count));
-
-  @override
-  String statsYearNights(int count) =>
-      pseudoLocalize(super.statsYearNights(count));
+  String statsYearNewParksLabel(int count) =>
+      pseudoLocalize(super.statsYearNewParksLabel(count));
 
   @override
   String get statsNoVisits => pseudoLocalize(super.statsNoVisits);
-
-  @override
-  String get statsMapSection => pseudoLocalize(super.statsMapSection);
 
   @override
   String get statsShareMap => pseudoLocalize(super.statsShareMap);
@@ -440,8 +454,7 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
       pseudoLocalize(super.statsPosterParksVisited(visited, total));
 
   @override
-  String parksVisitedCaption(double share) =>
-      pseudoLocalize(super.parksVisitedCaption(share));
+  String get parksVisitedCaption => pseudoLocalize(super.parksVisitedCaption);
 
   @override
   String parksVisitedSemanticLabel(int visited, int total, double share) =>
@@ -507,7 +520,7 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
       pseudoLocalize(super.calendarMoreParks(count));
 
   @override
-  String get calendarLegendLabel => pseudoLocalize(super.calendarLegendLabel);
+  String get calendarYearLabel => pseudoLocalize(super.calendarYearLabel);
 
   @override
   String calendarNoVisits(String year) =>
@@ -523,9 +536,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   String get rankingEmpty => pseudoLocalize(super.rankingEmpty);
 
   @override
-  String get rankingUnrankedTitle => pseudoLocalize(super.rankingUnrankedTitle);
-
-  @override
   String rankingRankNumber(int rank) =>
       pseudoLocalize(super.rankingRankNumber(rank));
 
@@ -534,12 +544,8 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
       pseudoLocalize(super.rankingRankLabel(rank));
 
   @override
-  String rankingAddTooltip(String park) =>
-      pseudoLocalize(super.rankingAddTooltip(park));
-
-  @override
-  String rankingRemoveTooltip(String park) =>
-      pseudoLocalize(super.rankingRemoveTooltip(park));
+  String rankingRowVisits(String regions, int visits, int days) =>
+      pseudoLocalize(super.rankingRowVisits(regions, visits, days));
 
   @override
   String get rankingErrorStorage => pseudoLocalize(super.rankingErrorStorage);
@@ -615,18 +621,4 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   @override
   String parkMapOpenPark(String park) =>
       pseudoLocalize(super.parkMapOpenPark(park));
-
-  @override
-  String get parkMapZoomIn => pseudoLocalize(super.parkMapZoomIn);
-
-  @override
-  String get parkMapZoomOut => pseudoLocalize(super.parkMapZoomOut);
-
-  @override
-  String parkMapZoomInRegion(String region) =>
-      pseudoLocalize(super.parkMapZoomInRegion(region));
-
-  @override
-  String parkMapZoomOutRegion(String region) =>
-      pseudoLocalize(super.parkMapZoomOutRegion(region));
 }

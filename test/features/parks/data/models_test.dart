@@ -4,6 +4,7 @@ import 'package:wildlog/features/parks/data/models/country_index_model.dart';
 import 'package:wildlog/features/parks/data/models/park_catalog_model.dart';
 import 'package:wildlog/features/parks/data/models/park_model.dart';
 import 'package:wildlog/features/parks/data/models/park_progress_model.dart';
+import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/entities/park_progress.dart';
 import 'package:wildlog/features/parks/domain/value_objects/month.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_designation.dart';
@@ -28,7 +29,46 @@ Map<String, dynamic> _parkJson({
   'bestMonths': bestMonths,
 };
 
+/// The park of [_parkJson] with [extra] added, read back.
+Option<Park> _parkWith(Map<String, dynamic> extra) =>
+    ParkModel.fromJson({..._parkJson(), ...extra}).toDomain(unitedStates);
+
 void main() {
+  group('description and photo', () {
+    test('are none when left out', () {
+      final park = _parkWith(const {}).toNullable()!;
+      expect(park.description, const None());
+      expect(park.photo, const None());
+    });
+
+    test('are read and trimmed', () {
+      final park = _parkWith(const {
+        'description': ' Red cliffs. ',
+        'photo': {'credit': ' NPS ', 'alt': ' Cliffs '},
+      }).toNullable()!;
+      expect(park.description.map((d) => d.value), const Some('Red cliffs.'));
+      expect(
+        park.photo.map((p) => (p.credit, p.alt)),
+        const Some(('NPS', 'Cliffs')),
+      );
+    });
+
+    test('make the park invalid when written wrong', () {
+      for (final extra in [
+        {'description': '  '},
+        {'description': 'a' * 2001},
+        {
+          'photo': {'credit': '', 'alt': 'Cliffs'},
+        },
+        {
+          'photo': {'credit': 'NPS', 'alt': 'a' * 501},
+        },
+      ]) {
+        expect(_parkWith(extra), const None(), reason: '$extra');
+      }
+    });
+  });
+
   group('designation', () {
     ParkModel model([String? designation]) => ParkModel.fromJson({
       'id': 'zion',

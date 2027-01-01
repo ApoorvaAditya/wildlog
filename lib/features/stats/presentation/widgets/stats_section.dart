@@ -1,14 +1,9 @@
-import 'dart:async';
-import 'dart:typed_data';
-import 'dart:ui' as ui;
-
-import 'package:app_share/app_share.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wildlog/design_system/adaptive_buttons.dart';
+import 'package:wildlog/design_system/app_card.dart';
+import 'package:wildlog/design_system/even_grid.dart';
+import 'package:wildlog/design_system/section_heading.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_name_text.dart';
 import 'package:wildlog/features/parks/presentation/widgets/parks_status_views.dart';
@@ -16,7 +11,6 @@ import 'package:wildlog/features/stats/domain/entities/park_stats.dart';
 import 'package:wildlog/features/stats/domain/entities/visit_totals.dart';
 import 'package:wildlog/features/stats/domain/entities/year_in_review.dart';
 import 'package:wildlog/features/stats/presentation/widgets/distance_units.dart';
-import 'package:wildlog/features/stats/presentation/widgets/map_poster.dart';
 import 'package:wildlog/features/stats/presentation/widgets/milestone_badge.dart';
 import 'package:wildlog/features/visits/domain/entities/visit.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
@@ -24,35 +18,29 @@ import 'package:wildlog/features/visits/presentation/l10n/visit_failure_message.
 import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/theme_context.dart';
 
-/// The user's stats for [overview]'s country: totals, a picture of their
-/// map to share, milestones and each year. Laid out in a column, for a
-/// screen that scrolls. Expects a [VisitsBloc] above it.
+/// The user's stats for [overview]'s country: totals, milestones and each
+/// year. Laid out in a column, for a screen that scrolls. Expects a
+/// [VisitsBloc] above it.
 class StatsSection extends StatelessWidget {
-  /// Creates the section, sharing the map through [share].
-  const new({required this.overview, required this.share, super.key});
+  /// Creates the section.
+  const new({required this.overview, super.key});
 
   /// The parks and statuses the stats are about.
   final ParkOverview overview;
 
-  /// Opens the share sheet.
-  final ShareService share;
-
   @override
-  Widget build(BuildContext context) =>
-      switch (context.watch<VisitsBloc>().state) {
-        VisitsLoaded(:final visits) => _Stats(
-          overview: overview,
-          visits: visits,
-          share: share,
-        ),
-        VisitsError(:final failure) => _VisitsError(
-          message: failure.message(context.l10n),
-        ),
-        VisitsInitial() || VisitsLoading() => Padding(
-          padding: EdgeInsets.all(context.spacing.lg),
-          child: const ParksLoadingView(),
-        ),
-      };
+  Widget build(BuildContext context) => switch (context
+      .watch<VisitsBloc>()
+      .state) {
+    VisitsLoaded(:final visits) => _Stats(overview: overview, visits: visits),
+    VisitsError(:final failure) => _VisitsError(
+      message: failure.message(context.l10n),
+    ),
+    VisitsInitial() || VisitsLoading() => Padding(
+      padding: EdgeInsets.all(context.spacing.lg),
+      child: const ParksLoadingView(),
+    ),
+  };
 }
 
 class _VisitsError extends StatelessWidget {
@@ -75,15 +63,10 @@ class _VisitsError extends StatelessWidget {
 }
 
 class _Stats extends HookWidget {
-  const new({
-    required this.overview,
-    required this.visits,
-    required this.share,
-  });
+  const new({required this.overview, required this.visits});
 
   final ParkOverview overview;
   final List<Visit> visits;
-  final ShareService share;
 
   @override
   Widget build(BuildContext context) {
@@ -96,55 +79,34 @@ class _Stats extends HookWidget {
       Localizations.localeOf(context),
       overview.catalog.country.code,
     );
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: context.spacing.md),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _Heading(l10n.statsTotalsSection),
-          _Totals(totals: stats.totals, units: units),
-          _Heading(l10n.statsMilestonesSection),
-          Wrap(
-            spacing: context.spacing.md,
-            runSpacing: context.spacing.md,
-            children: [
-              for (final milestone in stats.milestones)
-                MilestoneBadge(milestone: milestone),
-            ],
-          ),
-          _Heading(l10n.statsYearsSection),
-          if (stats.years.isEmpty)
-            Text(
-              l10n.statsNoVisits,
-              style: context.textTheme.bodyLarge?.copyWith(
-                color: context.colorScheme.onSurfaceVariant,
-              ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Totals(totals: stats.totals, units: units),
+        SectionHeading(l10n.statsMilestonesSection),
+        EvenGrid(
+          minCellWidth: MilestoneBadge.size,
+          children: [
+            for (final milestone in stats.milestones)
+              MilestoneBadge(milestone: milestone),
+          ],
+        ),
+        SectionHeading(l10n.statsYearsSection),
+        if (stats.years.isEmpty)
+          Text(
+            l10n.statsNoVisits,
+            textAlign: TextAlign.center,
+            style: context.textTheme.bodyLarge?.copyWith(
+              color: context.colorScheme.onSurfaceVariant,
             ),
-          for (final year in stats.years) _Year(year: year),
-          _Heading(l10n.statsMapSection),
-          _ShareMap(overview: overview, share: share),
+          ),
+        for (final (index, year) in stats.years.indexed) ...[
+          if (index > 0) SizedBox(height: context.spacing.sm),
+          _Year(year: year),
         ],
-      ),
+      ],
     );
   }
-}
-
-class _Heading extends StatelessWidget {
-  const new(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.only(
-      top: context.spacing.lg,
-      bottom: context.spacing.sm,
-    ),
-    child: Semantics(
-      header: true,
-      child: Text(text, style: context.textTheme.titleLarge),
-    ),
-  );
 }
 
 class _Totals extends StatelessWidget {
@@ -152,6 +114,9 @@ class _Totals extends StatelessWidget {
 
   final VisitTotals totals;
   final DistanceUnits units;
+
+  /// Narrowest a card gets, so three fit on a phone's row.
+  static const double _cardWidth = 96;
 
   @override
   Widget build(BuildContext context) {
@@ -177,51 +142,46 @@ class _Totals extends StatelessWidget {
         ),
       ],
     ];
-    return Wrap(
-      spacing: context.spacing.sm,
-      runSpacing: context.spacing.sm,
+    return EvenGrid(
+      minCellWidth: _cardWidth,
       children: [
         for (final (number, label) in cells)
-          _Total(number: number, label: label),
+          AppCard(
+            child: _Figure(number: number, label: label),
+          ),
       ],
     );
   }
 }
 
-class _Total extends StatelessWidget {
+/// A number with what it counts below it, in the middle of its cell.
+class _Figure extends StatelessWidget {
   const new({required this.number, required this.label});
 
   final String number;
   final String label;
-
-  /// Narrowest a total gets, so two or three fit on a phone's row.
-  static const double width = 104;
 
   @override
   Widget build(BuildContext context) => Semantics(
     container: true,
     label: '$number $label',
     excludeSemantics: true,
-    child: Container(
-      constraints: const BoxConstraints(minWidth: width),
-      padding: EdgeInsets.all(context.spacing.sm),
-      decoration: BoxDecoration(
-        color: context.colorScheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(number, style: context.textTheme.headlineSmall),
-          Text(
-            label,
-            style: context.textTheme.bodySmall?.copyWith(
-              color: context.colorScheme.onSurfaceVariant,
-            ),
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text(
+          number,
+          textAlign: TextAlign.center,
+          style: context.textTheme.headlineSmall,
+        ),
+        Text(
+          label,
+          textAlign: TextAlign.center,
+          style: context.textTheme.bodySmall?.copyWith(
+            color: context.colorScheme.onSurfaceVariant,
           ),
-        ],
-      ),
+        ),
+      ],
     ),
   );
 }
@@ -231,115 +191,61 @@ class _Year extends StatelessWidget {
 
   final YearInReview year;
 
+  /// Narrowest a number's cell gets, so the three fit on a phone's card.
+  static const double _figureWidth = 72;
+
+  /// Narrowest a park's name gets, so two fit on a phone's card.
+  static const double _parkWidth = 128;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final totals = year.totals;
-    final muted = context.textTheme.bodyMedium?.copyWith(
-      color: context.colorScheme.onSurfaceVariant,
-    );
-    return Padding(
-      padding: EdgeInsets.only(bottom: context.spacing.md),
+    final newParks = year.newParks.length;
+    return AppCard(
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: context.spacing.sm,
         children: [
           Semantics(
             header: true,
             child: Text(
               l10n.statsYearHeading(year.year),
+              textAlign: TextAlign.center,
               style: context.textTheme.titleMedium,
             ),
           ),
-          Wrap(
-            spacing: context.spacing.md,
+          EvenGrid(
+            minCellWidth: _figureWidth,
             children: [
-              Text(l10n.statsYearNewParks(year.newParks.length), style: muted),
-              Text(l10n.statsYearVisits(totals.visits), style: muted),
-              Text(l10n.statsYearNights(totals.nights), style: muted),
+              _Figure(
+                number: l10n.statsNumber(newParks),
+                label: l10n.statsYearNewParksLabel(newParks),
+              ),
+              _Figure(
+                number: l10n.statsNumber(totals.visits),
+                label: l10n.statsVisitsLabel(totals.visits),
+              ),
+              _Figure(
+                number: l10n.statsNumber(totals.nights),
+                label: l10n.statsNightsLabel(totals.nights),
+              ),
             ],
           ),
-          for (final park in year.newParks)
-            Padding(
-              padding: EdgeInsets.only(top: context.spacing.xs),
-              child: ParkNameText(park),
+          if (year.newParks.isNotEmpty) ...[
+            const Divider(height: 1),
+            DefaultTextStyle.merge(
+              textAlign: TextAlign.center,
+              child: EvenGrid(
+                minCellWidth: _parkWidth,
+                children: [
+                  for (final park in year.newParks) ParkNameText(park),
+                ],
+              ),
             ),
+          ],
         ],
       ),
     );
-  }
-}
-
-class _ShareMap extends HookWidget {
-  const new({required this.overview, required this.share});
-
-  final ParkOverview overview;
-  final ShareService share;
-
-  /// Pixels per logical pixel of the shared picture, so it stays sharp.
-  static const double pixelRatio = 3;
-
-  /// The name the picture is shared under.
-  static const String fileName = 'wildlog-map.png';
-
-  @override
-  Widget build(BuildContext context) {
-    final poster = useMemoized(GlobalKey.new);
-    final busy = useState(false);
-
-    Future<void> onShare(BuildContext button) async {
-      final boundary = poster.currentContext?.findRenderObject();
-      if (!context.mounted || boundary is! RenderRepaintBoundary) return;
-      busy.value = true;
-      final l10n = context.l10n;
-      final anchor = ShareAnchor.of(button);
-      final text = ShareText.create(
-        l10n.statsShareText(overview.visitedCount, overview.totalCount),
-      ).toOption();
-      final png = await _pngOf(boundary);
-      var shared = false;
-      if (ShareImage.create(png, fileName: fileName, text: text) case Right(
-        value: final image,
-      )) {
-        shared = (await share.shareImage(image, anchor)).isRight();
-      }
-      if (!context.mounted) return;
-      busy.value = false;
-      if (!shared) {
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(SnackBar(content: Text(l10n.statsShareUnavailable)));
-      }
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: RepaintBoundary(
-            key: poster,
-            child: MapPoster(overview: overview),
-          ),
-        ),
-        SizedBox(height: context.spacing.sm),
-        Builder(
-          builder: (button) => AdaptiveButton(
-            label: context.l10n.statsShareMap,
-            onPressed: busy.value ? null : () => unawaited(onShare(button)),
-          ),
-        ),
-      ],
-    );
-  }
-
-  /// What [boundary] shows as PNG bytes; empty if it could not be encoded.
-  static Future<Uint8List> _pngOf(RenderRepaintBoundary boundary) async {
-    final image = await boundary.toImage(pixelRatio: pixelRatio);
-    try {
-      final data = await image.toByteData(format: ui.ImageByteFormat.png);
-      return data?.buffer.asUint8List() ?? Uint8List(0);
-    } finally {
-      image.dispose();
-    }
   }
 }

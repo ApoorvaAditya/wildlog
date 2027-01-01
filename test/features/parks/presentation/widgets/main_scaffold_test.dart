@@ -36,7 +36,14 @@ Future<void> _pump(
     routes: [
       GoRoute(
         path: '/start',
-        builder: (_, _) => MainScaffold(tab: tab, body: const Text('body')),
+        builder: (_, _) => MainScaffold(
+          tab: tab,
+          actions: const [Text('action')],
+          slivers: const [
+            SliverToBoxAdapter(child: Text('body')),
+            SliverToBoxAdapter(child: SizedBox(height: 2000)),
+          ],
+        ),
       ),
       for (final path in [
         '/',
@@ -94,6 +101,34 @@ void main() {
     expect(find.text('Map'), findsOneWidget);
     expect(find.text('Ranking'), findsOneWidget);
     semantics.dispose();
+  });
+
+  testWidgets('the header scrolls away with the content', (tester) async {
+    await _pump(tester, bloc: parksBlocWith(loadedOf()));
+    expect(find.text('Wildlog').hitTestable(), findsOneWidget);
+
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -400));
+    await tester.pump();
+
+    expect(find.text('Wildlog').hitTestable(), findsNothing);
+    expect(find.byTooltip('Open settings').hitTestable(), findsNothing);
+    expect(find.text('Map').hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('keeps the same room at both sides', (tester) async {
+    await _pump(tester, bloc: parksBlocWith(loadedOf()));
+
+    expect(tester.getTopLeft(find.text('body')).dx, 16);
+    expect(tester.getTopLeft(find.text('Wildlog')).dx, 16);
+    // A Material icon button keeps 4 of its 48 free around what it shows.
+    expect(
+      tester.getTopRight(find.byTooltip('Open settings')).dx,
+      greaterThanOrEqualTo(390 - 16 - 4),
+    );
+    expect(
+      tester.getCenter(find.text('action')).dx,
+      lessThan(tester.getCenter(find.byTooltip('Open settings')).dx),
+    );
   });
 
   testWidgets('choosing a country tells the bloc', (tester) async {

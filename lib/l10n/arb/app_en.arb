@@ -12,6 +12,10 @@
   "@retryButtonLabel": {
     "description": "Button that retries a failed action."
   },
+  "okButtonLabel": "OK",
+  "@okButtonLabel": {
+    "description": "Button that puts away an alert that only tells something."
+  },
   "doneButtonLabel": "Done",
   "@doneButtonLabel": {
     "description": "Button that takes over what was picked and closes the sheet, e.g. of a date."
@@ -183,6 +187,35 @@
       }
     }
   },
+  "parkReadMore": "Read more",
+  "@parkReadMore": {
+    "description": "Button that shows the rest of a park description."
+  },
+  "parkReadLess": "Read less",
+  "@parkReadLess": {
+    "description": "Button that shortens a park description again."
+  },
+  "parkPhotoCredit": "Photo: {credit}",
+  "@parkPhotoCredit": {
+    "description": "Who took the picture of a park.",
+    "placeholders": {
+      "credit": {
+        "type": "String"
+      }
+    }
+  },
+  "parkFactOrder": "Park no.",
+  "@parkFactOrder": {
+    "description": "Label over a number: where the park comes in the order the user first visited their parks."
+  },
+  "parkFactVisits": "Visits",
+  "@parkFactVisits": {
+    "description": "Label over the number of visits to a park."
+  },
+  "parkFactDays": "Days",
+  "@parkFactDays": {
+    "description": "Label over the number of days spent in a park."
+  },
   "parkNotFound": "This park isn't in Wildlog.",
   "@parkNotFound": {
     "description": "Shown when a link opens a park that is not in the park list."
@@ -203,9 +236,9 @@
   "@parkErrorCorruptedProgress": {
     "description": "Error: stored statuses are unreadable; the next save replaces them."
   },
-  "parkMapSemanticLabel": "Map of parks. To open a park, go to the Ranking tab.",
+  "parkMapSemanticLabel": "Map of parks. To open a park, use the status cards above the map.",
   "@parkMapSemanticLabel": {
-    "description": "Screen reader text for the map, whose pins screen readers can't reach. Ranking is the tab named by tabRanking."
+    "description": "Screen reader text for the map, whose pins screen readers can't reach. The status cards above the map open lists of parks."
   },
   "parkMapOffMap": "Not on the map",
   "@parkMapOffMap": {
@@ -215,9 +248,17 @@
   "@parkOpenHint": {
     "description": "Screen reader hint on a park row."
   },
-  "parkListSubtitle": "{regions} · {status}",
+  "parkStatusCardHint": "Lists these parks",
+  "@parkStatusCardHint": {
+    "description": "Screen reader hint of a status card on the home screen."
+  },
+  "parkStatusListEmpty": "No parks have this status.",
+  "@parkStatusListEmpty": {
+    "description": "In the list of parks with a status, when there are none."
+  },
+  "parkListSubtitle": "{regions} ·  {status}",
   "@parkListSubtitle": {
-    "description": "Second line of a park in the list: its state codes and the user's status.",
+    "description": "Second line of a park in the list: its state codes and the user's status. The font draws the dot off centre; the no-break space after it evens the gaps.",
     "placeholders": {
       "regions": {
         "type": "String"
@@ -259,7 +300,7 @@
   "@visitAddButton": {
     "description": "Button that opens the form for a new visit."
   },
-  "visitNewTitle": "New visit",
+  "visitNewTitle": "Add visit",
   "@visitNewTitle": {
     "description": "Title of the form for a new visit."
   },
@@ -336,9 +377,9 @@
   "@visitActivityHint": {
     "description": "Hint of the field to add an activity."
   },
-  "visitActivityLinkHint": "AllTrails link (optional)",
+  "visitActivityLinkHint": "AllTrails link",
   "@visitActivityLinkHint": {
-    "description": "Hint of the optional AllTrails link of a new activity."
+    "description": "Hint of the AllTrails link of a new activity."
   },
   "visitActivityLinkInvalid": "That isn't an AllTrails link.",
   "@visitActivityLinkInvalid": {
@@ -434,10 +475,6 @@
   "homeCountryLabel": "Country",
   "@homeCountryLabel": {
     "description": "Screen reader label of the choice of country on the home screen."
-  },
-  "statsTotalsSection": "Totals",
-  "@statsTotalsSection": {
-    "description": "Header of the totals in the stats."
   },
   "statsNumber": "{count}",
   "@statsNumber": {
@@ -629,43 +666,18 @@
       }
     }
   },
-  "statsYearNewParks": "{count, plural, =0{No new parks} =1{1 new park} other{{count} new parks}}",
-  "@statsYearNewParks": {
-    "description": "How many parks the user visited for the first time in a year.",
+  "statsYearNewParksLabel": "{count, plural, =1{new park} other{new parks}}",
+  "@statsYearNewParksLabel": {
+    "description": "Below the number of parks first visited in that year.",
     "placeholders": {
       "count": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "statsYearVisits": "{count, plural, =1{1 visit} other{{count} visits}}",
-  "@statsYearVisits": {
-    "description": "How many visits a year had.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "format": "decimalPattern"
-      }
-    }
-  },
-  "statsYearNights": "{count, plural, =0{No nights} =1{1 night} other{{count} nights}}",
-  "@statsYearNights": {
-    "description": "How many nights a year's visits had.",
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "format": "decimalPattern"
+        "type": "int"
       }
     }
   },
   "statsNoVisits": "Log a visit and its year shows here.",
   "@statsNoVisits": {
     "description": "Shown in place of the years when there are no visits."
-  },
-  "statsMapSection": "Your map",
-  "@statsMapSection": {
-    "description": "Header of the map the user can share, in the stats."
   },
   "statsShareMap": "Share map",
   "@statsShareMap": {
@@ -703,15 +715,9 @@
       }
     }
   },
-  "parksVisitedCaption": "parks visited · {share}",
+  "parksVisitedCaption": "parks visited",
   "@parksVisitedCaption": {
-    "description": "Under the big count: the share of all parks visited, e.g. \"parks visited · 18%\".",
-    "placeholders": {
-      "share": {
-        "type": "double",
-        "format": "percentPattern"
-      }
-    }
+    "description": "Under the big count of parks visited."
   },
   "parksVisitedSemanticLabel": "{visited} of {total} parks visited, {share}",
   "@parksVisitedSemanticLabel": {
@@ -861,9 +867,9 @@
       }
     }
   },
-  "calendarLegendLabel": "Parks by colour",
-  "@calendarLegendLabel": {
-    "description": "Screen reader label of the list that says which colour is which park."
+  "calendarYearLabel": "Year",
+  "@calendarYearLabel": {
+    "description": "Screen reader label of the control that chooses the calendar's year."
   },
   "calendarNoVisits": "No visits logged in {year}.",
   "@calendarNoVisits": {
@@ -876,19 +882,15 @@
   },
   "rankingYourTitle": "Your ranking",
   "@rankingYourTitle": {
-    "description": "Heading above the parks the user ranked"
+    "description": "Heading above the parks the user has been to, in their order"
   },
   "rankingHelp": "Drag the handle to put your favorite first.",
   "@rankingHelp": {
     "description": "Says how to reorder the ranking"
   },
-  "rankingEmpty": "Nothing ranked yet. Add parks from the list below, then drag them into order.",
+  "rankingEmpty": "Parks you've been to show up here. Set a park's status or log a visit to add one.",
   "@rankingEmpty": {
-    "description": "Shown instead of the help while no park is ranked"
-  },
-  "rankingUnrankedTitle": "Not ranked yet",
-  "@rankingUnrankedTitle": {
-    "description": "Heading above the parks without a rank"
+    "description": "Shown instead of the help while the user has been to no park"
   },
   "rankingRankNumber": "{rank}",
   "@rankingRankNumber": {
@@ -910,21 +912,18 @@
       }
     }
   },
-  "rankingAddTooltip": "Add {park} to your ranking",
-  "@rankingAddTooltip": {
-    "description": "Button that ranks a park",
+  "rankingRowVisits": "{regions} ·  {visits, plural, =1{1 visit} other{{visits} visits}} ·  {days, plural, =1{1 day} other{{days} days}}",
+  "@rankingRowVisits": {
+    "description": "Second line of a park in the ranking: its states, the visits logged there and the days they add up to. The no-break space after each dot evens the gaps",
     "placeholders": {
-      "park": {
+      "regions": {
         "type": "String"
-      }
-    }
-  },
-  "rankingRemoveTooltip": "Remove {park} from your ranking",
-  "@rankingRemoveTooltip": {
-    "description": "Button that takes a park out of the ranking",
-    "placeholders": {
-      "park": {
-        "type": "String"
+      },
+      "visits": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
       }
     }
   },
@@ -1020,7 +1019,7 @@
   "@parkMapRegionVirginIslands": {
     "description": "Name of the small map of the US Virgin Islands."
   },
-  "parkMapRegionVisited": "{visited}/{total} visited · {share}",
+  "parkMapRegionVisited": "{visited}/{total} · {share}",
   "@parkMapRegionVisited": {
     "description": "Under a small map, e.g. of Alaska: the parks visited there of all parks there, and their share.",
     "placeholders": {
@@ -1064,32 +1063,6 @@
     "description": "Screen reader action on a small map: opens one of its parks.",
     "placeholders": {
       "park": {
-        "type": "String"
-      }
-    }
-  },
-  "parkMapZoomIn": "Zoom in",
-  "@parkMapZoomIn": {
-    "description": "Button that shows the map from closer."
-  },
-  "parkMapZoomOut": "Zoom out",
-  "@parkMapZoomOut": {
-    "description": "Button that shows the map from further away."
-  },
-  "parkMapZoomInRegion": "Zoom in on {region}",
-  "@parkMapZoomInRegion": {
-    "description": "Button that shows a small map, e.g. of Alaska, from closer.",
-    "placeholders": {
-      "region": {
-        "type": "String"
-      }
-    }
-  },
-  "parkMapZoomOutRegion": "Show all of {region}",
-  "@parkMapZoomOutRegion": {
-    "description": "Button that shows the whole of a small map, e.g. of Alaska, again.",
-    "placeholders": {
-      "region": {
         "type": "String"
       }
     }

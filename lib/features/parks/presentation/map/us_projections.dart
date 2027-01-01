@@ -40,24 +40,24 @@ abstract final class UsProjections {
     translate: (_x - 0.205 * _k, _y + 0.212 * _k),
   );
 
-  // us-atlas leaves the territories out of its Albers file, so these two are
-  // Wildlog's own: conics through the islands, scaled to fill 200 x 160.
+  // `geoAlbersUsa` has no territories, so these two are Wildlog's own: conics
+  // through the islands, scaled to fill 200 x 160.
 
-  /// American Samoa, from Tutuila to Ta'u.
+  /// American Samoa: Tutuila and Aunu'u, without Manu'a further east.
   static final ConicProjection americanSamoa = ConicProjection(
-    rotate: 170.135,
-    centerLatitude: -14.266,
-    parallels: (-14.4, -14.1),
-    scale: 7300,
+    rotate: 170.698,
+    centerLatitude: -14.3,
+    parallels: (-14.4, -14.2),
+    scale: 35000,
     translate: (100, 80),
   );
 
   /// The US Virgin Islands.
   static final ConicProjection virginIslands = ConicProjection(
-    rotate: 64.83,
-    centerLatitude: 18.032,
+    rotate: 64.826,
+    centerLatitude: 18.045,
     parallels: (17.7, 18.4),
-    scale: 11000,
+    scale: 10800,
     translate: (100, 80),
   );
 }

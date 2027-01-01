@@ -1,15 +1,24 @@
-# App icons for every platform. PLACEHOLDER artwork (assets/icon/): replace
-# app_icon.png (1024x1024, opaque) and app_icon_foreground.png (1024x1024,
-# transparent, artwork inside the central 66%), then regenerate:
+# App icons for every platform, made from the P2 design ("Stamp on blaze").
+# Sources: assets/icon/p2-*.svg (vector). The PNGs there are rendered from them:
+#   app_icon.png             p2-light, opaque 1024x1024
+#   app_icon_foreground.png  Android adaptive foreground: cream ring, W and dots
+#                            only, scaled so the ring sits inside the central 62%
+#   app_icon_monochrome.png  the same glyph in white, for Android themed icons
+#   app_icon_dark.png        iOS dark variant, transparent (p2-dark without its background)
+#   app_icon_tinted.png      iOS tinted variant, grayscale on black
+# One icon set is shared by all flavors. Regenerate with:
 #   fvm dart run flutter_launcher_icons
-# One icon set is shared by all flavors.
 flutter_launcher_icons:
   image_path: assets/icon/app_icon.png
   android: true
-  adaptive_icon_background: "#3F51B5"
+  adaptive_icon_background: "#FF6A2B"
   adaptive_icon_foreground: assets/icon/app_icon_foreground.png
+  adaptive_icon_monochrome: assets/icon/app_icon_monochrome.png
+  adaptive_icon_foreground_inset: 0 # the ring is already scaled to sit inside the safe zone
   ios: true
   remove_alpha_ios: true
+  image_path_ios_dark_transparent: assets/icon/app_icon_dark.png
+  image_path_ios_tinted_grayscale: assets/icon/app_icon_tinted.png
   macos:
     generate: true
   windows:
@@ -17,5 +26,5 @@ flutter_launcher_icons:
     icon_size: 256
   web:
     generate: true
-    background_color: "#3F51B5"
-    theme_color: "#3F51B5"
+    background_color: "#0E2A1F"
+    theme_color: "#FF6A2B"

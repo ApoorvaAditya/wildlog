@@ -3,14 +3,12 @@ import 'dart:io';
 import 'package:app_core/app_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/features/parks/data/models/park_catalog_model.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/presentation/map/country_map.dart';
 import 'package:wildlog/features/parks/presentation/map/map_area.dart';
 import 'package:wildlog/features/parks/presentation/map/park_map_layout.dart';
 import 'package:wildlog/features/parks/presentation/map/us_projections.dart';
-import 'package:wildlog/features/parks/presentation/widgets/park_map_painter.dart';
 import 'package:wildlog/l10n/gen/app_localizations_en.dart';
 
 import '../../helpers.dart';
@@ -112,6 +110,21 @@ void main() {
     expect(misplaced, isEmpty);
   });
 
+  // Strictly: on maps this close, a pin in the sea would show.
+  test('the pins of the islands stand on land', () {
+    for (final (:inset, :layout) in layout.insets.skip(2)) {
+      final pin = layout.placed.single;
+      final window = inset.area.window;
+      final point =
+          window.topLeft + pin.position.scale(window.width, window.height);
+      expect(
+        _inside(inset.area, pin.park.regions.items.first.value, point),
+        isTrue,
+        reason: pin.park.id.value,
+      );
+    }
+  });
+
   test('the islands fit their maps', () {
     for (final inset in map.insets.skip(2)) {
       for (final ring in inset.area.outlines.values.expand((r) => r)) {
@@ -140,25 +153,5 @@ void main() {
     final (x, y) = UsProjections.alaska.place(latitude: 52.9, longitude: 173.1);
     expect(x, closeTo(-55.05, 0.01));
     expect(y, closeTo(572.55, 0.01));
-  });
-
-  test('no pin lies under the zoom buttons, also on a small phone', () {
-    for (final width in [320.0, 390.0]) {
-      final size = Size(width, width / map.main.size.aspectRatio);
-      // Two buttons of 48 and the gap beside them.
-      final buttons = map.freeCorner.inscribe(
-        const Size(104, 48),
-        Offset.zero & size,
-      );
-      for (final pin in layout.main.placed) {
-        expect(
-          buttons
-              .inflate(ParkMapPainter.pinRadius)
-              .contains(pin.position.scale(size.width, size.height)),
-          isFalse,
-          reason: '${pin.park.id.value} at $width',
-        );
-      }
-    }
   });
 }

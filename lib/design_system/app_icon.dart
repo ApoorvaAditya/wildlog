@@ -48,18 +48,11 @@ abstract final class AppIcons {
     sfSymbol: 'minus',
   );
 
-  /// See from closer.
-  static const AppIcon zoomIn = AppIcon._(
-    material: Icons.zoom_in,
-    cupertino: CupertinoIcons.zoom_in,
-    sfSymbol: 'plus.magnifyingglass',
-  );
-
-  /// See from further away.
-  static const AppIcon zoomOut = AppIcon._(
-    material: Icons.zoom_out,
-    cupertino: CupertinoIcons.zoom_out,
-    sfSymbol: 'minus.magnifyingglass',
+  /// Send something to someone.
+  static const AppIcon share = AppIcon._(
+    material: Icons.share_outlined,
+    cupertino: CupertinoIcons.share,
+    sfSymbol: 'square.and.arrow.up',
   );
 
   /// Settings.
@@ -109,6 +102,34 @@ abstract final class AppIcons {
     material: Icons.check,
     cupertino: CupertinoIcons.checkmark_alt,
     sfSymbol: 'checkmark',
+  );
+
+  /// Cannot be chosen.
+  static const AppIcon lock = AppIcon._(
+    material: Icons.lock_outline,
+    cupertino: CupertinoIcons.lock,
+    sfSymbol: 'lock',
+  );
+
+  /// Put away what came up.
+  static const AppIcon close = AppIcon._(
+    material: Icons.close,
+    cupertino: CupertinoIcons.xmark,
+    sfSymbol: 'xmark',
+  );
+
+  /// Look for something.
+  static const AppIcon search = AppIcon._(
+    material: Icons.search,
+    cupertino: CupertinoIcons.search,
+    sfSymbol: 'magnifyingglass',
+  );
+
+  /// Something went wrong.
+  static const AppIcon error = AppIcon._(
+    material: Icons.error_outline,
+    cupertino: CupertinoIcons.exclamationmark_circle,
+    sfSymbol: 'exclamationmark.circle',
   );
 
   /// Choose from a list.

@@ -37,7 +37,12 @@ stay as the first-run fallback.
       "regions": ["US-UT"],
       "location": { "lat": 37.3, "lng": -113.05 },
       "established": 1919,
-      "bestMonths": [4, 5, 9, 10]
+      "bestMonths": [4, 5, 9, 10],
+      "description": "Follow the paths where people have walked...",
+      "photo": {
+        "credit": "NPS Photo / Shane Carte",
+        "alt": "A triangular sandstone mountain overlooks green and yellow foliage. ..."
+      }
     }
   ]
 }
@@ -56,12 +61,19 @@ stay as the first-run fallback.
   Parks"). It follows the official name (nps.gov, or the law that made the
   park). An unknown value makes the park invalid.
 - `sources` maps whose data to the park's id there. `nps` is the US
-  National Park Service's park code, for its photos and descriptions later
-  (Sequoia and Kings Canyon share `seki`). Another country would use its
-  own agency, such as `pc` for Parks Canada.
+  National Park Service's park code, which the descriptions and pictures are
+  fetched by (Sequoia and Kings Canyon share `seki`). Another country would
+  use its own agency, such as `pc` for Parks Canada.
 - `location` is a point the pin can stand on; for parks that are mostly
   water it is the main visitor area.
 - `bestMonths` are rough suggestions, not agency data.
+- `description` and `photo` are optional, in English. A `description` is 1
+  to 2000 characters; `photo.credit` and `photo.alt` (what the picture
+  shows, for screen readers) are 1 to 500 each, and both are required when
+  `photo` is written.
+- The picture of a park with a `photo` is
+  `assets/parks/photos/<id>.jpg`, 1200 x 800. A missing file leaves the page
+  without a picture (ADR 26).
 - An app refuses a park file of another `schemaVersion` and an index of a
   newer one, and leaves out (and logs) any park or country with an invalid
   field rather than hiding the others.
@@ -70,6 +82,42 @@ stay as the first-run fallback.
 every country's file: every park valid, ids unique across countries, every
 region of a mapped park outlined, and the 65 US parks with their Park
 Service codes.
+
+## Descriptions and pictures
+
+Both come from the [National Park Service
+API](https://www.nps.gov/subjects/developer/api-documentation.htm) (the
+`parks` endpoint, looked up by `sources.nps`), fetched on Jan 1, 2027.
+`tool/fetch_park_photos.dart` downloads the chosen pictures, cuts them and
+writes them and the text into the repository. It needs macOS for `sips`. The
+key is yours (or `DEMO_KEY`, which allows only a few calls an hour) and never
+goes into the repository:
+
+```bash
+curl "https://developer.nps.gov/api/v1/parks?limit=500&api_key=$NPS_KEY" \
+  -o /tmp/nps/parks.json
+fvm dart run tool/fetch_park_photos.dart /tmp/nps/parks.json /tmp/nps/full
+```
+
+- The description is the Service's text with only the whitespace cleaned.
+  Sequoia and Kings Canyon are one unit (`seki`) to the Service, so both carry
+  the same text, which is about the two together. Ocmulgee Mounds' text still
+  calls it a National Historical Park. The API has no description for
+  Yellowstone, so the script holds the one on
+  [its page](https://www.nps.gov/yell/index.htm).
+- The credit is kept as given. The alternative text is the Service's, with a
+  capital and a full stop; the script replaces those that said too
+  little, described something else or had a typo (American Samoa, Biscayne,
+  Channel Islands, Grand Canyon, Hot Springs, New River Gorge, Ocmulgee
+  Mounds, Redwood and Saguaro).
+- Pictures show the park's landscape and are credited to the Park Service,
+  whose own work is public domain. A credit naming NPS does not prove a
+  staff photographer took it: Everglades' picture is from a park photo contest
+  (`NPS Photo by Nathanael Hartman`), so check its rights before publishing.
+  Pictures for Channel Islands and Sequoia come from the Service's photo
+  galleries, as the ones the `parks` endpoint lists did not fit.
+- Black Canyon of the Gunnison, Death Valley and Kings Canyon have originals
+  a little smaller than 1200 x 800 and are scaled up.
 
 ## The flat map
 
@@ -84,18 +132,17 @@ own outlines, projection and window.
 
 The outlines are compiled into
 `lib/features/parks/presentation/map/us_state_outlines.g.dart`, so the map
-cannot fail to load. They come from us-atlas 3.0.1 (ISC license, derived
-from the Census Bureau's 2017 cartographic boundaries). Its
-`states-albers-10m.json` has the states already projected with d3's
-`geoAlbersUsa` into a 975 x 610 viewport, but not the territories. Those come
-from its `states-10m.json`, in degrees, and are projected by the tool. To
-regenerate:
+cannot fail to load. Both sources are the Census Bureau's cartographic
+boundaries, which are public domain:
 
-```bash
-npm pack us-atlas@3.0.1 && tar xzf us-atlas-3.0.1.tgz
-fvm dart run tool/generate_us_map.dart \
-  package/states-albers-10m.json package/states-10m.json
-```
+- The 48 states and DC come from us-atlas 3.0.1 (ISC license, 2017, 1:10m).
+  Its `states-albers-10m.json` has them already projected with d3's
+  `geoAlbersUsa` into a 975 x 610 viewport.
+- The insets come from `cb_2025_us_state_500k` (1:500k), cut and simplified
+  with mapshaper, and projected by the tool.
+
+The exact commands to download, convert and regenerate are at the top of
+`tool/generate_us_map.dart`.
 
 Pins are projected at runtime by `UsProjections`, which the tool uses too. A
 test checks that every park's pin lands in (or, for parks that are mostly

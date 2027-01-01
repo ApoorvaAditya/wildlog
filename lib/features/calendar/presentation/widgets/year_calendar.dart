@@ -2,24 +2,23 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:app_core/app_core.dart';
-import 'package:app_responsive/app_responsive.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:wildlog/design_system/adaptive_pop_up_button.dart';
+import 'package:wildlog/design_system/adaptive_segmented_control.dart';
 import 'package:wildlog/features/calendar/domain/entities/visit_calendar.dart';
 import 'package:wildlog/features/calendar/presentation/widgets/day_parks_sheet.dart';
 import 'package:wildlog/features/calendar/presentation/widgets/month_card.dart';
-import 'package:wildlog/features/calendar/presentation/widgets/park_swatch.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/entities/park_catalog.dart';
 import 'package:wildlog/features/parks/domain/value_objects/month.dart';
-import 'package:wildlog/features/parks/presentation/widgets/park_name_text.dart';
 import 'package:wildlog/features/visits/domain/entities/visit.dart';
 import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/theme_context.dart';
 
-/// A year of visits: the years to choose from, which colour is which park,
-/// and the twelve months, side by side where there is room.
+/// A year of visits, as a sliver: the years to choose from and the twelve
+/// months, side by side where there is room.
 class YearCalendar extends HookWidget {
   /// Shows the [visits] to the parks of [catalog].
   const new({
@@ -80,54 +79,45 @@ class YearCalendar extends HookWidget {
     );
     final gap = context.spacing.sm;
 
-    return ConstrainedContent(
-      maxWidth: maxWidth,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final columns = math.max(
-            1,
-            math.min(
-              maxColumns,
-              (constraints.maxWidth - gap) ~/ (minMonthWidth + gap),
-            ),
-          );
-          return ListView.builder(
-            // Narrow sides leave a 360 wide phone days of 48.
-            padding: EdgeInsets.fromLTRB(
-              context.spacing.xs,
-              gap,
-              context.spacing.xs,
-              context.spacing.lg,
-            ),
-            itemCount: 1 + (Month.values.length / columns).ceil(),
-            itemBuilder: (context, index) {
-              if (index == 0) return header;
-              final first = (index - 1) * columns;
-              return Padding(
-                padding: EdgeInsets.only(bottom: gap),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: gap,
-                  children: [
-                    for (var i = first; i < first + columns; i++)
-                      Expanded(
-                        child: i < Month.values.length
-                            ? MonthCard(
-                                calendar: calendar,
-                                month: Month.values[i],
-                                today: today,
-                                onDaySelected: (day, parks) =>
-                                    unawaited(_select(context, day, parks)),
-                              )
-                            : const SizedBox.shrink(),
-                      ),
-                  ],
-                ),
-              );
-            },
-          );
-        },
-      ),
+    return SliverLayoutBuilder(
+      builder: (context, constraints) {
+        final columns = math.max(
+          1,
+          math.min(
+            maxColumns,
+            (constraints.crossAxisExtent + gap) ~/ (minMonthWidth + gap),
+          ),
+        );
+        return SliverList.builder(
+          itemCount: 1 + (Month.values.length / columns).ceil(),
+          itemBuilder: (context, index) {
+            if (index == 0) return header;
+            final first = (index - 1) * columns;
+            return Padding(
+              padding: EdgeInsets.only(bottom: gap),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: gap,
+                children: [
+                  for (var i = first; i < first + columns; i++)
+                    Expanded(
+                      child: i < Month.values.length
+                          ? MonthCard(
+                              calendar: calendar,
+                              month: Month.values[i],
+                              today: today,
+                              onDaySelected: (day, parks) =>
+                                  unawaited(_select(context, day, parks)),
+                              onParkSelected: onParkSelected,
+                            )
+                          : const SizedBox.shrink(),
+                    ),
+                ],
+              ),
+            );
+          },
+        );
+      },
     );
   }
 }
@@ -142,56 +132,47 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final material = MaterialLocalizations.of(context);
-    final gap = context.spacing.sm;
+    String nameOf(int year) => material.formatYear(DateTime(year));
+    final years = calendar.years;
     return Padding(
-      padding: EdgeInsets.fromLTRB(gap, 0, gap, context.spacing.md),
+      padding: EdgeInsets.only(
+        top: context.spacing.lg,
+        bottom: context.spacing.sm,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: gap,
+        spacing: context.spacing.sm,
         children: [
-          Wrap(
-            spacing: gap,
-            runSpacing: gap,
-            children: [
-              for (final year in calendar.years)
-                ChoiceChip(
-                  label: Text(material.formatYear(DateTime(year))),
-                  selected: year == calendar.year,
-                  onSelected: (_) => onYearSelected(year),
-                ),
-            ],
-          ),
+          // One year is nothing to choose from: the months name it. A few
+          // share the width; more go in a menu.
+          if (years.length > _YearSlot.values.length)
+            Center(
+              child: AdaptivePopUpButton<int>(
+                options: [
+                  for (final year in years)
+                    (value: year, label: nameOf(year), locale: null),
+                ],
+                selected: calendar.year,
+                semanticLabel: l10n.calendarYearLabel,
+                onChanged: onYearSelected,
+              ),
+            )
+          else if (years.length > 1)
+            AdaptiveSegmentedControl<_YearSlot>(
+              values: _YearSlot.values.sublist(0, years.length),
+              selected: _YearSlot.values[years.indexOf(calendar.year)],
+              labelOf: (slot) => nameOf(years[slot.index]),
+              semanticLabel: l10n.calendarYearLabel,
+              onChanged: (slot) => onYearSelected(years[slot.index]),
+            ),
           if (calendar.parks.isEmpty)
             Semantics(
               liveRegion: true,
               child: Text(
-                l10n.calendarNoVisits(
-                  material.formatYear(DateTime(calendar.year)),
-                ),
+                l10n.calendarNoVisits(nameOf(calendar.year)),
                 style: context.textTheme.bodyLarge?.copyWith(
                   color: context.colorScheme.onSurfaceVariant,
                 ),
-              ),
-            )
-          else
-            Semantics(
-              container: true,
-              explicitChildNodes: true,
-              label: l10n.calendarLegendLabel,
-              child: Wrap(
-                spacing: context.spacing.md,
-                runSpacing: context.spacing.xs,
-                children: [
-                  for (final park in calendar.parks)
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      spacing: context.spacing.xs,
-                      children: [
-                        ParkSwatch(park),
-                        Flexible(child: ParkNameText(park)),
-                      ],
-                    ),
-                ],
               ),
             ),
         ],
@@ -199,3 +180,7 @@ class _Header extends StatelessWidget {
     );
   }
 }
+
+/// The places in the row of years, for the segmented control, which chooses
+/// among the values of an enum.
+enum _YearSlot { first, second, third, fourth }

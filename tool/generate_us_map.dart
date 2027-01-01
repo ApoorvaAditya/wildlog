@@ -1,18 +1,35 @@
 // Generates `lib/features/parks/presentation/map/us_state_outlines.g.dart`:
 // the outlines of the US as `const` lists of points, already projected.
 //
-// The source is the us-atlas package (ISC license, derived from the Census
-// Bureau's 2017 cartographic boundaries):
-//   npm pack us-atlas@3.0.1 && tar xzf us-atlas-3.0.1.tgz
-//   fvm dart run tool/generate_us_map.dart \
-//     package/states-albers-10m.json package/states-10m.json
+// Both sources are the Census Bureau's cartographic boundaries, which are in
+// the public domain.
 //
-// - `states-albers-10m.json` has the 50 states and DC, drawn with d3's
-//   `geoAlbersUsa` (scale 1300, translate [487.5, 305]) in 975 x 610. Alaska
-//   and Hawaii are in its bottom left corner; the app shows them as insets.
-// - It leaves out the territories. American Samoa and the Virgin Islands come
-//   from `states-10m.json`, which is in degrees, and are projected here with
-//   the app's own `UsProjections`.
+// - The 48 states and DC come from the us-atlas package (ISC license, 2017
+//   boundaries at 1:10m). `states-albers-10m.json` is drawn with d3's
+//   `geoAlbersUsa` (scale 1300, translate [487.5, 305]) in 975 x 610:
+//     npm pack us-atlas@3.0.1 && tar xzf us-atlas-3.0.1.tgz
+// - The insets (Alaska, Hawaii, American Samoa and the Virgin Islands) are
+//   seen much closer, so they come from the 1:500k file of 2025, in degrees,
+//   and are projected here with the app's own `UsProjections`:
+//     url=https://www2.census.gov/geo/tiger/GENZ2025/shp
+//     curl -fO "$url/cb_2025_us_state_500k.zip"
+//     unzip cb_2025_us_state_500k.zip
+//     shp() { npx -y mapshaper@0.8.41 -i cb_2025_us_state_500k.shp \
+//       -filter "STATEFP=='$1'" "${@:3}" \
+//       -o format=geojson precision=0.0001 "$2"; }
+//     shp 02 ak.json -clip bbox=-180,50,-129,72 \
+//       -filter-islands min-area=60km2 -simplify interval=1500
+//     shp 15 hi.json -clip bbox=-161,18.5,-154,22.5 -simplify interval=250
+//     shp 60 as.json -clip bbox=-170.9,-14.4,-170.5,-14.2
+//     shp 78 vi.json
+//   Alaska loses the Aleutians past 180 degrees and islands too small to see,
+//   and Alaska and Hawaii are simplified. American Samoa keeps only Tutuila
+//   and Aunu'u: Manu'a, 100 km east, and the atolls would shrink Tutuila to a
+//   speck. The Virgin Islands are whole.
+//
+//   fvm dart run tool/generate_us_map.dart \
+//     package/states-albers-10m.json ak.json hi.json as.json vi.json
+//   fvm dart format lib/features/parks/presentation/map/us_state_outlines.g.dart
 //
 // Compiling the outlines in means the map cannot fail to load. Park pins are
 // projected at runtime by `UsProjections`, and a test checks that each park
@@ -95,47 +112,55 @@ const Map<String, String> _insets = {
 };
 
 void main(List<String> args) {
-  if (args.length != 2) {
+  if (args.length < 2) {
     stderr.writeln(
       'usage: fvm dart run tool/generate_us_map.dart '
-      '<states-albers-10m.json> <states-10m.json>',
+      '<states-albers-10m.json> <inset.geojson>...',
     );
     exitCode = 64;
     return;
   }
-  final [albers, degrees] = [
+  final [albers, ...insets] = [
     for (final path in args) jsonDecode(File(path).readAsStringSync()),
   ];
-  if (albers is! Map<String, Object?> || degrees is! Map<String, Object?>) {
+  if (albers is! Map<String, Object?>) {
     stderr.writeln('generate_us_map: not a TopoJSON object');
     exitCode = 65;
     return;
   }
   final outlines = {
-    ...decodeStates(albers),
-    ...decodeStates(degrees, {
-      'US-AS': UsProjections.americanSamoa,
-      'US-VI': UsProjections.virginIslands,
-    }),
+    ...decodeStates(albers)
+      ..removeWhere((region, _) => _insets.containsKey(region)),
+    for (final inset in insets.whereType<Map<String, Object?>>())
+      ...decodeFeatures(inset, {
+        'US-AK': UsProjections.alaska,
+        'US-HI': UsProjections.hawaii,
+        'US-AS': UsProjections.americanSamoa,
+        'US-VI': UsProjections.virginIslands,
+      }),
   };
+  final missing = _regionOfFips.values.where(
+    (region) => outlines[region]?.isEmpty ?? true,
+  );
+  if (missing.isNotEmpty) {
+    stderr.writeln('generate_us_map: no outline for ${missing.join(', ')}');
+    exitCode = 65;
+    return;
+  }
   File(_output).writeAsStringSync(render(outlines));
   stdout.writeln('wrote $_output (${outlines.length} regions)');
 }
 
-/// Decodes the `states` object of a quantized [topology] into rings of
-/// `x, y` pairs, keyed by ISO 3166-2 code. With [projections], the topology
-/// is in degrees and only their regions are decoded, each projected.
-Outlines decodeStates(
-  Map<String, Object?> topology, [
-  Map<String, ConicProjection>? projections,
-]) {
+/// Decodes the `states` object of a quantized [topology], already projected,
+/// into rings of `x, y` pairs, keyed by ISO 3166-2 code.
+Outlines decodeStates(Map<String, Object?> topology) {
   final transform = topology['transform'];
   final arcsJson = topology['arcs'];
   final objects = topology['objects'];
   if (transform is! Map<String, Object?> ||
       arcsJson is! List<Object?> ||
       objects is! Map<String, Object?>) {
-    return const {};
+    return {};
   }
   final scale = _pair(transform['scale']);
   final translate = _pair(transform['translate']);
@@ -157,19 +182,14 @@ Outlines decodeStates(
       }(),
   ];
 
-  List<double> ring(List<Object?> indexes, ConicProjection? projection) {
+  List<double> ring(List<Object?> indexes) {
     final points = <(double, double)>[];
     for (final index in indexes.map(_int)) {
       final arc = index >= 0 ? arcs[index] : arcs[~index].reversed.toList();
       points.addAll(points.isEmpty ? arc : arc.skip(1));
     }
     return [
-      for (final (x, y)
-          in projection == null
-              ? points
-              : points.map(
-                  (p) => projection.place(longitude: p.$1, latitude: p.$2),
-                )) ...[_round(x), _round(y)],
+      for (final (x, y) in points) ...[_round(x, 10), _round(y, 10)],
     ];
   }
 
@@ -182,30 +202,79 @@ Outlines decodeStates(
       in (geometries is List<Object?> ? geometries : const <Object?>[])
           .whereType<Map<String, Object?>>()) {
     final region = _regionOfFips[geometry['id']];
-    final arcsOf = geometry['arcs'];
-    if (region == null || arcsOf is! List<Object?>) continue;
-    if (projections != null && !projections.containsKey(region)) continue;
-    final polygons = switch (geometry['type']) {
-      'Polygon' => [arcsOf],
-      'MultiPolygon' => arcsOf.whereType<List<Object?>>().toList(),
-      _ => const <List<Object?>>[],
-    };
+    if (region == null) continue;
     out[region] = [
-      for (final polygon in polygons)
-        for (final r in polygon.whereType<List<Object?>>())
-          ring(r, projections?[region]),
+      for (final polygon in _polygons(geometry['type'], geometry['arcs']))
+        for (final r in polygon.whereType<List<Object?>>()) ring(r),
     ];
   }
   return out;
 }
 
+/// Decodes a GeoJSON feature [collection] of states, in degrees, into rings
+/// drawn with the [projections] of their regions, keyed by ISO 3166-2 code.
+Outlines decodeFeatures(
+  Map<String, Object?> collection,
+  Map<String, ConicProjection> projections,
+) {
+  final features = collection['features'];
+  final out = <String, List<List<double>>>{};
+  for (final feature
+      in (features is List<Object?> ? features : const <Object?>[])
+          .whereType<Map<String, Object?>>()) {
+    final properties = feature['properties'];
+    final geometry = feature['geometry'];
+    if (properties is! Map<String, Object?> ||
+        geometry is! Map<String, Object?>) {
+      continue;
+    }
+    final region = _regionOfFips[properties['STATEFP']];
+    final projection = projections[region];
+    if (region == null || projection == null) continue;
+
+    List<double> ring(List<Object?> points) => [
+      for (final point in points.map(_pair))
+        ...() {
+          final (x, y) = projection.place(
+            longitude: point.$1,
+            latitude: point.$2,
+          );
+          // Finer than the states': the insets are seen much closer.
+          return [_round(x, 100), _round(y, 100)];
+        }(),
+    ];
+
+    out[region] = [
+      for (final polygon in _polygons(
+        geometry['type'],
+        geometry['coordinates'],
+      ))
+        for (final r in polygon.whereType<List<Object?>>()) ring(r),
+    ];
+  }
+  return out;
+}
+
+/// The polygons of a `Polygon` or `MultiPolygon`'s [parts].
+List<List<Object?>> _polygons(Object? type, Object? parts) =>
+    switch ((type, parts)) {
+      ('Polygon', final List<Object?> rings) => [rings],
+      ('MultiPolygon', final List<Object?> polygons) =>
+        polygons.whereType<List<Object?>>().toList(),
+      _ => const [],
+    };
+
 /// The Dart source of the generated file.
 String render(Outlines outlines) {
   final out = StringBuffer()
     ..writeln('// GENERATED by tool/generate_us_map.dart: do not edit.')
-    ..writeln('// Source: us-atlas 3.0.1 states-albers-10m.json and, for the')
-    ..writeln('// territories, states-10m.json (ISC license, derived from the')
-    ..writeln("// Census Bureau's 2017 cartographic boundaries).")
+    ..writeln(
+      "// Source: the Census Bureau's cartographic boundaries (public domain):",
+    )
+    ..writeln(
+      '// the states from us-atlas 3.0.1 states-albers-10m.json (ISC license,',
+    )
+    ..writeln('// 2017, 1:10m), the insets from cb_2025_us_state_500k.')
     ..writeln('// coverage:ignore-file')
     ..writeln('// ignore_for_file: type=lint')
     ..writeln()
@@ -245,7 +314,8 @@ void _renderMap(StringBuffer out, String name, Outlines outlines) {
 
 int _int(Object? value) => value is num ? value.toInt() : 0;
 
-double _round(double value) => (value * 10).roundToDouble() / 10;
+double _round(double value, int steps) =>
+    (value * steps).roundToDouble() / steps;
 
 String _format(double value) =>
     value == value.roundToDouble() ? value.toInt().toString() : '$value';

@@ -1,7 +1,9 @@
 import 'package:cupertino_ui/cupertino_ui.dart'
     show CupertinoTextThemeData, CupertinoThemeData;
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:wildlog/design_system/ui_style.dart';
 import 'package:wildlog/theme/app_spacing.dart';
 import 'package:wildlog/theme/field_colors.dart';
 
@@ -76,6 +78,17 @@ abstract final class AppTheme {
     );
   }
 
+  /// The colours of a stamp stuck on a page of brightness [page]: paper and
+  /// ink of the other brightness, so bone on the field theme and spruce in
+  /// daylight.
+  static ColorScheme stampColors(
+    Brightness page, {
+    required bool highContrast,
+  }) => _colors(switch (page) {
+    Brightness.dark => Brightness.light,
+    Brightness.light => Brightness.dark,
+  }, highContrast: highContrast);
+
   /// Status bar icons that show on a ground of the theme's [brightness].
   static SystemUiOverlayStyle overlayStyle(Brightness brightness) =>
       SystemUiOverlayStyle(
@@ -94,6 +107,11 @@ abstract final class AppTheme {
       colorScheme: colorScheme,
       visualDensity: VisualDensity.adaptivePlatformDensity,
       fontFamily: bodyFont,
+      // Nothing ripples on Apple platforms: what is pressed is highlighted.
+      splashFactory: switch (UiStyle.forPlatform(defaultTargetPlatform)) {
+        UiStyle.apple => NoSplash.splashFactory,
+        UiStyle.material => null,
+      },
       extensions: const [AppSpacing.regular],
     );
     return base.copyWith(
@@ -127,6 +145,9 @@ abstract final class AppTheme {
         titleTextStyle: base.textTheme.titleLarge?.copyWith(
           fontFamily: slabFont,
           fontWeight: FontWeight.w700,
+          // The text theme has no sizes until a screen is built, so without
+          // one the title falls back to 14.
+          fontSize: 22,
           color: colorScheme.onSurface,
         ),
       ),

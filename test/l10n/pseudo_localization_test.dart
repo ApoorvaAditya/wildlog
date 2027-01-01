@@ -152,9 +152,16 @@ void main() {
             ),
           ),
           'ranking empty': (
-            loaded,
-            BlocProvider<RankingBloc>.value(
-              value: rankingBlocWith(rankedOf()),
+            loadedOf(),
+            MultiBlocProvider(
+              providers: [
+                BlocProvider<VisitsBloc>.value(
+                  value: visitsBlocWith(const VisitsState.loaded(visits: [])),
+                ),
+                BlocProvider<RankingBloc>.value(
+                  value: rankingBlocWith(rankedOf()),
+                ),
+              ],
               child: const RankingView(),
             ),
           ),
@@ -180,7 +187,6 @@ void main() {
                     overview: overviewOf(const {
                       'zion': ParkStatus.needToGoBack,
                     }),
-                    share: FakeShareService(),
                   ),
                 ),
               ),

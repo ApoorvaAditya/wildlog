@@ -66,19 +66,10 @@ final class ParkMapLayout {
             (inset: inset, layout: layoutOf(inset.area)),
       ],
       offMap: offMap,
-      map: map,
     );
   }
 
-  const new _({
-    required this.map,
-    required this.main,
-    required this.insets,
-    required this.offMap,
-  });
-
-  /// The map the parks are laid out on.
-  final CountryMap map;
+  const new _({required this.main, required this.insets, required this.offMap});
 
   /// The country's main map.
   final MapAreaLayout main;

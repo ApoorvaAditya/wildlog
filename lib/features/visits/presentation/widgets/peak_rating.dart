@@ -31,28 +31,31 @@ class PeakRating extends StatelessWidget {
         for (final value in [
           for (var i = VisitRating.min; i <= VisitRating.max; i++) i,
         ])
-          Semantics(
-            button: true,
-            onTap: () => pick(value),
-            selected: value == chosen,
-            label: context.l10n.visitRatingOption(value),
-            excludeSemantics: true,
-            child: InkWell(
-              customBorder: const CircleBorder(),
+          // Each has an equal share of the width.
+          Expanded(
+            child: Semantics(
+              button: true,
               onTap: () => pick(value),
-              child: SizedBox.square(
-                dimension: kMinInteractiveDimension,
-                child: Center(
-                  child: CustomPaint(
-                    size: const Size(36, 28),
-                    painter: PeakPainter(
-                      color: value <= chosen
-                          ? scheme.primaryContainer
-                          : scheme.outline,
-                      filled: value <= chosen,
-                      edge: value <= chosen
-                          ? Some(scheme.primary)
-                          : const None(),
+              selected: value == chosen,
+              label: context.l10n.visitRatingOption(value),
+              excludeSemantics: true,
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: () => pick(value),
+                child: SizedBox(
+                  height: kMinInteractiveDimension,
+                  child: Center(
+                    child: CustomPaint(
+                      size: const Size(36, 28),
+                      painter: PeakPainter(
+                        color: value <= chosen
+                            ? scheme.primaryContainer
+                            : scheme.outline,
+                        filled: value <= chosen,
+                        edge: value <= chosen
+                            ? Some(scheme.primary)
+                            : const None(),
+                      ),
                     ),
                   ),
                 ),

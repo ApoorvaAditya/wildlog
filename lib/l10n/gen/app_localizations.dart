@@ -113,6 +113,12 @@ abstract class AppLocalizations {
   /// **'Try again'**
   String get retryButtonLabel;
 
+  /// Button that puts away an alert that only tells something.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get okButtonLabel;
+
   /// Button that takes over what was picked and closes the sheet, e.g. of a date.
   ///
   /// In en, this message translates to:
@@ -353,6 +359,42 @@ abstract class AppLocalizations {
   /// **'Best months: {months}'**
   String parkBestMonths(String months);
 
+  /// Button that shows the rest of a park description.
+  ///
+  /// In en, this message translates to:
+  /// **'Read more'**
+  String get parkReadMore;
+
+  /// Button that shortens a park description again.
+  ///
+  /// In en, this message translates to:
+  /// **'Read less'**
+  String get parkReadLess;
+
+  /// Who took the picture of a park.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo: {credit}'**
+  String parkPhotoCredit(String credit);
+
+  /// Label over a number: where the park comes in the order the user first visited their parks.
+  ///
+  /// In en, this message translates to:
+  /// **'Park no.'**
+  String get parkFactOrder;
+
+  /// Label over the number of visits to a park.
+  ///
+  /// In en, this message translates to:
+  /// **'Visits'**
+  String get parkFactVisits;
+
+  /// Label over the number of days spent in a park.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get parkFactDays;
+
   /// Shown when a link opens a park that is not in the park list.
   ///
   /// In en, this message translates to:
@@ -383,10 +425,10 @@ abstract class AppLocalizations {
   /// **'Your saved statuses couldn\'t be read. Setting a status saves them again.'**
   String get parkErrorCorruptedProgress;
 
-  /// Screen reader text for the map, whose pins screen readers can't reach. Ranking is the tab named by tabRanking.
+  /// Screen reader text for the map, whose pins screen readers can't reach. The status cards above the map open lists of parks.
   ///
   /// In en, this message translates to:
-  /// **'Map of parks. To open a park, go to the Ranking tab.'**
+  /// **'Map of parks. To open a park, use the status cards above the map.'**
   String get parkMapSemanticLabel;
 
   /// Header of the parks that no map shows.
@@ -401,10 +443,22 @@ abstract class AppLocalizations {
   /// **'Opens the park'**
   String get parkOpenHint;
 
-  /// Second line of a park in the list: its state codes and the user's status.
+  /// Screen reader hint of a status card on the home screen.
   ///
   /// In en, this message translates to:
-  /// **'{regions} · {status}'**
+  /// **'Lists these parks'**
+  String get parkStatusCardHint;
+
+  /// In the list of parks with a status, when there are none.
+  ///
+  /// In en, this message translates to:
+  /// **'No parks have this status.'**
+  String get parkStatusListEmpty;
+
+  /// Second line of a park in the list: its state codes and the user's status. The font draws the dot off centre; the no-break space after it evens the gaps.
+  ///
+  /// In en, this message translates to:
+  /// **'{regions} ·  {status}'**
   String parkListSubtitle(String regions, String status);
 
   /// A big count of parks on the home screen.
@@ -440,7 +494,7 @@ abstract class AppLocalizations {
   /// Title of the form for a new visit.
   ///
   /// In en, this message translates to:
-  /// **'New visit'**
+  /// **'Add visit'**
   String get visitNewTitle;
 
   /// Title of the form that changes a visit.
@@ -521,10 +575,10 @@ abstract class AppLocalizations {
   /// **'Add an activity'**
   String get visitActivityHint;
 
-  /// Hint of the optional AllTrails link of a new activity.
+  /// Hint of the AllTrails link of a new activity.
   ///
   /// In en, this message translates to:
-  /// **'AllTrails link (optional)'**
+  /// **'AllTrails link'**
   String get visitActivityLinkHint;
 
   /// Error: the AllTrails link is not valid.
@@ -652,12 +706,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Country'**
   String get homeCountryLabel;
-
-  /// Header of the totals in the stats.
-  ///
-  /// In en, this message translates to:
-  /// **'Totals'**
-  String get statsTotalsSection;
 
   /// A big number in the totals.
   ///
@@ -797,35 +845,17 @@ abstract class AppLocalizations {
   /// **'{year}'**
   String statsYearHeading(int year);
 
-  /// How many parks the user visited for the first time in a year.
+  /// Below the number of parks first visited in that year.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =0{No new parks} =1{1 new park} other{{count} new parks}}'**
-  String statsYearNewParks(int count);
-
-  /// How many visits a year had.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 visit} other{{count} visits}}'**
-  String statsYearVisits(int count);
-
-  /// How many nights a year's visits had.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No nights} =1{1 night} other{{count} nights}}'**
-  String statsYearNights(int count);
+  /// **'{count, plural, =1{new park} other{new parks}}'**
+  String statsYearNewParksLabel(int count);
 
   /// Shown in place of the years when there are no visits.
   ///
   /// In en, this message translates to:
   /// **'Log a visit and its year shows here.'**
   String get statsNoVisits;
-
-  /// Header of the map the user can share, in the stats.
-  ///
-  /// In en, this message translates to:
-  /// **'Your map'**
-  String get statsMapSection;
 
   /// Button that shares the map as a picture.
   ///
@@ -851,11 +881,11 @@ abstract class AppLocalizations {
   /// **'{visited} of {total} parks'**
   String statsPosterParksVisited(int visited, int total);
 
-  /// Under the big count: the share of all parks visited, e.g. "parks visited · 18%".
+  /// Under the big count of parks visited.
   ///
   /// In en, this message translates to:
-  /// **'parks visited · {share}'**
-  String parksVisitedCaption(double share);
+  /// **'parks visited'**
+  String get parksVisitedCaption;
 
   /// Screen reader text for the number of parks visited.
   ///
@@ -965,11 +995,11 @@ abstract class AppLocalizations {
   /// **'+{count}'**
   String calendarMoreParks(int count);
 
-  /// Screen reader label of the list that says which colour is which park.
+  /// Screen reader label of the control that chooses the calendar's year.
   ///
   /// In en, this message translates to:
-  /// **'Parks by colour'**
-  String get calendarLegendLabel;
+  /// **'Year'**
+  String get calendarYearLabel;
 
   /// Shown on the calendar for a year without visits.
   ///
@@ -977,7 +1007,7 @@ abstract class AppLocalizations {
   /// **'No visits logged in {year}.'**
   String calendarNoVisits(String year);
 
-  /// Heading above the parks the user ranked
+  /// Heading above the parks the user has been to, in their order
   ///
   /// In en, this message translates to:
   /// **'Your ranking'**
@@ -989,17 +1019,11 @@ abstract class AppLocalizations {
   /// **'Drag the handle to put your favorite first.'**
   String get rankingHelp;
 
-  /// Shown instead of the help while no park is ranked
+  /// Shown instead of the help while the user has been to no park
   ///
   /// In en, this message translates to:
-  /// **'Nothing ranked yet. Add parks from the list below, then drag them into order.'**
+  /// **'Parks you\'ve been to show up here. Set a park\'s status or log a visit to add one.'**
   String get rankingEmpty;
-
-  /// Heading above the parks without a rank
-  ///
-  /// In en, this message translates to:
-  /// **'Not ranked yet'**
-  String get rankingUnrankedTitle;
 
   /// The number of a park's place in the ranking
   ///
@@ -1013,17 +1037,11 @@ abstract class AppLocalizations {
   /// **'Rank {rank}'**
   String rankingRankLabel(int rank);
 
-  /// Button that ranks a park
+  /// Second line of a park in the ranking: its states, the visits logged there and the days they add up to. The no-break space after each dot evens the gaps
   ///
   /// In en, this message translates to:
-  /// **'Add {park} to your ranking'**
-  String rankingAddTooltip(String park);
-
-  /// Button that takes a park out of the ranking
-  ///
-  /// In en, this message translates to:
-  /// **'Remove {park} from your ranking'**
-  String rankingRemoveTooltip(String park);
+  /// **'{regions} ·  {visits, plural, =1{1 visit} other{{visits} visits}} ·  {days, plural, =1{1 day} other{{days} days}}'**
+  String rankingRowVisits(String regions, int visits, int days);
 
   /// The ranking could not be read or written
   ///
@@ -1124,7 +1142,7 @@ abstract class AppLocalizations {
   /// Under a small map, e.g. of Alaska: the parks visited there of all parks there, and their share.
   ///
   /// In en, this message translates to:
-  /// **'{visited}/{total} visited · {share}'**
+  /// **'{visited}/{total} · {share}'**
   String parkMapRegionVisited(int visited, int total, double share);
 
   /// Screen reader text for a small map, e.g. "Alaska: 2 of 8 parks visited, 25%".
@@ -1143,30 +1161,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open {park}'**
   String parkMapOpenPark(String park);
-
-  /// Button that shows the map from closer.
-  ///
-  /// In en, this message translates to:
-  /// **'Zoom in'**
-  String get parkMapZoomIn;
-
-  /// Button that shows the map from further away.
-  ///
-  /// In en, this message translates to:
-  /// **'Zoom out'**
-  String get parkMapZoomOut;
-
-  /// Button that shows a small map, e.g. of Alaska, from closer.
-  ///
-  /// In en, this message translates to:
-  /// **'Zoom in on {region}'**
-  String parkMapZoomInRegion(String region);
-
-  /// Button that shows the whole of a small map, e.g. of Alaska, again.
-  ///
-  /// In en, this message translates to:
-  /// **'Show all of {region}'**
-  String parkMapZoomOutRegion(String region);
 }
 
 class _AppLocalizationsDelegate

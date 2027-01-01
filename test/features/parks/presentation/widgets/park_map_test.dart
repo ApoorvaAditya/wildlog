@@ -2,13 +2,13 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wildlog/design_system/adaptive_buttons.dart';
 import 'package:wildlog/design_system/contour_backdrop.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
 import 'package:wildlog/features/parks/presentation/map/country_map.dart';
 import 'package:wildlog/features/parks/presentation/map/map_camera.dart';
 import 'package:wildlog/features/parks/presentation/map/park_map_layout.dart';
+import 'package:wildlog/features/parks/presentation/widgets/map_insets.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_map.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_map_painter.dart';
 import 'package:wildlog/features/parks/presentation/widgets/zoomable_park_map.dart';
@@ -54,6 +54,8 @@ void main() {
     Size screen = const Size(390, 720),
     double textScale = 1,
     TextDirection direction = TextDirection.ltr,
+    Locale locale = const Locale('en'),
+    List<Park> more = const [],
   }) async {
     tester.view
       ..devicePixelRatio = 1
@@ -63,13 +65,14 @@ void main() {
     addTearDown(page.dispose);
     final layout = ParkMapLayout.of(
       overviewOf().copyWith(
-        catalog: catalogOf(_parks),
+        catalog: catalogOf([..._parks, ...more]),
         progress: progressOf({'lake-clark': ParkStatus.completed}),
       ),
       const UsMap(),
     );
     await tester.pumpApp(
       theme: theme,
+      locale: locale,
       Builder(
         builder: (context) => MediaQuery(
           data: MediaQuery.of(context).copyWith(
@@ -80,6 +83,8 @@ void main() {
             child: Scaffold(
               body: ListView(
                 controller: page,
+                // What MainScaffold keeps free beside a tab.
+                padding: const EdgeInsets.symmetric(horizontal: 16),
                 children: [
                   Directionality(
                     textDirection: direction,
@@ -251,22 +256,67 @@ void main() {
     expect(page.offset, 40);
   });
 
-  testWidgets('double taps zoom in on the spot, then show the whole map', (
+  testWidgets('a double tap zooms in on the spot, another shows it all', (
     tester,
   ) async {
     await pump(tester);
     final arches = pinOf(tester, mainMap, 'arches');
-    for (final zoom in [2, 4, 8]) {
-      await doubleTap(tester, arches);
-      expect(cameraOf(tester, mainMap).zoom, zoom);
-    }
+    await doubleTap(tester, arches);
+    expect(cameraOf(tester, mainMap).zoom, MapCamera.step);
     expect(
       (pinOf(tester, mainMap, 'arches') - arches).distance,
       lessThan(0.01),
     );
-    expect(opened, isEmpty);
     await doubleTap(tester, arches);
     expect(cameraOf(tester, mainMap), MapCamera.whole);
+    expect(opened, isEmpty);
+  });
+
+  testWidgets('a double tap also gets back from a pinch', (tester) async {
+    await pump(tester);
+    await pinch(tester, tester.getCenter(mainMap));
+    await doubleTap(tester, tester.getCenter(mainMap));
+    expect(cameraOf(tester, mainMap), MapCamera.whole);
+  });
+
+  for (final (name, zoomOut) in <(String, bool)>[
+    ('a double tap', false),
+    ('a pinch', true),
+  ]) {
+    testWidgets('after $name out, one finger scrolls the page again', (
+      tester,
+    ) async {
+      // A phone on its side: the map is all there is to drag.
+      await pump(tester, screen: const Size(720, 320));
+      const middle = Offset(360, 160);
+      await doubleTap(tester, middle);
+      await tester.timedDragFrom(
+        middle,
+        const Offset(0, -100),
+        const Duration(milliseconds: 300),
+      );
+      await tester.pumpAndSettle();
+      expect(page.offset, 0);
+
+      if (zoomOut) {
+        await pinch(tester, middle, from: 100, to: 10);
+      } else {
+        await doubleTap(tester, middle);
+      }
+      await tester.timedDragFrom(
+        middle,
+        const Offset(0, -100),
+        const Duration(milliseconds: 300),
+      );
+      await tester.pumpAndSettle();
+      expect(page.offset, greaterThan(50));
+    });
+  }
+
+  testWidgets('has no zoom buttons', (tester) async {
+    await pump(tester, screen: const Size(390, 1400));
+    expect(find.byType(Tooltip), findsNothing);
+    expect(find.byType(Icon), findsNothing);
   });
 
   testWidgets('zooming pulls crowded parks apart, and taps hit the right one', (
@@ -280,8 +330,7 @@ void main() {
     final crowded = gap();
     expect(crowded, lessThan(ParkMapPainter.pinRadius * 2));
     await doubleTap(tester, pinOf(tester, mainMap, 'arches'));
-    await doubleTap(tester, pinOf(tester, mainMap, 'arches'));
-    expect(gap(), closeTo(crowded * 4, 0.01));
+    expect(gap(), closeTo(crowded * MapCamera.step, 0.01));
 
     await tapPin(tester, pinOf(tester, mainMap, 'canyonlands'));
     await tapPin(
@@ -289,35 +338,6 @@ void main() {
       pinOf(tester, mainMap, 'arches') + const Offset(6, -6),
     );
     expect(opened, ['canyonlands', 'arches']);
-  });
-
-  testWidgets('buttons zoom the map in steps, and are off at the ends', (
-    tester,
-  ) async {
-    await pump(tester);
-    VoidCallback? press(String label) => tester
-        .widgetList<AdaptiveIconButton>(find.byType(AdaptiveIconButton))
-        .firstWhere((button) => button.label == label)
-        .onPressed;
-    expect(press('Zoom out'), isNull);
-
-    // Presses in quick succession add up.
-    await tester.tap(find.byTooltip('Zoom in'));
-    await tester.pump(const Duration(milliseconds: 50));
-    await tester.tap(find.byTooltip('Zoom in'));
-    await tester.pumpAndSettle();
-    expect(cameraOf(tester, mainMap).zoom, 4);
-
-    await tester.tap(find.byTooltip('Zoom in'));
-    await tester.pumpAndSettle();
-    expect(press('Zoom in'), isNull);
-
-    for (var i = 0; i < 3; i++) {
-      await tester.tap(find.byTooltip('Zoom out'));
-      await tester.pumpAndSettle();
-    }
-    expect(cameraOf(tester, mainMap), MapCamera.whole);
-    expect(press('Zoom out'), isNull);
   });
 
   testWidgets('moving a zoomed map rebuilds nothing', (tester) async {
@@ -342,34 +362,20 @@ void main() {
     await tester.pumpAndSettle();
     page.jumpTo(0);
     await tester.pumpAndSettle();
-    expect(cameraOf(tester, mainMap).zoom, 2);
+    expect(cameraOf(tester, mainMap).zoom, MapCamera.step);
   });
 
-  testWidgets('an inset zooms in on its parks and back out', (tester) async {
+  testWidgets('an inset zooms by double tap, on its own', (tester) async {
     await pump(tester, screen: const Size(390, 1400));
-    await tester.tap(find.byTooltip('Zoom in on Alaska'));
-    await tester.pumpAndSettle();
+    final centre = tester.getCenter(alaskaMap);
+    await doubleTap(tester, centre);
     expect(cameraOf(tester, alaskaMap).isZoomed, isTrue);
     expect(cameraOf(tester, mainMap), MapCamera.whole);
+    await doubleTap(tester, centre);
+    expect(cameraOf(tester, alaskaMap), MapCamera.whole);
+
     await tapPin(tester, pinOf(tester, alaskaMap, 'kenai-fjords'));
     expect(opened, ['kenai-fjords']);
-
-    await tester.tap(find.byTooltip('Show all of Alaska'));
-    await tester.pumpAndSettle();
-    expect(cameraOf(tester, alaskaMap), MapCamera.whole);
-  });
-
-  testWidgets('the cards never ask a button for its size', (tester) async {
-    await pump(tester);
-
-    // A native button cannot answer: on a device the home screen would fail
-    // to lay out. Tests draw a stand-in that can, hence this check.
-    final button = find.descendant(
-      of: find.byType(IntrinsicHeight),
-      matching: find.byType(AdaptiveIconButton),
-    );
-    final box = tester.renderObject<RenderBox>(button);
-    expect(box.constraints.isTight, isTrue);
   });
 
   testWidgets('an inset with one park is a button; the rest are chips', (
@@ -390,7 +396,7 @@ void main() {
     await pump(tester, screen: const Size(390, 1400));
     expect(
       find.bySemanticsLabel(
-        'Map of parks. To open a park, go to the Ranking tab.',
+        'Map of parks. To open a park, use the status cards above the map.',
       ),
       findsOneWidget,
     );
@@ -438,6 +444,58 @@ void main() {
     await pump(tester, screen: const Size(270, 1400));
     expect(below(), greaterThan(100));
   });
+
+  for (final locale in const [Locale('en'), Locale('es')]) {
+    testWidgets('the cards are all one size (${locale.languageCode})', (
+      tester,
+    ) async {
+      // With them, all four insets have a park.
+      final islands = [
+        parkOf(
+          id: 'haleakala',
+          name: 'Haleakalā',
+          latitude: 20.72,
+          longitude: -156.17,
+          npsCode: 'hale',
+        ),
+        parkOf(
+          id: 'virgin-islands',
+          name: 'Virgin Islands',
+          latitude: 18.33,
+          longitude: -64.73,
+          npsCode: 'viis',
+        ),
+      ];
+      final cards = find.descendant(
+        of: find.byType(MapInsets),
+        matching: find.byType(InkWell),
+      );
+      for (final (width, scale) in [
+        (360.0, 1.0),
+        (390.0, 1.0),
+        (834.0, 1.0),
+        (360.0, 2.0),
+      ]) {
+        await pump(
+          tester,
+          screen: Size(width, 2400),
+          textScale: scale,
+          locale: locale,
+          more: islands,
+        );
+        expect(cards, findsNWidgets(4));
+        final sizes = [for (var i = 0; i < 4; i++) tester.getSize(cards.at(i))];
+        for (final size in sizes) {
+          expect(size.width, closeTo(sizes.first.width, 0.01));
+          expect(
+            size.height,
+            closeTo(sizes.first.height, 0.01),
+            reason: 'at $width, $scale',
+          );
+        }
+      }
+    });
+  }
 
   for (final direction in TextDirection.values) {
     testWidgets('fits at twice the text size (${direction.name})', (

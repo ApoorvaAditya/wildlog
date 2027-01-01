@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/design_system/adaptive_buttons.dart';
+import 'package:wildlog/design_system/app_icon.dart';
+import 'package:wildlog/design_system/notice.dart';
 import 'package:wildlog/features/parks/domain/failures/park_failure.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
 import 'package:wildlog/features/parks/presentation/l10n/park_presentation.dart';
@@ -37,7 +39,7 @@ class ParksErrorView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.error_outline, color: context.colorScheme.error),
+            Icon(AppIcons.error.of(context), color: context.colorScheme.error),
             SizedBox(height: context.spacing.sm),
             Semantics(
               liveRegion: true,
@@ -60,7 +62,7 @@ class ParksErrorView extends StatelessWidget {
   }
 }
 
-/// Shows a snack bar whenever a status change could not be saved.
+/// Tells the user whenever a status change could not be saved.
 class ParksSaveFailureListener extends StatelessWidget {
   /// Wraps [child].
   const new({required this.child, super.key});
@@ -75,9 +77,7 @@ class ParksSaveFailureListener extends StatelessWidget {
     listener: (context, state) {
       final failure = _saveFailureOf(state);
       if (failure == null) return;
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(failure.message(context.l10n))));
+      showNotice(context, failure.message(context.l10n));
     },
     child: child,
   );

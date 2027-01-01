@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:app_core/app_core.dart';
+import 'package:app_core/testing.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -15,15 +16,21 @@ import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
 import 'package:wildlog/features/parks/presentation/pages/ranking_view.dart';
 import 'package:wildlog/features/ranking/application/change_ranking.dart';
 import 'package:wildlog/features/ranking/application/get_rankings.dart';
+import 'package:wildlog/features/ranking/data/datasources/ranking_local_data_source_impl.dart';
+import 'package:wildlog/features/ranking/data/repositories/ranking_repository_impl.dart';
 import 'package:wildlog/features/ranking/domain/entities/park_rankings.dart';
 import 'package:wildlog/features/ranking/domain/failures/ranking_failure.dart';
-import 'package:wildlog/features/ranking/domain/value_objects/ranking_change.dart';
 import 'package:wildlog/features/ranking/presentation/bloc/ranking_bloc.dart';
+import 'package:wildlog/features/visits/domain/failures/visit_failure.dart';
+import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/theme/app_theme.dart';
 
 import '../../../ranking/helpers.dart';
+import '../../../visits/helpers.dart';
 import '../../helpers.dart';
 import 'parks_test_app.dart';
+
+class _MockLogger extends Mock implements AppLogger;
 
 class _MockGet extends Mock implements GetRankings;
 
@@ -32,31 +39,19 @@ class _MockChange extends Mock implements ChangeRanking;
 Widget _page(RankingBloc ranking) =>
     BlocProvider<RankingBloc>.value(value: ranking, child: const RankingView());
 
-/// The row button labelled [label], found by its tooltip.
-Finder _button(String label) => find.byWidgetPredicate(
-  (widget) => widget is Tooltip && widget.message == label,
-);
+RankingEvent _moved(String id, String? before, List<String> shown) =>
+    RankingEvent.changed(country: us, change: movedOf(id, before, shown));
 
-RankingEvent _changed(RankingChange change) =>
-    RankingEvent.changed(country: us, change: change);
-
-RankingEvent _moved(String id, String? before) => _changed(
-  RankingChange.moved(
-    parkId: parkIdOf(id),
-    before: Option.fromNullable(before).map(parkIdOf),
-  ),
-);
+const _all = ['zion', 'yosemite', 'american-samoa'];
 
 void main() {
-  final loaded = loadedOf({'zion': ParkStatus.completed});
+  /// Every sample park visited.
+  final loaded = loadedOf({for (final id in _all) id: ParkStatus.completed});
 
   setUpAll(() {
     registerFallbackValue(const NoParams());
     registerFallbackValue(
-      ChangeRankingParams(
-        country: us,
-        change: RankingChange.added(parkIdOf('zion')),
-      ),
+      ChangeRankingParams(country: us, change: movedOf('zion', null, _all)),
     );
   });
 
@@ -66,6 +61,8 @@ void main() {
     List<String>? visited,
     ThemeData? theme,
     TextDirection? direction,
+    ParksState? parks,
+    VisitsBloc? visits,
   }) async {
     final ranking = rankingBlocWith(state ?? rankedOf(['zion', 'yosemite']));
     final page = _page(ranking);
@@ -74,7 +71,8 @@ void main() {
       direction == null
           ? page
           : Directionality(textDirection: direction, child: page),
-      bloc: parksBlocWith(loaded),
+      bloc: parksBlocWith(parks ?? loaded),
+      visits: visits,
       visited: visited,
       theme: theme,
     );
@@ -116,9 +114,21 @@ void main() {
     });
   }
 
-  testWidgets('shows the ranked parks in order, then the others', (
-    tester,
-  ) async {
+  for (final (name, state) in [
+    ('before loading starts', const VisitsState.initial()),
+    ('while loading', const VisitsState.loading()),
+  ]) {
+    testWidgets('shows a spinner for the visits $name', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await pump(tester, visits: visitsBlocWith(state));
+
+      expect(find.bySemanticsLabel('Loading'), findsOneWidget);
+      expect(find.text('Zion'), findsNothing);
+      semantics.dispose();
+    });
+  }
+
+  testWidgets('shows the visited parks, the ranked ones first', (tester) async {
     await pump(tester, state: rankedOf(['zion', 'american-samoa']));
 
     expect(find.text('Your ranking'), findsOneWidget);
@@ -126,36 +136,67 @@ void main() {
       find.text('Drag the handle to put your favorite first.'),
       findsOneWidget,
     );
-    expect(find.text('UT · Completed'), findsOneWidget);
-    expect(find.text('1'), findsOneWidget);
-    expect(find.text('2'), findsOneWidget);
-    expect(find.text('3'), findsNothing);
+    expect(find.text('UT ·\u{a0} Completed'), findsOneWidget);
+    expect(find.text('3'), findsOneWidget);
     expect(top(tester, 'Zion'), lessThan(top(tester, 'American Samoa')));
-    expect(
-      top(tester, 'American Samoa'),
-      lessThan(top(tester, 'Not ranked yet')),
-    );
-    expect(top(tester, 'Not ranked yet'), lessThan(top(tester, 'Yosemite')));
+    expect(top(tester, 'American Samoa'), lessThan(top(tester, 'Yosemite')));
+    expect(find.byIcon(AppIcons.dragHandle.material), findsNWidgets(3));
   });
 
-  testWidgets('says how to start when nothing is ranked', (tester) async {
-    await pump(tester, state: rankedOf());
+  testWidgets('leaves out parks the user has not been to', (tester) async {
+    await pump(
+      tester,
+      state: rankedOf(['yosemite', 'zion']),
+      parks: loadedOf({'zion': ParkStatus.completed}),
+    );
 
-    expect(find.textContaining('Nothing ranked yet.'), findsOneWidget);
+    expect(find.text('Zion'), findsOneWidget);
+    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Yosemite'), findsNothing);
+    expect(find.text('American Samoa'), findsNothing);
+  });
+
+  testWidgets('says how many visits and days each park has', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pump(
+      tester,
+      state: rankedOf(),
+      parks: loadedOf(),
+      visits: visitsBlocWith(
+        VisitsState.loaded(
+          visits: [
+            visitOf(first: '2026-05-01', last: '2026-05-05'),
+            visitOf(id: 2),
+            visitOf(id: 3, park: 'yosemite'),
+          ],
+        ),
+      ),
+    );
+
+    expect(find.text('UT ·\u{a0} 2 visits ·\u{a0} 6 days'), findsOneWidget);
+    expect(find.text('CA ·\u{a0} 1 visit ·\u{a0} 1 day'), findsOneWidget);
+    // Logging a visit does not set the status, which is still said.
+    expect(
+      find.semantics.byLabel(
+        RegExp('Zion\nUT ·\u{a0} 2 visits ·\u{a0} 6 days ·\u{a0} Not visited'),
+      ),
+      findsOne,
+    );
+    semantics.dispose();
+  });
+
+  testWidgets('says what will appear while it is empty', (tester) async {
+    await pump(tester, state: rankedOf(), parks: loadedOf());
+
+    expect(
+      find.textContaining("Parks you've been to show up here."),
+      findsOneWidget,
+    );
     expect(find.text('1'), findsNothing);
-    expect(find.byIcon(AppIcons.add.material), findsNWidgets(4));
     expect(find.byIcon(AppIcons.dragHandle.material), findsNothing);
   });
 
-  testWidgets('has no unranked section once every park is ranked', (
-    tester,
-  ) async {
-    await pump(tester, state: rankedOf(['zion', 'yosemite', 'american-samoa']));
-
-    expect(find.text('Not ranked yet'), findsNothing);
-  });
-
-  testWidgets('tapping a park opens it, ranked or not', (tester) async {
+  testWidgets('tapping a park opens it', (tester) async {
     for (final name in ['Zion', 'Yosemite']) {
       final visited = <String>[];
       await pump(tester, state: rankedOf(['zion']), visited: visited);
@@ -166,17 +207,22 @@ void main() {
     }
   });
 
-  testWidgets('a park is added and removed with its button', (tester) async {
-    final ranking = await pump(tester, state: rankedOf(['zion']));
+  testWidgets('says when the visits could not be read, and retries', (
+    tester,
+  ) async {
+    final visits = visitsBlocWith(
+      const VisitsState.error(VisitFailure.storage()),
+    );
+    await pump(tester, state: rankedOf(), visits: visits);
 
-    await tester.tap(_button('Add Yosemite to your ranking'));
-    await tester.tap(_button('Remove Zion from your ranking'));
-
-    verify(
-      () => ranking.add(_changed(RankingChange.added(parkIdOf('yosemite')))),
-    ).called(1);
-    verify(() => ranking.add(_changed(RankingChange.removed(parkIdOf('zion')))))
-        .called(1);
+    expect(
+      find.text("Your visits couldn't be read or saved on this device."),
+      findsOneWidget,
+    );
+    // Parks marked as visited are still there.
+    expect(find.text('Zion'), findsOneWidget);
+    await tester.tap(find.widgetWithText(AdaptiveButton, 'Try again'));
+    verify(() => visits.add(const VisitsEvent.started())).called(1);
   });
 
   Future<void> drag(WidgetTester tester, int from, Offset by) async {
@@ -199,7 +245,7 @@ void main() {
 
     await drag(tester, 0, const Offset(0, 300));
 
-    verify(() => ranking.add(_moved('zion', null))).called(1);
+    verify(() => ranking.add(_moved('zion', null, _all))).called(1);
   });
 
   testWidgets('dragging a row up by its handle moves it', (tester) async {
@@ -211,7 +257,8 @@ void main() {
 
     await drag(tester, 2, Offset(0, -row));
 
-    verify(() => ranking.add(_moved('american-samoa', 'yosemite'))).called(1);
+    verify(() => ranking.add(_moved('american-samoa', 'yosemite', _all)))
+        .called(1);
   });
 
   testWidgets('parks no longer in the catalog take no place', (tester) async {
@@ -219,6 +266,10 @@ void main() {
     final ranking = await pump(
       tester,
       state: rankedOf(['zion', 'gone-park', 'yosemite']),
+      parks: loadedOf({
+        'zion': ParkStatus.completed,
+        'yosemite': ParkStatus.completed,
+      }),
     );
 
     expect(find.text('2'), findsOneWidget);
@@ -228,7 +279,8 @@ void main() {
       find.semantics.byLabel(RegExp('Yosemite\nCA')),
       const CustomSemanticsAction(label: 'Move up'),
     );
-    verify(() => ranking.add(_moved('yosemite', 'zion'))).called(1);
+    verify(() => ranking.add(_moved('yosemite', 'zion', ['zion', 'yosemite'])))
+        .called(1);
     semantics.dispose();
   });
 
@@ -244,7 +296,7 @@ void main() {
     expect(
       row,
       isSemantics(
-        label: 'Rank 2\nYosemite\nCA · Not visited',
+        label: 'Rank 2\nYosemite\nCA ·\u{a0} Completed',
         hint: 'Opens the park',
         isButton: true,
         hasTapAction: true,
@@ -264,7 +316,7 @@ void main() {
     ]) {
       tester.semantics.customAction(row, CustomSemanticsAction(label: action));
       await tester.pump();
-      verify(() => ranking.add(_moved('yosemite', before))).called(1);
+      verify(() => ranking.add(_moved('yosemite', before, _all))).called(1);
     }
     semantics.dispose();
   });
@@ -304,6 +356,61 @@ void main() {
     }
   });
 
+  testWidgets('a dragged order is saved whole and survives a reload', (
+    tester,
+  ) async {
+    final storage = FakeStorage();
+    Future<RankingBloc> open() async {
+      final repository = RankingRepositoryImpl(
+        RankingLocalDataSourceImpl(storage),
+        FakeClock(testNow),
+        _MockLogger(),
+      );
+      final bloc = RankingBloc(
+        GetRankings(repository),
+        ChangeRanking(repository),
+      )..add(const RankingEvent.started());
+      addTearDown(bloc.close);
+      await tester.pumpWidget(const SizedBox());
+      await pumpParksPage(tester, _page(bloc), bloc: parksBlocWith(loaded));
+      await tester.pumpAndSettle();
+      return bloc;
+    }
+
+    // Nothing stored: the parks come in name order.
+    await open();
+    expect(top(tester, 'American Samoa'), lessThan(top(tester, 'Yosemite')));
+    expect(top(tester, 'Yosemite'), lessThan(top(tester, 'Zion')));
+
+    await drag(tester, 2, const Offset(0, -400));
+    final reopened = await open();
+
+    expect(top(tester, 'Zion'), lessThan(top(tester, 'American Samoa')));
+    expect(top(tester, 'American Samoa'), lessThan(top(tester, 'Yosemite')));
+    expect(
+      reopened.state,
+      RankingState.loaded(
+        rankings: rankingsOf(['zion', 'american-samoa', 'yosemite']),
+      ),
+    );
+  });
+
+  testWidgets('reports nothing while the ranking reloads', (tester) async {
+    await pumpParksPage(
+      tester,
+      _page(
+        rankingBlocWith(
+          rankedOf(),
+          stream: Stream.value(const RankingState.loading()),
+        ),
+      ),
+      bloc: parksBlocWith(loaded),
+    );
+    await tester.pump();
+
+    expect(find.byType(SnackBar), findsNothing);
+  });
+
   testWidgets('says when the stored ranking could not be read', (tester) async {
     await pump(
       tester,
@@ -314,10 +421,10 @@ void main() {
       find.textContaining("Your saved ranking couldn't be read."),
       findsOneWidget,
     );
-    expect(_button('Add Zion to your ranking'), findsOneWidget);
+    expect(find.text('Zion'), findsOneWidget);
   });
 
-  testWidgets('still lists the parks when the ranking cannot be read', (
+  testWidgets('still lists the visited parks when the ranking cannot be read', (
     tester,
   ) async {
     final visited = <String>[];
@@ -331,8 +438,8 @@ void main() {
       find.text("Wildlog couldn't read or save your ranking."),
       findsOneWidget,
     );
-    expect(find.byIcon(AppIcons.add.material), findsOneWidget);
-    expect(_button('Add Zion to your ranking'), findsNothing);
+    expect(find.byIcon(AppIcons.dragHandle.material), findsNothing);
+    expect(find.text('1'), findsNothing);
     await tester.tap(find.widgetWithText(AdaptiveButton, 'Try again'));
     verify(() => ranking.add(const RankingEvent.started())).called(1);
     await tester.tap(find.text('Zion'));
@@ -366,6 +473,7 @@ void main() {
         tester,
         state: rankedOf(['american-samoa', 'zion']),
         direction: direction,
+        visits: visitsBlocWith(VisitsState.loaded(visits: [visitOf()])),
       );
 
       expect(tester.takeException(), isNull);

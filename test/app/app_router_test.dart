@@ -10,6 +10,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:wildlog/app/app_router.dart';
 import 'package:wildlog/app/not_found_page.dart';
 import 'package:wildlog/design_system/field_tab_bar.dart';
+import 'package:wildlog/design_system/grouped_list.dart';
 import 'package:wildlog/di/injection.dart';
 import 'package:wildlog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
@@ -32,6 +33,7 @@ import 'package:wildlog/theme/app_theme.dart';
 import '../features/parks/helpers.dart';
 import '../features/parks/presentation/pages/parks_test_app.dart';
 import '../features/ranking/helpers.dart';
+import '../features/visits/helpers.dart';
 import '../helpers/fake_share.dart';
 
 class _MockParksBloc extends MockBloc<ParksEvent, ParksState>
@@ -192,7 +194,7 @@ void main() {
         await tester.tap(
           find.descendant(
             of: find.byType(ParkPicker),
-            matching: find.widgetWithText(ListTile, 'Zion'),
+            matching: find.widgetWithText(GroupedRow, 'Zion'),
           ),
         );
         await tester.pumpAndSettle();
@@ -206,6 +208,10 @@ void main() {
 
     testWidgets('a park opened from the ranking goes back to the ranking '
         'after its visit form', (tester) async {
+      await getIt.unregister<VisitsBloc>();
+      getIt.registerFactory<VisitsBloc>(
+        () => visitsBlocWith(VisitsState.loaded(visits: [visitOf()])),
+      );
       await pumpRouter(tester, initialLocation: const RankingRoute().location);
       await tester.pumpAndSettle();
       await tester.tap(
@@ -230,7 +236,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(VisitFormPage), findsOneWidget);
 
-      await tester.pageBack();
+      // A new visit comes up over the screen, so it has a cross.
+      await tester.tap(find.byType(CloseButton));
       await tester.pumpAndSettle();
       expect(find.byType(ParkView), findsOneWidget);
       await tester.pageBack();
