@@ -76,12 +76,14 @@ class RankingRow extends StatelessWidget {
                       child: Row(
                         spacing: context.spacing.sm,
                         children: [
-                          if (rank case final int rank)
-                            ConstrainedBox(
-                              constraints: const BoxConstraints(
-                                minWidth: rankWidth,
-                              ),
-                              child: Text(
+                          // Kept empty without a rank, so that marks and
+                          // names line up.
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              minWidth: rankWidth,
+                            ),
+                            child: switch (rank) {
+                              final int rank => Text(
                                 l10n.rankingRankNumber(rank),
                                 semanticsLabel: l10n.rankingRankLabel(rank),
                                 textAlign: TextAlign.center,
@@ -91,7 +93,9 @@ class RankingRow extends StatelessWidget {
                                       fontWeight: FontWeight.w700,
                                     ),
                               ),
-                            ),
+                              null => null,
+                            },
+                          ),
                           StatusMark(status: status, size: 18),
                           Expanded(
                             child: Column(
