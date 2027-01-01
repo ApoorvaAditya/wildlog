@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:wildlog/features/stats/domain/entities/park_area.dart';
 import 'package:wildlog/features/stats/domain/entities/visit_totals.dart';
 
 part 'milestone.freezed.dart';
@@ -7,6 +8,15 @@ part 'milestone.freezed.dart';
 enum MilestoneKind {
   /// Parks the user has been to.
   parksVisited,
+
+  /// Parks of the lower 48 states the user has been to.
+  lower48Parks,
+
+  /// Parks of Alaska the user has been to.
+  alaskaParks,
+
+  /// Island parks the user has been to.
+  islandParks,
 
   /// Parks the user marked completed.
   parksCompleted,
@@ -28,6 +38,9 @@ abstract class Milestone with _$Milestone {
     required MilestoneKind kind,
     required int target,
     required int current,
+
+    /// Whether the goal is all the parks there are, of the country or of one
+    /// of its areas.
     required bool isEveryPark,
   }) = _Milestone;
 
@@ -46,12 +59,14 @@ abstract class Milestone with _$Milestone {
   static const List<int> nightTargets = [30, 100];
 
   /// Every milestone, in the order they are shown. The park ones stop at the
-  /// country's [parksTotal], which is a milestone of its own.
+  /// country's [parksTotal], which is a milestone of its own. [areas] has the
+  /// visited and total parks of each area; visiting them all is a milestone.
   static List<Milestone> all({
     required int parksVisited,
     required int parksCompleted,
     required int parksTotal,
     required VisitTotals totals,
+    Map<ParkArea, ({int visited, int total})> areas = const {},
   }) {
     Milestone of(MilestoneKind kind, int target, int current) =>
         Milestone._internal(
@@ -60,18 +75,22 @@ abstract class Milestone with _$Milestone {
           current: current,
           isEveryPark: false,
         );
-    Milestone everyPark(MilestoneKind kind, int current) => Milestone._internal(
-      kind: kind,
-      target: parksTotal,
-      current: current,
-      isEveryPark: true,
-    );
+    Milestone everyPark(MilestoneKind kind, int current, int total) =>
+        Milestone._internal(
+          kind: kind,
+          target: total,
+          current: current,
+          isEveryPark: true,
+        );
     return [
       for (final target in parkTargets)
         if (target < parksTotal)
           of(MilestoneKind.parksVisited, target, parksVisited),
-      everyPark(MilestoneKind.parksVisited, parksVisited),
-      everyPark(MilestoneKind.parksCompleted, parksCompleted),
+      for (final area in ParkArea.values)
+        if (areas[area] case (:final visited, :final total))
+          everyPark(_kindOf(area), visited, total),
+      everyPark(MilestoneKind.parksVisited, parksVisited, parksTotal),
+      everyPark(MilestoneKind.parksCompleted, parksCompleted, parksTotal),
       for (final target in stampTargets)
         of(MilestoneKind.stamps, target, totals.stamps),
       for (final target in magnetTargets)
@@ -80,6 +99,12 @@ abstract class Milestone with _$Milestone {
         of(MilestoneKind.nights, target, totals.nights),
     ];
   }
+
+  static MilestoneKind _kindOf(ParkArea area) => switch (area) {
+    ParkArea.lower48 => MilestoneKind.lower48Parks,
+    ParkArea.alaska => MilestoneKind.alaskaParks,
+    ParkArea.islands => MilestoneKind.islandParks,
+  };
 
   /// Whether the user has reached it.
   bool get isEarned => current >= target;

@@ -543,12 +543,21 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get statsMilestoneLower48 => '48 contiguos completos';
+
+  @override
+  String get statsMilestoneAlaska => 'Alaska completa';
+
+  @override
+  String get statsMilestoneIslands => 'Islas completas';
+
+  @override
   String statsMilestoneEveryParkCompleted(int count) {
     final intl.NumberFormat countNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
-    return 'Los $countString completados';
+    return 'Los $countString completos';
   }
 
   @override
