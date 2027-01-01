@@ -179,13 +179,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get parkMapSemanticLabel =>
-      'Mapa de parques. Para abrir un parque, ve a la pestaña Clasificación.';
+      'Mapa de parques. Para abrir un parque, usa los botones de estado que hay encima del mapa.';
 
   @override
   String get parkMapOffMap => 'Fuera del mapa';
 
   @override
   String get parkOpenHint => 'Abre el parque';
+
+  @override
+  String get parkStatusCardHint => 'Muestra estos parques';
+
+  @override
+  String get parkStatusListEmpty => 'Ningún parque tiene este estado.';
 
   @override
   String parkListSubtitle(String regions, String status) {
@@ -220,7 +226,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get visitAddButton => 'Anotar una visita';
 
   @override
-  String get visitNewTitle => 'Nueva visita';
+  String get visitNewTitle => 'Añadir visita';
 
   @override
   String get visitEditTitle => 'Editar visita';
@@ -277,7 +283,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get visitActivityHint => 'Añade una actividad';
 
   @override
-  String get visitActivityLinkHint => 'Enlace de AllTrails (opcional)';
+  String get visitActivityLinkHint => 'Enlace de AllTrails';
 
   @override
   String get visitActivityLinkInvalid => 'Eso no es un enlace de AllTrails.';
@@ -353,9 +359,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get homeCountryLabel => 'País';
-
-  @override
-  String get statsTotalsSection => 'Totales';
 
   @override
   String statsNumber(int count) {
@@ -564,57 +567,18 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String statsYearNewParks(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
+  String statsYearNewParksLabel(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString parques nuevos',
-      one: '1 parque nuevo',
-      zero: 'Ningún parque nuevo',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String statsYearVisits(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$countString visitas',
-      one: '1 visita',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String statsYearNights(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$countString noches',
-      one: '1 noche',
-      zero: 'Ninguna noche',
+      other: 'parques nuevos',
+      one: 'parque nuevo',
     );
     return '$_temp0';
   }
 
   @override
   String get statsNoVisits => 'Registra una visita y su año aparecerá aquí.';
-
-  @override
-  String get statsMapSection => 'Tu mapa';
 
   @override
   String get statsShareMap => 'Compartir mapa';
@@ -647,13 +611,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String parksVisitedCaption(double share) {
-    final intl.NumberFormat shareNumberFormat =
-        intl.NumberFormat.percentPattern(localeName);
-    final String shareString = shareNumberFormat.format(share);
-
-    return 'parques visitados · $shareString';
-  }
+  String get parksVisitedCaption => 'parques visitados';
 
   @override
   String parksVisitedSemanticLabel(int visited, int total, double share) {
@@ -782,10 +740,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get rankingEmpty =>
-      'Aún no hay nada clasificado. Añade parques de la lista de abajo y arrástralos para ordenarlos.';
-
-  @override
-  String get rankingUnrankedTitle => 'Sin clasificar';
+      'Aquí aparecen los parques en los que has estado. Marca el estado de un parque o registra una visita para añadir uno.';
 
   @override
   String rankingRankNumber(int rank) {
@@ -808,13 +763,20 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String rankingAddTooltip(String park) {
-    return 'Añadir $park a tu clasificación';
-  }
-
-  @override
-  String rankingRemoveTooltip(String park) {
-    return 'Quitar $park de tu clasificación';
+  String rankingRowVisits(String regions, int visits, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      visits,
+      locale: localeName,
+      other: '$visits visitas',
+      one: '1 visita',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days días',
+      one: '1 día',
+    );
+    return '$regions · $_temp0 · $_temp1';
   }
 
   @override

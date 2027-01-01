@@ -390,7 +390,7 @@ void main() {
     await pump(tester, screen: const Size(390, 1400));
     expect(
       find.bySemanticsLabel(
-        'Map of parks. To open a park, go to the Ranking tab.',
+        'Map of parks. To open a park, use the status buttons above the map.',
       ),
       findsOneWidget,
     );

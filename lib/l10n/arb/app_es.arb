@@ -48,7 +48,7 @@
   "parkErrorCatalogCorrupted": "La lista de parques de Wildlog está dañada.",
   "parkErrorStorage": "No se pudieron leer ni guardar los estados de tus parques en este dispositivo.",
   "parkErrorCorruptedProgress": "No se pudieron leer tus estados guardados. Al elegir un estado se vuelven a guardar.",
-  "parkMapSemanticLabel": "Mapa de parques. Para abrir un parque, ve a la pestaña Clasificación.",
+  "parkMapSemanticLabel": "Mapa de parques. Para abrir un parque, usa los botones de estado que hay encima del mapa.",
   "parkMapOffMap": "Fuera del mapa",
   "parkOpenHint": "Abre el parque",
   "parkStatusCardHint": "Muestra estos parques",

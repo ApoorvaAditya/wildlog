@@ -181,13 +181,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get parkMapSemanticLabel =>
-      'Map of parks. To open a park, go to the Ranking tab.';
+      'Map of parks. To open a park, use the status buttons above the map.';
 
   @override
   String get parkMapOffMap => 'Not on the map';
 
   @override
   String get parkOpenHint => 'Opens the park';
+
+  @override
+  String get parkStatusCardHint => 'Lists these parks';
+
+  @override
+  String get parkStatusListEmpty => 'No parks have this status.';
 
   @override
   String parkListSubtitle(String regions, String status) {
@@ -222,7 +228,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get visitAddButton => 'Log a visit';
 
   @override
-  String get visitNewTitle => 'New visit';
+  String get visitNewTitle => 'Add visit';
 
   @override
   String get visitEditTitle => 'Edit visit';
@@ -278,7 +284,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get visitActivityHint => 'Add an activity';
 
   @override
-  String get visitActivityLinkHint => 'AllTrails link (optional)';
+  String get visitActivityLinkHint => 'AllTrails link';
 
   @override
   String get visitActivityLinkInvalid => 'That isn\'t an AllTrails link.';
@@ -352,9 +358,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeCountryLabel => 'Country';
-
-  @override
-  String get statsTotalsSection => 'Totals';
 
   @override
   String statsNumber(int count) {
@@ -563,57 +566,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String statsYearNewParks(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
+  String statsYearNewParksLabel(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString new parks',
-      one: '1 new park',
-      zero: 'No new parks',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String statsYearVisits(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$countString visits',
-      one: '1 visit',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String statsYearNights(int count) {
-    final intl.NumberFormat countNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String countString = countNumberFormat.format(count);
-
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$countString nights',
-      one: '1 night',
-      zero: 'No nights',
+      other: 'new parks',
+      one: 'new park',
     );
     return '$_temp0';
   }
 
   @override
   String get statsNoVisits => 'Log a visit and its year shows here.';
-
-  @override
-  String get statsMapSection => 'Your map';
 
   @override
   String get statsShareMap => 'Share map';
@@ -646,13 +610,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String parksVisitedCaption(double share) {
-    final intl.NumberFormat shareNumberFormat =
-        intl.NumberFormat.percentPattern(localeName);
-    final String shareString = shareNumberFormat.format(share);
-
-    return 'parks visited · $shareString';
-  }
+  String get parksVisitedCaption => 'parks visited';
 
   @override
   String parksVisitedSemanticLabel(int visited, int total, double share) {
@@ -781,10 +739,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rankingEmpty =>
-      'Nothing ranked yet. Add parks from the list below, then drag them into order.';
-
-  @override
-  String get rankingUnrankedTitle => 'Not ranked yet';
+      'Parks you\'ve been to show up here. Set a park\'s status or log a visit to add one.';
 
   @override
   String rankingRankNumber(int rank) {
@@ -807,13 +762,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String rankingAddTooltip(String park) {
-    return 'Add $park to your ranking';
-  }
-
-  @override
-  String rankingRemoveTooltip(String park) {
-    return 'Remove $park from your ranking';
+  String rankingRowVisits(String regions, int visits, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      visits,
+      locale: localeName,
+      other: '$visits visits',
+      one: '1 visit',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$regions · $_temp0 · $_temp1';
   }
 
   @override

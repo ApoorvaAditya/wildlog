@@ -203,9 +203,9 @@
   "@parkErrorCorruptedProgress": {
     "description": "Error: stored statuses are unreadable; the next save replaces them."
   },
-  "parkMapSemanticLabel": "Map of parks. To open a park, go to the Ranking tab.",
+  "parkMapSemanticLabel": "Map of parks. To open a park, use the status buttons above the map.",
   "@parkMapSemanticLabel": {
-    "description": "Screen reader text for the map, whose pins screen readers can't reach. Ranking is the tab named by tabRanking."
+    "description": "Screen reader text for the map, whose pins screen readers can't reach. The status buttons are the cards that count parks by status; each lists its parks."
   },
   "parkMapOffMap": "Not on the map",
   "@parkMapOffMap": {
