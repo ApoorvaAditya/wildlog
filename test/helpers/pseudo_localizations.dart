@@ -475,4 +475,41 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
 
   @override
   String get statsSection => pseudoLocalize(super.statsSection);
+
+  @override
+  String get tabCalendar => pseudoLocalize(super.tabCalendar);
+
+  @override
+  String calendarMonth(DateTime month) =>
+      pseudoLocalize(super.calendarMonth(month));
+
+  @override
+  String calendarMonthEmpty(String month) =>
+      pseudoLocalize(super.calendarMonthEmpty(month));
+
+  @override
+  String calendarWeekday(DateTime day) =>
+      pseudoLocalize(super.calendarWeekday(day));
+
+  @override
+  String calendarDate(DateTime date) =>
+      pseudoLocalize(super.calendarDate(date));
+
+  @override
+  String calendarDayVisits(String date, String parks) =>
+      pseudoLocalize(super.calendarDayVisits(date, parks));
+
+  @override
+  String calendarToday(String day) => pseudoLocalize(super.calendarToday(day));
+
+  @override
+  String calendarMoreParks(int count) =>
+      pseudoLocalize(super.calendarMoreParks(count));
+
+  @override
+  String get calendarLegendLabel => pseudoLocalize(super.calendarLegendLabel);
+
+  @override
+  String calendarNoVisits(String year) =>
+      pseudoLocalize(super.calendarNoVisits(year));
 }

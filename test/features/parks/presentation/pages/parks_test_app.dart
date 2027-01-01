@@ -59,6 +59,7 @@ Future<void> pumpParksPage(
         '/parks/:parkId/visits/:visitId',
         '/settings',
         '/ranking',
+        '/calendar',
       ])
         GoRoute(
           path: path,

@@ -136,5 +136,15 @@
   "parkPickerTitle": "¿Qué parque visitaste?",
   "parkPickerSearch": "Buscar parques",
   "parkPickerEmpty": "Ningún parque tiene ese nombre.",
-  "statsSection": "Tus estadísticas"
+  "statsSection": "Tus estadísticas",
+  "tabCalendar": "Calendario",
+  "calendarMonth": "{month}",
+  "calendarMonthEmpty": "{month}, sin visitas",
+  "calendarWeekday": "{day}",
+  "calendarDate": "{date}",
+  "calendarDayVisits": "{date}: {parks}",
+  "calendarToday": "Hoy, {day}",
+  "calendarMoreParks": "+{count}",
+  "calendarLegendLabel": "Parques por color",
+  "calendarNoVisits": "No hay visitas registradas en {year}."
 }

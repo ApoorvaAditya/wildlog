@@ -1,0 +1,91 @@
+import 'package:app_core/app_core.dart';
+import 'package:fpdart/fpdart.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:wildlog/features/parks/domain/entities/park.dart';
+import 'package:wildlog/features/parks/domain/entities/park_catalog.dart';
+import 'package:wildlog/features/parks/domain/value_objects/park_id.dart';
+import 'package:wildlog/features/visits/domain/entities/visit.dart';
+import 'package:wildlog/features/visits/domain/value_objects/visit_dates.dart';
+
+part 'visit_calendar.freezed.dart';
+
+/// One year of a country's visits, day by day. Worked out from the visits,
+/// never stored (ADR 21).
+@Freezed(copyWith: false)
+abstract class VisitCalendar with _$VisitCalendar {
+  const factory _internal({
+    required int year,
+    required List<int> years,
+    required List<Park> parks,
+    required Map<CalendarDate, List<Park>> days,
+  }) = _VisitCalendar;
+
+  const new _();
+
+  /// The calendar of [visits] to the parks of [catalog].
+  ///
+  /// [years] are every year a visit touches and the year of [today], oldest
+  /// first. [year] is [chosen] when it is one of them, otherwise the year of
+  /// [today]. [days] holds each day of [year] that was spent in a park, with
+  /// every park once, in catalog order; [parks] are all of those parks.
+  /// Visits to parks outside [catalog] are left out.
+  // ignore: prefer_constructors_over_static_methods (worked out from visits; a public constructor would let any days in)
+  static VisitCalendar of({
+    required ParkCatalog catalog,
+    required List<Visit> visits,
+    required CalendarDate today,
+    Option<int> chosen = const None(),
+  }) {
+    final known = {for (final park in catalog.parks.items) park.id};
+    final here = [
+      for (final visit in visits)
+        if (known.contains(visit.parkId)) visit,
+    ];
+    final currentYear = today.utcMidnight.year;
+    final years = <int>{
+      currentYear,
+      for (final visit in here)
+        for (
+          var y = visit.dates.first.utcMidnight.year;
+          y <= visit.dates.last.utcMidnight.year;
+          y++
+        )
+          y,
+    }.toList()..sort();
+    final year = chosen.filter(years.contains).getOrElse(() => currentYear);
+
+    final newYear = CalendarDate.of(DateTime(year));
+    final newYearsEve = CalendarDate.of(DateTime(year, 12, 31));
+    final ids = <CalendarDate, Set<ParkId>>{};
+    for (final visit in here) {
+      final VisitDates(:first, :last) = visit.dates;
+      final end = last.isAfter(newYearsEve) ? newYearsEve : last;
+      for (
+        var day = first.isBefore(newYear) ? newYear : first;
+        !day.isAfter(end);
+        day = day.addDays(1)
+      ) {
+        ids.putIfAbsent(day, () => {}).add(visit.parkId);
+      }
+    }
+    final shown = {for (final parks in ids.values) ...parks};
+    return VisitCalendar._internal(
+      year: year,
+      years: years,
+      parks: [
+        for (final park in catalog.parks.items)
+          if (shown.contains(park.id)) park,
+      ],
+      days: {
+        for (final MapEntry(key: day, value: parkIds) in ids.entries)
+          day: [
+            for (final park in catalog.parks.items)
+              if (parkIds.contains(park.id)) park,
+          ],
+      },
+    );
+  }
+
+  /// The parks visited on [day]; empty when there were none.
+  List<Park> parksOn(CalendarDate day) => days[day] ?? const [];
+}

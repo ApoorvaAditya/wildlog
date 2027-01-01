@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:app_core/testing.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,6 +12,7 @@ import 'package:wildlog/features/offline_data/presentation/bloc/offline_data_blo
 import 'package:wildlog/features/parks/domain/failures/park_failure.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
+import 'package:wildlog/features/parks/presentation/pages/calendar_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/home_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/ranking_view.dart';
@@ -135,6 +137,11 @@ void main() {
           ),
           'park': (loaded, const ParkView(parkId: 'zion')),
           'ranking': (loaded, const RankingView()),
+          // April 2026 has the visit below.
+          'calendar': (
+            loaded,
+            CalendarView(clock: FakeClock(DateTime(2026, 4, 20))),
+          ),
           'park picker': (
             loaded,
             Scaffold(body: ParkPicker(catalog: catalogOf())),

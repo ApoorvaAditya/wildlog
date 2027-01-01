@@ -785,5 +785,93 @@
   "statsSection": "Your stats",
   "@statsSection": {
     "description": "Heading of the stats on the map screen."
+  },
+  "tabCalendar": "Calendar",
+  "@tabCalendar": {
+    "description": "Tab of the bottom bar: the days of the visits."
+  },
+  "calendarMonth": "{month}",
+  "@calendarMonth": {
+    "description": "Title of a month on the calendar.",
+    "placeholders": {
+      "month": {
+        "type": "DateTime",
+        "format": "yMMMM"
+      }
+    }
+  },
+  "calendarMonthEmpty": "{month}, no visits",
+  "@calendarMonthEmpty": {
+    "description": "Screen reader title of a month without visits.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarWeekday": "{day}",
+  "@calendarWeekday": {
+    "description": "One-letter heading of a weekday column.",
+    "placeholders": {
+      "day": {
+        "type": "DateTime",
+        "format": "EEEEE",
+        "isCustomDateFormat": "true"
+      }
+    }
+  },
+  "calendarDate": "{date}",
+  "@calendarDate": {
+    "description": "A day of the calendar in full.",
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMMEEEEd"
+      }
+    }
+  },
+  "calendarDayVisits": "{date}: {parks}",
+  "@calendarDayVisits": {
+    "description": "Screen reader label of a day with visits.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "parks": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarToday": "Today, {day}",
+  "@calendarToday": {
+    "description": "Screen reader label of the current day.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarMoreParks": "+{count}",
+  "@calendarMoreParks": {
+    "description": "On a day with more parks than it shows bars for: how many more.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "calendarLegendLabel": "Parks by colour",
+  "@calendarLegendLabel": {
+    "description": "Screen reader label of the list that says which colour is which park."
+  },
+  "calendarNoVisits": "No visits logged in {year}.",
+  "@calendarNoVisits": {
+    "description": "Shown on the calendar for a year without visits.",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
   }
 }

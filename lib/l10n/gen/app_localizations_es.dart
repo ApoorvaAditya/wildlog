@@ -712,4 +712,65 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get statsSection => 'Tus estadísticas';
+
+  @override
+  String get tabCalendar => 'Calendario';
+
+  @override
+  String calendarMonth(DateTime month) {
+    final intl.DateFormat monthDateFormat = intl.DateFormat.yMMMM(localeName);
+    final String monthString = monthDateFormat.format(month);
+
+    return '$monthString';
+  }
+
+  @override
+  String calendarMonthEmpty(String month) {
+    return '$month, sin visitas';
+  }
+
+  @override
+  String calendarWeekday(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat('EEEEE', localeName);
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString';
+  }
+
+  @override
+  String calendarDate(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMEEEEd(
+      localeName,
+    );
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String calendarDayVisits(String date, String parks) {
+    return '$date: $parks';
+  }
+
+  @override
+  String calendarToday(String day) {
+    return 'Hoy, $day';
+  }
+
+  @override
+  String calendarMoreParks(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '+$countString';
+  }
+
+  @override
+  String get calendarLegendLabel => 'Parques por color';
+
+  @override
+  String calendarNoVisits(String year) {
+    return 'No hay visitas registradas en $year.';
+  }
 }

@@ -916,6 +916,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your stats'**
   String get statsSection;
+
+  /// Tab of the bottom bar: the days of the visits.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get tabCalendar;
+
+  /// Title of a month on the calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'{month}'**
+  String calendarMonth(DateTime month);
+
+  /// Screen reader title of a month without visits.
+  ///
+  /// In en, this message translates to:
+  /// **'{month}, no visits'**
+  String calendarMonthEmpty(String month);
+
+  /// One-letter heading of a weekday column.
+  ///
+  /// In en, this message translates to:
+  /// **'{day}'**
+  String calendarWeekday(DateTime day);
+
+  /// A day of the calendar in full.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}'**
+  String calendarDate(DateTime date);
+
+  /// Screen reader label of a day with visits.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: {parks}'**
+  String calendarDayVisits(String date, String parks);
+
+  /// Screen reader label of the current day.
+  ///
+  /// In en, this message translates to:
+  /// **'Today, {day}'**
+  String calendarToday(String day);
+
+  /// On a day with more parks than it shows bars for: how many more.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count}'**
+  String calendarMoreParks(int count);
+
+  /// Screen reader label of the list that says which colour is which park.
+  ///
+  /// In en, this message translates to:
+  /// **'Parks by colour'**
+  String get calendarLegendLabel;
+
+  /// Shown on the calendar for a year without visits.
+  ///
+  /// In en, this message translates to:
+  /// **'No visits logged in {year}.'**
+  String calendarNoVisits(String year);
 }
 
 class _AppLocalizationsDelegate

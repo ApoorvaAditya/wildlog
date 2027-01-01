@@ -69,6 +69,13 @@ abstract final class AppIcons {
     sfSymbol: 'list.number',
   );
 
+  /// The calendar of visits.
+  static const AppIcon calendar = AppIcon._(
+    material: Icons.calendar_month_outlined,
+    cupertino: CupertinoIcons.calendar,
+    sfSymbol: 'calendar',
+  );
+
   /// Stats and totals.
   static const AppIcon stats = AppIcon._(
     material: Icons.insights_outlined,
