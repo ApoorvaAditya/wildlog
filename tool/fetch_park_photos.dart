@@ -13,14 +13,9 @@
 import 'dart:convert';
 import 'dart:io';
 
-const String _catalog = 'assets/parks/us.json';
-const String _photos = 'assets/parks/photos';
-const String _srgb = '/System/Library/ColorSync/Profiles/sRGB Profile.icc';
+import 'src/park_pictures.dart';
 
-const int _width = 1200;
-const int _height = 800;
-const int _quality = 55;
-const int _maxBytes = 180 * 1000;
+const String _catalog = 'assets/parks/us.json';
 
 /// A chosen picture.
 class _Picture {
@@ -270,7 +265,7 @@ Future<void> main(List<String> arguments) async {
   }
   final units = _units(File(arguments[0]).readAsStringSync());
   final downloads = Directory(arguments[1])..createSync(recursive: true);
-  Directory(_photos).createSync(recursive: true);
+  Directory(photosFolder).createSync(recursive: true);
 
   final file = File(_catalog);
   final catalog = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
@@ -287,8 +282,8 @@ Future<void> main(List<String> arguments) async {
     // Named by the picture, so a changed choice is fetched anew.
     final name = Uri.parse(picture.url).pathSegments.last;
     final full = File('${downloads.path}/$name');
-    if (!full.existsSync()) await _download(client, picture.url, full);
-    total += await _cut(full, File('$_photos/$id.jpg'), downloads);
+    if (!full.existsSync()) await download(client, picture.url, full);
+    total += await cutPicture(full, File('$photosFolder/$id.jpg'), downloads);
 
     final listed = (unit['images'] as List)
         .cast<Map<String, dynamic>>()
@@ -337,79 +332,4 @@ String _sentence(String text) {
     clean[first].toUpperCase(),
   );
   return capital.endsWith('.') ? capital : '$capital.';
-}
-
-Future<void> _download(HttpClient client, String url, File target) async {
-  final response = await (await client.getUrl(Uri.parse(url))).close();
-  if (response.statusCode != HttpStatus.ok) {
-    throw HttpException('${response.statusCode}', uri: Uri.parse(url));
-  }
-  final part = File('${target.path}.part');
-  await response.pipe(part.openWrite());
-  part.renameSync(target.path);
-}
-
-/// Scales [full] to cover the frame, cuts the middle out of it and writes it to
-/// [target] as a JPEG without camera metadata. Returns its size.
-Future<int> _cut(File full, File target, Directory downloads) async {
-  final (width, height) = await _size(full);
-  final wide = width * _height > height * _width;
-  final scaled = '${downloads.path}/scaled.tif';
-  await _sips([
-    ...['-s', 'format', 'tiff', '--matchTo', _srgb],
-    if (wide) ...['--resampleHeight', '$_height'],
-    if (!wide) ...['--resampleWidth', '$_width'],
-    ...[full.path, '--out', scaled],
-  ]);
-
-  var quality = _quality;
-  while (true) {
-    await _sips([
-      ...['-s', 'format', 'jpeg', '-s', 'formatOptions', '$quality'],
-      ...['--cropToHeightWidth', '$_height', '$_width'],
-      ...[scaled, '--out', target.path],
-    ]);
-    final bytes = _withoutMetadata(target.readAsBytesSync());
-    if (bytes.length <= _maxBytes || quality <= 30) {
-      target.writeAsBytesSync(bytes);
-      File(scaled).deleteSync();
-      return bytes.length;
-    }
-    quality -= 5;
-  }
-}
-
-Future<(int, int)> _size(File image) async {
-  final output = await _sips([
-    '-g',
-    'pixelWidth',
-    '-g',
-    'pixelHeight',
-    image.path,
-  ]);
-  int read(String key) =>
-      int.parse(RegExp('$key: (\\d+)').firstMatch(output)!.group(1)!);
-  return (read('pixelWidth'), read('pixelHeight'));
-}
-
-Future<String> _sips(List<String> arguments) async {
-  final result = await Process.run('sips', arguments);
-  if (result.exitCode != 0) {
-    throw ProcessException('sips', arguments, '${result.stderr}');
-  }
-  return result.stdout as String;
-}
-
-/// Drops the EXIF, XMP and Photoshop blocks and comments of a JPEG, which can
-/// say where and with what a picture was taken. The colour profile stays.
-List<int> _withoutMetadata(List<int> jpeg) {
-  const dropped = {0xe1, 0xed, 0xfe};
-  final kept = <int>[...jpeg.take(2)];
-  var at = 2;
-  while (at + 4 <= jpeg.length && jpeg[at] == 0xff && jpeg[at + 1] != 0xda) {
-    final end = at + 2 + (jpeg[at + 2] << 8 | jpeg[at + 3]);
-    if (!dropped.contains(jpeg[at + 1])) kept.addAll(jpeg.sublist(at, end));
-    at = end;
-  }
-  return kept..addAll(jpeg.sublist(at));
 }
