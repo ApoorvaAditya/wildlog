@@ -12,6 +12,10 @@
   "@retryButtonLabel": {
     "description": "Button that retries a failed action."
   },
+  "okButtonLabel": "OK",
+  "@okButtonLabel": {
+    "description": "Button that puts away an alert that only tells something."
+  },
   "doneButtonLabel": "Done",
   "@doneButtonLabel": {
     "description": "Button that takes over what was picked and closes the sheet, e.g. of a date."

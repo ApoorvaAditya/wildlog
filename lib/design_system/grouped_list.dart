@@ -26,12 +26,15 @@ class GroupedSection extends StatelessWidget {
   /// The rows.
   final List<Widget> children;
 
+  /// The corner radius of the card, as on every card of the app.
+  static const double radius = 16;
+
   @override
   Widget build(BuildContext context) {
     final inset = EdgeInsets.symmetric(horizontal: context.spacing.md);
     final color = context.colorScheme.onSurfaceVariant;
     return Padding(
-      padding: EdgeInsets.only(bottom: context.spacing.xl),
+      padding: EdgeInsets.only(bottom: context.spacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: context.spacing.sm,
@@ -51,7 +54,7 @@ class GroupedSection extends StatelessWidget {
           Material(
             color: context.colorScheme.surfaceContainerHigh,
             shape: const RoundedSuperellipseBorder(
-              borderRadius: BorderRadius.all(Radius.circular(26)),
+              borderRadius: BorderRadius.all(Radius.circular(radius)),
             ),
             clipBehavior: Clip.antiAlias,
             child: Column(
@@ -111,7 +114,8 @@ class GroupedRow extends StatelessWidget {
     this.trailing,
     this.onTap,
     super.key,
-  }) : _isChosen = null;
+  }) : _isChosen = null,
+       _isAction = false;
 
   /// Creates a row that is one of several to choose from. A tick marks the
   /// one that is on.
@@ -122,7 +126,17 @@ class GroupedRow extends StatelessWidget {
     this.subtitle,
     super.key,
   }) : leading = null,
-       trailing = null;
+       trailing = null,
+       _isAction = false;
+
+  /// Creates a row that deletes something, like a button in a list of
+  /// settings: red, and dimmed and off while [onTap] is `null`.
+  const new destructive({required this.title, required this.onTap, super.key})
+    : subtitle = null,
+      leading = null,
+      trailing = null,
+      _isChosen = null,
+      _isAction = true;
 
   /// What the row is about.
   final Widget title;
@@ -140,6 +154,7 @@ class GroupedRow extends StatelessWidget {
   final VoidCallback? onTap;
 
   final bool? _isChosen;
+  final bool _isAction;
 
   @override
   Widget build(BuildContext context) {
@@ -148,7 +163,8 @@ class GroupedRow extends StatelessWidget {
       child: Semantics(
         inMutuallyExclusiveGroup: isChosen == null ? null : true,
         checked: isChosen,
-        button: isChosen == null && onTap != null ? true : null,
+        button: _isAction || (isChosen == null && onTap != null) ? true : null,
+        enabled: _isAction ? onTap != null : null,
         child: InkWell(
           onTap: onTap,
           child: ConstrainedBox(
@@ -169,7 +185,7 @@ class GroupedRow extends StatelessWidget {
                       spacing: 2,
                       children: [
                         DefaultTextStyle.merge(
-                          style: context.textTheme.bodyLarge,
+                          style: _titleStyle(context),
                           child: title,
                         ),
                         if (subtitle case final Widget subtitle)
@@ -201,6 +217,16 @@ class GroupedRow extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+
+  TextStyle? _titleStyle(BuildContext context) {
+    final style = context.textTheme.bodyLarge;
+    if (!_isAction) return style;
+    return style?.copyWith(
+      color: onTap == null
+          ? context.colorScheme.onSurfaceVariant
+          : context.colorScheme.error,
     );
   }
 }

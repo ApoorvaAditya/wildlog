@@ -30,6 +30,7 @@ Short records of the decisions this template is built on: what the situation was
 | 24 | [Controls on the permit are drawn by Flutter](0024-controls-on-the-permit-are-drawn-by-flutter.md) |
 | 25 | [The ranking shows every visited park](0025-the-ranking-shows-every-visited-park.md) |
 | 26 | [Park photos and descriptions are bundled](0026-park-photos-and-descriptions-are-bundled.md) |
+| 27 | [Sheets, notices and tabs behave like the platform](0027-sheets-notices-and-tabs-behave-like-the-platform.md) |
 
 ## Adding one
 

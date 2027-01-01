@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:wildlog/design_system/grouped_list.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/entities/park_catalog.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_picker.dart';
@@ -88,7 +89,7 @@ void main() {
     );
     expect(find.widgetWithText(TextField, 'Search parks'), findsOneWidget);
     for (final park in sampleParks) {
-      expect(find.widgetWithText(ListTile, park.name.value), findsOneWidget);
+      expect(find.widgetWithText(GroupedRow, park.name.value), findsOneWidget);
     }
     semantics.dispose();
   });
@@ -99,12 +100,12 @@ void main() {
     await tester.enterText(find.byType(TextField), '  yOsEm  ');
     await tester.pump();
 
-    expect(find.widgetWithText(ListTile, 'Yosemite'), findsOneWidget);
-    expect(find.byType(ListTile), findsOneWidget);
+    expect(find.widgetWithText(GroupedRow, 'Yosemite'), findsOneWidget);
+    expect(find.byType(GroupedRow), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), '   ');
     await tester.pump();
-    expect(find.byType(ListTile), findsNWidgets(3));
+    expect(find.byType(GroupedRow), findsNWidgets(3));
   });
 
   testWidgets('says when no park has the name', (tester) async {
@@ -114,7 +115,7 @@ void main() {
     await tester.pump();
 
     expect(find.text('No park has that name.'), findsOneWidget);
-    expect(find.byType(ListTile), findsNothing);
+    expect(find.byType(GroupedRow), findsNothing);
   });
 
   testWidgets('picking a park returns it', (tester) async {
@@ -147,7 +148,7 @@ void main() {
 
     await _scrollToEnd(tester);
 
-    final last = find.widgetWithText(ListTile, 'Park 29');
+    final last = find.widgetWithText(GroupedRow, 'Park 29');
     expect(
       tester.getRect(last).bottom,
       lessThanOrEqualTo(_phone.height - keyboard),
@@ -166,7 +167,7 @@ void main() {
     await _scrollToEnd(tester);
 
     expect(
-      tester.getRect(find.widgetWithText(ListTile, 'Park 29')).bottom,
+      tester.getRect(find.widgetWithText(GroupedRow, 'Park 29')).bottom,
       lessThanOrEqualTo(_phone.height - indicator),
     );
   });
@@ -222,7 +223,7 @@ void main() {
 
         expect(tester.takeException(), isNull);
         final list = tester.getRect(_sheet);
-        final tile = tester.getRect(find.byType(ListTile));
+        final tile = tester.getRect(find.byType(GroupedRow));
         expect(tile.top, greaterThanOrEqualTo(list.top), reason: '$list');
         expect(tile.bottom, lessThanOrEqualTo(_phone.height - keyboard));
       });

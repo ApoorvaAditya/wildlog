@@ -1,13 +1,13 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wildlog/design_system/adaptive_buttons.dart';
+import 'package:wildlog/design_system/grouped_list.dart';
+import 'package:wildlog/design_system/notice.dart';
 import 'package:wildlog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
 import 'package:wildlog/l10n/l10n.dart';
-import 'package:wildlog/theme/theme_context.dart';
 
-/// The "Offline data" block of the settings screen: what it is, and a button
+/// The "Offline data" block of the settings screen: what it is, and a row
 /// that clears it. Expects an [OfflineDataBloc] above it. Tells the user how
-/// clearing went with a snack bar.
+/// clearing went.
 class OfflineDataSection extends StatelessWidget {
   /// Creates the section.
   const new({super.key});
@@ -18,45 +18,26 @@ class OfflineDataSection extends StatelessWidget {
         listenWhen: (previous, current) =>
             current is OfflineDataCleared || current is OfflineDataFailed,
         // Only the two outcomes are worth telling the user about.
-        listener: (context, state) {
-          final l10n = context.l10n;
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(
-                content: Text(
-                  state is OfflineDataFailed
-                      ? l10n.offlineDataClearFailed
-                      : l10n.offlineDataCleared,
-                ),
-              ),
-            );
-        },
-        builder: (context, state) => Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: context.spacing.md,
-            vertical: context.spacing.sm,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                context.l10n.offlineDataDescription,
-                style: context.textTheme.bodyMedium,
-              ),
-              SizedBox(height: context.spacing.sm),
-              AdaptiveButton(
-                label: context.l10n.offlineDataClearButton,
-                emphasis: ButtonEmphasis.standard,
-                // Disabled, not hidden, while it works.
-                onPressed: state is OfflineDataClearing
-                    ? null
-                    : () => context.read<OfflineDataBloc>().add(
-                        const OfflineDataEvent.clearPressed(),
-                      ),
-              ),
-            ],
-          ),
+        listener: (context, state) => showNotice(
+          context,
+          state is OfflineDataFailed
+              ? context.l10n.offlineDataClearFailed
+              : context.l10n.offlineDataCleared,
+        ),
+        builder: (context, state) => GroupedSection(
+          header: context.l10n.offlineDataSection,
+          footer: context.l10n.offlineDataDescription,
+          children: [
+            GroupedRow.destructive(
+              title: Text(context.l10n.offlineDataClearButton),
+              // Disabled, not hidden, while it works.
+              onTap: state is OfflineDataClearing
+                  ? null
+                  : () => context.read<OfflineDataBloc>().add(
+                      const OfflineDataEvent.clearPressed(),
+                    ),
+            ),
+          ],
         ),
       );
 }

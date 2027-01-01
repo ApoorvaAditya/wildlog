@@ -8,8 +8,10 @@ Not every control gains from being a native view. Buttons and segmented controls
 
 ## Decision
 
-On Apple platforms, `pickDate` shows the wheels of `CupertinoDatePicker`, `AdaptivePopUpButton` a `CupertinoMenuAnchor`, and `confirmDestructiveAction` a `CupertinoAlertDialog`. They come from `cupertino_ui`, which Flutter maintains. `AppIcon` carries a Cupertino glyph for them.
+On Apple platforms, `pickDate` shows the wheels of `CupertinoDatePicker`, `AdaptivePopUpButton` a `CupertinoMenuAnchor`, and `confirmDestructiveAction` and `showNotice` a `CupertinoAlertDialog`. They come from `cupertino_ui`, which Flutter maintains. `AppIcon` carries a Cupertino glyph for them.
 
 ## Consequences
+
+The close button of a sheet is a `GlyphButton`, drawn by Flutter, for the same reason.
 
 They use the language of the app, each option of a menu can have a language of its own for screen readers, and widget tests can tap them. They do not get Liquid Glass until `cupertino_ui` has it. Screens do not notice which of the two they get, so `CNPopUpButton` or `CNDatePicker` can take over in one place.

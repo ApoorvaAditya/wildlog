@@ -3,6 +3,7 @@
   "appTitle": "Wildlog",
   "loadingSemanticLabel": "Cargando",
   "retryButtonLabel": "Reintentar",
+  "okButtonLabel": "Aceptar",
   "doneButtonLabel": "Listo",
   "notFoundTitle": "Página no encontrada",
   "notFoundMessage": "La página que buscas no existe.",

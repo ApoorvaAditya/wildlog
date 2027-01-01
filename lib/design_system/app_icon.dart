@@ -111,6 +111,27 @@ abstract final class AppIcons {
     sfSymbol: 'lock',
   );
 
+  /// Put away what came up.
+  static const AppIcon close = AppIcon._(
+    material: Icons.close,
+    cupertino: CupertinoIcons.xmark,
+    sfSymbol: 'xmark',
+  );
+
+  /// Look for something.
+  static const AppIcon search = AppIcon._(
+    material: Icons.search,
+    cupertino: CupertinoIcons.search,
+    sfSymbol: 'magnifyingglass',
+  );
+
+  /// Something went wrong.
+  static const AppIcon error = AppIcon._(
+    material: Icons.error_outline,
+    cupertino: CupertinoIcons.exclamationmark_circle,
+    sfSymbol: 'exclamationmark.circle',
+  );
+
   /// Choose from a list.
   static const AppIcon choose = AppIcon._(
     material: Icons.unfold_more,

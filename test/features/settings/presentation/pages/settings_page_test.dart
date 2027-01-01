@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:wildlog/design_system/grouped_list.dart';
 import 'package:wildlog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
 import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
 import 'package:wildlog/features/settings/domain/failures/settings_failure.dart';
@@ -129,6 +130,16 @@ void main() {
     ].map((f) => f.message(l10n)).toList();
     expect(messages.toSet(), hasLength(2));
     expect(messages, everyElement(isNotEmpty));
+  });
+
+  testWidgets('the language that is on has the tick', (tester) async {
+    await pump(tester, const SettingsState.ready(AppSettings.defaults));
+
+    expect(find.byType(GroupedRow), findsNWidgets(4));
+    expect(
+      tester.getSemantics(find.text('Español')),
+      isSemantics(isChecked: false, isInMutuallyExclusiveGroup: true),
+    );
   });
 
   for (final (name, theme) in [

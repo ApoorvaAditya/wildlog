@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/design_system/contour_backdrop.dart';
+import 'package:wildlog/design_system/grouped_list.dart';
+import 'package:wildlog/design_system/notice.dart';
 import 'package:wildlog/features/offline_data/presentation/widgets/offline_data_section.dart';
 import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
 import 'package:wildlog/features/settings/domain/failures/settings_failure.dart';
@@ -30,11 +32,7 @@ class SettingsPage extends StatelessWidget {
           listener: (context, state) {
             final failure = _failureOf(state).toNullable();
             if (failure == null) return;
-            ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(
-                SnackBar(content: Text(failure.message(context.l10n))),
-              );
+            showNotice(context, failure.message(context.l10n));
           },
           builder: (context, state) => switch (state) {
             SettingsInitial() => const SizedBox.shrink(),
@@ -61,33 +59,31 @@ class _SettingsList extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final bloc = context.read<SettingsBloc>();
+    GroupedRow choice(LocalePreference locale, Widget title) =>
+        GroupedRow.choice(
+          title: title,
+          isChosen: settings.locale == locale,
+          onTap: () => bloc.add(SettingsEvent.localeChanged(locale)),
+        );
     return SafeArea(
       child: ListView(
-        padding: EdgeInsets.symmetric(vertical: context.spacing.sm),
+        padding: EdgeInsets.all(context.spacing.md),
         children: [
-          _SectionHeader(l10n.settingsLanguageSection),
-          RadioGroup<LocalePreference>(
-            groupValue: settings.locale,
-            onChanged: (locale) => locale == null
-                ? null
-                : bloc.add(SettingsEvent.localeChanged(locale)),
-            child: Column(
-              children: [
-                RadioListTile<LocalePreference>(
-                  value: const LocalePreference.system(),
-                  title: Text(l10n.settingsLanguageSystem),
+          GroupedSection(
+            header: l10n.settingsLanguageSection,
+            children: [
+              choice(
+                const LocalePreference.system(),
+                Text(l10n.settingsLanguageSystem),
+              ),
+              // One option per shipped translation, named in itself.
+              for (final language in AppLanguage.values)
+                choice(
+                  LocalePreference.language(language),
+                  _LanguageName(language.locale),
                 ),
-                // One option per shipped translation, named in itself.
-                for (final language in AppLanguage.values)
-                  RadioListTile<LocalePreference>(
-                    value: LocalePreference.language(language),
-                    title: _LanguageName(language.locale),
-                  ),
-              ],
-            ),
+            ],
           ),
-          const Divider(),
-          _SectionHeader(l10n.offlineDataSection),
           const OfflineDataSection(),
         ],
       ),
@@ -105,29 +101,4 @@ class _LanguageName extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       Text(lookupAppLocalizations(locale).languageName, locale: locale);
-}
-
-class _SectionHeader extends StatelessWidget {
-  const new(this.title);
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: EdgeInsetsDirectional.fromSTEB(
-      context.spacing.md,
-      context.spacing.md,
-      context.spacing.md,
-      context.spacing.xs,
-    ),
-    child: Semantics(
-      header: true,
-      child: Text(
-        title,
-        style: context.textTheme.titleSmall?.copyWith(
-          color: context.colorScheme.primary,
-        ),
-      ),
-    ),
-  );
 }

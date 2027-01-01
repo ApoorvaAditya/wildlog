@@ -2,6 +2,7 @@ import 'package:app_core/app_core.dart';
 import 'package:app_share/app_share.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:wildlog/design_system/tab_page.dart';
 import 'package:wildlog/di/injection.dart';
 import 'package:wildlog/features/parks/presentation/pages/calendar_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/home_view.dart';
@@ -48,13 +49,12 @@ class HomeRoute extends GoRouteData with $HomeRoute {
   /// Creates the route.
   const new();
 
-  // Switching tabs swaps the screen in place.
+  // Switching tabs swaps the screen in place (ADR 27).
   @override
-  Page<void> buildPage(BuildContext context, GoRouterState state) =>
-      NoTransitionPage(
-        key: state.pageKey,
-        child: HomeView(share: getIt<ShareService>()),
-      );
+  Page<void> buildPage(BuildContext context, GoRouterState state) => TabPage(
+    key: state.pageKey,
+    child: HomeView(share: getIt<ShareService>()),
+  );
 }
 
 /// The second tab: the parks in the user's order.
@@ -64,7 +64,7 @@ class RankingRoute extends GoRouteData with $RankingRoute {
 
   @override
   Page<void> buildPage(BuildContext context, GoRouterState state) =>
-      NoTransitionPage(key: state.pageKey, child: const RankingView());
+      TabPage(key: state.pageKey, child: const RankingView());
 }
 
 /// The third tab: the days of the user's visits.
@@ -73,11 +73,10 @@ class CalendarRoute extends GoRouteData with $CalendarRoute {
   const new();
 
   @override
-  Page<void> buildPage(BuildContext context, GoRouterState state) =>
-      NoTransitionPage(
-        key: state.pageKey,
-        child: CalendarView(clock: getIt<Clock>()),
-      );
+  Page<void> buildPage(BuildContext context, GoRouterState state) => TabPage(
+    key: state.pageKey,
+    child: CalendarView(clock: getIt<Clock>()),
+  );
 }
 
 /// One park's page.

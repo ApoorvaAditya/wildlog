@@ -12,4 +12,4 @@ Screens never import `cupertino_native_better`; they use `Adaptive*` widgets tha
 
 ## Consequences
 
-Each new native control needs an adaptive wrapper with a Material counterpart and tests for both.
+Each new native control needs an adaptive wrapper with a Material counterpart and tests for both. The same goes for what Flutter draws itself where the platforms differ: sheets, notices and search fields ([record 27](0027-sheets-notices-and-tabs-behave-like-the-platform.md)).
