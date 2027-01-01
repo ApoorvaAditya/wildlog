@@ -155,6 +155,52 @@ void main() {
     expect(find.text('December 2027'), findsOneWidget);
   });
 
+  testWidgets('leaves out the months before the first visit', (tester) async {
+    await _pump(
+      tester,
+      size: const Size(390, 6000),
+      visits: [visitOf(first: '2027-05-10')],
+    );
+
+    expect(find.text('January 2027'), findsNothing);
+    expect(find.text('April 2027'), findsNothing);
+    expect(find.text('May 2027'), findsOneWidget);
+    expect(find.byType(MonthCard), findsNWidgets(8));
+  });
+
+  for (final (width, columns) in [(390.0, 1), (800.0, 2), (1100.0, 3)]) {
+    testWidgets('keeps May to December in order in $columns columns', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        size: Size(width, 6000),
+        visits: [visitOf(first: '2027-05-10')],
+      );
+
+      final titles = [
+        for (final month in [
+          'May',
+          'June',
+          'July',
+          'August',
+          'September',
+          'October',
+          'November',
+          'December',
+        ])
+          tester.getTopLeft(find.text('$month 2027')),
+      ];
+      // Every card sits in its row and after the card before it.
+      for (final (i, corner) in titles.indexed) {
+        final rowStart = titles[(i ~/ columns) * columns];
+        expect(corner.dy, rowStart.dy);
+        if (i % columns > 0) expect(corner.dx, greaterThan(rowStart.dx));
+      }
+      expect(find.byType(MonthCard), findsNWidgets(8));
+    });
+  }
+
   for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
     testWidgets('changes the year (${platform.name})', (tester) async {
       await _pump(
