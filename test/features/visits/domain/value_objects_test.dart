@@ -10,7 +10,6 @@ import 'package:wildlog/features/visits/domain/value_objects/place_name.dart';
 import 'package:wildlog/features/visits/domain/value_objects/trail_stats.dart';
 import 'package:wildlog/features/visits/domain/value_objects/visit_dates.dart';
 import 'package:wildlog/features/visits/domain/value_objects/visit_notes.dart';
-import 'package:wildlog/features/visits/domain/value_objects/visit_rating.dart';
 
 CalendarDate _day(String iso) =>
     CalendarDate.parse(iso).getOrElse((f) => fail('$f'));
@@ -54,28 +53,70 @@ void main() {
   _checkText('PlaceName', PlaceName.create, (v) => v.value, 200);
   _checkText('ActivityName', ActivityName.create, (v) => v.value, 100);
 
-  group('VisitRating', () {
-    test('is 1 to 5 stars', () {
+  group('VisitDates limits', () {
+    final today = _day('2026-12-30');
+    VisitDates dates(String first, String last) => VisitDates.create(
+      first: _day(first),
+      last: _day(last),
+    ).getOrElse((f) => fail('$f'));
+
+    test('arriving on another day keeps the length', () {
+      final visit = dates('2026-03-01', '2026-03-04');
       expect(
-        VisitRating.create(1).map((r) => r.value),
-        const Right<Never, int>(1),
+        visit.arrivingOn(_day('2026-01-30')),
+        dates('2026-01-30', '2026-02-02'),
       );
       expect(
-        VisitRating.create(5).map((r) => r.value),
-        const Right<Never, int>(5),
+        visit.arrivingOn(_day('2026-12-31')),
+        dates('2026-12-31', '2027-01-03'),
+      );
+    });
+
+    test('leaving never comes before arriving', () {
+      final visit = dates('2026-03-08', '2026-03-10');
+      expect(
+        visit.leavingOn(_day('2026-03-12')),
+        dates('2026-03-08', '2026-03-12'),
       );
       expect(
-        VisitRating.create(0),
-        const Left<ValueFailure<int>, VisitRating>(
-          ValueFailure.belowMinimum(failedValue: 0, min: 1),
-        ),
+        visit.leavingOn(_day('2026-03-01')),
+        dates('2026-03-08', '2026-03-08'),
       );
-      expect(
-        VisitRating.create(6),
-        const Left<ValueFailure<int>, VisitRating>(
-          ValueFailure.aboveMaximum(failedValue: 6, max: 5),
-        ),
-      );
+    });
+
+    test('arrive is from a century ago to today', () {
+      expect(dates('2026-03-08', '2026-03-10').arriveLimits(today), (
+        first: _day('1926-01-01'),
+        last: today,
+      ));
+    });
+
+    test('arrive widens to hold a stored day outside', () {
+      expect(dates('1900-05-01', '1900-05-02').arriveLimits(today), (
+        first: _day('1900-05-01'),
+        last: today,
+      ));
+      expect(dates('2027-03-01', '2027-03-02').arriveLimits(today), (
+        first: _day('1926-01-01'),
+        last: _day('2027-03-01'),
+      ));
+    });
+
+    test('leave is from arrive to 60 days later', () {
+      expect(dates('2026-12-30', '2026-12-30').leaveLimits, (
+        first: today,
+        last: _day('2027-02-28'),
+      ));
+    });
+
+    test('leave widens to hold a longer stay, also once moved', () {
+      final long = dates('2026-01-01', '2026-04-01');
+      expect(long.leaveLimits, (
+        first: _day('2026-01-01'),
+        last: _day('2026-04-01'),
+      ));
+      final moved = long.arrivingOn(_day('2025-01-01'));
+      expect(moved.leaveLimits.last, _day('2025-04-01'));
     });
   });
 

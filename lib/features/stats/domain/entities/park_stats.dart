@@ -1,8 +1,11 @@
+import 'package:fpdart/fpdart.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_id.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
 import 'package:wildlog/features/stats/domain/entities/milestone.dart';
+import 'package:wildlog/features/stats/domain/entities/park_area.dart';
 import 'package:wildlog/features/stats/domain/entities/visit_totals.dart';
 import 'package:wildlog/features/stats/domain/entities/year_in_review.dart';
 import 'package:wildlog/features/visits/domain/entities/visit.dart';
@@ -72,8 +75,31 @@ abstract class ParkStats with _$ParkStats {
         parksCompleted: completed,
         parksTotal: overview.totalCount,
         totals: totals,
+        areas: _areasOf(overview),
       ),
     );
+  }
+
+  /// How many parks each area has, and how many of them were visited. An
+  /// area without parks is left out.
+  static Map<ParkArea, ({int visited, int total})> _areasOf(
+    ParkOverview overview,
+  ) {
+    final parks = <ParkArea, List<Park>>{};
+    for (final park in overview.catalog.parks.items) {
+      if (ParkArea.of(park) case Some(value: final area)) {
+        (parks[area] ??= []).add(park);
+      }
+    }
+    return {
+      for (final MapEntry(key: area, value: inArea) in parks.entries)
+        area: (
+          visited: inArea
+              .where((park) => overview.statusOf(park).isVisited)
+              .length,
+          total: inArea.length,
+        ),
+    };
   }
 
   static int _yearOf(Visit visit) => visit.dates.first.utcMidnight.year;

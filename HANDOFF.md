@@ -16,14 +16,15 @@ and web (desktop builds exist because the template has them).
   `docs/park-data.md`).
 - Four statuses the user sets: completed, mostly complete, need to go back,
   not visited.
-- Visit log per park: dates, notes, rating, companions, activities (any,
+- Visit log per park: dates, notes, companions, activities (any,
   any time, each can hold an AllTrails link), photos (camera roll refs or a
   Google Photos album link), where they stayed, passport stamp, magnet.
 - AllTrails GPX import, stats only.
 - Park pages: NPS photo and description, plus the visits. No closures.
 - Stats: milestones, year in review, totals, a shareable map image.
 - Home is the map with counts.
-- Log only for now; start fresh, no import from the old tracker.
+- Log only for now. (First "start fresh, no import"; on Jan 1 Apoorva asked
+  for a one-time import of their spreadsheet's visits, see PR 17.)
 - Same backend setup as Quotability: PocketBase, offline first, own sync,
   latest edit wins, optional sign-in.
 
@@ -66,7 +67,7 @@ and web (desktop builds exist because the template has them).
 
 ## Architecture (short)
 
-Read `README.md`, `docs/architecture.md` and `docs/adr/` (ADRs 1 to 27;
+Read `README.md`, `docs/architecture.md` and `docs/adr/` (ADRs 1 to 28;
 ADR 20, the globe, is superseded). Key points:
 
 - Pub workspace, DDD layers per feature under `lib/features/<feature>/`
@@ -107,6 +108,8 @@ ADR 20, the globe, is superseded). Key points:
 | 13 | The shell: contour backdrop, tab bar, header, add button with park picker, stats under the map (see below) |
 | 14 | Inset maps and zoom, the ranking, the calendar, the ticket visit form, "National Park" lettering (see below) |
 | 15 | The Jan 1 feedback list (see below) |
+| 16 | Status bar on home, milestone pictures, stamp animation, year switch |
+| 17 | The second Jan 1 feedback list (see below) |
 
 ## The shell (PR 13)
 
@@ -160,8 +163,6 @@ ADR 20, the globe, is superseded). Key points:
 - Leaving the Map tab resets its zoom.
 - About half the park names do not fit a one-day bar in the calendar; they
   wrap to two lines, then fade.
-- Logging a visit does not change the park's status, so the count on the map
-  tab can miss a park that the ranking lists.
 - Looked at on an iOS 26 simulator in the dark theme on Jan 1 (PR 14), and in
   both themes on Dec 31 (PR 13). Not yet run on Android.
 - Native buttons lay out differently from the stand-ins that tests draw: try
@@ -189,7 +190,7 @@ ADR 20, the globe, is superseded). Key points:
 | 9, 11 | Every visited park is in the ranking; no add, remove or "not ranked yet" | Done in PR 15 |
 | 10 | Park photo and description | Done in PR 15 |
 | 12 | What else to take from the old spreadsheet | Visit number, visits and days done in PR 15; ideas for the rest are with Apoorva |
-| 13 | Liquid glass bottom bar, as screenshots to choose from | Apoorva kept the current bar; the trial is on branch `trial-glass-bar` |
+| 13 | Liquid glass bottom bar, as screenshots to choose from | Apoorva kept the current bar |
 | 14 | Apple look instead of Material | Done in PR 15 |
 | 15 | The transitions each platform's users expect | Done in PR 15; replaces item 20 of the Dec 31 list |
 | 17 to 20 | Visit form: link label, title size, "Add visit", centred switches | Done in PR 15 |
@@ -200,8 +201,33 @@ ADR 20, the globe, is superseded). Key points:
 
 Later on Jan 1, done in PR 16: no "Drag the handle" line on the ranking, and
 park descriptions justified, a picture on every milestone
-(`MilestoneScenePainter`), and a year switch in the app's own look (ADR 28). Short calendar names for the long park names are
-proposed, waiting for a pick.
+(`MilestoneScenePainter`), and a year switch in the app's own look (ADR 28).
+Short calendar names were declined: leave the calendar's names as they are.
+
+## Second feedback list (Jan 1, PR 17)
+
+| # | Item | Status |
+|---|------|--------|
+| 1 | Calendar: no months before the year's first visit | Done; a year without visits keeps all twelve |
+| 2 | No "Not visited" once a visit is logged | Done |
+| 3 | A visit sets the status | Done: a park not visited yet becomes "Need to go back" (`VisitedStatusListener`); a chosen status is never changed |
+| 4 | Lists of national forests and monuments | Two designs (F1, F2) with Apoorva |
+| 5 | 16 milestones | Done: lower 48, Alaska and islands, counted from parks visited (`ParkArea`) |
+| 6 | Visits on the park page | Four designs (V1 to V4) with Apoorva |
+| 7 | Better limits on the days of a visit | Done: arrive by today, leave up to 60 days later, and Leave moves with Arrive |
+| 8, 9 | New look for Your stats and the years | Four designs each (S1 to S4, Y1 to Y4) with Apoorva |
+| 10 | One-time import of the spreadsheet | Done outside the app, straight into the visits store on the phone; nothing of it is in this public repo |
+| 11 | Rating | Removed; the ranking says it per park. Old stored visits with a rating still load |
+| 12 | Less space between the description and "Read more" | Done |
+| 13 | Photo credit by the photo | Done: on its faded foot, across from the park's name |
+| 14 | The photo's subject hidden by the top bar | Done: the whole photo is below the status bar |
+| 15 | Rank on the park page, "Visitation no." instead of "Park no." | Done |
+
+The spreadsheet also has a note per park on what is left to do there. The app
+has no place for it yet; design V2 shows one ("Next time").
+
+The designs are on the branches `trial-options-stats` and
+`trial-options-visits`, kept off main until Apoorva picks.
 
 ## Apoorva's feedback list (Dec 31)
 
@@ -263,5 +289,5 @@ Notes on items (from the project's coordinator):
 
 ## Next step
 
-Merge or drop the two trial branches once Apoorva has picked (items 2 and 13
-of the Jan 1 list).
+Build what Apoorva picks from the designs of the second list (items 4, 6, 8
+and 9), then drop the trial branches.

@@ -17,8 +17,24 @@ void main() {
     test('leaves out absent fields on the wire', () {
       final json = VisitModel.fromDomain(visitOf()).toJson();
       expect(json.containsKey('notes'), isFalse);
-      expect(json.containsKey('rating'), isFalse);
       expect(json.containsKey('stayedAt'), isFalse);
+    });
+
+    test('loads a visit stored with a rating, and drops the key', () {
+      // Visits saved before ratings were removed still hold one.
+      final visit = fullVisit();
+      final store = VisitStoreModel.fromJson({
+        'visits': {
+          visit.id.value: {
+            ...VisitModel.fromDomain(visit).toJson(),
+            'rating': 5,
+          },
+        },
+      });
+      expect(store.toDomain(), [visit]);
+      expect(store.invalidCount, 0);
+      final saved = VisitModel.fromDomain(store.toDomain().single).toJson();
+      expect(saved.containsKey('rating'), isFalse);
     });
 
     test('is None when any field is invalid', () {
@@ -30,7 +46,6 @@ void main() {
         valid.copyWith(lastDay: 'later'),
         valid.copyWith(lastDay: '2026-01-01'),
         valid.copyWith(notes: ' '),
-        valid.copyWith(rating: 6),
         valid.copyWith(companions: ['']),
         valid.copyWith(stayedAt: ''),
         valid.copyWith(activities: [valid.activities.first.copyWith(name: '')]),

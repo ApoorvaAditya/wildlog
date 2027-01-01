@@ -179,7 +179,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get parkFactOrder => 'Parque n.º';
+  String get parkFactRank => 'Puesto';
+
+  @override
+  String get parkFactOrder => 'Visita n.º';
 
   @override
   String get parkFactVisits => 'Visitas';
@@ -285,10 +288,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get visitDatesInvalid =>
-      'El último día no puede ser anterior al primero.';
-
-  @override
   String get visitWithLabel => 'Con';
 
   @override
@@ -319,18 +318,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get visitAddActivity => 'Añadir actividad';
-
-  @override
-  String get visitRatingLabel => 'Valoración';
-
-  @override
-  String visitRatingOption(int rating) {
-    final intl.NumberFormat ratingNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String ratingString = ratingNumberFormat.format(rating);
-
-    return '$ratingString de 5';
-  }
 
   @override
   String get visitNotesLabel => 'Notas';
@@ -540,12 +527,21 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get statsMilestoneLower48 => '48 contiguos completos';
+
+  @override
+  String get statsMilestoneAlaska => 'Alaska completa';
+
+  @override
+  String get statsMilestoneIslands => 'Islas completas';
+
+  @override
   String statsMilestoneEveryParkCompleted(int count) {
     final intl.NumberFormat countNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
 
-    return 'Los $countString completados';
+    return 'Los $countString completos';
   }
 
   @override
@@ -677,10 +673,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
     return '$status: $countString, $shareString';
   }
-
-  @override
-  String get parkStatusVisitedHint =>
-      'Registraste una visita aquí, así que no se puede marcar como no visitado.';
 
   @override
   String get tabMap => 'Mapa';

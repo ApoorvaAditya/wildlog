@@ -12,10 +12,13 @@ import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
 import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_photo_header.dart';
+import 'package:wildlog/features/ranking/domain/failures/ranking_failure.dart';
+import 'package:wildlog/features/ranking/presentation/bloc/ranking_bloc.dart';
 import 'package:wildlog/features/visits/domain/failures/visit_failure.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/theme/app_theme.dart';
 
+import '../../../ranking/helpers.dart';
 import '../../../visits/helpers.dart';
 import '../../helpers.dart';
 import 'parks_test_app.dart';
@@ -70,28 +73,62 @@ void main() {
     }
   });
 
-  testWidgets('a park with a visit cannot be marked not visited', (
+  testWidgets('a park with a visit is not offered Not visited, and has facts', (
     tester,
   ) async {
-    final bloc = parksBlocWith(loaded);
     await pumpParksPage(
       tester,
       const ParkView(parkId: 'zion'),
-      bloc: bloc,
-      visits: visitsBlocWith(VisitsState.loaded(visits: [visitOf()])),
-    );
-    expect(
-      find.text(
-        "You've logged a visit here, so it can't be marked not visited.",
+      bloc: parksBlocWith(
+        loadedOf({
+          'zion': ParkStatus.mostlyComplete,
+          'yosemite': ParkStatus.completed,
+        }),
       ),
-      findsOneWidget,
+      visits: visitsBlocWith(VisitsState.loaded(visits: [visitOf()])),
+      ranking: rankingBlocWith(rankedOf(['yosemite', 'zion'])),
     );
-    await tester.ensureVisible(find.text('Not visited'));
-    await tester.tap(find.text('Not visited'));
-    verifyNever(() => bloc.add(any()));
-    expect(find.text('Park no.'), findsOneWidget);
-    expect(find.text('Visits'), findsOneWidget);
-    expect(find.text('Days'), findsOneWidget);
+    expect(find.text('Not visited'), findsNothing);
+    for (final (label, value) in [
+      ('Rank', '2'),
+      ('Visitation no.', '1'),
+      ('Visits', '1'),
+      ('Days', '1'),
+    ]) {
+      expect(
+        tester.getSemantics(find.text(label)),
+        isSemantics(label: '$value\n$label'),
+      );
+    }
+  });
+
+  testWidgets('a visited park without a logged visit has only a rank', (
+    tester,
+  ) async {
+    await pumpParksPage(
+      tester,
+      const ParkView(parkId: 'zion'),
+      bloc: parksBlocWith(loaded),
+    );
+    expect(find.text('Rank'), findsOneWidget);
+    expect(find.text('Visitation no.'), findsNothing);
+    expect(find.text('Not visited'), findsOneWidget);
+  });
+
+  testWidgets('without a ranking the other facts are still there', (
+    tester,
+  ) async {
+    await pumpParksPage(
+      tester,
+      const ParkView(parkId: 'zion'),
+      bloc: parksBlocWith(loaded),
+      visits: visitsBlocWith(VisitsState.loaded(visits: [visitOf()])),
+      ranking: rankingBlocWith(
+        const RankingState.error(RankingFailure.storage()),
+      ),
+    );
+    expect(find.text('Rank'), findsNothing);
+    expect(find.text('Visitation no.'), findsOneWidget);
   });
 
   testWidgets('while the visits load there are no facts', (tester) async {
@@ -101,20 +138,19 @@ void main() {
       bloc: parksBlocWith(loaded),
       visits: visitsBlocWith(const VisitsState.loading()),
     );
-    expect(find.text('Park no.'), findsNothing);
+    expect(find.text('Rank'), findsNothing);
+    expect(find.text('Visitation no.'), findsNothing);
     expect(find.text('Your status'), findsOneWidget);
   });
 
-  testWidgets('a park without a visit has no facts and no lock', (
-    tester,
-  ) async {
+  testWidgets('a park not visited yet has no facts', (tester) async {
     await pumpParksPage(
       tester,
       const ParkView(parkId: 'zion'),
-      bloc: parksBlocWith(loaded),
+      bloc: parksBlocWith(loadedOf()),
     );
-    expect(find.text('Park no.'), findsNothing);
-    expect(find.textContaining("can't be marked"), findsNothing);
+    expect(find.text('Rank'), findsNothing);
+    expect(find.text('Visitation no.'), findsNothing);
   });
 
   group('photo and description', () {
@@ -185,6 +221,11 @@ void main() {
         tester,
       ) async {
         final semantics = tester.ensureSemantics();
+        // A bar 40 high, at three pixels to one.
+        tester.view
+          ..padding = const FakeViewPadding(top: 120)
+          ..viewPadding = const FakeViewPadding(top: 120);
+        addTearDown(tester.view.reset);
         await open(
           tester,
           hasFile: true,
@@ -196,6 +237,21 @@ void main() {
         expect(find.text('Photo: NPS / Jane Doe'), findsOneWidget);
         expect(find.byType(BackButton), findsOneWidget);
         expect(barColor(tester), isNull);
+        // The whole picture is below the status bar; the credit is on it.
+        final picture = tester.getRect(
+          find.bySemanticsLabel('Cliffs at sunset'),
+        );
+        expect(picture.top, 40);
+        expect(
+          picture.height,
+          ParkPhotoHeader.heightFor(tester.view.physicalSize.width / 3),
+        );
+        expect(
+          picture.contains(
+            tester.getCenter(find.text('Photo: NPS / Jane Doe')),
+          ),
+          isTrue,
+        );
 
         // Once the picture has gone, the bar covers what scrolls under it.
         await tester.drag(find.byType(ListView), const Offset(0, -500));

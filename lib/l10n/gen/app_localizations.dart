@@ -389,19 +389,25 @@ abstract class AppLocalizations {
   /// **'Photo: {credit}'**
   String parkPhotoCredit(String credit);
 
-  /// Label over a number: where the park comes in the order the user first visited their parks.
+  /// Label under a number: the park's place in the user's ranking.
   ///
   /// In en, this message translates to:
-  /// **'Park no.'**
+  /// **'Rank'**
+  String get parkFactRank;
+
+  /// Label under a number: where the park comes in the order the user first visited their parks.
+  ///
+  /// In en, this message translates to:
+  /// **'Visitation no.'**
   String get parkFactOrder;
 
-  /// Label over the number of visits to a park.
+  /// Label under the number of visits to a park.
   ///
   /// In en, this message translates to:
   /// **'Visits'**
   String get parkFactVisits;
 
-  /// Label over the number of days spent in a park.
+  /// Label under the number of days spent in a park.
   ///
   /// In en, this message translates to:
   /// **'Days'**
@@ -539,12 +545,6 @@ abstract class AppLocalizations {
   /// **'{first} to {last}'**
   String visitDates(DateTime first, DateTime last);
 
-  /// Error: leave is before arrive.
-  ///
-  /// In en, this message translates to:
-  /// **'The last day can\'t be before the first.'**
-  String get visitDatesInvalid;
-
   /// Label of the people the user went with.
   ///
   /// In en, this message translates to:
@@ -604,18 +604,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add activity'**
   String get visitAddActivity;
-
-  /// Label of the rating of a visit.
-  ///
-  /// In en, this message translates to:
-  /// **'Rating'**
-  String get visitRatingLabel;
-
-  /// Screen reader label of a rating choice.
-  ///
-  /// In en, this message translates to:
-  /// **'{rating} of 5'**
-  String visitRatingOption(int rating);
 
   /// Label of the notes of a visit.
   ///
@@ -809,6 +797,24 @@ abstract class AppLocalizations {
   /// **'All {count} parks'**
   String statsMilestoneEveryPark(int count);
 
+  /// A milestone: every park of the 48 bordering US states visited.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower 48 complete'**
+  String get statsMilestoneLower48;
+
+  /// A milestone: every park of Alaska visited.
+  ///
+  /// In en, this message translates to:
+  /// **'Alaska complete'**
+  String get statsMilestoneAlaska;
+
+  /// A milestone: every park of Hawaii, American Samoa and the US Virgin Islands visited.
+  ///
+  /// In en, this message translates to:
+  /// **'Islands complete'**
+  String get statsMilestoneIslands;
+
   /// A milestone: every park of the country marked completed.
   ///
   /// In en, this message translates to:
@@ -916,12 +922,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{status}: {count}, {share}'**
   String parkStatusCountShare(String status, int count, double share);
-
-  /// Under the status choices of a park that has a visit: why Not visited can't be picked.
-  ///
-  /// In en, this message translates to:
-  /// **'You\'ve logged a visit here, so it can\'t be marked not visited.'**
-  String get parkStatusVisitedHint;
 
   /// Tab of the bottom bar: the map, counts and stats.
   ///

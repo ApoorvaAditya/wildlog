@@ -6,8 +6,9 @@ import 'package:wildlog/features/stats/domain/entities/milestone.dart';
 import 'package:wildlog/theme/app_theme.dart';
 
 /// The picture on a milestone's patch, in the manner of the old park
-/// posters: peaks for parks, a flag on the summit for completing them all,
-/// stamps, a magnet, or a tent at night. The higher the goal, the more there
+/// posters: peaks for parks, a road, the northern lights and a palm for the
+/// areas, a flag on the summit for completing them all, stamps, a magnet, or
+/// a tent at night. The higher the goal, the more there
 /// is in it.
 class MilestoneScenePainter extends CustomPainter {
   /// Creates the painter of the patch of [milestone]: in full colour once
@@ -31,6 +32,9 @@ class MilestoneScenePainter extends CustomPainter {
   static int tierOf(Milestone milestone) {
     final targets = switch (milestone.kind) {
       MilestoneKind.parksVisited => Milestone.parkTargets,
+      MilestoneKind.lower48Parks ||
+      MilestoneKind.alaskaParks ||
+      MilestoneKind.islandParks ||
       MilestoneKind.parksCompleted => const <int>[],
       MilestoneKind.stamps => Milestone.stampTargets,
       MilestoneKind.magnets => Milestone.magnetTargets,
@@ -56,6 +60,12 @@ class MilestoneScenePainter extends CustomPainter {
     switch (milestone.kind) {
       case MilestoneKind.parksVisited:
         _range(canvas, ink, tier);
+      case MilestoneKind.lower48Parks:
+        _road(canvas, ink);
+      case MilestoneKind.alaskaParks:
+        _northernLights(canvas, ink);
+      case MilestoneKind.islandParks:
+        _island(canvas, ink);
       case MilestoneKind.parksCompleted:
         _summit(canvas, ink);
       case MilestoneKind.stamps:
@@ -113,6 +123,177 @@ class MilestoneScenePainter extends CustomPainter {
     }
     _floor(canvas, ink.near);
     if (tier >= 3) _pines(canvas, ink.near);
+  }
+
+  /// A road running to the horizon between mesas, into the sun.
+  void _road(Canvas canvas, _Inks ink) {
+    const horizon = 56.0;
+    canvas
+      ..drawCircle(const Offset(50, 34), 16, Paint()..color = ink.glow)
+      ..drawRect(
+        const Rect.fromLTRB(0, horizon, _side, _side),
+        Paint()..color = ink.far,
+      );
+    final rock = Paint()..color = ink.accent;
+    // Flat tops over steep walls, one broad and one narrow.
+    for (final points in const [
+      [
+        Offset(1, horizon),
+        Offset(7, 45),
+        Offset(12, 42),
+        Offset(15, 29),
+        Offset(31, 29),
+        Offset(34, 43),
+        Offset(40, horizon),
+      ],
+      [
+        Offset(63, horizon),
+        Offset(68, 46),
+        Offset(72, 44),
+        Offset(74, 35),
+        Offset(85, 35),
+        Offset(88, 45),
+        Offset(99, horizon),
+      ],
+    ]) {
+      canvas.drawPath(Path()..addPolygon(points, true), rock);
+    }
+    canvas.drawPath(
+      Path()..addPolygon(const [
+        Offset(46, horizon),
+        Offset(54, horizon),
+        Offset(82, _side),
+        Offset(18, _side),
+      ], true),
+      Paint()..color = ink.near,
+    );
+    // The middle line, longer the nearer it is.
+    final line = Paint()..color = ink.paper;
+    for (final (top, bottom) in [(60.0, 64.0), (69.0, 76.0), (82.0, 94.0)]) {
+      double half(double y) => (y - horizon) * 0.07;
+      canvas.drawPath(
+        Path()..addPolygon([
+          Offset(50 - half(top), top),
+          Offset(50 + half(top), top),
+          Offset(50 + half(bottom), bottom),
+          Offset(50 - half(bottom), bottom),
+        ], true),
+        line,
+      );
+    }
+  }
+
+  /// A tall snowy range under the northern lights.
+  void _northernLights(Canvas canvas, _Inks ink) {
+    // Two curtains of light, hung across the sky.
+    for (final (y, width, color) in [
+      (25.0, 9.0, ink.accent),
+      (13.0, 6.0, ink.glow),
+    ]) {
+      canvas.drawPath(
+        Path()
+          ..moveTo(-4, y + 8)
+          ..cubicTo(25, y - 14, 45, y + 16, 66, y)
+          ..cubicTo(80, y - 10, 92, y - 6, 104, y - 12),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = width
+          ..color = color,
+      );
+    }
+    final star = Paint()..color = ink.paper;
+    for (final (x, y) in [(22.0, 42.0), (81.0, 30.0), (52.0, 9.0)]) {
+      canvas.drawCircle(Offset(x, y), 1.8, star);
+    }
+    _peak(canvas, ink, const Offset(16, 56), 22);
+    _peak(canvas, ink, const Offset(84, 52), 24);
+    _peak(canvas, ink, const Offset(50, 33), 32);
+    // A snowfield in front.
+    canvas.drawPath(
+      Path()
+        ..moveTo(0, _ground)
+        ..quadraticBezierTo(28, _ground - 8, 55, _ground - 1)
+        ..quadraticBezierTo(78, _ground + 1, _side, _ground - 5)
+        ..lineTo(_side, _side)
+        ..lineTo(0, _side)
+        ..close(),
+      Paint()..color = ink.paper,
+    );
+  }
+
+  /// A palm on an island, with a volcano behind it and the sea around.
+  void _island(Canvas canvas, _Inks ink) {
+    const sea = 68.0;
+    canvas
+      ..drawCircle(const Offset(31, 30), 12, Paint()..color = ink.glow)
+      // The volcano, then its smoke.
+      ..drawPath(
+        Path()..addPolygon(const [
+          Offset(2, sea),
+          Offset(22, 49),
+          Offset(30, 49),
+          Offset(52, sea),
+        ], true),
+        Paint()..color = ink.far,
+      );
+    final smoke = Paint()..color = ink.paper;
+    for (final (x, y, radius) in [(27.0, 45.0, 2.4), (31.0, 41.0, 3.2)]) {
+      canvas.drawCircle(Offset(x, y), radius, smoke);
+    }
+    canvas
+      ..drawRect(
+        const Rect.fromLTRB(0, sea, _side, _side),
+        Paint()..color = ink.near,
+      )
+      // The sand.
+      ..drawOval(
+        Rect.fromCenter(center: const Offset(63, 72), width: 48, height: 14),
+        Paint()..color = ink.glow,
+      )
+      // The trunk, leaning.
+      ..drawPath(
+        Path()
+          ..moveTo(68, 70)
+          ..quadraticBezierTo(69, 48, 57, 32),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 5
+          ..color = ink.paper,
+      );
+    final leaf = Paint()..color = ink.accent;
+    const crown = Offset(57, 31);
+    // Each frond arches out from the crown and droops to its tip.
+    for (final (tip, bend) in [
+      (const Offset(30, 38), const Offset(36, 18)),
+      (const Offset(36, 16), const Offset(52, 12)),
+      (const Offset(66, 11), const Offset(52, 10)),
+      (const Offset(85, 24), const Offset(73, 12)),
+      (const Offset(82, 47), const Offset(82, 26)),
+    ]) {
+      final under = (crown.translate(0, 6) + tip) / 2;
+      canvas.drawPath(
+        Path()
+          ..moveTo(crown.dx, crown.dy)
+          ..quadraticBezierTo(bend.dx, bend.dy, tip.dx, tip.dy)
+          ..quadraticBezierTo(under.dx, under.dy - 4, crown.dx, crown.dy + 3)
+          ..close(),
+        leaf,
+      );
+    }
+    final wave = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.5
+      ..strokeCap = StrokeCap.round
+      ..color = ink.paper;
+    for (final (x, y) in [(14.0, 82.0), (42.0, 88.0), (70.0, 83.0)]) {
+      canvas.drawPath(
+        Path()
+          ..moveTo(x, y)
+          ..quadraticBezierTo(x + 4, y - 4, x + 8, y)
+          ..quadraticBezierTo(x + 12, y + 4, x + 16, y),
+        wave,
+      );
+    }
   }
 
   void _summit(Canvas canvas, _Inks ink) {
@@ -363,6 +544,9 @@ class _Inks {
       sky: switch (kind) {
         MilestoneKind.parksVisited => colors.secondary,
         MilestoneKind.parksCompleted => colors.secondary,
+        MilestoneKind.lower48Parks => colors.secondary,
+        MilestoneKind.alaskaParks => colors.surface,
+        MilestoneKind.islandParks => colors.secondary,
         MilestoneKind.stamps => colors.surfaceContainerHigh,
         MilestoneKind.magnets => colors.tertiary,
         MilestoneKind.nights => colors.surface,
@@ -370,7 +554,10 @@ class _Inks {
       glow: colors.tertiary,
       far: colors.outlineVariant,
       near: colors.surface,
-      accent: colors.primary,
+      // The northern lights are the colour of ice.
+      accent: kind == MilestoneKind.alaskaParks
+          ? colors.secondary
+          : colors.primary,
       paper: colors.onSurface,
       ring: colors.primary,
     );

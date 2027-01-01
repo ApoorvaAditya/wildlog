@@ -4,6 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:wildlog/features/calendar/domain/entities/stay.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/entities/park_catalog.dart';
+import 'package:wildlog/features/parks/domain/value_objects/month.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_id.dart';
 import 'package:wildlog/features/visits/domain/entities/visit.dart';
 import 'package:wildlog/features/visits/domain/value_objects/visit_dates.dart';
@@ -121,6 +122,16 @@ abstract class VisitCalendar with _$VisitCalendar {
       }
     }
     return stays;
+  }
+
+  /// The months of [year] to show: from the month of the first day in
+  /// [days] to December, or all twelve when [days] is empty.
+  List<Month> get months {
+    if (days.isEmpty) return Month.values;
+    final first = days.keys
+        .map((day) => day.utcMidnight.month)
+        .reduce((a, b) => a < b ? a : b);
+    return Month.values.sublist(first - 1);
   }
 
   /// The parks visited on [day]; empty when there were none.

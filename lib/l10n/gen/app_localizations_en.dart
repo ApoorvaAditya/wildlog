@@ -181,7 +181,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get parkFactOrder => 'Park no.';
+  String get parkFactRank => 'Rank';
+
+  @override
+  String get parkFactOrder => 'Visitation no.';
 
   @override
   String get parkFactVisits => 'Visits';
@@ -287,9 +290,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get visitDatesInvalid => 'The last day can\'t be before the first.';
-
-  @override
   String get visitWithLabel => 'With';
 
   @override
@@ -320,18 +320,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get visitAddActivity => 'Add activity';
-
-  @override
-  String get visitRatingLabel => 'Rating';
-
-  @override
-  String visitRatingOption(int rating) {
-    final intl.NumberFormat ratingNumberFormat =
-        intl.NumberFormat.decimalPattern(localeName);
-    final String ratingString = ratingNumberFormat.format(rating);
-
-    return '$ratingString of 5';
-  }
 
   @override
   String get visitNotesLabel => 'Notes';
@@ -539,6 +527,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get statsMilestoneLower48 => 'Lower 48 complete';
+
+  @override
+  String get statsMilestoneAlaska => 'Alaska complete';
+
+  @override
+  String get statsMilestoneIslands => 'Islands complete';
+
+  @override
   String statsMilestoneEveryParkCompleted(int count) {
     final intl.NumberFormat countNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);
@@ -676,10 +673,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
     return '$status: $countString, $shareString';
   }
-
-  @override
-  String get parkStatusVisitedHint =>
-      'You\'ve logged a visit here, so it can\'t be marked not visited.';
 
   @override
   String get tabMap => 'Map';

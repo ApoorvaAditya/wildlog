@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_description.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_description_text.dart';
@@ -34,6 +35,11 @@ void main() {
     );
     Text body() => tester.widget<Text>(find.textContaining('A narrow'));
     expect(body().maxLines, ParkDescriptionText.shownLines);
+    // Close to the words it is about, whatever the size of its target.
+    expect(
+      tester.getTopLeft(find.text('Read more')).dy,
+      tester.getBottomLeft(find.textContaining('A narrow')).dy,
+    );
     await tester.tap(find.text('Read more'));
     await tester.pump();
     expect(body().maxLines, isNull);
@@ -50,17 +56,18 @@ void main() {
 
   final facts = ParkVisitFacts.of(parkIdOf('zion'), catalogOf(), [
     visitOf(first: '2026-04-10', last: '2026-04-12'),
-  ]).toNullable()!;
+  ]);
 
   testWidgets('the facts are even cells, or a column at large text', (
     tester,
   ) async {
-    await pump(tester, ParkVisitFactsRow(facts));
+    final row = ParkVisitFactsRow(rank: const Some(12), facts: facts);
+    await pump(tester, row);
     Offset at(String label) => tester.getCenter(find.text(label));
-    expect(at('Visits').dy, at('Days').dy);
-    expect(find.text('3'), findsOneWidget);
+    expect(at('12').dy, at('3').dy);
+    expect(at('Rank').dx, lessThan(at('Visitation no.').dx));
 
-    await pump(tester, ParkVisitFactsRow(facts), scale: 2);
+    await pump(tester, row, scale: 2);
     expect(at('Days').dy, greaterThan(at('Visits').dy));
     expect(tester.takeException(), isNull);
   });

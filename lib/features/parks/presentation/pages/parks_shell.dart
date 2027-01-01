@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/di/injection.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
+import 'package:wildlog/features/parks/presentation/widgets/visited_status_listener.dart';
 import 'package:wildlog/features/ranking/presentation/bloc/ranking_bloc.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 
@@ -27,6 +28,6 @@ class ParksShell extends StatelessWidget {
         create: (_) => getIt<RankingBloc>()..add(const RankingEvent.started()),
       ),
     ],
-    child: child,
+    child: VisitedStatusListener(child: child),
   );
 }

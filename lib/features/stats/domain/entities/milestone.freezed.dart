@@ -15,7 +15,9 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Milestone {
 
- MilestoneKind get kind; int get target; int get current; bool get isEveryPark;
+ MilestoneKind get kind; int get target; int get current;/// Whether the goal is all the parks there are, of the country or of one
+/// of its areas.
+ bool get isEveryPark;
 
 
 
@@ -55,6 +57,8 @@ class _Milestone extends Milestone {
 @override final  MilestoneKind kind;
 @override final  int target;
 @override final  int current;
+/// Whether the goal is all the parks there are, of the country or of one
+/// of its areas.
 @override final  bool isEveryPark;
 
 

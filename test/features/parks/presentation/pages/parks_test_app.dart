@@ -4,9 +4,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
+import 'package:wildlog/features/ranking/presentation/bloc/ranking_bloc.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/app_theme.dart';
+
+import '../../../ranking/helpers.dart';
 
 /// A [ParksBloc] whose state the test sets.
 class MockParksBloc extends MockBloc<ParksEvent, ParksState>
@@ -41,13 +44,15 @@ MockVisitsBloc visitsBlocWith(
   return bloc;
 }
 
-/// Pumps [page] at `/` under [bloc] and [visits] (no visits by default), in
-/// a router that records where the page navigates to in [visited].
+/// Pumps [page] at `/` under [bloc], [visits] (no visits by default) and
+/// [ranking] (nothing ranked by default), in a router that records where the
+/// page navigates to in [visited].
 Future<void> pumpParksPage(
   WidgetTester tester,
   Widget page, {
   required ParksBloc bloc,
   VisitsBloc? visits,
+  RankingBloc? ranking,
   List<String>? visited,
   ThemeData? theme,
 }) {
@@ -77,6 +82,9 @@ Future<void> pumpParksPage(
         BlocProvider<ParksBloc>.value(value: bloc),
         BlocProvider<VisitsBloc>.value(
           value: visits ?? visitsBlocWith(const VisitsState.loaded(visits: [])),
+        ),
+        BlocProvider<RankingBloc>.value(
+          value: ranking ?? rankingBlocWith(rankedOf()),
         ),
       ],
       child: MaterialApp.router(

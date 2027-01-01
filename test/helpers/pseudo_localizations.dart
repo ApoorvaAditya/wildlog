@@ -178,6 +178,9 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
       pseudoLocalize(super.parkPhotoCredit(credit));
 
   @override
+  String get parkFactRank => pseudoLocalize(super.parkFactRank);
+
+  @override
   String get parkFactOrder => pseudoLocalize(super.parkFactOrder);
 
   @override
@@ -260,9 +263,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
       pseudoLocalize(super.visitDates(first, last));
 
   @override
-  String get visitDatesInvalid => pseudoLocalize(super.visitDatesInvalid);
-
-  @override
   String get visitWithLabel => pseudoLocalize(super.visitWithLabel);
 
   @override
@@ -294,13 +294,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
 
   @override
   String get visitAddActivity => pseudoLocalize(super.visitAddActivity);
-
-  @override
-  String get visitRatingLabel => pseudoLocalize(super.visitRatingLabel);
-
-  @override
-  String visitRatingOption(int rating) =>
-      pseudoLocalize(super.visitRatingOption(rating));
 
   @override
   String get visitNotesLabel => pseudoLocalize(super.visitNotesLabel);
@@ -410,6 +403,17 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
       pseudoLocalize(super.statsMilestoneEveryPark(count));
 
   @override
+  String get statsMilestoneLower48 =>
+      pseudoLocalize(super.statsMilestoneLower48);
+
+  @override
+  String get statsMilestoneAlaska => pseudoLocalize(super.statsMilestoneAlaska);
+
+  @override
+  String get statsMilestoneIslands =>
+      pseudoLocalize(super.statsMilestoneIslands);
+
+  @override
   String statsMilestoneEveryParkCompleted(int count) =>
       pseudoLocalize(super.statsMilestoneEveryParkCompleted(count));
 
@@ -474,10 +478,6 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   @override
   String parkStatusCountShare(String status, int count, double share) =>
       pseudoLocalize(super.parkStatusCountShare(status, count, share));
-
-  @override
-  String get parkStatusVisitedHint =>
-      pseudoLocalize(super.parkStatusVisitedHint);
 
   @override
   String get tabMap => pseudoLocalize(super.tabMap);

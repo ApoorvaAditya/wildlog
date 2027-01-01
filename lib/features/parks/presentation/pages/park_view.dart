@@ -21,6 +21,9 @@ import 'package:wildlog/features/parks/presentation/widgets/park_sign_name.dart'
 import 'package:wildlog/features/parks/presentation/widgets/park_status_picker.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_visit_facts_row.dart';
 import 'package:wildlog/features/parks/presentation/widgets/parks_status_views.dart';
+import 'package:wildlog/features/ranking/domain/entities/ranked_park.dart';
+import 'package:wildlog/features/ranking/domain/value_objects/country_code.dart';
+import 'package:wildlog/features/ranking/presentation/bloc/ranking_bloc.dart';
 import 'package:wildlog/features/stats/domain/entities/park_visit_facts.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/features/visits/presentation/l10n/visit_presentation.dart';
@@ -28,8 +31,6 @@ import 'package:wildlog/features/visits/presentation/widgets/visits_failure_list
 import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/theme_context.dart';
 
-/// One park: its facts and the user's status for it. [parkId] comes from
-/// the location, so it is checked against the loaded parks.
 /// One park: its picture and facts, and the user's status for it. [parkId]
 /// comes from the location, so it is checked against the loaded parks.
 class ParkView extends StatelessWidget {
@@ -99,12 +100,12 @@ class _Frame extends HookWidget {
             child: hasPhoto
                 ? NotificationListener<ScrollNotification>(
                     onNotification: (scroll) {
+                      // The picture starts below the status bar.
                       isUnder.value =
                           scroll.metrics.pixels >
                           ParkPhotoHeader.heightFor(
                                 MediaQuery.sizeOf(context).width,
                               ) -
-                              MediaQuery.paddingOf(context).top -
                               kToolbarHeight;
                       return false;
                     },
@@ -156,6 +157,17 @@ class _Park extends HookWidget {
       VisitsLoaded(:final visits) => visits,
       VisitsInitial() || VisitsLoading() || VisitsError() => const [],
     });
+    final rank = switch ((context.watch<RankingBloc>().state, visits)) {
+      (final RankingLoaded ranking, VisitsLoaded(:final visits)) =>
+        RankedPark.rankOf(
+          park.id,
+          overview: overview,
+          visits: visits,
+          order: ranking.orderOf(CountryCode.of(overview.catalog.country)),
+        ),
+      _ => const None(),
+    };
+    final topInset = MediaQuery.paddingOf(context).top;
     // A picture that cannot be shown leaves the page as if there were none.
     final isMissing = useState(false);
     final photo = isMissing.value ? const None() : park.photo;
@@ -173,6 +185,7 @@ class _Park extends HookWidget {
               ParkPhotoHeader(
                 parkId: park.id,
                 photo: photo,
+                topInset: topInset,
                 onMissing: () => isMissing.value = true,
               ),
             SafeArea(
@@ -220,20 +233,10 @@ class _Park extends HookWidget {
                       )) ...[
                         SizedBox(height: context.spacing.md),
                         ParkDescriptionText(description),
-                      ],
-                      if (photo case Some(value: final photo)) ...[
-                        SizedBox(height: context.spacing.sm),
-                        Text(
-                          l10n.parkPhotoCredit(photo.credit),
-                          style: context.textTheme.bodySmall?.copyWith(
-                            color: quiet,
-                          ),
-                        ),
-                      ],
-                      if (facts case Some(value: final facts)) ...[
+                      ] else
                         SizedBox(height: context.spacing.md),
-                        ParkVisitFactsRow(facts),
-                      ],
+                      if (rank.isSome() || facts.isSome())
+                        ParkVisitFactsRow(rank: rank, facts: facts),
                       SectionHeading(l10n.parkStatusSection),
                       ParkStatusPicker(
                         status: overview.statusOf(park),

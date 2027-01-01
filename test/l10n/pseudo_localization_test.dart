@@ -223,6 +223,9 @@ void main() {
                       VisitsState.loaded(visits: [fullVisit()]),
                     ),
                   ),
+                  BlocProvider<RankingBloc>.value(
+                    value: rankingBlocWith(rankedOf(['zion'])),
+                  ),
                 ],
                 child: screen,
               ),
