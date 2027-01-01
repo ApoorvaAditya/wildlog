@@ -383,10 +383,10 @@ abstract class AppLocalizations {
   /// **'Your saved statuses couldn\'t be read. Setting a status saves them again.'**
   String get parkErrorCorruptedProgress;
 
-  /// Screen reader text for the map, whose pins screen readers can't reach. The status buttons are the cards that count parks by status; each lists its parks.
+  /// Screen reader text for the map, whose pins screen readers can't reach. The status cards above the map open lists of parks.
   ///
   /// In en, this message translates to:
-  /// **'Map of parks. To open a park, use the status buttons above the map.'**
+  /// **'Map of parks. To open a park, use the status cards above the map.'**
   String get parkMapSemanticLabel;
 
   /// Header of the parks that no map shows.
@@ -953,11 +953,11 @@ abstract class AppLocalizations {
   /// **'+{count}'**
   String calendarMoreParks(int count);
 
-  /// Screen reader label of the list that says which colour is which park.
+  /// Screen reader label of the control that chooses the calendar's year.
   ///
   /// In en, this message translates to:
-  /// **'Parks by colour'**
-  String get calendarLegendLabel;
+  /// **'Year'**
+  String get calendarYearLabel;
 
   /// Shown on the calendar for a year without visits.
   ///
@@ -1100,7 +1100,7 @@ abstract class AppLocalizations {
   /// Under a small map, e.g. of Alaska: the parks visited there of all parks there, and their share.
   ///
   /// In en, this message translates to:
-  /// **'{visited}/{total} visited · {share}'**
+  /// **'{visited}/{total} · {share}'**
   String parkMapRegionVisited(int visited, int total, double share);
 
   /// Screen reader text for a small map, e.g. "Alaska: 2 of 8 parks visited, 25%".
@@ -1119,30 +1119,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open {park}'**
   String parkMapOpenPark(String park);
-
-  /// Button that shows the map from closer.
-  ///
-  /// In en, this message translates to:
-  /// **'Zoom in'**
-  String get parkMapZoomIn;
-
-  /// Button that shows the map from further away.
-  ///
-  /// In en, this message translates to:
-  /// **'Zoom out'**
-  String get parkMapZoomOut;
-
-  /// Button that shows a small map, e.g. of Alaska, from closer.
-  ///
-  /// In en, this message translates to:
-  /// **'Zoom in on {region}'**
-  String parkMapZoomInRegion(String region);
-
-  /// Button that shows the whole of a small map, e.g. of Alaska, again.
-  ///
-  /// In en, this message translates to:
-  /// **'Show all of {region}'**
-  String parkMapZoomOutRegion(String region);
 }
 
 class _AppLocalizationsDelegate

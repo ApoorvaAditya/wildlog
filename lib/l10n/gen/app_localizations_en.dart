@@ -181,7 +181,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get parkMapSemanticLabel =>
-      'Map of parks. To open a park, use the status buttons above the map.';
+      'Map of parks. To open a park, use the status cards above the map.';
 
   @override
   String get parkMapOffMap => 'Not on the map';
@@ -724,7 +724,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get calendarLegendLabel => 'Parks by colour';
+  String get calendarYearLabel => 'Year';
 
   @override
   String calendarNoVisits(String year) {
@@ -850,7 +850,7 @@ class AppLocalizationsEn extends AppLocalizations {
         intl.NumberFormat.percentPattern(localeName);
     final String shareString = shareNumberFormat.format(share);
 
-    return '$visitedString/$totalString visited · $shareString';
+    return '$visitedString/$totalString · $shareString';
   }
 
   @override
@@ -882,21 +882,5 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String parkMapOpenPark(String park) {
     return 'Open $park';
-  }
-
-  @override
-  String get parkMapZoomIn => 'Zoom in';
-
-  @override
-  String get parkMapZoomOut => 'Zoom out';
-
-  @override
-  String parkMapZoomInRegion(String region) {
-    return 'Zoom in on $region';
-  }
-
-  @override
-  String parkMapZoomOutRegion(String region) {
-    return 'Show all of $region';
   }
 }
