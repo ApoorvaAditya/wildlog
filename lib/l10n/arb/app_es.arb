@@ -146,5 +146,15 @@
   "calendarToday": "Hoy, {day}",
   "calendarMoreParks": "+{count}",
   "calendarLegendLabel": "Parques por color",
-  "calendarNoVisits": "No hay visitas registradas en {year}."
+  "calendarNoVisits": "No hay visitas registradas en {year}.",
+  "rankingYourTitle": "Tu clasificación",
+  "rankingHelp": "Arrastra el asa para poner tu favorito primero.",
+  "rankingEmpty": "Aún no hay nada clasificado. Añade parques de la lista de abajo y arrástralos para ordenarlos.",
+  "rankingUnrankedTitle": "Sin clasificar",
+  "rankingRankNumber": "{rank}",
+  "rankingRankLabel": "Puesto {rank}",
+  "rankingAddTooltip": "Añadir {park} a tu clasificación",
+  "rankingRemoveTooltip": "Quitar {park} de tu clasificación",
+  "rankingErrorStorage": "Wildlog no pudo leer ni guardar tu clasificación.",
+  "rankingErrorCorrupted": "No se pudo leer tu clasificación guardada. Tu próximo cambio la sustituirá."
 }

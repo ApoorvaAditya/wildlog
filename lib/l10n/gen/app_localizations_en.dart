@@ -771,4 +771,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String calendarNoVisits(String year) {
     return 'No visits logged in $year.';
   }
+
+  @override
+  String get rankingYourTitle => 'Your ranking';
+
+  @override
+  String get rankingHelp => 'Drag the handle to put your favorite first.';
+
+  @override
+  String get rankingEmpty =>
+      'Nothing ranked yet. Add parks from the list below, then drag them into order.';
+
+  @override
+  String get rankingUnrankedTitle => 'Not ranked yet';
+
+  @override
+  String rankingRankNumber(int rank) {
+    final intl.NumberFormat rankNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String rankString = rankNumberFormat.format(rank);
+
+    return '$rankString';
+  }
+
+  @override
+  String rankingRankLabel(int rank) {
+    final intl.NumberFormat rankNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String rankString = rankNumberFormat.format(rank);
+
+    return 'Rank $rankString';
+  }
+
+  @override
+  String rankingAddTooltip(String park) {
+    return 'Add $park to your ranking';
+  }
+
+  @override
+  String rankingRemoveTooltip(String park) {
+    return 'Remove $park from your ranking';
+  }
+
+  @override
+  String get rankingErrorStorage =>
+      'Wildlog couldn\'t read or save your ranking.';
+
+  @override
+  String get rankingErrorCorrupted =>
+      'Your saved ranking couldn\'t be read. Your next change replaces it.';
 }

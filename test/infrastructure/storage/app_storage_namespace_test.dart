@@ -11,6 +11,7 @@ void main() {
       {
         AppStorageNamespace.parkStatuses: 'park_statuses',
         AppStorageNamespace.visits: 'visits',
+        AppStorageNamespace.parkRankings: 'park_rankings',
         AppStorageNamespace.settings: 'settings',
         AppStorageNamespace.offlineCache: 'offline_cache',
       },
@@ -35,6 +36,7 @@ void main() {
       {
         AppStorageNamespace.parkStatuses: StorageScope.user,
         AppStorageNamespace.visits: StorageScope.user,
+        AppStorageNamespace.parkRankings: StorageScope.user,
         AppStorageNamespace.settings: StorageScope.device,
         AppStorageNamespace.offlineCache: StorageScope.user,
       },

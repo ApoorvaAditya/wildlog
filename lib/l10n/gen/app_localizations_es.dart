@@ -773,4 +773,55 @@ class AppLocalizationsEs extends AppLocalizations {
   String calendarNoVisits(String year) {
     return 'No hay visitas registradas en $year.';
   }
+
+  @override
+  String get rankingYourTitle => 'Tu clasificación';
+
+  @override
+  String get rankingHelp => 'Arrastra el asa para poner tu favorito primero.';
+
+  @override
+  String get rankingEmpty =>
+      'Aún no hay nada clasificado. Añade parques de la lista de abajo y arrástralos para ordenarlos.';
+
+  @override
+  String get rankingUnrankedTitle => 'Sin clasificar';
+
+  @override
+  String rankingRankNumber(int rank) {
+    final intl.NumberFormat rankNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String rankString = rankNumberFormat.format(rank);
+
+    return '$rankString';
+  }
+
+  @override
+  String rankingRankLabel(int rank) {
+    final intl.NumberFormat rankNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String rankString = rankNumberFormat.format(rank);
+
+    return 'Puesto $rankString';
+  }
+
+  @override
+  String rankingAddTooltip(String park) {
+    return 'Añadir $park a tu clasificación';
+  }
+
+  @override
+  String rankingRemoveTooltip(String park) {
+    return 'Quitar $park de tu clasificación';
+  }
+
+  @override
+  String get rankingErrorStorage =>
+      'Wildlog no pudo leer ni guardar tu clasificación.';
+
+  @override
+  String get rankingErrorCorrupted =>
+      'No se pudo leer tu clasificación guardada. Tu próximo cambio la sustituirá.';
 }

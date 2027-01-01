@@ -76,6 +76,13 @@ abstract final class AppIcons {
     sfSymbol: 'calendar',
   );
 
+  /// Grab a row to drag it.
+  static const AppIcon dragHandle = AppIcon._(
+    material: Icons.drag_handle,
+    cupertino: CupertinoIcons.line_horizontal_3,
+    sfSymbol: 'line.3.horizontal',
+  );
+
   /// Stats and totals.
   static const AppIcon stats = AppIcon._(
     material: Icons.insights_outlined,

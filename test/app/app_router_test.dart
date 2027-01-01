@@ -17,8 +17,9 @@ import 'package:wildlog/features/parks/presentation/pages/home_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
 import 'package:wildlog/features/parks/presentation/pages/ranking_view.dart';
 import 'package:wildlog/features/parks/presentation/routes/parks_routes.dart';
-import 'package:wildlog/features/parks/presentation/widgets/park_list.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_picker.dart';
+import 'package:wildlog/features/ranking/presentation/bloc/ranking_bloc.dart';
+import 'package:wildlog/features/ranking/presentation/widgets/ranking_list.dart';
 import 'package:wildlog/features/settings/domain/entities/app_settings.dart';
 import 'package:wildlog/features/settings/presentation/bloc/settings_bloc.dart';
 import 'package:wildlog/features/settings/presentation/pages/settings_page.dart';
@@ -30,6 +31,7 @@ import 'package:wildlog/theme/app_theme.dart';
 
 import '../features/parks/helpers.dart';
 import '../features/parks/presentation/pages/parks_test_app.dart';
+import '../features/ranking/helpers.dart';
 import '../helpers/fake_share.dart';
 
 class _MockParksBloc extends MockBloc<ParksEvent, ParksState>
@@ -55,6 +57,7 @@ void main() {
       ..registerFactory<VisitsBloc>(
         () => visitsBlocWith(const VisitsState.loaded(visits: [])),
       )
+      ..registerFactory<RankingBloc>(() => rankingBlocWith(rankedOf()))
       ..registerSingleton<ShareService>(FakeShareService())
       ..registerFactory<OfflineDataBloc>(() {
         final offline = _MockOfflineBloc();
@@ -206,7 +209,10 @@ void main() {
       await pumpRouter(tester, initialLocation: const RankingRoute().location);
       await tester.pumpAndSettle();
       await tester.tap(
-        find.descendant(of: find.byType(ParkList), matching: find.text('Zion')),
+        find.descendant(
+          of: find.byType(RankingList),
+          matching: find.text('Zion'),
+        ),
       );
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(

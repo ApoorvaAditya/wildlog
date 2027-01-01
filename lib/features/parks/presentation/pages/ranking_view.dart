@@ -4,12 +4,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
 import 'package:wildlog/features/parks/presentation/routes/parks_routes.dart';
 import 'package:wildlog/features/parks/presentation/widgets/main_scaffold.dart';
-import 'package:wildlog/features/parks/presentation/widgets/park_list.dart';
 import 'package:wildlog/features/parks/presentation/widgets/parks_status_views.dart';
-import 'package:wildlog/theme/theme_context.dart';
+import 'package:wildlog/features/ranking/presentation/widgets/ranking_list.dart';
+import 'package:wildlog/features/ranking/presentation/widgets/ranking_save_failure_listener.dart';
 
-/// The ranking tab: every park of the country, in a list. Expects a
-/// [ParksBloc] above it.
+/// The ranking tab: the country's parks in the user's order. Expects a
+/// [ParksBloc] and a `RankingBloc` above it.
 class RankingView extends StatelessWidget {
   /// Creates the screen.
   const new({super.key});
@@ -17,23 +17,20 @@ class RankingView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MainScaffold(
     tab: MainTab.ranking,
-    body: BlocBuilder<ParksBloc, ParksState>(
-      builder: (context, state) => switch (state) {
-        ParksInitial() || ParksLoading() => const ParksLoadingView(),
-        ParksLoaded(:final overview) => ConstrainedContent(
-          child: ListView(
-            padding: EdgeInsets.symmetric(vertical: context.spacing.md),
-            children: [
-              ParkList(
-                overview: overview,
-                onParkSelected: (park) =>
-                    ParkRoute(parkId: park.id.value).push<void>(context),
-              ),
-            ],
+    body: RankingSaveFailureListener(
+      child: BlocBuilder<ParksBloc, ParksState>(
+        builder: (context, state) => switch (state) {
+          ParksInitial() || ParksLoading() => const ParksLoadingView(),
+          ParksLoaded(:final overview) => ConstrainedContent(
+            child: RankingList(
+              overview: overview,
+              onParkSelected: (park) =>
+                  ParkRoute(parkId: park.id.value).push<void>(context),
+            ),
           ),
-        ),
-        ParksError(:final failure) => ParksErrorView(failure: failure),
-      },
+          ParksError(:final failure) => ParksErrorView(failure: failure),
+        },
+      ),
     ),
   );
 }

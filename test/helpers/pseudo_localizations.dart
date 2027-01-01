@@ -512,4 +512,39 @@ class PseudoAppLocalizations extends AppLocalizationsEn {
   @override
   String calendarNoVisits(String year) =>
       pseudoLocalize(super.calendarNoVisits(year));
+
+  @override
+  String get rankingYourTitle => pseudoLocalize(super.rankingYourTitle);
+
+  @override
+  String get rankingHelp => pseudoLocalize(super.rankingHelp);
+
+  @override
+  String get rankingEmpty => pseudoLocalize(super.rankingEmpty);
+
+  @override
+  String get rankingUnrankedTitle => pseudoLocalize(super.rankingUnrankedTitle);
+
+  @override
+  String rankingRankNumber(int rank) =>
+      pseudoLocalize(super.rankingRankNumber(rank));
+
+  @override
+  String rankingRankLabel(int rank) =>
+      pseudoLocalize(super.rankingRankLabel(rank));
+
+  @override
+  String rankingAddTooltip(String park) =>
+      pseudoLocalize(super.rankingAddTooltip(park));
+
+  @override
+  String rankingRemoveTooltip(String park) =>
+      pseudoLocalize(super.rankingRemoveTooltip(park));
+
+  @override
+  String get rankingErrorStorage => pseudoLocalize(super.rankingErrorStorage);
+
+  @override
+  String get rankingErrorCorrupted =>
+      pseudoLocalize(super.rankingErrorCorrupted);
 }

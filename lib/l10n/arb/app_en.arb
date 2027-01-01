@@ -873,5 +873,67 @@
         "type": "String"
       }
     }
+  },
+  "rankingYourTitle": "Your ranking",
+  "@rankingYourTitle": {
+    "description": "Heading above the parks the user ranked"
+  },
+  "rankingHelp": "Drag the handle to put your favorite first.",
+  "@rankingHelp": {
+    "description": "Says how to reorder the ranking"
+  },
+  "rankingEmpty": "Nothing ranked yet. Add parks from the list below, then drag them into order.",
+  "@rankingEmpty": {
+    "description": "Shown instead of the help while no park is ranked"
+  },
+  "rankingUnrankedTitle": "Not ranked yet",
+  "@rankingUnrankedTitle": {
+    "description": "Heading above the parks without a rank"
+  },
+  "rankingRankNumber": "{rank}",
+  "@rankingRankNumber": {
+    "description": "The number of a park's place in the ranking",
+    "placeholders": {
+      "rank": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "rankingRankLabel": "Rank {rank}",
+  "@rankingRankLabel": {
+    "description": "Screen reader text of a park's place in the ranking",
+    "placeholders": {
+      "rank": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "rankingAddTooltip": "Add {park} to your ranking",
+  "@rankingAddTooltip": {
+    "description": "Button that ranks a park",
+    "placeholders": {
+      "park": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingRemoveTooltip": "Remove {park} from your ranking",
+  "@rankingRemoveTooltip": {
+    "description": "Button that takes a park out of the ranking",
+    "placeholders": {
+      "park": {
+        "type": "String"
+      }
+    }
+  },
+  "rankingErrorStorage": "Wildlog couldn't read or save your ranking.",
+  "@rankingErrorStorage": {
+    "description": "The ranking could not be read or written"
+  },
+  "rankingErrorCorrupted": "Your saved ranking couldn't be read. Your next change replaces it.",
+  "@rankingErrorCorrupted": {
+    "description": "The stored ranking is not understandable"
   }
 }

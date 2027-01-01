@@ -25,6 +25,7 @@ Short records of the decisions this template is built on: what the situation was
 | 19 | [Countries are data](0019-countries-are-data.md) |
 | 20 | [A globe from Visado](0020-a-globe-from-visado.md) (superseded) |
 | 21 | [Stats are worked out, never stored](0021-stats-are-worked-out.md) |
+| 22 | [A ranking is one ordered list per country](0022-a-ranking-is-one-ordered-list-per-country.md) |
 
 ## Adding one
 
