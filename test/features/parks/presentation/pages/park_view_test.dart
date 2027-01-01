@@ -1,9 +1,11 @@
 import 'package:app_core/app_core.dart';
 import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/domain/failures/park_failure.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_description.dart';
@@ -12,6 +14,7 @@ import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
 import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
 import 'package:wildlog/features/parks/presentation/pages/park_view.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_photo_header.dart';
+import 'package:wildlog/features/parks/presentation/widgets/park_visit_trail.dart';
 import 'package:wildlog/features/ranking/domain/failures/ranking_failure.dart';
 import 'package:wildlog/features/ranking/presentation/bloc/ranking_bloc.dart';
 import 'package:wildlog/features/visits/domain/failures/visit_failure.dart';
@@ -160,16 +163,17 @@ void main() {
         ..clearLiveImages();
     });
 
-    final park = parkOf().copyWith(
+    Park parkWith({required bool isTopDark}) => parkOf().copyWith(
       description: ParkDescription.create(
         List.filled(60, 'Red cliffs over a narrow canyon.').join(' '),
       ).toOption(),
       photo: ParkPhoto.create(
         credit: 'NPS / Jane Doe',
         alt: 'Cliffs at sunset',
+        isTopDark: isTopDark,
       ).toOption(),
     );
-    final state = ParksState.loaded(
+    ParksState stateWith(Park park) => ParksState.loaded(
       countries: NonEmptyList.fromList([unitedStates])
           .getOrElse(() => fail('no country')),
       overview: ParkOverview(
@@ -181,6 +185,7 @@ void main() {
     Future<void> open(
       WidgetTester tester, {
       required bool hasFile,
+      bool isTopDark = false,
       ThemeData? theme,
       TextDirection direction = TextDirection.ltr,
     }) async {
@@ -202,7 +207,7 @@ void main() {
             child: const Text('open'),
           ),
         ),
-        bloc: parksBlocWith(state),
+        bloc: parksBlocWith(stateWith(parkWith(isTopDark: isTopDark))),
         theme: theme,
       );
       await tester.tap(find.text('open'));
@@ -254,7 +259,9 @@ void main() {
         expect(find.byType(BackButton), findsOneWidget);
         expect(barOpacity(tester), 0);
         expect(photoOpacity(tester), 1);
-        // The whole picture is below the status bar; the credit is on it.
+        // It goes on behind the status bar, which covers none of the picture
+        // itself.
+        expect(tester.getTopLeft(find.byType(ParkPhotoHeader)), Offset.zero);
         final picture = tester.getRect(
           find.bySemanticsLabel('Cliffs at sunset'),
         );
@@ -263,11 +270,10 @@ void main() {
           picture.height,
           ParkPhotoHeader.heightFor(tester.view.physicalSize.width / 3),
         );
+        // The credit is the last thing on the page.
         expect(
-          picture.contains(
-            tester.getCenter(find.text('Photo: NPS / Jane Doe')),
-          ),
-          isTrue,
+          tester.getTopLeft(find.text('Photo: NPS / Jane Doe')).dy,
+          greaterThan(tester.getBottomLeft(find.byType(ParkVisitTrail)).dy),
         );
 
         // The picture gives way to the bar bit by bit.
@@ -285,6 +291,31 @@ void main() {
         await tester.pump();
         expect(barOpacity(tester), 1);
         semantics.dispose();
+      });
+    }
+
+    for (final isTopDark in [true, false]) {
+      testWidgets('status bar icons show on the picture, dark: $isTopDark', (
+        tester,
+      ) async {
+        tester.view.padding = const FakeViewPadding(top: 120);
+        addTearDown(tester.view.reset);
+        await open(
+          tester,
+          hasFile: true,
+          // The other way round than the theme, which has them on the bar.
+          theme: isTopDark ? AppTheme.light() : AppTheme.dark(),
+          isTopDark: isTopDark,
+        );
+        Brightness? under() => SystemChrome.latestStyle?.statusBarBrightness;
+        expect(under(), isTopDark ? Brightness.dark : Brightness.light);
+
+        tester
+            .state<ScrollableState>(find.byType(Scrollable).first)
+            .position
+            .jumpTo(400);
+        await tester.pumpAndSettle();
+        expect(under(), isTopDark ? Brightness.light : Brightness.dark);
       });
     }
 

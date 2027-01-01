@@ -27,6 +27,7 @@ import 'package:wildlog/features/stats/domain/entities/park_visit_facts.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/features/visits/presentation/widgets/visits_failure_listener.dart';
 import 'package:wildlog/l10n/l10n.dart';
+import 'package:wildlog/theme/app_theme.dart';
 import 'package:wildlog/theme/theme_context.dart';
 
 /// One park: its picture and facts, and the user's status for it. [parkId]
@@ -60,17 +61,22 @@ class ParkView extends StatelessWidget {
   );
 }
 
-/// The frame of the page. With a picture the content starts right below the
-/// status bar, which would hide what the picture is about, and under an app
-/// bar that is clear until the picture is scrolled away.
+/// What the frame of the page needs to know of a picture at the top: how far
+/// it has given way to the app bar, from 0 to 1, and whether the status bar
+/// icons stand on a dark part of it.
+typedef _TopPhoto = ({ValueNotifier<double> gone, bool isTopDark});
+
+/// The frame of the page. With a picture the content starts at the very top
+/// of the screen, under an app bar that is clear until the picture is
+/// scrolled away.
 class _Frame extends StatelessWidget {
-  const new({required this.child, this.photoGone = const None()});
+  const new({required this.child, this.photo = const None()});
 
   final Widget child;
 
-  /// For a page with a picture: how far the picture has given way to the bar,
-  /// from 0 to 1. Kept up to date here.
-  final Option<ValueNotifier<double>> photoGone;
+  /// The picture, if the page has one. How far it has gone is kept up to date
+  /// here.
+  final Option<_TopPhoto> photo;
 
   /// How far the page scrolls while the picture gives way.
   static const double _fadeLength = 112;
@@ -88,23 +94,30 @@ class _Frame extends StatelessWidget {
     final canGoBack = ModalRoute.canPopOf(context) ?? false;
     return ContourBackdrop(
       child: Scaffold(
-        extendBodyBehindAppBar: photoGone.isSome(),
+        extendBodyBehindAppBar: photo.isSome(),
         appBar: AppBar(
           scrolledUnderElevation: 0,
           // Text must not run under a clear bar.
-          flexibleSpace: photoGone
+          flexibleSpace: photo
               .map(
-                (gone) => ValueListenableBuilder(
-                  valueListenable: gone,
-                  builder: (context, gone, _) => ColoredBox(
-                    color: ground.withValues(alpha: gone),
-                    child: const SizedBox.expand(),
+                (photo) => ValueListenableBuilder(
+                  valueListenable: photo.gone,
+                  builder: (context, gone, _) => AnnotatedRegion(
+                    value: AppTheme.overlayStyle(switch (photo.isTopDark) {
+                      _ when gone > 0.5 => context.colorScheme.brightness,
+                      true => Brightness.dark,
+                      false => Brightness.light,
+                    }),
+                    child: ColoredBox(
+                      color: ground.withValues(alpha: gone),
+                      child: const SizedBox.expand(),
+                    ),
                   ),
                 ),
               )
               .toNullable(),
           // A disc of the ground keeps the arrow legible on any picture.
-          leading: photoGone.isSome() && canGoBack
+          leading: photo.isSome() && canGoBack
               ? Center(
                   child: DecoratedBox(
                     decoration: BoxDecoration(
@@ -118,8 +131,8 @@ class _Frame extends StatelessWidget {
         ),
         body: ParksSaveFailureListener(
           child: VisitsFailureListener(
-            child: switch (photoGone) {
-              Some(value: final gone) =>
+            child: switch (photo) {
+              Some(value: (:final gone, isTopDark: _)) =>
                 NotificationListener<ScrollNotification>(
                   onNotification: (scroll) {
                     gone.value = _goneAt(
@@ -128,12 +141,7 @@ class _Frame extends StatelessWidget {
                     );
                     return false;
                   },
-                  child: Padding(
-                    padding: EdgeInsets.only(
-                      top: MediaQuery.paddingOf(context).top,
-                    ),
-                    child: child,
-                  ),
+                  child: child,
                 ),
               None() => SafeArea(child: child),
             },
@@ -192,6 +200,7 @@ class _Park extends HookWidget {
         ),
       _ => const None(),
     };
+    final topInset = MediaQuery.paddingOf(context).top;
     final photoGone = useValueNotifier<double>(0);
     // A picture that cannot be shown leaves the page as if there were none.
     final isMissing = useState(false);
@@ -199,7 +208,9 @@ class _Park extends HookWidget {
     final quiet = context.colorScheme.onSurfaceVariant;
 
     return _Frame(
-      photoGone: photo.map((_) => photoGone),
+      photo: photo.map(
+        (photo) => (gone: photoGone, isTopDark: photo.isTopDark),
+      ),
       child: Builder(
         builder: (context) => ListView(
           padding: EdgeInsets.only(
@@ -214,6 +225,7 @@ class _Park extends HookWidget {
                 child: ParkPhotoHeader(
                   parkId: park.id,
                   photo: photo,
+                  topInset: topInset,
                   onMissing: () => isMissing.value = true,
                 ),
               ),
@@ -278,6 +290,17 @@ class _Park extends HookWidget {
                         ),
                       ),
                       ParkVisitTrail(park: park),
+                      if (photo case Some(value: final photo))
+                        Padding(
+                          padding: EdgeInsets.only(top: context.spacing.lg),
+                          child: Text(
+                            l10n.parkPhotoCredit(photo.credit),
+                            textAlign: TextAlign.center,
+                            style: context.textTheme.bodySmall?.copyWith(
+                              color: quiet,
+                            ),
+                          ),
+                        ),
                     ],
                   ),
                 ),

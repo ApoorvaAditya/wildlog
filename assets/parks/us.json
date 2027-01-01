@@ -55,7 +55,8 @@
       "description": "The National Park of American Samoa invites you to discover the vibrant culture and stunning landscapes of the South Pacific. Experience a world unlike any other, where natural beauty and cultural heritage are protected for future generations. Join us in exploring these islands of sacred earth!",
       "photo": {
         "credit": "NPS Photo / Eymard Bangcoro",
-        "alt": "White sand beach and turquoise water on Ofu Island, with green peaks beyond."
+        "alt": "White sand beach and turquoise water on Ofu Island, with green peaks beyond.",
+        "darkTop": true
       }
     },
     {
@@ -107,7 +108,8 @@
       "description": "The rugged beauty of the Badlands draws visitors from around the world. These striking geologic deposits contain one of the world’s richest fossil beds. Ancient horses and rhinos once roamed here. The park’s 244,000 acres protect an expanse of mixed-grass prairie where bison, bighorn sheep, prairie dogs, and black-footed ferrets live today.",
       "photo": {
         "credit": "NPS Photo",
-        "alt": "Layered badlands formations behind fields of green grass under cloudy and billowing clouds."
+        "alt": "Layered badlands formations behind fields of green grass under cloudy and billowing clouds.",
+        "darkTop": true
       }
     },
     {
@@ -135,7 +137,8 @@
       "description": "There is a place in Far West Texas where night skies are dark as coal and rivers carve temple-like canyons in ancient limestone. Here, at the end of the road, hundreds of bird species take refuge in a solitary mountain range surrounded by weather-beaten desert. Tenacious cactus bloom in sublime southwestern sun, and species diversity is the best in the country. This magical place is Big Bend...",
       "photo": {
         "credit": "NPS / B. Trester",
-        "alt": "Santa Elena Canyon."
+        "alt": "Santa Elena Canyon.",
+        "darkTop": true
       }
     },
     {
@@ -294,7 +297,8 @@
       "description": "High ancient sea ledges, deep rocky canyons, flowering cactus, and desert wildlife—treasures above the ground in the Chihuahuan Desert. Hidden beneath the surface are more than 119 caves—formed when sulfuric acid dissolved limestone leaving behind caverns of all sizes.",
       "photo": {
         "credit": "NPS / Michael Larson",
-        "alt": "Photo of Giant Dome and Twin Domes in the Big Room."
+        "alt": "Photo of Giant Dome and Twin Domes in the Big Room.",
+        "darkTop": true
       }
     },
     {
@@ -374,7 +378,8 @@
       "description": "Astonishing biodiversity exists in Congaree National Park, the largest intact expanse of old growth bottomland hardwood forest remaining in the southeastern United States. Waters from the Congaree and Wateree Rivers sweep through the floodplain, carrying nutrients and sediments that nourish and rejuvenate this ecosystem and support the growth of national and state champion trees.",
       "photo": {
         "credit": "NPS Photo",
-        "alt": "A view of a bottomland/floodplain forest, with wide based cypress and tupelo trees, cypress knees."
+        "alt": "A view of a bottomland/floodplain forest, with wide based cypress and tupelo trees, cypress knees.",
+        "darkTop": true
       }
     },
     {
@@ -425,7 +430,8 @@
       "description": "Though a short distance from the urban areas of Cleveland and Akron, Cuyahoga Valley National Park seems worlds away. The park is a refuge for native plants and wildlife, and provides routes of discovery for visitors. The winding Cuyahoga River gives way to deep forests, rolling hills, and open farmlands. Walk or ride the Towpath Trail to follow the historic route of the Ohio & Erie Canal.",
       "photo": {
         "credit": "NPS Photo / D.J. Reiser",
-        "alt": "Viewed from above, people stand on a platform near frothy white water falling over a rocky ledge."
+        "alt": "Viewed from above, people stand on a platform near frothy white water falling over a rocky ledge.",
+        "darkTop": true
       }
     },
     {
@@ -479,7 +485,8 @@
       "description": "Denali is six million acres of wild land, bisected by one ribbon of road. Travelers along it see the relatively low-elevation taiga forest give way to high alpine tundra and snowy mountains, culminating in North America's tallest peak, 20,310' Mount McKinley. Wild animals large and small roam un-fenced lands, living as they have for ages. Solitude, tranquility and wilderness await.",
       "photo": {
         "credit": "NPS Photo / Nathan Kostegian",
-        "alt": "Snowy mountains reflected in a pond."
+        "alt": "Snowy mountains reflected in a pond.",
+        "darkTop": true
       }
     },
     {
@@ -534,7 +541,8 @@
       "description": "Established in 1947 as the first national park created for its biodiversity, Everglades National Park protects 1.5 million acres of wetland, forest, and marine habitats and the native plants and animals that call it home. With several international designations, the park provides a major source of drinking water for local residents of South Florida and recreational opportunities for all.",
       "photo": {
         "credit": "NPS Photo by Nathanael Hartman",
-        "alt": "A dark sky gives way to a grassy view with a small pool of water in the center."
+        "alt": "A dark sky gives way to a grassy view with a small pool of water in the center.",
+        "darkTop": true
       }
     },
     {
@@ -1107,7 +1115,8 @@
       "description": "Lassen Volcanic National Park is home to steaming fumaroles, meadows freckled with wildflowers, clear mountain lakes, and numerous volcanoes. Jagged peaks tell the story of its eruptive past while hot water continues to shape the land.",
       "photo": {
         "credit": "NPS Photo / Scott Arnaz",
-        "alt": "A frozen lake below snow-covered trees and peak."
+        "alt": "A frozen lake below snow-covered trees and peak.",
+        "darkTop": true
       }
     },
     {
@@ -1133,7 +1142,8 @@
       "description": "Rolling hills, deep river valleys, and the world's longest known cave system. Mammoth Cave National Park is home to thousands of years of human history and a rich diversity of plant and animal life, earning it the title of UNESCO World Heritage Site and International Biosphere Region.",
       "photo": {
         "credit": "NPS Photo / J. Cooper",
-        "alt": "Looking out from a large cave entrance with falling water and green trees shown over the entrance."
+        "alt": "Looking out from a large cave entrance with falling water and green trees shown over the entrance.",
+        "darkTop": true
       }
     },
     {
@@ -1315,7 +1325,8 @@
       "description": "A landscape where deep time lies fully on display, Petrified Forest National Park blends colorful badlands, vast grasslands, and one of the world’s largest and most vivid collections of petrified wood. Spanning more than 200 million years of geologic history, the park protects ancient fossils, ancestral Puebloan sites, habitat for desert animals, and a sweeping stretch of historic Route 66.",
       "photo": {
         "credit": "NPS Photo/Andrew V. Kearns",
-        "alt": "Many petrified logs lay on the ground and on eroded pedestals of clay."
+        "alt": "Many petrified logs lay on the ground and on eroded pedestals of clay.",
+        "darkTop": true
       }
     },
     {
@@ -1395,7 +1406,8 @@
       "description": "Rocky Mountain National Park's 415 square miles (265,807 acres) encompasses a spectacular range of mountain environments. From meadows found in the montane life zone to glistening alpine lakes and up to the towering mountain peaks, there is something for everyone to discover. Along the way explore over 300 miles of hiking trails and incredible wildlife viewing.",
       "photo": {
         "credit": "NPS",
-        "alt": "Notchtop mountain with a frozen lake in the foreground."
+        "alt": "Notchtop mountain with a frozen lake in the foreground.",
+        "darkTop": true
       }
     },
     {
@@ -1449,7 +1461,8 @@
       "description": "Huge mountains, rugged foothills, deep canyons, vast caverns, and the world’s largest trees exemplify the diversity of landscapes, life, and beauty here. Explore these pages to plan your visit or to learn about the plants and animals here and the threats they face. Ancient giant sequoias may seem invincible, but they, too are vulnerable.",
       "photo": {
         "credit": "NPS",
-        "alt": "Five large sequoias lined up horizontally in the forest with slightly burned bases."
+        "alt": "Five large sequoias lined up horizontally in the forest with slightly burned bases.",
+        "darkTop": true
       }
     },
     {
@@ -1553,7 +1566,8 @@
       "description": "Voyageurs National Park spans 218,000 acres of lakes, forests, and streams in northern Minnesota. Established in 1975, the park is named after the French-Canadian Voyageurs who once navigated these abundant waters. Voyageurs National Park provides exceptional opportunities for recreation and exploration amidst landscapes rich in natural beauty, history, and cultural heritage.",
       "photo": {
         "credit": "NPS Photo / Billy Flynn",
-        "alt": "Photograph of lake in distance viewed through trees."
+        "alt": "Photograph of lake in distance viewed through trees.",
+        "darkTop": true
       }
     },
     {

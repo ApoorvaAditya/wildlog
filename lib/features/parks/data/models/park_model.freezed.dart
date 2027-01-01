@@ -373,7 +373,7 @@ $ParkPhotoModelCopyWith<$Res>? get photo {
 /// @nodoc
 mixin _$ParkPhotoModel {
 
- String get credit; String get alt;
+ String get credit; String get alt; bool get darkTop;
 /// Create a copy of ParkPhotoModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -387,20 +387,20 @@ $ParkPhotoModelCopyWith<ParkPhotoModel> get copyWith => _$ParkPhotoModelCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as ParkPhotoModel;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ParkPhotoModel&&(identical(other.credit, _this.credit) || other.credit == _this.credit)&&(identical(other.alt, _this.alt) || other.alt == _this.alt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ParkPhotoModel&&(identical(other.credit, _this.credit) || other.credit == _this.credit)&&(identical(other.alt, _this.alt) || other.alt == _this.alt)&&(identical(other.darkTop, _this.darkTop) || other.darkTop == _this.darkTop));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ParkPhotoModel;
-  return Object.hash(runtimeType,_this.credit,_this.alt);
+  return Object.hash(runtimeType,_this.credit,_this.alt,_this.darkTop);
 }
 
 @override
 String toString() {
   final _this = this as ParkPhotoModel;
-  return 'ParkPhotoModel(credit: ${_this.credit}, alt: ${_this.alt})';
+  return 'ParkPhotoModel(credit: ${_this.credit}, alt: ${_this.alt}, darkTop: ${_this.darkTop})';
 }
 
 
@@ -411,7 +411,7 @@ abstract mixin class $ParkPhotoModelCopyWith<$Res>  {
   factory $ParkPhotoModelCopyWith(ParkPhotoModel value, $Res Function(ParkPhotoModel) _then) = _$ParkPhotoModelCopyWithImpl;
 @useResult
 $Res call({
- String credit, String alt
+ String credit, String alt, bool darkTop
 });
 
 
@@ -428,11 +428,12 @@ class _$ParkPhotoModelCopyWithImpl<$Res>
 
 /// Create a copy of ParkPhotoModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? credit = null,Object? alt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? credit = null,Object? alt = null,Object? darkTop = null,}) {
   return _then(ParkPhotoModel(
 credit: null == credit ? _self.credit : credit // ignore: cast_nullable_to_non_nullable
 as String,alt: null == alt ? _self.alt : alt // ignore: cast_nullable_to_non_nullable
-as String,
+as String,darkTop: null == darkTop ? _self.darkTop : darkTop // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -517,10 +518,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String credit,  String alt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String credit,  String alt,  bool darkTop)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ParkPhotoModel() when $default != null:
-return $default(_that.credit,_that.alt);case _:
+return $default(_that.credit,_that.alt,_that.darkTop);case _:
   return orElse();
 
 }
@@ -538,10 +539,10 @@ return $default(_that.credit,_that.alt);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String credit,  String alt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String credit,  String alt,  bool darkTop)  $default,) {final _that = this;
 switch (_that) {
 case _ParkPhotoModel():
-return $default(_that.credit,_that.alt);case _:
+return $default(_that.credit,_that.alt,_that.darkTop);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -558,10 +559,10 @@ return $default(_that.credit,_that.alt);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String credit,  String alt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String credit,  String alt,  bool darkTop)?  $default,) {final _that = this;
 switch (_that) {
 case _ParkPhotoModel() when $default != null:
-return $default(_that.credit,_that.alt);case _:
+return $default(_that.credit,_that.alt,_that.darkTop);case _:
   return null;
 
 }
@@ -573,11 +574,12 @@ return $default(_that.credit,_that.alt);case _:
 @JsonSerializable()
 
 class _ParkPhotoModel extends ParkPhotoModel {
-  const _ParkPhotoModel({required this.credit, required this.alt}): super._();
+  const _ParkPhotoModel({required this.credit, required this.alt, this.darkTop = false}): super._();
   factory _ParkPhotoModel.fromJson(Map<String, dynamic> json) => _$ParkPhotoModelFromJson(json);
 
 @override final  String credit;
 @override final  String alt;
+@override@JsonKey() final  bool darkTop;
 
 /// Create a copy of ParkPhotoModel
 /// with the given fields replaced by the non-null parameter values.
@@ -592,18 +594,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ParkPhotoModel&&(identical(other.credit, credit) || other.credit == credit)&&(identical(other.alt, alt) || other.alt == alt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ParkPhotoModel&&(identical(other.credit, credit) || other.credit == credit)&&(identical(other.alt, alt) || other.alt == alt)&&(identical(other.darkTop, darkTop) || other.darkTop == darkTop));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,credit,alt);
+    return Object.hash(runtimeType,credit,alt,darkTop);
 }
 
 @override
 String toString() {
-    return 'ParkPhotoModel(credit: $credit, alt: $alt)';
+    return 'ParkPhotoModel(credit: $credit, alt: $alt, darkTop: $darkTop)';
 }
 
 
@@ -614,7 +616,7 @@ abstract mixin class _$ParkPhotoModelCopyWith<$Res> implements $ParkPhotoModelCo
   factory _$ParkPhotoModelCopyWith(_ParkPhotoModel value, $Res Function(_ParkPhotoModel) _then) = __$ParkPhotoModelCopyWithImpl;
 @override @useResult
 $Res call({
- String credit, String alt
+ String credit, String alt, bool darkTop
 });
 
 
@@ -631,11 +633,12 @@ class __$ParkPhotoModelCopyWithImpl<$Res>
 
 /// Create a copy of ParkPhotoModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? credit = null,Object? alt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? credit = null,Object? alt = null,Object? darkTop = null,}) {
   return _then(_ParkPhotoModel(
 credit: null == credit ? _self.credit : credit // ignore: cast_nullable_to_non_nullable
 as String,alt: null == alt ? _self.alt : alt // ignore: cast_nullable_to_non_nullable
-as String,
+as String,darkTop: null == darkTop ? _self.darkTop : darkTop // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

@@ -113,12 +113,16 @@ abstract class ParkModel with _$ParkModel {
       );
 }
 
-/// What the park data file says about a park's picture.
+/// What the park data file says about a park's picture. [darkTop] is written
+/// only when its upper edge is dark.
 @freezed
 abstract class ParkPhotoModel with _$ParkPhotoModel {
   /// Creates a model from raw fields.
-  const factory({required String credit, required String alt}) =
-      _ParkPhotoModel;
+  const factory({
+    required String credit,
+    required String alt,
+    @Default(false) bool darkTop,
+  }) = _ParkPhotoModel;
 
   const new _();
 
@@ -127,7 +131,7 @@ abstract class ParkPhotoModel with _$ParkPhotoModel {
 
   /// The picture's facts, or `None` when either is empty or too long.
   Option<ParkPhoto> toDomain() =>
-      ParkPhoto.create(credit: credit, alt: alt).toOption();
+      ParkPhoto.create(credit: credit, alt: alt, isTopDark: darkTop).toOption();
 }
 
 /// A point as written in the park data file.

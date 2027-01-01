@@ -22,6 +22,7 @@ and one under each stamp would crowd out the pictures.
 
 ## Consequences
 
-- The park page still shows each photo's credit on the photo (ADR 26).
+- The park page still shows its photo's credit, as the last line of the page
+  (ADR 26).
 - Anywhere else that shows a park's photo small needs the same two things:
   the description for screen readers and the credit within reach.

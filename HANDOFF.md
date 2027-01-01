@@ -111,6 +111,7 @@ ADR 20, the globe, is superseded). Key points:
 | 16 | Status bar on home, milestone pictures, stamp animation, year switch |
 | 17 | The second Jan 1 feedback list (see below) |
 | 18 | Passport stats, photo-stamp years, visits trail with "Next time", plain strip above the park photo |
+| 19 | Photo behind the status bar again, its credit at the foot of the page, stats on a card in the theme's colours (not bone paper) |
 
 ## The shell (PR 13)
 
@@ -220,8 +221,8 @@ Short calendar names were declined: leave the calendar's names as they are.
 | 10 | One-time import of the spreadsheet | Done outside the app, straight into the visits store on the phone; nothing of it is in this public repo |
 | 11 | Rating | Removed; the ranking says it per park. Old stored visits with a rating still load |
 | 12 | Less space between the description and "Read more" | Done |
-| 13 | Photo credit by the photo | Done: on its faded foot, across from the park's name |
-| 14 | The photo's subject hidden by the top bar | Done: the whole photo is below the status bar, on the plain ground since PR 18 (no drawn-out sky), and it fades into the bar as it scrolls away |
+| 13 | Photo credit by the photo | Was on its faded foot; since PR 19 the last line of the page, as Apoorva did not like it there |
+| 14 | The photo's subject hidden by the top bar | Done: the whole photo is below the status bar and, since PR 19, melts into a blurred reflection of its sky behind the bar (`ParkPhotoHeader`), with no shade over it. The status bar icons go by `photo.darkTop`. It fades into the bar as it scrolls away |
 | 15 | Rank on the park page, "Visitation no." instead of "Park no." | Done |
 
 The new designs for forests and monuments are on the local branch
