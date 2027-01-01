@@ -16,6 +16,12 @@ void main() {
       'Need to go back',
       'Not visited',
     ]);
+    expect(ParkStatus.values.map((s) => s.shortLabel(l10n)), [
+      'Completed',
+      'Mostly',
+      'Go back',
+      'Not visited',
+    ]);
     final scheme = AppTheme.dark().colorScheme;
     expect(
       ParkStatus.completed.color(scheme),

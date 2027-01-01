@@ -15,6 +15,12 @@ Finder _stamp() => find.byWidgetPredicate(
   (w) => w is CustomPaint && w.painter is PerforatedPaperPainter,
 );
 
+StampRingPainter _ring(WidgetTester tester) => tester
+    .widgetList<CustomPaint>(find.byType(CustomPaint))
+    .map((paint) => paint.painter)
+    .whereType<StampRingPainter>()
+    .last;
+
 void main() {
   Future<List<ParkStatus>> pump(
     WidgetTester tester, {
@@ -103,6 +109,20 @@ void main() {
   });
 
   testWidgets('the stamp lands in the place pressed', (tester) async {
+    final knocks = <Object?>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'HapticFeedback.vibrate') knocks.add(call.arguments);
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
     final chosen = await pump(tester, status: ParkStatus.completed);
     expect(_stamp(), findsOneWidget);
     final gesture = await tester.press(find.text('Need to go back'));
@@ -120,23 +140,46 @@ void main() {
     );
     await gesture.up();
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 100));
-    expect(tester.hasRunningAnimations, isTrue);
-    await tester.pumpAndSettle();
     expect(chosen, [ParkStatus.needToGoBack]);
+    final place = placeOf(tester, 'Mostly complete').size;
+    Rect paper() => tester.getRect(_stamp().last);
+
+    // On its way down it is larger than its place, and the old one is going.
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(_stamp(), findsNWidgets(2));
+    expect(paper().width, greaterThan(place.width * 1.2));
+    expect(knocks, isEmpty);
+
+    // It hits the page: a knock, and a ring around it.
+    await tester.pump(const Duration(milliseconds: 160));
+    await tester.pump(const Duration(milliseconds: 60));
+    expect(knocks, ['HapticFeedbackType.mediumImpact']);
     expect(_stamp(), findsOneWidget);
+    expect(_ring(tester).progress, inExclusiveRange(0, 1));
+
+    await tester.pumpAndSettle();
+    expect(_stamp(), findsOneWidget);
+    expect(_ring(tester).progress, 1);
+    expect(paper().width, lessThan(place.width * 1.1));
+  });
+
+  testWidgets('a stamp that is there from the start does not land', (
+    tester,
+  ) async {
+    await pump(tester, status: ParkStatus.completed);
+    expect(tester.hasRunningAnimations, isFalse);
+    expect(_ring(tester).progress, 1);
   });
 
   testWidgets('with reduced motion it is there at once', (tester) async {
     await pump(tester, isStill: true);
-    await tester.tap(find.text('Completed'));
-    await tester.pump();
-    await tester.pump();
-    expect(_stamp(), findsOneWidget);
-    final fade = tester.widget<FadeTransition>(
-      find.ancestor(of: _stamp(), matching: find.byType(FadeTransition)).first,
-    );
-    expect(fade.opacity.value, 1);
+    for (final label in ['Completed', 'Mostly complete']) {
+      await tester.tap(find.text(label));
+      await tester.pump();
+      await tester.pump();
+      expect(_stamp(), findsOneWidget);
+      expect(_ring(tester).progress, 1);
+    }
   });
 
   testWidgets('is four radio buttons; a visit locks the last', (tester) async {
@@ -213,6 +256,20 @@ void main() {
       ),
       isTrue,
     );
+  });
+
+  test('the ring repaints only when it looks different', () {
+    final scheme = AppTheme.light().colorScheme;
+    StampRingPainter ring({Color? color, double radius = 16, double at = 0}) =>
+        StampRingPainter(
+          color: color ?? scheme.primary,
+          radius: radius,
+          progress: at,
+        );
+    expect(ring().shouldRepaint(ring()), isFalse);
+    expect(ring().shouldRepaint(ring(at: 0.5)), isTrue);
+    expect(ring().shouldRepaint(ring(radius: 8)), isTrue);
+    expect(ring().shouldRepaint(ring(color: scheme.surface)), isTrue);
   });
 
   test('the holes are bitten out of the edges', () {

@@ -13,6 +13,14 @@ extension ParkStatusPresentation on ParkStatus {
     ParkStatus.notVisited => l10n.parkStatusNotVisited,
   };
 
+  /// A name short enough for a quarter of a phone's width.
+  String shortLabel(AppLocalizations l10n) => switch (this) {
+    ParkStatus.completed => l10n.parkStatusCompleted,
+    ParkStatus.mostlyComplete => l10n.parkStatusMostlyCompleteShort,
+    ParkStatus.needToGoBack => l10n.parkStatusNeedToGoBackShort,
+    ParkStatus.notVisited => l10n.parkStatusNotVisited,
+  };
+
   /// The colour of this status's mark. Completed and mostly complete share
   /// blaze and differ by shape (see `StatusMark`).
   Color color(ColorScheme scheme) => switch (this) {

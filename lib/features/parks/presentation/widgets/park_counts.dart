@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
-import 'package:wildlog/design_system/app_card.dart';
+import 'package:wildlog/design_system/ui_style.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/domain/value_objects/park_status.dart';
@@ -12,8 +12,8 @@ import 'package:wildlog/l10n/l10n.dart';
 import 'package:wildlog/theme/theme_context.dart';
 
 /// The headline of the home screen: the parks visited out of all of them,
-/// huge, with their share, then a card for each of the four statuses, which
-/// lists the parks with it.
+/// huge, with their share, then a bar split by the four statuses, over the
+/// count of each, which lists the parks with it.
 class ParkCounts extends StatelessWidget {
   /// Creates the counts of [overview].
   const new({required this.overview, required this.onParkSelected, super.key});
@@ -24,11 +24,8 @@ class ParkCounts extends StatelessWidget {
   /// Called with the park the user tapped in a status's list.
   final ValueChanged<Park> onParkSelected;
 
-  /// The cards, two to a row.
-  static const List<List<ParkStatus>> _rows = [
-    [ParkStatus.completed, ParkStatus.mostlyComplete],
-    [ParkStatus.needToGoBack, ParkStatus.notVisited],
-  ];
+  /// From this share of the normal text size, the counts are two to a row.
+  static const double _wrapScale = 1.15;
 
   @override
   Widget build(BuildContext context) {
@@ -38,6 +35,13 @@ class ParkCounts extends StatelessWidget {
     final visited = overview.visitedCount;
     final share = visited / total;
     final muted = context.colorScheme.onSurfaceVariant;
+
+    final isWrapped =
+        MediaQuery.textScalerOf(context).scale(10) > 10 * _wrapScale;
+    const statuses = ParkStatus.values;
+    final rows = isWrapped
+        ? [statuses.sublist(0, 2), statuses.sublist(2)]
+        : [statuses];
 
     Future<void> list(ParkStatus status) async {
       final park = await showStatusParks(context, overview, status);
@@ -90,25 +94,75 @@ class ParkCounts extends StatelessWidget {
             ],
           ),
         ),
-        for (final row in _rows)
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: context.spacing.sm,
-              children: [
-                for (final status in row)
-                  Expanded(
-                    child: _Counter(
-                      status: status,
-                      count: counts[status] ?? 0,
-                      total: total,
-                      onTap: () => unawaited(list(status)),
-                    ),
+        _StatusBar(counts: counts),
+        for (final row in rows)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final status in row)
+                Expanded(
+                  child: _Counter(
+                    status: status,
+                    count: counts[status] ?? 0,
+                    total: total,
+                    onTap: () => unawaited(list(status)),
                   ),
-              ],
-            ),
+                ),
+            ],
           ),
       ],
+    );
+  }
+}
+
+/// All the parks as one bar, split by status. The counts below say the same.
+class _StatusBar extends StatelessWidget {
+  const new({required this.counts});
+
+  final Map<ParkStatus, int> counts;
+
+  static const double _height = 12;
+  static const double _gap = 3;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.colorScheme;
+    final shown = [
+      for (final status in ParkStatus.values)
+        if (counts[status] case final int count when count > 0) (status, count),
+    ];
+    const end = Radius.circular(_height / 2);
+    const joint = Radius.circular(2);
+    return ExcludeSemantics(
+      child: Row(
+        spacing: _gap,
+        children: [
+          for (final (index, (status, count)) in shown.indexed)
+            Expanded(
+              flex: count,
+              child: Container(
+                height: _height,
+                decoration: BoxDecoration(
+                  color: switch (status) {
+                    ParkStatus.completed ||
+                    ParkStatus.needToGoBack => status.color(scheme),
+                    // The same colour as completed, but less of it.
+                    ParkStatus.mostlyComplete =>
+                      status.color(scheme).withValues(alpha: 0.6),
+                    ParkStatus.notVisited => scheme.surfaceContainerHigh,
+                  },
+                  border: status == ParkStatus.notVisited
+                      ? Border.all(color: scheme.outlineVariant)
+                      : null,
+                  borderRadius: BorderRadiusDirectional.horizontal(
+                    start: index == 0 ? end : joint,
+                    end: index == shown.length - 1 ? end : joint,
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -138,43 +192,56 @@ class _Counter extends StatelessWidget {
       hint: l10n.parkStatusCardHint,
       onTap: onTap,
       excludeSemantics: true,
-      child: AppCard(
+      child: InkWell(
         onTap: onTap,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Row(
+        splashFactory: switch (UiStyle.of(context)) {
+          UiStyle.apple => NoSplash.splashFactory,
+          UiStyle.material => null,
+        },
+        borderRadius: BorderRadius.circular(12),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Padding(
+            padding: EdgeInsets.all(context.spacing.xs),
+            child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              spacing: context.spacing.sm,
               children: [
-                StatusMark(status: status),
-                Flexible(
-                  child: Text.rich(
-                    TextSpan(
-                      children: [
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    spacing: context.spacing.xs,
+                    children: [
+                      StatusMark(status: status, size: 12),
+                      Text.rich(
                         TextSpan(
-                          text: l10n.parksCountNumber(count),
-                          style: context.textTheme.headlineSmall,
+                          children: [
+                            TextSpan(
+                              text: l10n.parksCountNumber(count),
+                              style: context.textTheme.headlineSmall?.copyWith(
+                                fontSize: 20,
+                              ),
+                            ),
+                            const TextSpan(text: ' '),
+                            TextSpan(
+                              text: l10n.parksShare(share),
+                              style: context.textTheme.labelSmall?.copyWith(
+                                color: muted,
+                              ),
+                            ),
+                          ],
                         ),
-                        const TextSpan(text: '  '),
-                        TextSpan(
-                          text: l10n.parksShare(share),
-                          style: context.textTheme.labelMedium?.copyWith(
-                            color: muted,
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
+                ),
+                Text(
+                  status.shortLabel(l10n),
+                  textAlign: TextAlign.center,
+                  style: context.textTheme.bodySmall?.copyWith(color: muted),
                 ),
               ],
             ),
-            Text(
-              status.label(l10n),
-              textAlign: TextAlign.center,
-              style: context.textTheme.bodySmall?.copyWith(color: muted),
-            ),
-          ],
+          ),
         ),
       ),
     );

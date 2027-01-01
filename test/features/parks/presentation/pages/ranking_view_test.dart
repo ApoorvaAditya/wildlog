@@ -132,10 +132,6 @@ void main() {
     await pump(tester, state: rankedOf(['zion', 'american-samoa']));
 
     expect(find.text('Your ranking'), findsOneWidget);
-    expect(
-      find.text('Drag the handle to put your favorite first.'),
-      findsOneWidget,
-    );
     expect(find.text('UT ·\u{a0} Completed'), findsOneWidget);
     expect(find.text('3'), findsOneWidget);
     expect(top(tester, 'Zion'), lessThan(top(tester, 'American Samoa')));

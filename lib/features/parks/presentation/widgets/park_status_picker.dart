@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/design_system/app_icon.dart';
@@ -13,7 +15,8 @@ import 'package:wildlog/theme/theme_context.dart';
 
 /// The user's status for a park, as a stamp album: a place for each of the
 /// three ways of having been there, with the stamp in the chosen one, and
-/// "Not visited" as a line below. Screen readers get four radio buttons.
+/// "Not visited" as a line below. A new choice is stamped down. Screen
+/// readers get four radio buttons.
 class ParkStatusPicker extends StatelessWidget {
   /// Shows [status] and reports another choice to [onChanged]. With
   /// [hasVisits], "Not visited" cannot be chosen.
@@ -82,6 +85,9 @@ class ParkStatusPicker extends StatelessWidget {
   }
 }
 
+/// How round the corners of a place are.
+const double _radius = 16;
+
 /// What a pressed or focused place is tinted with.
 WidgetStateProperty<Color> _overlay(BuildContext context) {
   final ink = context.colorScheme.onSurface;
@@ -111,15 +117,63 @@ class _Place extends HookWidget {
   /// A stamp is never stuck quite straight.
   static const double _tilt = -3 * math.pi / 180;
 
-  /// How large the stamp is as it comes down.
-  static const double _drop = 1.25;
+  /// When the stamp meets the page, as a share of the landing.
+  static const double _hit = 0.4;
 
-  static const Duration _landing = Duration(milliseconds: 250);
+  static const Duration _landing = Duration(milliseconds: 500);
+
+  /// Larger and askew in the hand, then down, squashed by the blow, and back.
+  static final Animatable<double> _size = TweenSequence([
+    TweenSequenceItem(
+      tween: Tween<double>(
+        begin: 1.7,
+        end: 1,
+      ).chain(CurveTween(curve: Curves.easeInCubic)),
+      weight: _hit,
+    ),
+    TweenSequenceItem(tween: Tween(begin: 1, end: 0.92), weight: 0.12),
+    TweenSequenceItem(
+      tween: Tween<double>(
+        begin: 0.92,
+        end: 1,
+      ).chain(CurveTween(curve: Curves.easeOutBack)),
+      weight: 0.48,
+    ),
+  ]);
+  static final Animatable<double> _swing = Tween<double>(
+    begin: 9 * math.pi / 180,
+    end: 0,
+  ).chain(CurveTween(curve: const Interval(0, _hit, curve: Curves.easeIn)));
+  static final Animatable<double> _opacity = CurveTween(
+    curve: const Interval(0, _hit / 2),
+  );
+  static final Animatable<double> _ring = CurveTween(
+    curve: const Interval(_hit, 1, curve: Curves.easeOut),
+  );
 
   @override
   Widget build(BuildContext context) {
     final isPressed = useState(false);
     final isStill = MediaQuery.disableAnimationsOf(context);
+    final landing = useAnimationController(
+      duration: _landing,
+      initialValue: isChosen ? 1 : 0,
+    );
+    final wasChosen = usePrevious(isChosen);
+    useEffect(() {
+      if (wasChosen == null || wasChosen == isChosen) return null;
+      if (isStill) {
+        landing.value = isChosen ? 1 : 0;
+      } else if (isChosen) {
+        unawaited(_land(landing));
+      } else {
+        // Lifted straight off, without the blow played backwards.
+        landing
+          ..value = _hit
+          ..reverse();
+      }
+      return null;
+    }, [isChosen]);
     return MergeSemantics(
       child: Semantics(
         inMutuallyExclusiveGroup: true,
@@ -130,40 +184,47 @@ class _Place extends HookWidget {
           onHighlightChanged: (value) => isPressed.value = value,
           splashFactory: NoSplash.splashFactory,
           overlayColor: _overlay(context),
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(_radius),
           child: ExcludeSemantics(
             child: AnimatedScale(
               scale: isPressed.value ? 0.95 : 1,
-              duration: isStill ? Duration.zero : _landing ~/ 2,
+              duration: isStill ? Duration.zero : _landing ~/ 4,
               child: ConstrainedBox(
                 constraints: const BoxConstraints(
                   minHeight: ParkStatusPicker.placeHeight,
                 ),
-                child: AnimatedSwitcher(
-                  duration: isStill ? Duration.zero : _landing,
-                  switchInCurve: Curves.easeOut,
-                  layoutBuilder: (current, previous) => Stack(
+                child: AnimatedBuilder(
+                  animation: landing,
+                  builder: (context, _) => Stack(
                     fit: StackFit.passthrough,
-                    children: [...previous, ?current],
-                  ),
-                  transitionBuilder: (child, animation) => FadeTransition(
-                    opacity: animation,
-                    child: ScaleTransition(
-                      scale: Tween<double>(
-                        begin: child.key == const ValueKey(true) ? _drop : 1,
-                        end: 1,
-                      ).animate(animation),
-                      child: child,
-                    ),
-                  ),
-                  child: KeyedSubtree(
-                    key: ValueKey(isChosen),
-                    child: isChosen
-                        ? Transform.rotate(
-                            angle: isWide ? 0 : _tilt,
-                            child: _Stamp(status, isWide: isWide),
-                          )
-                        : _Empty(status, isWide: isWide),
+                    children: [
+                      if (landing.value < _hit) _Empty(status, isWide: isWide),
+                      if (landing.value > 0)
+                        CustomPaint(
+                          painter: StampRingPainter(
+                            color: context.colorScheme.onSurface,
+                            radius: _radius,
+                            progress: _ring.evaluate(landing),
+                          ),
+                          child: Opacity(
+                            opacity: _opacity.evaluate(landing),
+                            child: Transform(
+                              alignment: Alignment.center,
+                              transform:
+                                  Matrix4.rotationZ(
+                                    (isWide ? 0 : _tilt) +
+                                        _swing.evaluate(landing),
+                                  )..scaleByDouble(
+                                    _size.evaluate(landing),
+                                    _size.evaluate(landing),
+                                    1,
+                                    1,
+                                  ),
+                              child: _Stamp(status, isWide: isWide),
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
                 ),
               ),
@@ -172,6 +233,14 @@ class _Place extends HookWidget {
         ),
       ),
     );
+  }
+
+  /// Brings the stamp down, with a knock in the hand as it hits the page.
+  static Future<void> _land(AnimationController landing) async {
+    landing.value = 0;
+    await landing.animateTo(_hit, duration: _landing * _hit);
+    unawaited(HapticFeedback.mediumImpact());
+    await landing.animateTo(1, duration: _landing * (1 - _hit));
   }
 }
 
@@ -220,7 +289,7 @@ class _Empty extends StatelessWidget {
   Widget build(BuildContext context) => CustomPaint(
     painter: DashedPlacePainter(
       color: context.colorScheme.onSurfaceVariant,
-      radius: 16,
+      radius: _radius,
     ),
     child: _Face(
       isWide: isWide,
@@ -287,7 +356,7 @@ class _NotVisited extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final quiet = context.colorScheme.onSurfaceVariant;
-    final radius = BorderRadius.circular(16);
+    final radius = BorderRadius.circular(_radius);
     return MergeSemantics(
       child: Semantics(
         inMutuallyExclusiveGroup: true,

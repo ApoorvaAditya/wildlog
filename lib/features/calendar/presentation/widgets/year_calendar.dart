@@ -6,7 +6,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/design_system/adaptive_pop_up_button.dart';
-import 'package:wildlog/design_system/adaptive_segmented_control.dart';
+import 'package:wildlog/design_system/field_segmented_control.dart';
 import 'package:wildlog/features/calendar/domain/entities/visit_calendar.dart';
 import 'package:wildlog/features/calendar/presentation/widgets/day_parks_sheet.dart';
 import 'package:wildlog/features/calendar/presentation/widgets/month_card.dart';
@@ -128,6 +128,9 @@ class _Header extends StatelessWidget {
   final VisitCalendar calendar;
   final ValueChanged<int> onYearSelected;
 
+  /// The most years beside each other.
+  static const int _mostInRow = 4;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -145,7 +148,7 @@ class _Header extends StatelessWidget {
         children: [
           // One year is nothing to choose from: the months name it. A few
           // share the width; more go in a menu.
-          if (years.length > _YearSlot.values.length)
+          if (years.length > _mostInRow)
             Center(
               child: AdaptivePopUpButton<int>(
                 options: [
@@ -158,12 +161,12 @@ class _Header extends StatelessWidget {
               ),
             )
           else if (years.length > 1)
-            AdaptiveSegmentedControl<_YearSlot>(
-              values: _YearSlot.values.sublist(0, years.length),
-              selected: _YearSlot.values[years.indexOf(calendar.year)],
-              labelOf: (slot) => nameOf(years[slot.index]),
+            FieldSegmentedControl<int>(
+              values: years,
+              selected: calendar.year,
+              labelOf: nameOf,
               semanticLabel: l10n.calendarYearLabel,
-              onChanged: (slot) => onYearSelected(years[slot.index]),
+              onChanged: onYearSelected,
             ),
           if (calendar.parks.isEmpty)
             Semantics(
@@ -180,7 +183,3 @@ class _Header extends StatelessWidget {
     );
   }
 }
-
-/// The places in the row of years, for the segmented control, which chooses
-/// among the values of an enum.
-enum _YearSlot { first, second, third, fourth }

@@ -31,6 +31,7 @@ Short records of the decisions this template is built on: what the situation was
 | 25 | [The ranking shows every visited park](0025-the-ranking-shows-every-visited-park.md) |
 | 26 | [Park photos and descriptions are bundled](0026-park-photos-and-descriptions-are-bundled.md) |
 | 27 | [Sheets, notices and tabs behave like the platform](0027-sheets-notices-and-tabs-behave-like-the-platform.md) |
+| 28 | [A segmented choice is drawn in the app's look](0028-a-segmented-choice-is-drawn-in-the-apps-look.md) |
 
 ## Adding one
 

@@ -97,3 +97,48 @@ class DashedPlacePainter extends CustomPainter {
   bool shouldRepaint(DashedPlacePainter oldDelegate) =>
       oldDelegate.color != color || oldDelegate.radius != radius;
 }
+
+/// The knock of a stamp on the page: an outline that runs out from the edges
+/// of the canvas and is gone at the end.
+class StampRingPainter extends CustomPainter {
+  /// Creates the painter, drawing in [color] around corners of [radius].
+  const new({
+    required this.color,
+    required this.radius,
+    required this.progress,
+  });
+
+  /// The colour of the ring as it starts.
+  final Color color;
+
+  /// How round the corners are.
+  final double radius;
+
+  /// How far it has run, from 0 to 1. Nothing is drawn at either end.
+  final double progress;
+
+  /// How far outside the canvas the ring ends.
+  static const double reach = 12;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (progress <= 0 || progress >= 1) return;
+    final spread = reach * progress;
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        (Offset.zero & size).inflate(spread),
+        Radius.circular(radius + spread),
+      ),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3 * (1 - progress)
+        ..color = color.withValues(alpha: 0.5 * (1 - progress)),
+    );
+  }
+
+  @override
+  bool shouldRepaint(StampRingPainter oldDelegate) =>
+      oldDelegate.progress != progress ||
+      oldDelegate.color != color ||
+      oldDelegate.radius != radius;
+}

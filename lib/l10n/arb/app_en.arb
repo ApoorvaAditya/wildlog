@@ -164,6 +164,14 @@
   "@parkStatusNotVisited": {
     "description": "Park status: not been there yet."
   },
+  "parkStatusMostlyCompleteShort": "Mostly",
+  "@parkStatusMostlyCompleteShort": {
+    "description": "Mostly complete, shortened to fit a quarter of a phone's width on the home screen."
+  },
+  "parkStatusNeedToGoBackShort": "Go back",
+  "@parkStatusNeedToGoBackShort": {
+    "description": "Need to go back, shortened to fit a quarter of a phone's width on the home screen."
+  },
   "parkStatusSection": "Your status",
   "@parkStatusSection": {
     "description": "Header of the status choices on a park page."
@@ -250,7 +258,7 @@
   },
   "parkStatusCardHint": "Lists these parks",
   "@parkStatusCardHint": {
-    "description": "Screen reader hint of a status card on the home screen."
+    "description": "Screen reader hint of a status's count on the home screen."
   },
   "parkStatusListEmpty": "No parks have this status.",
   "@parkStatusListEmpty": {
@@ -749,7 +757,7 @@
   },
   "parkStatusCountShare": "{status}: {count}, {share}",
   "@parkStatusCountShare": {
-    "description": "Screen reader text for a status card, e.g. \"Completed: 12, 18%\".",
+    "description": "Screen reader text for a status's count, e.g. \"Completed: 12, 18%\".",
     "placeholders": {
       "status": {
         "type": "String"
@@ -884,13 +892,9 @@
   "@rankingYourTitle": {
     "description": "Heading above the parks the user has been to, in their order"
   },
-  "rankingHelp": "Drag the handle to put your favorite first.",
-  "@rankingHelp": {
-    "description": "Says how to reorder the ranking"
-  },
   "rankingEmpty": "Parks you've been to show up here. Set a park's status or log a visit to add one.",
   "@rankingEmpty": {
-    "description": "Shown instead of the help while the user has been to no park"
+    "description": "Shown while the user has been to no park"
   },
   "rankingRankNumber": "{rank}",
   "@rankingRankNumber": {

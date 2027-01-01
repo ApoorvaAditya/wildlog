@@ -16,6 +16,7 @@ import 'package:wildlog/features/parks/presentation/bloc/parks_bloc.dart';
 import 'package:wildlog/features/parks/presentation/map/country_map.dart';
 import 'package:wildlog/features/parks/presentation/map/park_map_layout.dart';
 import 'package:wildlog/features/parks/presentation/pages/home_view.dart';
+import 'package:wildlog/features/parks/presentation/widgets/park_counts.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_list.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_map.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_picker.dart';
@@ -75,8 +76,10 @@ void main() {
     expect(find.text('United States'), findsOneWidget);
     expect(find.text('2 / 3  67%', findRichText: true), findsOneWidget);
     expect(find.text('parks visited'), findsOneWidget);
-    // A status card's count and share share a line.
-    expect(find.text('1  33%', findRichText: true), findsNWidgets(3));
+    // A status's count and share share a line.
+    expect(find.text('1 33%', findRichText: true), findsNWidgets(3));
+    expect(find.text('Mostly'), findsOneWidget);
+    expect(find.text('Go back'), findsOneWidget);
     expect(find.bySemanticsLabel('2 of 3 parks visited, 67%'), findsOneWidget);
     expect(find.bySemanticsLabel('Completed: 1, 33%'), findsOneWidget);
     expect(find.bySemanticsLabel('Mostly complete: 0, 0%'), findsOneWidget);
@@ -92,9 +95,72 @@ void main() {
     semantics.dispose();
   });
 
-  testWidgets('a status card lists its parks, and a tap opens one', (
-    tester,
-  ) async {
+  for (final (name, statuses, shares) in [
+    (
+      'three statuses, a park each',
+      {'zion': ParkStatus.completed, 'yosemite': ParkStatus.needToGoBack},
+      [1, 1, 1],
+    ),
+    (
+      'two parks of three mostly complete',
+      {
+        'zion': ParkStatus.mostlyComplete,
+        'yosemite': ParkStatus.mostlyComplete,
+      },
+      [2, 1],
+    ),
+  ]) {
+    testWidgets('the bar is split by status: $name', (tester) async {
+      await pumpParksPage(
+        tester,
+        home(),
+        bloc: parksBlocWith(loadedOf(statuses)),
+      );
+      final counts = find.byType(ParkCounts);
+      final parts = find.descendant(
+        of: counts,
+        matching: find.byType(Container),
+      );
+      final widths = [for (final part in parts.evaluate()) part.size!.width];
+      expect(widths, hasLength(shares.length));
+      for (final (i, share) in shares.indexed) {
+        expect(
+          widths[i] / widths.last,
+          moreOrLessEquals(share / shares.last, epsilon: 0.01),
+        );
+      }
+      // It fills the width.
+      expect(tester.getRect(parts.first).left, tester.getRect(counts).left);
+      expect(
+        tester.getRect(parts.last).right,
+        moreOrLessEquals(tester.getRect(counts).right),
+      );
+    });
+  }
+
+  for (final (scale, rows) in [(1.0, 1), (2.0, 2)]) {
+    testWidgets('the counts take $rows row(s) at $scale x text', (
+      tester,
+    ) async {
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      await pumpParksPage(tester, home(), bloc: parksBlocWith(loaded));
+      final tops = {
+        for (final label in ['Completed', 'Mostly', 'Go back', 'Not visited'])
+          tester
+              .getTopLeft(
+                find.descendant(
+                  of: find.byType(ParkCounts),
+                  matching: find.text(label),
+                ),
+              )
+              .dy,
+      };
+      expect(tops, hasLength(rows));
+    });
+  }
+
+  testWidgets('a status lists its parks, and a tap opens one', (tester) async {
     final visited = <String>[];
     await pumpParksPage(
       tester,
@@ -141,7 +207,7 @@ void main() {
     expect(visited, isEmpty);
   });
 
-  testWidgets('screen readers can open a status card', (tester) async {
+  testWidgets('screen readers can open the list of a status', (tester) async {
     final semantics = tester.ensureSemantics();
     await pumpParksPage(tester, home(), bloc: parksBlocWith(loaded));
     final card = find.bySemanticsLabel('Completed: 1, 33%');

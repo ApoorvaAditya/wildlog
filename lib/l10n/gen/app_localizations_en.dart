@@ -148,6 +148,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get parkStatusNotVisited => 'Not visited';
 
   @override
+  String get parkStatusMostlyCompleteShort => 'Mostly';
+
+  @override
+  String get parkStatusNeedToGoBackShort => 'Go back';
+
+  @override
   String get parkStatusSection => 'Your status';
 
   @override
@@ -756,9 +762,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rankingYourTitle => 'Your ranking';
-
-  @override
-  String get rankingHelp => 'Drag the handle to put your favorite first.';
 
   @override
   String get rankingEmpty =>

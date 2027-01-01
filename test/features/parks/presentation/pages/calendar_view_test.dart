@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:wildlog/design_system/adaptive_buttons.dart';
 import 'package:wildlog/design_system/adaptive_pop_up_button.dart';
-import 'package:wildlog/design_system/adaptive_segmented_control.dart';
+import 'package:wildlog/design_system/field_segmented_control.dart';
 import 'package:wildlog/design_system/grouped_list.dart';
 import 'package:wildlog/features/calendar/presentation/widgets/month_card.dart';
 import 'package:wildlog/features/calendar/presentation/widgets/week_row.dart';
@@ -169,8 +169,6 @@ void main() {
 
       expect(find.text('January 2026'), findsOneWidget);
       expect(_bar('Zion'), findsOneWidget);
-      // The stand-in for the native control finishes on a timer.
-      await tester.pump(const Duration(seconds: 1));
     });
   }
 
@@ -182,9 +180,7 @@ void main() {
       ],
     );
 
-    final control = find.byWidgetPredicate(
-      (widget) => widget is AdaptiveSegmentedControl,
-    );
+    final control = find.byType(FieldSegmentedControl<int>);
     expect(tester.getSize(control).width, _phone.width - 32);
     final segments = [
       for (final year in ['2023', '2024', '2025', '2027'])

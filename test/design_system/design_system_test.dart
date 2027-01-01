@@ -1,11 +1,11 @@
 import 'package:cupertino_native_better/cupertino_native_better.dart'
-    show CNButton, CNButtonStyle, CNSegmentedControl;
+    show CNButton, CNButtonStyle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/design_system/adaptive_buttons.dart';
 import 'package:wildlog/design_system/adaptive_pop_up_button.dart';
-import 'package:wildlog/design_system/adaptive_segmented_control.dart';
 import 'package:wildlog/design_system/app_icon.dart';
+import 'package:wildlog/design_system/field_segmented_control.dart';
 import 'package:wildlog/design_system/ui_style.dart';
 
 import '../helpers/pump_app.dart';
@@ -270,44 +270,98 @@ void main() {
     }
   });
 
-  group('AdaptiveSegmentedControl', () {
-    AdaptiveSegmentedControl<_Choice> control(
-      ValueChanged<_Choice> onChanged,
-    ) => AdaptiveSegmentedControl<_Choice>(
-      values: _Choice.values,
-      selected: _Choice.b,
-      labelOf: (c) => c.name.toUpperCase(),
-      semanticLabel: 'Choice',
-      onChanged: onChanged,
-    );
-
-    testWidgets('Material: tapping a segment reports its value', (
-      tester,
-    ) async {
-      _Choice? picked;
-      await pumpOn(tester, TargetPlatform.android, control((c) => picked = c));
-      await tester.tap(find.text('C'));
-      expect(picked, _Choice.c);
-    });
-
-    testWidgets('iOS: native control with labels and selection', (
-      tester,
-    ) async {
-      _Choice? picked;
-      await pumpOn(tester, TargetPlatform.iOS, control((c) => picked = c));
-      final native = tester.widget<CNSegmentedControl>(
-        find.byType(CNSegmentedControl),
+  group('FieldSegmentedControl', () {
+    Future<List<_Choice>> pump(
+      WidgetTester tester, {
+      List<_Choice> values = _Choice.values,
+      bool isStill = false,
+    }) async {
+      final picked = <_Choice>[];
+      var selected = _Choice.b;
+      await pumpOn(
+        tester,
+        TargetPlatform.iOS,
+        Builder(
+          builder: (context) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(disableAnimations: isStill),
+            child: StatefulBuilder(
+              builder: (context, setState) => FieldSegmentedControl<_Choice>(
+                values: values,
+                selected: selected,
+                labelOf: (c) => c.name.toUpperCase(),
+                semanticLabel: 'Choice',
+                onChanged: (value) => setState(() {
+                  picked.add(value);
+                  selected = value;
+                }),
+              ),
+            ),
+          ),
+        ),
       );
-      expect(native.labels, ['A', 'B', 'C']);
-      expect(native.selectedIndex, 1);
-      expect(native.semanticLabel, 'Choice');
-      native.onValueChanged(2);
-      expect(picked, _Choice.c);
-    });
-  });
+      return picked;
+    }
 
-  test('the segmented control height depends on native vs fallback', () {
-    expect(AdaptiveSegmentedControl.appleHeight(nativeControls: true), 32);
-    expect(AdaptiveSegmentedControl.appleHeight(nativeControls: false), 48);
+    double raisedAt(WidgetTester tester) => tester
+        .getCenter(
+          find.descendant(
+            of: find.byType(FractionallySizedBox),
+            matching: find.byType(DecoratedBox),
+          ),
+        )
+        .dx;
+
+    testWidgets('the raised part moves to the value tapped', (tester) async {
+      final picked = await pump(tester);
+      double centerOf(String label) => tester.getCenter(find.text(label)).dx;
+      expect(raisedAt(tester), moreOrLessEquals(centerOf('B'), epsilon: 1));
+      await tester.tap(find.text('C'));
+      await tester.pumpAndSettle();
+      expect(picked, [_Choice.c]);
+      expect(raisedAt(tester), moreOrLessEquals(centerOf('C'), epsilon: 1));
+    });
+
+    testWidgets('with reduced motion it is there at once', (tester) async {
+      await pump(tester, isStill: true);
+      await tester.tap(find.text('A'));
+      await tester.pump();
+      await tester.pump();
+      expect(
+        raisedAt(tester),
+        moreOrLessEquals(tester.getCenter(find.text('A')).dx, epsilon: 1),
+      );
+    });
+
+    testWidgets('one value fills it', (tester) async {
+      await pump(tester, values: [_Choice.b]);
+      expect(tester.takeException(), isNull);
+      expect(
+        raisedAt(tester),
+        moreOrLessEquals(tester.getCenter(find.text('B')).dx, epsilon: 1),
+      );
+    });
+
+    testWidgets('is a group of exclusive buttons, big enough to tap', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await pump(tester);
+      expect(find.bySemanticsLabel('Choice'), findsOneWidget);
+      for (final label in ['A', 'B', 'C']) {
+        expect(
+          tester.getSemantics(find.text(label)),
+          isSemantics(
+            label: label,
+            isButton: true,
+            isSelected: label == 'B',
+            isInMutuallyExclusiveGroup: true,
+            hasTapAction: true,
+          ),
+        );
+      }
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+      semantics.dispose();
+    });
   });
 }
