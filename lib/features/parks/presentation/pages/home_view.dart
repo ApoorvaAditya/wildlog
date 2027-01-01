@@ -15,6 +15,7 @@ import 'package:wildlog/features/parks/presentation/widgets/park_counts.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_list.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_map.dart';
 import 'package:wildlog/features/parks/presentation/widgets/parks_status_views.dart';
+import 'package:wildlog/features/stats/presentation/widgets/share_map_button.dart';
 import 'package:wildlog/features/stats/presentation/widgets/stats_section.dart';
 import 'package:wildlog/features/visits/presentation/bloc/visits_bloc.dart';
 import 'package:wildlog/l10n/l10n.dart';
@@ -33,6 +34,7 @@ class HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MainScaffold(
     tab: MainTab.map,
+    actions: [ShareMapButton(share: share)],
     slivers: [
       BlocBuilder<ParksBloc, ParksState>(
         builder: (context, state) => switch (state) {
@@ -40,10 +42,7 @@ class HomeView extends StatelessWidget {
             hasScrollBody: false,
             child: ParksLoadingView(),
           ),
-          ParksLoaded(:final overview) => _Home(
-            overview: overview,
-            share: share,
-          ),
+          ParksLoaded(:final overview) => _Home(overview: overview),
           ParksError(:final failure) => SliverFillRemaining(
             hasScrollBody: false,
             child: ParksErrorView(failure: failure),
@@ -55,10 +54,9 @@ class HomeView extends StatelessWidget {
 }
 
 class _Home extends HookWidget {
-  const new({required this.overview, required this.share});
+  const new({required this.overview});
 
   final ParkOverview overview;
-  final ShareService share;
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +72,7 @@ class _Home extends HookWidget {
     return SliverList.list(
       children: [
         SizedBox(height: context.spacing.md),
-        ParkCounts(overview: overview),
+        ParkCounts(overview: overview, onParkSelected: open),
         SizedBox(height: context.spacing.md),
         switch (mapLayout) {
           Some(value: final mapLayout) => ParkMap(
@@ -85,7 +83,7 @@ class _Home extends HookWidget {
           None() => ParkList(overview: overview, onParkSelected: open),
         },
         SectionHeading(context.l10n.statsSection),
-        StatsSection(overview: overview, share: share),
+        StatsSection(overview: overview),
       ],
     );
   }

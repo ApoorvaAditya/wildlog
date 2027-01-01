@@ -180,7 +180,6 @@ void main() {
                     overview: overviewOf(const {
                       'zion': ParkStatus.needToGoBack,
                     }),
-                    share: FakeShareService(),
                   ),
                 ),
               ),
