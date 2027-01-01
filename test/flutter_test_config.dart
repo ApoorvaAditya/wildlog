@@ -6,11 +6,15 @@ import 'package:leak_tracker_flutter_testing/leak_tracker_flutter_testing.dart';
 /// Runs before every test file.
 ///
 /// Golden tests use alchemist's CI mode only: text is drawn as solid blocks,
-/// so goldens are identical on macOS, Linux and Windows. Platform goldens
+/// so goldens hardly differ between operating systems. Platform goldens
 /// (real fonts) differ per OS and are disabled.
 ///
 /// Regenerate after intentional UI changes:
 /// `fvm flutter test --update-goldens --tags golden`
+///
+/// CI's Linux has the last word: the edges of curves can come out a shade
+/// apart elsewhere. If `verify` fails on those alone, commit the
+/// `*_testImage.png` files from its `golden-failures` artifact.
 Future<void> testExecutable(FutureOr<void> Function() testMain) {
   // Every widget test fails if it leaves behind a controller, focus node or
   // other disposable object that was never disposed, or one that is disposed
