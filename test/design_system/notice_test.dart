@@ -38,6 +38,10 @@ void main() {
     expect(find.byType(CupertinoAlertDialog), findsOneWidget);
     expect(find.byType(SnackBar), findsNothing);
 
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+    expect(find.byType(CupertinoAlertDialog), findsOneWidget);
+
     await tester.tap(find.widgetWithText(CupertinoDialogAction, 'OK'));
     await tester.pumpAndSettle();
     expect(find.byType(CupertinoAlertDialog), findsNothing);

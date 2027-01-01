@@ -82,9 +82,8 @@ class _Wheels extends HookWidget {
             ),
           ),
         ),
-        SafeArea(
-          top: false,
-          minimum: EdgeInsets.symmetric(vertical: context.spacing.md),
+        Padding(
+          padding: EdgeInsets.symmetric(vertical: context.spacing.md),
           child: AdaptiveButton(
             label: context.l10n.doneButtonLabel,
             onPressed: () => Navigator.pop(context, picked.value),

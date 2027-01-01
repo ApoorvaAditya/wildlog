@@ -68,7 +68,13 @@ class _Sheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final sides = EdgeInsets.symmetric(horizontal: context.spacing.md);
     final header = Padding(
-      padding: EdgeInsets.only(bottom: context.spacing.sm),
+      // The close button's circle is smaller than its tap target, which takes
+      // up the difference: its edge lines up with the content's.
+      padding: EdgeInsetsDirectional.only(
+        start: context.spacing.md,
+        end: context.spacing.md - GlyphButton.filledInset,
+        bottom: context.spacing.sm,
+      ),
       child: Row(
         spacing: context.spacing.sm,
         children: [
@@ -94,20 +100,25 @@ class _Sheet extends StatelessWidget {
     );
     final body = scrollable
         ? SingleChildScrollView(
-            padding: sides + bottom,
+            padding: bottom,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [header, child],
+              children: [
+                header,
+                Padding(padding: sides, child: child),
+              ],
             ),
           )
         : Padding(
-            padding: sides + bottom,
+            padding: bottom,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 header,
-                Flexible(child: child),
+                Flexible(
+                  child: Padding(padding: sides, child: child),
+                ),
               ],
             ),
           );

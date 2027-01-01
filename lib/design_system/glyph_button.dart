@@ -37,6 +37,11 @@ class GlyphButton extends StatelessWidget {
   /// Width and height of the tap target.
   static const double size = 48;
 
+  static const double _circle = 32;
+
+  /// How far inside the tap target the round ground of a filled button is.
+  static const double filledInset = (size - _circle) / 2;
+
   @override
   Widget build(BuildContext context) {
     final glyph = Icon(
@@ -53,7 +58,7 @@ class GlyphButton extends StatelessWidget {
                   color: context.colorScheme.onSurface.withValues(alpha: 0.1),
                   shape: const CircleBorder(),
                 ),
-                child: SizedBox.square(dimension: 32, child: glyph),
+                child: SizedBox.square(dimension: _circle, child: glyph),
               )
             : glyph,
       ),

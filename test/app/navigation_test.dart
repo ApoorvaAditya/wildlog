@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:wildlog/app/app_router.dart';
+import 'package:wildlog/app/not_found_page.dart';
 import 'package:wildlog/design_system/field_tab_bar.dart';
 import 'package:wildlog/di/injection.dart';
 import 'package:wildlog/features/offline_data/presentation/bloc/offline_data_bloc.dart';
@@ -126,6 +127,21 @@ void main() {
         expect(tester.getTopLeft(find.byType(HomeView)), Offset.zero);
       });
     }
+
+    testWidgets('an unknown location slides in like any page, and leads home', (
+      tester,
+    ) async {
+      final router = await pump(tester, TargetPlatform.iOS);
+      router.push<void>('/nowhere').ignore();
+      await halfway(tester);
+
+      expect(tester.getTopLeft(find.byType(NotFoundPage)).dx, greaterThan(0));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Go to home'));
+      await tester.pumpAndSettle();
+      expect(find.byType(NotFoundPage), findsNothing);
+      expect(find.byType(HomeView), findsOneWidget);
+    });
 
     testWidgets('a new visit rises from the bottom, and no swipe from the '
         'edge throws it away', (tester) async {

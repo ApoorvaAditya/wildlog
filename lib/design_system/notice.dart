@@ -29,6 +29,8 @@ void _alert(BuildContext context, String message) {
   }
   final alert = CupertinoDialogRoute<void>(
     context: context,
+    // Only OK puts an alert away.
+    barrierDismissible: false,
     builder: (context) => CupertinoAlertDialog(
       title: Text(message),
       actions: [
