@@ -144,6 +144,11 @@ void main() {
     );
     expect(canada.parks.items.where((p) => p.sourceId('pc').isNone()), isEmpty);
     expect(canada.parks.items.where((p) => p.description.isNone()), isEmpty);
+    // Commons has no good picture of it.
+    expect(
+      canada.parks.items.where((p) => p.photo.isNone()).map((p) => p.id.value),
+      ['ca-tuktut-nogait'],
+    );
   });
 
   // Accents written as letters of their own have no glyph in every font.

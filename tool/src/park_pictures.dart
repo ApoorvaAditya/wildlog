@@ -12,12 +12,24 @@ const int _height = 800;
 const int _quality = 55;
 const int _maxBytes = 180 * 1000;
 
+/// What the site answers to [url]. Waits as long as the site asks for when this
+/// was too soon after the last question.
+Future<HttpClientResponse> fetch(HttpClient client, Uri url) async {
+  while (true) {
+    final response = await (await client.getUrl(url)).close();
+    if (response.statusCode == HttpStatus.ok) return response;
+    final wait = response.headers.value(HttpHeaders.retryAfterHeader);
+    if (response.statusCode != HttpStatus.tooManyRequests || wait == null) {
+      throw HttpException('${response.statusCode}', uri: url);
+    }
+    await response.drain<void>();
+    await Future<void>.delayed(Duration(seconds: int.parse(wait) + 1));
+  }
+}
+
 /// Downloads [url] to [target].
 Future<void> download(HttpClient client, String url, File target) async {
-  final response = await (await client.getUrl(Uri.parse(url))).close();
-  if (response.statusCode != HttpStatus.ok) {
-    throw HttpException('${response.statusCode}', uri: Uri.parse(url));
-  }
+  final response = await fetch(client, Uri.parse(url));
   final part = File('${target.path}.part');
   await response.pipe(part.openWrite());
   part.renameSync(target.path);

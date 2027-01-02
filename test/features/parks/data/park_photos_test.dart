@@ -35,28 +35,34 @@ Future<double> _light(Image image, double left, double right) async {
 }
 
 void main() {
-  test('each picture says whether its upper part is dark', () async {
-    final json = jsonDecode(
-      File('assets/parks/us.json').readAsStringSync(),
-    ) as Map<String, dynamic>;
-    final parks = (json['parks'] as List<dynamic>)
-        .cast<Map<String, dynamic>>()
-        .map(ParkModel.fromJson);
-    final wrong = <String>[];
-    for (final park in parks) {
-      final file = File('assets/parks/photos/${park.id}.jpg');
-      final codec = await instantiateImageCodec(file.readAsBytesSync());
-      final image = (await codec.getNextFrame()).image;
-      // The time is on the left, the battery on the right.
-      final time = await _light(image, 0.1, 0.3);
-      final battery = await _light(image, 0.72, 0.95);
-      image.dispose();
-      codec.dispose();
-      // White reads better among trees and on a blue sky, so it is chosen
-      // wherever it has the 3 to 1 that icons need.
-      final isDark = 1.05 / (math.max(time, battery) + 0.05) >= 3;
-      if (park.photo?.darkTop != isDark) wrong.add('${park.id}: $isDark');
-    }
-    expect(wrong, isEmpty);
-  });
+  for (final country in ['us', 'ca']) {
+    test(
+      'each picture of $country says whether its upper part is dark',
+      () async {
+        final json = jsonDecode(
+          File('assets/parks/$country.json').readAsStringSync(),
+        ) as Map<String, dynamic>;
+        final parks = (json['parks'] as List<dynamic>)
+            .cast<Map<String, dynamic>>()
+            .map(ParkModel.fromJson)
+            .where((park) => park.photo != null);
+        final wrong = <String>[];
+        for (final park in parks) {
+          final file = File('assets/parks/photos/${park.id}.jpg');
+          final codec = await instantiateImageCodec(file.readAsBytesSync());
+          final image = (await codec.getNextFrame()).image;
+          // The time is on the left, the battery on the right.
+          final time = await _light(image, 0.1, 0.3);
+          final battery = await _light(image, 0.72, 0.95);
+          image.dispose();
+          codec.dispose();
+          // White reads better among trees and on a blue sky, so it is chosen
+          // wherever it has the 3 to 1 that icons need.
+          final isDark = 1.05 / (math.max(time, battery) + 0.05) >= 3;
+          if (park.photo?.darkTop != isDark) wrong.add('${park.id}: $isDark');
+        }
+        expect(wrong, isEmpty);
+      },
+    );
+  }
 }
