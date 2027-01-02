@@ -90,6 +90,20 @@ abstract final class AppIcons {
     sfSymbol: 'line.3.horizontal',
   );
 
+  /// What is shown cannot be changed.
+  static const AppIcon locked = AppIcon._(
+    material: Icons.lock_outline,
+    cupertino: CupertinoIcons.lock,
+    sfSymbol: 'lock',
+  );
+
+  /// What is shown can be changed.
+  static const AppIcon unlocked = AppIcon._(
+    material: Icons.lock_open,
+    cupertino: CupertinoIcons.lock_open,
+    sfSymbol: 'lock.open',
+  );
+
   /// Stats and totals.
   static const AppIcon stats = AppIcon._(
     material: Icons.insights_outlined,

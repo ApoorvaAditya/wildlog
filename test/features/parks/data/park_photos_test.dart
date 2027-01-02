@@ -6,15 +6,16 @@ import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wildlog/features/parks/data/models/park_model.dart';
 
-/// How light the upper edge of [image] is from [left] to [right], which are
-/// shares of its width: 0 to 1, as WCAG counts it. The status bar stands on a
-/// reflection of that edge.
+/// How light the upper part of [image] is from [left] to [right], which are
+/// shares of its width: 0 to 1, as WCAG counts it. The time and the battery
+/// stand on that part (see `ParkPhotoHeader`).
 Future<double> _light(Image image, double left, double right) async {
-  const rows = 30;
+  const first = 25;
+  const last = 90;
   final pixels = (await image.toByteData())!.buffer.asUint8List();
   var sum = 0.0;
   var count = 0;
-  for (var y = 0; y < rows; y++) {
+  for (var y = first; y < last; y++) {
     for (
       var x = (left * image.width).round();
       x < (right * image.width).round();
@@ -34,7 +35,7 @@ Future<double> _light(Image image, double left, double right) async {
 }
 
 void main() {
-  test('each picture says whether its upper edge is dark', () async {
+  test('each picture says whether its upper part is dark', () async {
     final json = jsonDecode(
       File('assets/parks/us.json').readAsStringSync(),
     ) as Map<String, dynamic>;
@@ -51,12 +52,10 @@ void main() {
       final battery = await _light(image, 0.72, 0.95);
       image.dispose();
       codec.dispose();
-      // The icons that show better where they show worst.
-      final black = (math.min(time, battery) + 0.05) / 0.05;
-      final white = 1.05 / (math.max(time, battery) + 0.05);
-      if (park.photo?.darkTop != white > black) {
-        wrong.add('${park.id}: ${white > black}');
-      }
+      // White reads better among trees and on a blue sky, so it is chosen
+      // wherever it has the 3 to 1 that icons need.
+      final isDark = 1.05 / (math.max(time, battery) + 0.05) >= 3;
+      if (park.photo?.darkTop != isDark) wrong.add('${park.id}: $isDark');
     }
     expect(wrong, isEmpty);
   });

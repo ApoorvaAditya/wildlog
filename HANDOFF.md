@@ -113,6 +113,7 @@ ADR 20, the globe, is superseded). Key points:
 | 18 | Passport stats, photo-stamp years, visits trail with "Next time", plain strip above the park photo |
 | 19 | Photo behind the status bar again, its credit at the foot of the page |
 | 20 | Stats stamped straight on the ground, years that open smoothly, milestones off the home page for now |
+| 21 | Park photo sharp up to the top edge, no blur behind the status bar; a lock on the ranking |
 
 ## The shell (PR 13)
 
@@ -223,7 +224,7 @@ Short calendar names were declined: leave the calendar's names as they are.
 | 11 | Rating | Removed; the ranking says it per park. Old stored visits with a rating still load |
 | 12 | Less space between the description and "Read more" | Done |
 | 13 | Photo credit by the photo | Was on its faded foot; since PR 19 the last line of the page, as Apoorva did not like it there |
-| 14 | The photo's subject hidden by the top bar | Done: the whole photo is below the status bar and, since PR 19, melts into a blurred reflection of its sky behind the bar (`ParkPhotoHeader`), with no shade over it. The status bar icons go by `photo.darkTop`. It fades into the bar as it scrolls away |
+| 14 | The photo's subject hidden by the top bar | Done: since PR 21 the photo itself goes on behind the status bar: half the height of the bar comes from a slightly larger picture, half from drawing out its upper part (`ParkPhotoHeader`), with no blur or shade. The status bar icons go by `photo.darkTop`. It fades into the bar as it scrolls away |
 | 15 | Rank on the park page, "Visitation no." instead of "Park no." | Done |
 
 The new designs for forests and monuments are on the local branch

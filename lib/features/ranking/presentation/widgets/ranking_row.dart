@@ -73,12 +73,13 @@ class RankingRow extends StatelessWidget {
                 child: InkWell(
                   onTap: onTap,
                   child: Padding(
-                    // Less at the start and none at the end: the rank and the
-                    // handle are centred in boxes that bring their own room.
+                    // Less at the start and none before a handle: the rank
+                    // and the handle are centred in boxes that bring their
+                    // own room.
                     padding: EdgeInsetsDirectional.fromSTEB(
                       context.spacing.sm,
                       context.spacing.md,
-                      0,
+                      dragIndex == null ? context.spacing.md : 0,
                       context.spacing.md,
                     ),
                     child: Row(

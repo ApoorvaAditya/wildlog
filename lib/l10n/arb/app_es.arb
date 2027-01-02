@@ -165,6 +165,8 @@
   "calendarNoVisits": "No hay visitas registradas en {year}.",
   "rankingYourTitle": "Tu clasificación",
   "rankingEmpty": "Aquí aparecen los parques en los que has estado. Marca el estado de un parque o registra una visita para añadir uno.",
+  "rankingUnlock": "Desbloquear para cambiar el orden",
+  "rankingLock": "Bloquear el orden",
   "rankingRankNumber": "{rank}",
   "rankingRankLabel": "Puesto {rank}",
   "rankingRowVisits": "{regions} ·  {visits, plural, =1{1 visita} other{{visits} visitas}} ·  {days, plural, =1{1 día} other{{days} días}}",

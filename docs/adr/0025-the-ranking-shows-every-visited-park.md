@@ -22,6 +22,9 @@ have been to belongs in the ranking, to be put in order.
 - A park that stops being visited is hidden and keeps its stored place: a
   status changed by mistake loses nothing. The parks on screen swap only the
   places they hold together.
+- The order is locked until the user opens the lock beside the heading, as a
+  row is easily dragged by mistake. Nothing is stored: coming back to the tab
+  finds it locked.
 - There is no adding or removing. Rankings stored before this hold parks the
   user has not visited; they are read as they are and not shown.
 

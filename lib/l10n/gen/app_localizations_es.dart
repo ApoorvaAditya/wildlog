@@ -830,6 +830,12 @@ class AppLocalizationsEs extends AppLocalizations {
       'Aquí aparecen los parques en los que has estado. Marca el estado de un parque o registra una visita para añadir uno.';
 
   @override
+  String get rankingUnlock => 'Desbloquear para cambiar el orden';
+
+  @override
+  String get rankingLock => 'Bloquear el orden';
+
+  @override
   String rankingRankNumber(int rank) {
     final intl.NumberFormat rankNumberFormat = intl.NumberFormat.decimalPattern(
       localeName,

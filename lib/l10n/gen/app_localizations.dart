@@ -1085,6 +1085,18 @@ abstract class AppLocalizations {
   /// **'Parks you\'ve been to show up here. Set a park\'s status or log a visit to add one.'**
   String get rankingEmpty;
 
+  /// Button of the closed lock on the ranking: after it, the parks can be dragged
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock to change the order'**
+  String get rankingUnlock;
+
+  /// Button of the open lock on the ranking: after it, the parks can no longer be dragged
+  ///
+  /// In en, this message translates to:
+  /// **'Lock the order'**
+  String get rankingLock;
+
   /// The number of a park's place in the ranking
   ///
   /// In en, this message translates to:

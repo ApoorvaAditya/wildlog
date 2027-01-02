@@ -1,7 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:wildlog/design_system/adaptive_buttons.dart';
+import 'package:wildlog/design_system/app_icon.dart';
 import 'package:wildlog/design_system/section_heading.dart';
 import 'package:wildlog/features/parks/domain/entities/park.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
@@ -22,9 +24,12 @@ import 'package:wildlog/theme/theme_context.dart';
 /// Expects a [RankingBloc] and a [VisitsBloc] above it. Tapping a row calls
 /// [onParkSelected].
 ///
+/// The order is locked until the user opens the lock, as a row is easily
+/// dragged by mistake. It is locked again when they come back to the screen.
+///
 /// While the ranking cannot be read the parks are still listed, without a
 /// rank, so that they can be opened.
-class RankingList extends StatelessWidget {
+class RankingList extends HookWidget {
   /// Creates the list.
   const new({required this.overview, required this.onParkSelected, super.key});
 
@@ -37,6 +42,7 @@ class RankingList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final visits = context.watch<VisitsBloc>().state;
+    final isLocked = useState(true);
     return BlocBuilder<RankingBloc, RankingState>(
       builder: (context, state) => switch ((state, visits)) {
         (RankingInitial() || RankingLoading(), _) ||
@@ -52,6 +58,7 @@ class RankingList extends StatelessWidget {
           context,
           state,
           loaded.visits,
+          isLocked,
         ),
         // The parks the user marked as visited are still known.
         (final RankingState state, VisitsError(:final failure)) =>
@@ -62,7 +69,7 @@ class RankingList extends StatelessWidget {
                 onRetry: () =>
                     context.read<VisitsBloc>().add(const VisitsEvent.started()),
               ),
-              _content(context, state, const []),
+              _content(context, state, const [], isLocked),
             ],
           ),
       },
@@ -73,6 +80,7 @@ class RankingList extends StatelessWidget {
     BuildContext context,
     RankingState state,
     List<Visit> visits,
+    ValueNotifier<bool> isLocked,
   ) {
     final l10n = context.l10n;
     List<RankedPark> parksIn(RankingOrder order) =>
@@ -88,10 +96,15 @@ class RankingList extends StatelessWidget {
             onRetry: () =>
                 context.read<RankingBloc>().add(const RankingEvent.started()),
           ),
-          _unranked(parksIn(RankingOrder.empty)),
+          _still(parksIn(RankingOrder.empty), isRanked: false),
         ],
       ),
-      final RankingLoaded loaded => _ranking(context, loaded, parksIn),
+      final RankingLoaded loaded => _ranking(
+        context,
+        loaded,
+        parksIn,
+        isLocked,
+      ),
     };
   }
 
@@ -99,6 +112,7 @@ class RankingList extends StatelessWidget {
     BuildContext context,
     RankingLoaded state,
     List<RankedPark> Function(RankingOrder order) parksIn,
+    ValueNotifier<bool> isLocked,
   ) {
     final l10n = context.l10n;
     final country = CountryCode.of(overview.catalog.country);
@@ -112,60 +126,91 @@ class RankingList extends StatelessWidget {
           child: SectionHeading(
             l10n.rankingYourTitle,
             help: ranked.isEmpty ? l10n.rankingEmpty : null,
+            action: ranked.isEmpty ? null : _Lock(isLocked: isLocked),
           ),
         ),
-        SliverReorderableList(
-          itemCount: ranked.length,
-          onReorderItem: (from, to) {
-            final shown = [for (final entry in ranked) entry.park.id];
-            final moved = shown[from];
-            final rest = [...shown]..removeAt(from);
-            context.read<RankingBloc>().add(
-              RankingEvent.changed(
-                country: country,
-                change: RankingChange.moved(
-                  shown: shown,
-                  parkId: moved,
-                  before: Option.fromNullable(rest.elementAtOrNull(to)),
+        if (isLocked.value)
+          _still(ranked, isRanked: true)
+        else
+          SliverReorderableList(
+            itemCount: ranked.length,
+            onReorderItem: (from, to) {
+              final shown = [for (final entry in ranked) entry.park.id];
+              final moved = shown[from];
+              final rest = [...shown]..removeAt(from);
+              context.read<RankingBloc>().add(
+                RankingEvent.changed(
+                  country: country,
+                  change: RankingChange.moved(
+                    shown: shown,
+                    parkId: moved,
+                    before: Option.fromNullable(rest.elementAtOrNull(to)),
+                  ),
                 ),
-              ),
-            );
-          },
-          proxyDecorator: (child, _, _) =>
-              Transform.scale(scale: 1.03, child: child),
-          itemBuilder: (context, index) {
-            final entry = ranked[index];
-            return RankingRow(
-              key: ValueKey(entry.park.id),
-              entry: entry,
-              status: overview.statusOf(entry.park),
-              rank: index + 1,
-              dragIndex: index,
-              onTap: () => onParkSelected(entry.park),
-            );
-          },
-        ),
+              );
+            },
+            proxyDecorator: (child, _, _) =>
+                Transform.scale(scale: 1.03, child: child),
+            itemBuilder: (context, index) {
+              final entry = ranked[index];
+              return RankingRow(
+                key: ValueKey(entry.park.id),
+                entry: entry,
+                status: overview.statusOf(entry.park),
+                rank: index + 1,
+                dragIndex: index,
+                onTap: () => onParkSelected(entry.park),
+              );
+            },
+          ),
       ],
     );
   }
 
-  /// Rows of parks without a rank.
-  Widget _unranked(List<RankedPark> parks) => SliverList.builder(
-    itemCount: parks.length,
-    itemBuilder: (context, index) {
-      final entry = parks[index];
-      return Semantics(
-        key: ValueKey(entry.park.id),
-        // One node for the park, as in the ranked rows.
-        container: true,
-        child: RankingRow(
-          entry: entry,
-          status: overview.statusOf(entry.park),
-          onTap: () => onParkSelected(entry.park),
-        ),
+  /// Rows that cannot be moved, with their ranks if the parks have any.
+  Widget _still(List<RankedPark> parks, {required bool isRanked}) =>
+      SliverList.builder(
+        itemCount: parks.length,
+        itemBuilder: (context, index) {
+          final entry = parks[index];
+          return Semantics(
+            key: ValueKey(entry.park.id),
+            // One node for the park, as in the ranked rows.
+            container: true,
+            child: RankingRow(
+              entry: entry,
+              status: overview.statusOf(entry.park),
+              rank: isRanked ? index + 1 : null,
+              onTap: () => onParkSelected(entry.park),
+            ),
+          );
+        },
       );
-    },
-  );
+}
+
+/// The lock on the order.
+class _Lock extends StatelessWidget {
+  const new({required this.isLocked});
+
+  final ValueNotifier<bool> isLocked;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final (icon, label, color) = isLocked.value
+        ? (
+            AppIcons.locked,
+            l10n.rankingUnlock,
+            context.colorScheme.onSurfaceVariant,
+          )
+        : (AppIcons.unlocked, l10n.rankingLock, context.colorScheme.primary);
+    return IconButton(
+      tooltip: label,
+      onPressed: () => isLocked.value = !isLocked.value,
+      color: color,
+      icon: Icon(icon.of(context)),
+    );
+  }
 }
 
 class _Notice extends StatelessWidget {

@@ -965,6 +965,14 @@
   "@rankingEmpty": {
     "description": "Shown while the user has been to no park"
   },
+  "rankingUnlock": "Unlock to change the order",
+  "@rankingUnlock": {
+    "description": "Button of the closed lock on the ranking: after it, the parks can be dragged"
+  },
+  "rankingLock": "Lock the order",
+  "@rankingLock": {
+    "description": "Button of the open lock on the ranking: after it, the parks can no longer be dragged"
+  },
   "rankingRankNumber": "{rank}",
   "@rankingRankNumber": {
     "description": "The number of a park's place in the ranking",
