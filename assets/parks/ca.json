@@ -476,7 +476,8 @@
       "description": "Kejimkujik lies among the lakes, rivers and forests of southwestern Nova Scotia, where Mi'kmaq have paddled and carried canoes for thousands of years. Their petroglyphs can be seen on guided walks, and the inland park is also a national historic site. A separate part on the Atlantic coast protects white beaches, lagoons and seals.",
       "photo": {
         "credit": "Z3lvs / CC0",
-        "alt": "A wooden walkway leading through green shrubs to a lake."
+        "alt": "A wooden walkway leading through green shrubs to a lake.",
+        "darkTop": true
       }
     },
     {
@@ -1173,7 +1174,8 @@
       "description": "Wapusk, the Cree word for polar bear, protects one of the largest places in the world where polar bears dig their dens. It lies on Hudson Bay south of Churchill, Manitoba, in low country of peat bogs, lakes and permafrost. Visitors go with a licensed operator, and in February and March they can see mothers with new cubs.",
       "photo": {
         "credit": "Ansgar Walk / CC BY 2.5",
-        "alt": "A polar bear with her cubs in green tundra dotted with ponds, from the air."
+        "alt": "A polar bear with her cubs in green tundra dotted with ponds, from the air.",
+        "darkTop": true
       }
     },
     {

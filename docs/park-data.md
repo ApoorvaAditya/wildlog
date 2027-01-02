@@ -59,8 +59,9 @@ stay as the first-run fallback.
   Park": `nationalParkAndPreserve`, `nationalParkOf` ("National Park of
   American Samoa"), `nationalAndStateParks` ("Redwood National and State
   Parks"), `nationalParkReserve` ("Nahanni National Park Reserve") or
-  `nationalParkAndReserve` ("Kluane National Park and Reserve"). It follows the official name (nps.gov, or the law that made the
-  park). An unknown value makes the park invalid.
+  `nationalParkAndReserve` ("Kluane National Park and Reserve"). It follows
+  the official name (the agency's, or the law that made the park). An unknown
+  value makes the park invalid.
 - `sources` maps whose data to the park's id there. `nps` is the US
   National Park Service's park code, which the descriptions and pictures are
   fetched by (Sequoia and Kings Canyon share `seki`). `pc` is Parks Canada's:
@@ -210,6 +211,6 @@ are at the top of `tool/generate_ca_map.dart`.
 ### Pins
 
 Pins are projected at runtime by `UsProjections` and `canadaProjection`, which
-the tools use too. A test checks that every park's pin lands in (or, for parks that are mostly
-water, right next to) one of its states. A park that is on no area is listed
+the tools use too. A test checks that every park's pin lands in (or, for parks
+that are mostly water, right next to) one of its states or provinces. A park that is on no area is listed
 as a chip under the maps.
