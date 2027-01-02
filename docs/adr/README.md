@@ -34,6 +34,7 @@ Short records of the decisions this template is built on: what the situation was
 | 28 | [A segmented choice is drawn in the app's look](0028-a-segmented-choice-is-drawn-in-the-apps-look.md) |
 | 29 | [Photo stamps say the description, and the park page the credit](0029-photo-stamps-say-the-description.md) |
 | 30 | [A park plan is one text per park](0030-a-park-plan-is-one-text-per-park.md) |
+| 31 | [Canada has reserves, a map and pictures from Commons](0031-canada-has-reserves-and-pictures-from-commons.md) |
 
 ## Adding one
 
