@@ -27,5 +27,4 @@ needed code in the domain, the data layer and the screens.
 - Adding a country is a new entry in the index, a park file and, if wanted,
   a flat map. No domain or screen code changes.
 - The park file format is version 2. A version 1 file is refused.
-- The US map stays the only flat map. A globe, which needs no projection per
-  country, can show every country.
+- A new country starts without a flat map. The US and Canada (ADR 31) have one.

@@ -6,48 +6,12 @@ import 'package:fpdart/fpdart.dart';
 import 'package:wildlog/features/parks/data/models/park_catalog_model.dart';
 import 'package:wildlog/features/parks/domain/entities/park_overview.dart';
 import 'package:wildlog/features/parks/presentation/map/country_map.dart';
-import 'package:wildlog/features/parks/presentation/map/map_area.dart';
 import 'package:wildlog/features/parks/presentation/map/park_map_layout.dart';
 import 'package:wildlog/features/parks/presentation/map/us_projections.dart';
 import 'package:wildlog/l10n/gen/app_localizations_en.dart';
 
 import '../../helpers.dart';
-
-/// How far [point] is from the nearest edge of [region]'s outline.
-double _distanceToEdge(MapArea area, String region, Offset point) {
-  var best = double.infinity;
-  for (final ring in area.outlines[region] ?? const <List<double>>[]) {
-    for (var i = 0; i + 3 < ring.length; i += 2) {
-      final a = Offset(ring[i], ring[i + 1]);
-      final ab = Offset(ring[i + 2], ring[i + 3]) - a;
-      final length2 = ab.distanceSquared;
-      final t = length2 == 0
-          ? 0.0
-          : (((point - a).dx * ab.dx + (point - a).dy * ab.dy) / length2).clamp(
-              0.0,
-              1.0,
-            );
-      final distance = (point - (a + ab * t)).distance;
-      if (distance < best) best = distance;
-    }
-  }
-  return best;
-}
-
-/// Even-odd point in polygon over every ring of [region]'s outline.
-bool _inside(MapArea area, String region, Offset point) {
-  var inside = false;
-  for (final ring in area.outlines[region] ?? const <List<double>>[]) {
-    for (var i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) {
-      final (xi, yi, xj, yj) = (ring[i], ring[i + 1], ring[j], ring[j + 1]);
-      if ((yi > point.dy) != (yj > point.dy) &&
-          point.dx < (xj - xi) * (point.dy - yi) / (yj - yi) + xi) {
-        inside = !inside;
-      }
-    }
-  }
-  return inside;
-}
+import 'map_geometry.dart';
 
 void main() {
   const map = UsMap();
@@ -85,29 +49,13 @@ void main() {
     expect(layout.main.placed, hasLength(53));
   });
 
-  // Parks that are mostly water (Isle Royale, Biscayne) may sit just off the
-  // simplified coast, so a pin within a few pixels of its state counts.
   test('every pin lands in or next to one of its states', () {
-    final misplaced = <String>[];
     for (final shown in [
       layout.main,
       for (final inset in layout.insets) inset.layout,
     ]) {
-      final area = shown.area;
-      for (final (:park, status: _, :position) in shown.placed) {
-        final point =
-            area.window.topLeft +
-            position.scale(area.window.width, area.window.height);
-        if (!park.regions.items.any(
-          (r) =>
-              _inside(area, r.value, point) ||
-              _distanceToEdge(area, r.value, point) < 6,
-        )) {
-          misplaced.add('${park.id.value} at $point');
-        }
-      }
+      expect(misplacedIn(shown, slack: 6), isEmpty);
     }
-    expect(misplaced, isEmpty);
   });
 
   // Strictly: on maps this close, a pin in the sea would show.
@@ -118,7 +66,7 @@ void main() {
       final point =
           window.topLeft + pin.position.scale(window.width, window.height);
       expect(
-        _inside(inset.area, pin.park.regions.items.first.value, point),
+        isInside(inset.area, pin.park.regions.items.first.value, point),
         isTrue,
         reason: pin.park.id.value,
       );

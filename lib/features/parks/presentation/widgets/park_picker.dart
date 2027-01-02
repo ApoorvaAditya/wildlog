@@ -1,3 +1,4 @@
+import 'package:app_core/app_core.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:material_ui/material_ui.dart';
@@ -35,10 +36,10 @@ class ParkPicker extends HookWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final query = useState('');
-    final needle = query.value.trim().toLowerCase();
+    final needle = SearchText.of(query.value).folded;
     final parks = [
       for (final park in catalog.parks.items)
-        if (park.name.value.toLowerCase().contains(needle)) park,
+        if (SearchText.of(park.name.value).folded.contains(needle)) park,
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

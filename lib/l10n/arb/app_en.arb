@@ -1068,6 +1068,32 @@
       }
     }
   },
+  "parkDesignationReserve": "National Park Reserve",
+  "@parkDesignationReserve": {
+    "description": "Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language."
+  },
+  "parkDesignationReserveName": "{name} National Park Reserve",
+  "@parkDesignationReserveName": {
+    "description": "A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "parkDesignationAndReserve": "National Park and Reserve",
+  "@parkDesignationAndReserve": {
+    "description": "Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language."
+  },
+  "parkDesignationAndReserveName": "{name} National Park and Reserve",
+  "@parkDesignationAndReserveName": {
+    "description": "A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "ticketParkLabel": "Park",
   "@ticketParkLabel": {
     "description": "Heading of the park's name on the visit permit."

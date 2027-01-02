@@ -913,6 +913,22 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get parkDesignationReserve => 'National Park Reserve';
+
+  @override
+  String parkDesignationReserveName(String name) {
+    return '$name National Park Reserve';
+  }
+
+  @override
+  String get parkDesignationAndReserve => 'National Park and Reserve';
+
+  @override
+  String parkDesignationAndReserveName(String name) {
+    return '$name National Park and Reserve';
+  }
+
+  @override
   String get ticketParkLabel => 'Parque';
 
   @override

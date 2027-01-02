@@ -21,7 +21,7 @@ void main() {
 
   test('the index is valid and lists the US first', () {
     expect(index.invalidCodes, isEmpty);
-    expect(countries.items.map((c) => c.code), ['US']);
+    expect(countries.items.map((c) => c.code), ['US', 'CA']);
   });
 
   final models = {
@@ -73,12 +73,12 @@ void main() {
   });
 
   test('the parks that are not plainly "National Park" say what they are', () {
-    final us = catalogs.first;
     expect(
       {
-        for (final park in us.parks.items)
-          if (park.designation != ParkDesignation.nationalPark)
-            park.id.value: park.designation,
+        for (final catalog in catalogs)
+          for (final park in catalog.parks.items)
+            if (park.designation != ParkDesignation.nationalPark)
+              park.id.value: park.designation,
       },
       {
         'american-samoa': ParkDesignation.nationalParkOf,
@@ -94,6 +94,20 @@ void main() {
           'wrangell-st-elias',
         ])
           id: ParkDesignation.nationalParkAndPreserve,
+        'ca-kluane': ParkDesignation.nationalParkAndReserve,
+        for (final id in [
+          'akami-uapishku-kakkasuak-mealy-mountains',
+          'gulf-islands',
+          'gwaii-haanas',
+          'mingan-archipelago',
+          'naatsihchoh',
+          'nahanni',
+          'pacific-rim',
+          'pituamkek',
+          'sable-island',
+          'thaidene-nene',
+        ])
+          'ca-$id': ParkDesignation.nationalParkReserve,
       },
     );
   });
@@ -111,5 +125,39 @@ void main() {
       ]),
     );
     expect(us.parks.items.where((p) => p.sourceId('nps').isNone()), isEmpty);
+  });
+
+  // 37 national parks and 11 reserves, as Parks Canada counts them: Kluane,
+  // which is both, is one of the reserves.
+  test('Canada lists its 48 parks, each with its Parks Canada id', () {
+    final canada = catalogs.last;
+    expect(canada.parks.length, 48);
+    expect(
+      canada.parks.items.where(
+        (p) => p.designation == ParkDesignation.nationalPark,
+      ),
+      hasLength(37),
+    );
+    expect(
+      canada.parks.items.where((p) => !p.id.value.startsWith('ca-')),
+      isEmpty,
+    );
+    expect(canada.parks.items.where((p) => p.sourceId('pc').isNone()), isEmpty);
+    expect(canada.parks.items.where((p) => p.description.isNone()), isEmpty);
+    // Commons has no good picture of it.
+    expect(
+      canada.parks.items.where((p) => p.photo.isNone()).map((p) => p.id.value),
+      ['ca-tuktut-nogait'],
+    );
+  });
+
+  // Accents written as letters of their own have no glyph in every font.
+  test('every letter of a name is in the fonts as one character', () {
+    final loose = RegExp(r'\p{M}', unicode: true);
+    for (final catalog in catalogs) {
+      for (final park in catalog.parks.items) {
+        expect(park.name.value, isNot(matches(loose)));
+      }
+    }
   });
 }

@@ -40,6 +40,8 @@ import 'dart:io';
 import 'package:wildlog/features/parks/presentation/map/conic_projection.dart';
 import 'package:wildlog/features/parks/presentation/map/us_projections.dart';
 
+import 'src/map_outlines.dart';
+
 const String _output =
     'lib/features/parks/presentation/map/us_state_outlines.g.dart';
 
@@ -100,15 +102,20 @@ const Map<String, String> _regionOfFips = {
   '78': 'US-VI',
 };
 
-/// The rings of each region, each a flat `x0, y0, x1, y1, ...` list.
-typedef Outlines = Map<String, List<List<double>>>;
-
 /// The regions that are maps of their own, and the name of their constant.
 const Map<String, String> _insets = {
   'US-AK': 'usAlaskaOutlines',
   'US-HI': 'usHawaiiOutlines',
   'US-AS': 'usAmericanSamoaOutlines',
   'US-VI': 'usVirginIslandsOutlines',
+};
+
+/// What the insets are drawn with.
+final Map<String, ConicProjection> _projections = {
+  'US-AK': UsProjections.alaska,
+  'US-HI': UsProjections.hawaii,
+  'US-AS': UsProjections.americanSamoa,
+  'US-VI': UsProjections.virginIslands,
 };
 
 void main(List<String> args) {
@@ -132,12 +139,13 @@ void main(List<String> args) {
     ...decodeStates(albers)
       ..removeWhere((region, _) => _insets.containsKey(region)),
     for (final inset in insets.whereType<Map<String, Object?>>())
-      ...decodeFeatures(inset, {
-        'US-AK': UsProjections.alaska,
-        'US-HI': UsProjections.hawaii,
-        'US-AS': UsProjections.americanSamoa,
-        'US-VI': UsProjections.virginIslands,
-      }),
+      ...decodeFeatures(
+        inset,
+        regionOf: (properties) => _regionOfFips[properties['STATEFP']],
+        projectionOf: (region) => _projections[region],
+        // Finer than the states': the insets are seen much closer.
+        steps: 100,
+      ),
   };
   final missing = _regionOfFips.values.where(
     (region) => outlines[region]?.isEmpty ?? true,
@@ -162,8 +170,8 @@ Outlines decodeStates(Map<String, Object?> topology) {
       objects is! Map<String, Object?>) {
     return {};
   }
-  final scale = _pair(transform['scale']);
-  final translate = _pair(transform['translate']);
+  final scale = pairOf(transform['scale']);
+  final translate = pairOf(transform['translate']);
 
   // Absolute coordinates of every arc (TopoJSON stores deltas).
   final arcs = [
@@ -189,7 +197,7 @@ Outlines decodeStates(Map<String, Object?> topology) {
       points.addAll(points.isEmpty ? arc : arc.skip(1));
     }
     return [
-      for (final (x, y) in points) ...[_round(x, 10), _round(y, 10)],
+      for (final (x, y) in points) ...[roundTo(x, 10), roundTo(y, 10)],
     ];
   }
 
@@ -204,65 +212,12 @@ Outlines decodeStates(Map<String, Object?> topology) {
     final region = _regionOfFips[geometry['id']];
     if (region == null) continue;
     out[region] = [
-      for (final polygon in _polygons(geometry['type'], geometry['arcs']))
+      for (final polygon in polygonsOf(geometry['type'], geometry['arcs']))
         for (final r in polygon.whereType<List<Object?>>()) ring(r),
     ];
   }
   return out;
 }
-
-/// Decodes a GeoJSON feature [collection] of states, in degrees, into rings
-/// drawn with the [projections] of their regions, keyed by ISO 3166-2 code.
-Outlines decodeFeatures(
-  Map<String, Object?> collection,
-  Map<String, ConicProjection> projections,
-) {
-  final features = collection['features'];
-  final out = <String, List<List<double>>>{};
-  for (final feature
-      in (features is List<Object?> ? features : const <Object?>[])
-          .whereType<Map<String, Object?>>()) {
-    final properties = feature['properties'];
-    final geometry = feature['geometry'];
-    if (properties is! Map<String, Object?> ||
-        geometry is! Map<String, Object?>) {
-      continue;
-    }
-    final region = _regionOfFips[properties['STATEFP']];
-    final projection = projections[region];
-    if (region == null || projection == null) continue;
-
-    List<double> ring(List<Object?> points) => [
-      for (final point in points.map(_pair))
-        ...() {
-          final (x, y) = projection.place(
-            longitude: point.$1,
-            latitude: point.$2,
-          );
-          // Finer than the states': the insets are seen much closer.
-          return [_round(x, 100), _round(y, 100)];
-        }(),
-    ];
-
-    out[region] = [
-      for (final polygon in _polygons(
-        geometry['type'],
-        geometry['coordinates'],
-      ))
-        for (final r in polygon.whereType<List<Object?>>()) ring(r),
-    ];
-  }
-  return out;
-}
-
-/// The polygons of a `Polygon` or `MultiPolygon`'s [parts].
-List<List<Object?>> _polygons(Object? type, Object? parts) =>
-    switch ((type, parts)) {
-      ('Polygon', final List<Object?> rings) => [rings],
-      ('MultiPolygon', final List<Object?> polygons) =>
-        polygons.whereType<List<Object?>>().toList(),
-      _ => const [],
-    };
 
 /// The Dart source of the generated file.
 String render(Outlines outlines) {
@@ -282,7 +237,7 @@ String render(Outlines outlines) {
       "/// Each state's rings as flat `x0, y0, x1, y1, ...` lists, drawn",
     )
     ..writeln('/// with `UsProjections.lower48`. Keyed by ISO 3166-2 code.');
-  _renderMap(out, 'usStateOutlines', {
+  renderMap(out, 'usStateOutlines', {
     for (final MapEntry(:key, :value) in outlines.entries)
       if (!_insets.containsKey(key)) key: value,
   });
@@ -290,32 +245,9 @@ String render(Outlines outlines) {
     out
       ..writeln()
       ..writeln("/// The rings of $region, like the states'.");
-    _renderMap(out, name, {region: outlines[region] ?? const []});
+    renderMap(out, name, {region: outlines[region] ?? const []});
   }
   return out.toString();
 }
 
-void _renderMap(StringBuffer out, String name, Outlines outlines) {
-  out.writeln('const Map<String, List<List<double>>> $name = {');
-  for (final region in outlines.keys.toList()..sort()) {
-    out.writeln("  '$region': [");
-    for (final ring in outlines[region] ?? const <List<double>>[]) {
-      out.writeln('    [${ring.map(_format).join(',')}],');
-    }
-    out.writeln('  ],');
-  }
-  out.writeln('};');
-}
-
-(double, double) _pair(Object? value) => switch (value) {
-  [final num a, final num b] => (a.toDouble(), b.toDouble()),
-  _ => (1, 0),
-};
-
 int _int(Object? value) => value is num ? value.toInt() : 0;
-
-double _round(double value, int steps) =>
-    (value * steps).roundToDouble() / steps;
-
-String _format(double value) =>
-    value == value.roundToDouble() ? value.toInt().toString() : '$value';

@@ -11,16 +11,16 @@ and web (desktop builds exist because the template has them).
 
 ## Requirements (stated by Apoorva, Dec 29)
 
-- Organised by country. US only for now, but countries are data, not code
-  (ADR 19). The park list comes from a data file (`assets/parks/us.json`,
-  `docs/park-data.md`).
+- Organised by country. The US and Canada, which Apoorva asked for on Jan 1.
+  Countries are data, not code (ADR 19): a park list is a data file
+  (`assets/parks/us.json`, `ca.json`, `docs/park-data.md`).
 - Four statuses the user sets: completed, mostly complete, need to go back,
   not visited.
 - Visit log per park: dates, notes, companions, activities (any,
   any time, each can hold an AllTrails link), photos (camera roll refs or a
   Google Photos album link), where they stayed, passport stamp, magnet.
 - AllTrails GPX import, stats only.
-- Park pages: NPS photo and description, plus the visits. No closures.
+- Park pages: photo and description, plus the visits. No closures.
 - Stats: milestones, year in review, totals, a shareable map image.
 - Home is the map with counts.
 - Log only for now. (First "start fresh, no import"; on Jan 1 Apoorva asked
@@ -32,8 +32,9 @@ and web (desktop builds exist because the template has them).
 
 - App ID: `com.apoorvaaditya.wildlog` (dev flavor `.development`). Apoorva
   said keep it.
-- US only, countries as data (ADR 19). Map outlines are code, park list is
-  data (ADR 18).
+- Countries are data (ADR 19). Map outlines are code, park list is data
+  (ADR 18). Canada has 48 parks, 11 of them reserves, and its pictures come
+  from Wikimedia Commons (ADR 31).
 - Merging: Apoorva does not review PRs; they review the app at the end.
   Merge each PR once checks pass. Since Dec 31: rebase onto main first,
   squash-merge with a conventional-commit PR title, delete the branch after.
@@ -158,6 +159,10 @@ ADR 20, the globe, is superseded). Key points:
 - Photos: `tool/fetch_park_photos.dart`, `docs/park-data.md`. The Everglades
   photo came from a park photo contest and is credited as an NPS photo: check
   its terms before a store release.
+- Canada: `tool/fetch_ca_park_photos.dart` for the pictures and
+  `tool/generate_ca_map.dart` for the outlines. Tuktut Nogait has no picture.
+  The credits name the CC licences without a link to them; decide before a
+  store release whether the app should list the pictures' pages.
 
 ## Known issues
 

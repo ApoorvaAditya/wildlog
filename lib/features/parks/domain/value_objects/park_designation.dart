@@ -14,7 +14,14 @@ enum ParkDesignation {
   nationalParkOf('nationalParkOf'),
 
   /// "Redwood National and State Parks".
-  nationalAndStateParks('nationalAndStateParks');
+  nationalAndStateParks('nationalAndStateParks'),
+
+  /// "Gulf Islands National Park Reserve": run as a national park while an
+  /// Indigenous land claim is open.
+  nationalParkReserve('nationalParkReserve'),
+
+  /// "Kluane National Park and Reserve".
+  nationalParkAndReserve('nationalParkAndReserve');
 
   new(this.wireName);
 

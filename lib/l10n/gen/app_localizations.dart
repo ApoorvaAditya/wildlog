@@ -1175,6 +1175,30 @@ abstract class AppLocalizations {
   /// **'{name} National and State Parks'**
   String parkDesignationStateParksName(String name);
 
+  /// Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'National Park Reserve'**
+  String get parkDesignationReserve;
+
+  /// A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} National Park Reserve'**
+  String parkDesignationReserveName(String name);
+
+  /// Script lettering beside a park's name, as on old park signs. Part of the official name, so English in every language.
+  ///
+  /// In en, this message translates to:
+  /// **'National Park and Reserve'**
+  String get parkDesignationAndReserve;
+
+  /// A park's official name, read out as the heading of its page. Part of the name, so English in every language, like the park names.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} National Park and Reserve'**
+  String parkDesignationAndReserveName(String name);
+
   /// Heading of the park's name on the visit permit.
   ///
   /// In en, this message translates to:

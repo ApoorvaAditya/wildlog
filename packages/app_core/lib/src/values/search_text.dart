@@ -27,10 +27,12 @@ abstract class SearchText with _$SearchText implements Comparable<SearchText> {
   /// Prepares [text].
   // ignore: prefer_constructors_over_static_methods (a public constructor with arguments would look like it skips the preparation)
   static SearchText of(String text) => SearchText._internal(
-    // `diacritic` makes one "s" of ß, and does not know ð.
+    // `diacritic` makes one "s" of ß, and does not know ð or the raised U of
+    // Innu-aimun.
     removeDiacritics(text.trim().replaceAll(RegExp('[ßẞ]'), 'ss'))
         .toLowerCase()
         .replaceAll('ð', 'd')
+        .replaceAll('ᵁ', 'u')
         .replaceAll(_spaces, ' ')
         .replaceAll(_apostrophes, "'"),
   );
