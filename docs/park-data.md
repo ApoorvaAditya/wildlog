@@ -71,7 +71,7 @@ stay as the first-run fallback.
   to 2000 characters; `photo.credit` and `photo.alt` (what the picture
   shows, for screen readers) are 1 to 500 each, and both are required when
   `photo` is written. `photo.darkTop` is `true` for a picture whose upper
-  edge is so dark that the status bar needs white icons on it;
+  part is so dark that the status bar needs white icons on it;
   `test/features/parks/data/park_photos_test.dart` measures the files and
   names those that say it wrong.
 - The picture of a park with a `photo` is

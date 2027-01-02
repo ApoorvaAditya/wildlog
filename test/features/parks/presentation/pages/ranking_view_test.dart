@@ -49,6 +49,7 @@ void main() {
   final loaded = loadedOf({for (final id in _all) id: ParkStatus.completed});
 
   setUpAll(() {
+    registerFallbackValue(const RankingEvent.started());
     registerFallbackValue(const NoParams());
     registerFallbackValue(
       ChangeRankingParams(country: us, change: movedOf('zion', null, _all)),
@@ -77,6 +78,11 @@ void main() {
       theme: theme,
     );
     return ranking;
+  }
+
+  Future<void> unlock(WidgetTester tester) async {
+    await tester.tap(find.byTooltip('Unlock to change the order'));
+    await tester.pumpAndSettle();
   }
 
   double top(WidgetTester tester, String text) =>
@@ -136,7 +142,37 @@ void main() {
     expect(find.text('3'), findsOneWidget);
     expect(top(tester, 'Zion'), lessThan(top(tester, 'American Samoa')));
     expect(top(tester, 'American Samoa'), lessThan(top(tester, 'Yosemite')));
-    expect(find.byIcon(AppIcons.dragHandle.material), findsNWidgets(3));
+  });
+
+  testWidgets('the order is locked until the lock is opened', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final ranking = await pump(
+      tester,
+      state: rankedOf(['zion', 'yosemite', 'american-samoa']),
+    );
+    final handles = find.byIcon(AppIcons.dragHandle.material);
+    final row = find.semantics.byLabel(RegExp('Yosemite\nCA'));
+    Iterable<int>? moves() =>
+        row.evaluate().single.getSemanticsData().customSemanticsActionIds;
+    expect(find.text('3'), findsOneWidget);
+    expect(handles, findsNothing);
+    expect(moves(), anyOf(isNull, isEmpty));
+    await tester.timedDrag(
+      find.text('Zion'),
+      const Offset(0, 200),
+      const Duration(seconds: 1),
+    );
+    await tester.pumpAndSettle();
+    verifyNever(() => ranking.add(any()));
+
+    await unlock(tester);
+    expect(handles, findsNWidgets(3));
+    expect(moves(), hasLength(4));
+
+    await tester.tap(find.byTooltip('Lock the order'));
+    await tester.pumpAndSettle();
+    expect(handles, findsNothing);
+    semantics.dispose();
   });
 
   testWidgets('leaves out parks the user has not been to', (tester) async {
@@ -189,13 +225,14 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('1'), findsNothing);
-    expect(find.byIcon(AppIcons.dragHandle.material), findsNothing);
+    expect(find.byTooltip('Unlock to change the order'), findsNothing);
   });
 
-  testWidgets('tapping a park opens it', (tester) async {
+  testWidgets('tapping a park opens it, locked or not', (tester) async {
     for (final name in ['Zion', 'Yosemite']) {
       final visited = <String>[];
       await pump(tester, state: rankedOf(['zion']), visited: visited);
+      if (name == 'Yosemite') await unlock(tester);
       await tester.tap(find.text(name));
       await tester.pumpAndSettle();
 
@@ -239,6 +276,7 @@ void main() {
       state: rankedOf(['zion', 'yosemite', 'american-samoa']),
     );
 
+    await unlock(tester);
     await drag(tester, 0, const Offset(0, 300));
 
     verify(() => ranking.add(_moved('zion', null, _all))).called(1);
@@ -251,6 +289,7 @@ void main() {
     );
     final row = top(tester, 'Yosemite') - top(tester, 'Zion');
 
+    await unlock(tester);
     await drag(tester, 2, Offset(0, -row));
 
     verify(() => ranking.add(_moved('american-samoa', 'yosemite', _all)))
@@ -271,6 +310,7 @@ void main() {
     expect(find.text('2'), findsOneWidget);
     expect(find.text('3'), findsNothing);
 
+    await unlock(tester);
     tester.semantics.customAction(
       find.semantics.byLabel(RegExp('Yosemite\nCA')),
       const CustomSemanticsAction(label: 'Move up'),
@@ -287,6 +327,7 @@ void main() {
       state: rankedOf(['zion', 'yosemite', 'american-samoa']),
     );
     final row = find.semantics.byLabel(RegExp('Yosemite\nCA'));
+    await unlock(tester);
 
     // One node carries the rank, the park, the tap and the moves.
     expect(
@@ -332,6 +373,7 @@ void main() {
     await pumpParksPage(tester, _page(ranking), bloc: parksBlocWith(loaded));
     await tester.pumpAndSettle();
 
+    await unlock(tester);
     for (var attempt = 0; attempt < 2; attempt++) {
       await drag(tester, 0, const Offset(0, 200));
       // The new order shows while it is being saved.
@@ -378,6 +420,7 @@ void main() {
     expect(top(tester, 'American Samoa'), lessThan(top(tester, 'Yosemite')));
     expect(top(tester, 'Yosemite'), lessThan(top(tester, 'Zion')));
 
+    await unlock(tester);
     await drag(tester, 2, const Offset(0, -400));
     final reopened = await open();
 

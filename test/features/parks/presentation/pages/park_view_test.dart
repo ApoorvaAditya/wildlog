@@ -259,16 +259,21 @@ void main() {
         expect(find.byType(BackButton), findsOneWidget);
         expect(barOpacity(tester), 0);
         expect(photoOpacity(tester), 1);
-        // It goes on behind the status bar, which covers none of the picture
-        // itself.
+        // It goes on behind the status bar.
         expect(tester.getTopLeft(find.byType(ParkPhotoHeader)), Offset.zero);
         final picture = tester.getRect(
           find.bySemanticsLabel('Cliffs at sunset'),
         );
-        expect(picture.top, 40);
+        final height = ParkPhotoHeader.heightFor(
+          tester.view.physicalSize.width / 3,
+        );
+        expect(picture.top, 0);
+        expect(picture.height, closeTo(40 + height, 0.01));
         expect(
-          picture.height,
-          ParkPhotoHeader.heightFor(tester.view.physicalSize.width / 3),
+          find.byWidgetPredicate(
+            (w) => w is CustomPaint && w.painter is DrawnOutPicturePainter,
+          ),
+          findsOneWidget,
         );
         // The credit is the last thing on the page.
         expect(
@@ -280,7 +285,7 @@ void main() {
         final position = tester
             .state<ScrollableState>(find.byType(Scrollable).first)
             .position;
-        final end = picture.height - kToolbarHeight;
+        final end = height - kToolbarHeight;
         position.jumpTo(end - 56);
         await tester.pump();
         expect(barOpacity(tester), closeTo(0.5, 0.01));

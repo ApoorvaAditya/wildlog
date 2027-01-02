@@ -1,6 +1,8 @@
+import 'dart:ui' show Image, PictureRecorder;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide Image;
 import 'package:wildlog/features/parks/domain/value_objects/park_description.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_description_text.dart';
 import 'package:wildlog/features/parks/presentation/widgets/park_photo_header.dart';
@@ -78,6 +80,71 @@ void main() {
     expect(
       ParkPhotoHeader.assetOf(parkIdOf('zion')),
       'assets/parks/photos/zion.jpg',
+    );
+  });
+
+  test('only the upper part of the picture is drawn out', () async {
+    Future<Image> draw(
+      int width,
+      int height,
+      void Function(Canvas canvas) paint,
+    ) {
+      final recorder = PictureRecorder();
+      paint(Canvas(recorder));
+      return recorder.endRecording().toImage(width, height);
+    }
+
+    // Blue at the top fifth, red below, and green from half way down.
+    final image = await draw(150, 100, (canvas) {
+      for (final (top, color) in [
+        (0.0, const Color(0xFF0000FF)),
+        (20.0, const Color(0xFFFF0000)),
+        (50.0, const Color(0xFF00FF00)),
+      ]) {
+        canvas.drawRect(
+          Rect.fromLTRB(0, top, 150, 100),
+          Paint()..color = color,
+        );
+      }
+    });
+    final painter = DrawnOutPicturePainter(image: image, extra: 20);
+    final shown = await draw(
+      150,
+      120,
+      (canvas) => painter.paint(canvas, const Size(150, 120)),
+    );
+    final pixels =
+        (await shown.toByteData())?.buffer.asUint8List() ?? fail('no pixels');
+    Color at(int y) {
+      final i = (y * 150 + 75) * 4;
+      return Color.fromARGB(
+        pixels[i + 3],
+        pixels[i],
+        pixels[i + 1],
+        pixels[i + 2],
+      );
+    }
+
+    // The top fifth is more than a fifth now.
+    expect(at(1), const Color(0xFF0000FF));
+    expect(at(28), const Color(0xFF0000FF));
+    expect(at(44), const Color(0xFFFF0000));
+    // What is below is only moved down.
+    expect(at(68), const Color(0xFFFF0000));
+    expect(at(72), const Color(0xFF00FF00));
+    expect(at(118), const Color(0xFF00FF00));
+
+    expect(
+      painter.shouldRepaint(DrawnOutPicturePainter(image: image, extra: 20)),
+      isFalse,
+    );
+    expect(
+      painter.shouldRepaint(DrawnOutPicturePainter(image: image, extra: 0)),
+      isTrue,
+    );
+    expect(
+      painter.shouldRepaint(DrawnOutPicturePainter(image: shown, extra: 20)),
+      isTrue,
     );
   });
 }

@@ -404,7 +404,8 @@
       "description": "Crater Lake inspires awe. Native Americans witnessed its formation 7,700 years ago, when a violent eruption triggered the collapse of a tall peak. Scientists marvel at its purity—fed by rain and snow, it’s the deepest lake in the USA and one of the most pristine on Earth. Artists, photographers, and sightseers gaze in wonder at its blue water and stunning setting atop the Cascade Mountain Range.",
       "photo": {
         "credit": "NPS Photo",
-        "alt": "A view of Crater Lake and Wizard Island."
+        "alt": "A view of Crater Lake and Wizard Island.",
+        "darkTop": true
       }
     },
     {
@@ -804,7 +805,8 @@
       "description": "Come experience mountains and canyons, desert and dunes, night skies and spectacular vistas within a place unlike any other. Guadalupe Mountains National Park protects the world's most extensive Permian fossil reef, the four highest peaks in Texas, an environmentally diverse collection of flora and fauna, and the stories of lives shaped through conflict, cooperation and survival.",
       "photo": {
         "credit": "NPS/Bieri",
-        "alt": "El Capitan with blooming claret cup cacti."
+        "alt": "El Capitan with blooming claret cup cacti.",
+        "darkTop": true
       }
     },
     {
@@ -1169,7 +1171,8 @@
       "description": "For over 700 years, the Ancestral Pueblo people built thriving communities on the mesas and in the cliffs of Mesa Verde. Today, the park protects the rich cultural heritage of 27 Pueblos and Tribes and offers visitors a spectacular window into the past. This World Heritage Site and International Dark Sky Park is home to over a thousand species, including several that live nowhere else on earth.",
       "photo": {
         "credit": "NPS Photo",
-        "alt": "Large cliff dwelling in cliff alcove."
+        "alt": "Large cliff dwelling in cliff alcove.",
+        "darkTop": true
       }
     },
     {
@@ -1352,7 +1355,8 @@
       "description": "Around 23 million years ago, a series of volcanic eruptions shaped the landscape that is now Pinnacles National Park. The remnants of these ancient eruptions have formed a striking terrain of rocky spires and deep canyons. Visitors can explore diverse environments, from chaparral and oak woodlands to the cool, shaded depths of canyon floors.",
       "photo": {
         "credit": "NPS Photo/ Katherine Fielding",
-        "alt": "A massive rock spire with California condors flying above the peak."
+        "alt": "A massive rock spire with California condors flying above the peak.",
+        "darkTop": true
       }
     },
     {
@@ -1380,7 +1384,8 @@
       "description": "Renowned for the world’s tallest trees, Redwood’s landscapes span from open prairies and oak woodlands to pristine rivers and untamed coastline. This ancient home has supported people for thousands of years. The National Park Service and California State Parks now work to safeguard and rejuvenate these lands for everyone’s enjoyment, learning, and inspiration.",
       "photo": {
         "credit": "NPS / Steve Olson",
-        "alt": "A trail through ferns among tall redwood trunks."
+        "alt": "A trail through ferns among tall redwood trunks.",
+        "darkTop": true
       }
     },
     {
@@ -1644,7 +1649,8 @@
       "description": "Wrangell-St. Elias is a vast national park that rises from the ocean all the way up to 18,008 ft. At 13.2 million acres, the park is the same size as Yellowstone National Park, Yosemite National Park, and Switzerland combined! Within this wild landscape, people continue to live off the land as they have done for centuries. This rugged, beautiful land is filled with opportunities for adventure.",
       "photo": {
         "credit": "NPS Photo/ Neal Herbert",
-        "alt": "Glaciers loom over the ocean with large snowy mountains rising into blue skies."
+        "alt": "Glaciers loom over the ocean with large snowy mountains rising into blue skies.",
+        "darkTop": true
       }
     },
     {
