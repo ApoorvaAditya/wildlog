@@ -157,8 +157,8 @@ const Map<String, _Picture> _pictures = {
     alt: 'Long Beach with driftwood, rocks and forest along its edge.',
   ),
   'ca-pituamkek': _Picture(
-    'https://commons.wikimedia.org/wiki/File:Fish_Island,_Pituamkek,_PEI_2025.jpg',
-    alt: 'Dune grass and a sandy beach, with low Fish Island across the water.',
+    'https://commons.wikimedia.org/wiki/File:Hog_Island_south,_Pituamkek_National_Park_Reserve,_PEI_2025.jpg',
+    alt: 'The low, wooded dunes of Hog Island, seen across grey water.',
   ),
   'ca-point-pelee': _Picture(
     'https://commons.wikimedia.org/wiki/File:Point_Pelee_Boardwalk,_January_2018.jpg',

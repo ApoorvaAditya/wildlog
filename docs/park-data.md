@@ -97,15 +97,18 @@ codes and the 48 Canadian parks with their designations.
   48th national park.
 - A reserve is run as a national park while an Indigenous land claim is open,
   so it counts as one (ADR 31). Its sign says "National Park Reserve".
-- `established` is the year Parks Canada gives for a place becoming a park or
-  a reserve, whichever was first. Other sources often give the year of an
-  agreement or of an earlier protected area.
+- `established` is the year Parks Canada calls the place's establishment, as a
+  park or as the reserve it was first. Parks were often agreed on, opened and
+  written into law in different years, so other sources differ. La Mauricie is
+  the closest call: it counts its birthdays from 1970, the year of the
+  agreement, and became a national park by law in 1977.
 - The descriptions are our own words, checked against Parks Canada and
   Wikipedia.
 - Names keep Parks Canada's spelling, in composed form (NFC). Search and
   sorting ignore the accents. The app's fonts have every letter but the raised
   `ᵁ` of Akami-Uapishkᵁ-KakKasuak-Mealy Mountains, which is left to the
-  system's fonts.
+  system's fonts: those of iOS 26.5 and Android's Roboto have it. Tests draw a
+  box, as they have no system fonts.
 
 ## Descriptions and pictures
 
